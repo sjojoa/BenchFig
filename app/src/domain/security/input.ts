@@ -1,3 +1,4 @@
+import { isWellFormedUnicode } from './unicode';
 // Policy v1. These are ceilings, not yet measured browser performance claims.
 export const INPUT_LIMITS = Object.freeze({
   projectBytes: 50 * 1_048_576,
@@ -19,6 +20,22 @@ export const INPUT_LIMITS = Object.freeze({
   scale: 1_000,
   pngSide: 16_384,
   pngPixels: 64_000_000,
+  imageBytes: 4_000_000,
+  imagePixels: 16_000_000,
+  dataSourceBytes: 5_000_000,
+  dataBytes: 20_000_000,
+  dataSources: 20,
+  datasets: 50,
+  datasetRows: 100_000,
+  datasetColumns: 500,
+  datasetCells: 1_000_000,
+  plotGroups: 50,
+  plotComparisons: 190,
+  plotMarks: 20_000,
+  plotElements: 3_500,
+  plotPathCommands: 24_000,
+  plotText: 20_000,
+  plotBytes: 1_400_000,
 });
 
 export class InputError extends Error {
@@ -30,9 +47,16 @@ export class InputError extends Error {
   }
 }
 
+const byteLengths = new Map<string, number>();
+function utf8Bytes(text: string): number {
+  const known = byteLengths.get(text); if (known !== undefined) return known;
+  const bytes = new TextEncoder().encode(text).byteLength;
+  if (text.length >= 100_000 && bytes <= INPUT_LIMITS.dataSourceBytes) { if (byteLengths.size >= 4) byteLengths.delete(byteLengths.keys().next().value!); byteLengths.set(text, bytes); }
+  return bytes;
+}
 export function assertByteLimit(text: string, maximum: number): void {
   // Reject before creating another large UTF-8 buffer when even ASCII is too big.
-  if (text.length > maximum || new TextEncoder().encode(text).byteLength > maximum)
+  if (text.length > maximum || utf8Bytes(text) > maximum)
     throw new InputError("input_too_large", "The file exceeds the supported byte limit.");
 }
 
@@ -42,23 +66,35 @@ export function assertFileSize(size: number, maximum: number): void {
 }
 
 export function preflightValue(value: unknown): void {
-  const pending: { value: unknown; depth: number; svg: boolean }[] = [
-    { value, depth: 0, svg: false },
+  // Track the exact root path. A property named `content` anywhere else is ordinary text.
+  type SourcePath = "root" | "sources" | "source" | null;
+  const pending: { value: unknown; depth: number; svg: boolean; image: boolean;
+    sourcePath: SourcePath; dataContent: boolean }[] = [
+    { value, depth: 0, svg: false, image: false, sourcePath: "root", dataContent: false },
   ];
   const seen = new WeakSet<object>();
   let nodes = 0;
   let text = 0;
   let embeddedBytes = 0;
+  let dataBytes = 0;
   while (pending.length) {
     const item = pending.pop()!;
     if (++nodes > INPUT_LIMITS.jsonNodes || item.depth > INPUT_LIMITS.jsonDepth)
       throw new InputError("input_complexity", "Project nesting or complexity exceeds the supported limit.");
     if (typeof item.value === "string") {
-      if (item.svg) {
-        assertByteLimit(item.value, INPUT_LIMITS.svgBytes);
-        embeddedBytes += new TextEncoder().encode(item.value).byteLength;
+      if (item.svg || item.image || item.dataContent) {
+        assertByteLimit(item.value, item.dataContent ? INPUT_LIMITS.dataSourceBytes :
+          item.image ? Math.ceil(INPUT_LIMITS.imageBytes / 3) * 4 : INPUT_LIMITS.svgBytes);
+        const bytes = utf8Bytes(item.value);
+        if (item.dataContent) {
+          if (!isWellFormedUnicode(item.value)) throw new InputError('invalid_unicode', 'Data contains an unpaired Unicode surrogate. Correct the text before importing it.');
+          dataBytes += bytes;
+          if (dataBytes > INPUT_LIMITS.dataBytes)
+            throw new InputError("data_limit", "Imported data exceeds the per-figure byte limit.");
+        }
+        embeddedBytes += bytes;
         if (embeddedBytes > INPUT_LIMITS.projectBytes)
-          throw new InputError("input_too_large", "Embedded artwork exceeds the project byte limit.");
+          throw new InputError("input_too_large", "Embedded artwork and data exceed the project byte limit.");
       } else {
         text += item.value.length;
         if (item.value.length > INPUT_LIMITS.textLength || text > INPUT_LIMITS.aggregateText)
@@ -85,7 +121,11 @@ export function preflightValue(value: unknown): void {
         if (!Object.hasOwn(descriptor, "value"))
           throw new InputError("invalid_data", "Project data cannot contain accessors.");
         if (key === "length" && Array.isArray(item.value)) continue;
-        pending.push({ value: descriptor.value, depth: item.depth + 1, svg: key === "svg" });
+        const sourcePath: SourcePath = item.sourcePath === "root" && !Array.isArray(item.value) &&
+          key === "dataSources" && Array.isArray(descriptor.value) ? "sources" :
+          item.sourcePath === "sources" && Array.isArray(item.value) && /^(0|[1-9]\d*)$/.test(key) ? "source" : null;
+        pending.push({ value: descriptor.value, depth: item.depth + 1, svg: key === "svg", image: key === "data",
+          sourcePath, dataContent: item.sourcePath === "source" && !Array.isArray(item.value) && key === "content" });
       }
     } else if (item.value !== null && typeof item.value !== "boolean" && item.value !== undefined) {
       throw new InputError("invalid_data", "Project data must contain JSON values.");

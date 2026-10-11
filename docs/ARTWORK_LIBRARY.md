@@ -16,7 +16,7 @@ smart.servier.com licenses its images under CC BY 4.0, but it offers only PNG an
 
 All approved library SVGs are files under **app/public-browser/artwork**, Vite's configured public directory. The build copies them to dist/artwork and serves them as **/artwork/<sha256>.svg**. The application ships a metadata manifest rather than SVG bodies in its JavaScript bundle. Thumbnails load lazily; insertion fetches only an application-owned manifest path and verifies its byte hash and supported SVG structure. Private document artwork stays embedded locally and is never uploaded to this directory.
 
-These immutable filenames receive one-year public cache headers. The shell revalidates, and errors must bypass CDN caching. See HOSTING.md for Cloudflare configuration and the live cache checks still required.
+The local server caches immutable artwork filenames for one year. The page shell revalidates, and errors are not cached. See LOCAL_SECURITY.md for the local server policy.
 
 The Bioicons acquisition contains 869 verified non-Servier candidates; structural/provenance checks and actual browser renderer/export screening exclude 262. The same checks exclude 20 of 1,372 Servier candidates and 190 of 896 NIH candidates. Three other candidates failed upstream Git blob verification and were rejected before ingestion. Maintainer normalization expands simple class and inline styles, local gradient templates and non-rendering authoring metadata; it preserves geometry and records changes. Unsupported filters, raster content, complex clipping, external resources and invalid/over-budget exports remain excluded. The runtime policy for private SVGs does not accept arbitrary source stylesheets or editor extensions.
 

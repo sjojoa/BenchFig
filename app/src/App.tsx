@@ -1,3 +1,5 @@
+import { prepareProjectPlots } from './domain/plots/prepare';
+import { parseBoundedJson } from './domain/security/input';
 import {
   type ChangeEvent,
   type DragEvent,
@@ -12,6 +14,7 @@ import {
 import { EditorStatus } from "./app/EditorStatus";
 import { EditorToolbar } from "./app/EditorToolbar";
 import { InspectorSidebar } from "./app/InspectorSidebar";
+import { LeftSidebar, leftTabId, type LeftTab } from "./app/LeftSidebar";
 import { ApplicationMenuBar } from "./app/ApplicationMenuBar";
 import { SettingsScreen } from "./app/SettingsScreen";
 import { StartScreen } from "./app/StartScreen";
@@ -19,7 +22,6 @@ import { WorkspaceCanvas } from "./app/WorkspaceCanvas";
 import type { InspectorTab, PendingSvg, SaveState } from "./app/types";
 import { seedProvider } from "./assets/provider";
 import { NewDocumentDialog } from "./components/dialogs/NewDocumentDialog";
-import { ChartDialog } from "./components/dialogs/ChartDialog";
 import {
   CommandPalette,
   type CommandAction,
@@ -27,9 +29,16 @@ import {
 import { KeyboardShortcutsDialog } from "./components/dialogs/KeyboardShortcutsDialog";
 import { SvgMetadataDialog } from "./components/dialogs/SvgMetadataDialog";
 import { sanitizeSvg } from "./domain/assets/sanitize";
+import { prepareImageFile } from "./domain/media/images";
 import { preparePdfPrint, openPdfPrintDialog } from "./domain/export/printPdf";
 import type { AssetMetadata } from "./domain/assets/schema";
-import { createChartObject } from "./domain/charts/chart";
+import { DataPanel, datasetPlots } from './features/data/DataPanel';
+import { ImportDataDialog } from './features/data/ImportDataDialog';
+import { PlotWorkflow } from './features/plots/PlotWorkflow';
+import type { DataSource, Dataset } from './domain/data/schema';
+import type { PlotSpec } from './domain/plots/spec';
+import type { ProjectObject } from './domain/project/schema';
+import { dataText as d } from './i18n/messages';
 import {
   assetLibraryChangeEvent,
   loadAssetLibraryState,
@@ -48,8 +57,8 @@ import {
 } from "./domain/licensing/attribution";
 import { createProject } from "./domain/project/factory";
 import { ProjectHistory } from "./domain/project/history";
-import { migrateProject } from "./domain/project/migrations";
-import { assertFileSize, InputError, INPUT_LIMITS, parseBoundedJson } from "./domain/security/input";
+import { readPortableProject } from "./domain/project/portable";
+import { assertFileSize, InputError, INPUT_LIMITS } from "./domain/security/input";
 import { parseProject, type OpenBioFigureProject } from "./domain/project/schema";
 import {
   applyAppearancePreferences,
@@ -62,6 +71,7 @@ import {
   IndexedDbProjectStorage,
   type RecentProject,
 } from "./domain/storage/projectStorage";
+import type { FigureSummary } from "./domain/storage/figureLibrary";
 import {
   FabricEditor,
   type LayerSnapshot,
@@ -70,6 +80,8 @@ import {
 } from "./editor/FabricEditor";
 import { ArtworkEditor } from "./features/artwork/ArtworkEditor";
 import { DEFAULT_ASSET_FILTERS } from "./features/assets/filters";
+import { DeleteFigureDialog } from "./features/figures/DeleteFigureDialog";
+import { FiguresPanel } from "./features/figures/FiguresPanel";
 import { messages, type Locale } from "./i18n/messages";
 import {
   dataUrlToBytes,
@@ -81,6 +93,16 @@ import {
 
 const storage = new IndexedDbProjectStorage();
 const ACTIVE_SESSION_KEY = "openbiofigure:active-editor";
+const RENDER_FAILED_NOTICE = "The figure could not be rendered. The saved project has been preserved.";
+
+// Serializes an editor snapshot and a history entry alike. ProjectHistory rebuilds a project as
+// `{...body, media, dataSources}`, so shared inputs are serialized separately with fixed field
+// order. Restoring history or changing selection must not look like a content edit.
+const contentJson = ({ media, dataSources, ...body }: OpenBioFigureProject) =>
+  JSON.stringify(body) +
+  JSON.stringify(media.map((image) => [image.id, image.name, image.mimeType, image.width, image.height, image.data])) +
+  JSON.stringify(dataSources.map((source) => source.id));
+
 const AssetsPanel = lazy(async () => ({
   default: (await import("./features/assets/AssetsPanel")).AssetsPanel,
 }));
@@ -109,6 +131,10 @@ export function App() {
   const [autosaveProject, setAutosaveProject] =
     useState<OpenBioFigureProject | null>(null);
   const [recentProjects, setRecentProjects] = useState<RecentProject[]>([]);
+  const [figures, setFigures] = useState<FigureSummary[] | null>(null);
+  const [figuresFailed, setFiguresFailed] = useState(false);
+  const [figureToDelete, setFigureToDelete] = useState<FigureSummary | null>(null);
+  const [leftTab, setLeftTab] = useState<LeftTab>("assets");
   const [preferences, setPreferences] = useState(() =>
     loadPreferences(window.localStorage),
   );
@@ -121,11 +147,16 @@ export function App() {
   const [newDialog, setNewDialog] = useState(false);
   const [pendingSvg, setPendingSvg] = useState<PendingSvg | null>(null);
   const [shortcutsDialog, setShortcutsDialog] = useState(false);
-  const [chartDialog, setChartDialog] = useState(false);
+  const [dataDialog, setDataDialog] = useState<{ documentId: string; dataset?: Dataset; readOnly?: boolean; file?: File } | null>(null);
+  const [plotDialog, setPlotDialog] = useState<{ documentId: string; target?: Extract<ProjectObject, { kind: 'plot' }>; datasetId?: string } | null>(null);
   const [artworkTarget, setArtworkTarget] = useState<ArtworkTarget | null>(null);
   const [commandPalette, setCommandPalette] = useState(false);
   const [saveState, setSaveState] = useState<SaveState>("idle");
+  const editorProcessingRef = useRef(false);
+  const [editorProcessing, setEditorProcessing] = useState(false);
   const [editorReady, setEditorReady] = useState(false);
+  // Rendered mirror of `switchActive`: Home and Settings are inert and busy while it is set.
+  const [switching, setSwitching] = useState(false);
   const [exportScale, setExportScale] = useState(preferences.pngExportScale);
   const [notice, setNotice] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -139,7 +170,16 @@ export function App() {
   const autosaveTimer = useRef<number | null>(null);
   const noticeTimer = useRef<number | null>(null);
   const pendingSave = useRef<OpenBioFigureProject | null>(null);
+  // One document switch at a time (D-4); the editor whose first load has rendered; and the end of a
+  // switch from Home or Settings, called once the first load of the editor created for its target
+  // has settled, with whether it failed.
+  const switchActive = useRef(false);
+  const loadedEditor = useRef<FabricEditor | null>(null);
+  const firstLoadSettled = useRef<((failed: boolean) => void) | null>(null);
+  const figuresRequest = useRef(0);
   const openProjectRef = useRef<HTMLInputElement>(null);
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  const replacingImage = useRef(false);
   const panStart = useRef<{
     x: number;
     y: number;
@@ -151,11 +191,35 @@ export function App() {
     setRecentProjects(await storage.listRecent());
   }, []);
 
+  // Fire-and-forget: a listing failure only sets the Figures tab's error state, so it can never
+  // change the outcome of the save that triggered it. Only the latest request updates the list.
+  const refreshFigures = useCallback(() => {
+    const request = ++figuresRequest.current;
+    void storage.listFigures().then(
+      (list) => {
+        if (request !== figuresRequest.current) return;
+        setFigures(list.figures);
+        setFiguresFailed(false);
+      },
+      () => {
+        if (request === figuresRequest.current) setFiguresFailed(true);
+      },
+    );
+  }, []);
+
   const showNotice = useCallback((text: string) => {
     if (noticeTimer.current) window.clearTimeout(noticeTimer.current);
     setNotice(text);
     noticeTimer.current = window.setTimeout(() => setNotice(null), 5000);
   }, []);
+
+  // A file open clears the notice of an earlier action first, so a visible "Project opened" always
+  // refers to an open whose switch has finished.
+  const clearNotice = () => {
+    if (noticeTimer.current) window.clearTimeout(noticeTimer.current);
+    noticeTimer.current = null;
+    setNotice(null);
+  };
 
   const handleSnapshot = useCallback(
     (snapshot: {
@@ -167,7 +231,7 @@ export function App() {
       setSelection(snapshot.selection);
       setLayers(snapshot.layers);
       if (applyingHistory.current) return;
-      if (JSON.stringify(snapshot.project) === JSON.stringify(historyRef.current.current)) return;
+      if (contentJson(snapshot.project) === contentJson(historyRef.current.current)) return;
       historyRef.current.push(snapshot.project);
       pendingSave.current = snapshot.project;
       setSaveState("saving");
@@ -177,6 +241,7 @@ export function App() {
         void storage
           .save(snapshot.project)
           .then(async () => {
+            refreshFigures();
             await refreshRecent();
             if (pendingSave.current === snapshot.project) {
               pendingSave.current = null;
@@ -184,13 +249,30 @@ export function App() {
               setSaveState("saved");
             }
           })
-          .catch(() => {
+          .catch((error: unknown) => {
             if (pendingSave.current === snapshot.project) setSaveState("error");
+            if (error instanceof InputError && error.code === "storage_full") showNotice(error.message);
           });
       }, 450);
     },
-    [refreshRecent],
+    [refreshRecent, refreshFigures, showNotice],
   );
+
+  const importImageFile = useCallback(async (file: File, point?: {x: number; y: number}, replace = false) => {
+    const editor = editorRef.current;
+    if (!editor) return;
+    const documentId = editor.getProject().metadata.id;
+    try {
+      const image = await prepareImageFile(file);
+      // A preparation that completes during a switch is dropped: while the next figure is staged, the
+      // editor still reports this one, but an insertion started then would land in the next figure.
+      if (switchActive.current || editorRef.current !== editor || editor.getProject().metadata.id !== documentId) return;
+      const inserted = replace ? await editor.replaceSelectedImage(image) : await editor.addImage(image, point);
+      if (inserted) setTab("properties");
+    } catch (error) {
+      showNotice(error instanceof InputError ? error.message : "Image import failed. Your figure is still open.");
+    }
+  }, [showNotice]);
 
   useEffect(() => {
     let active = true;
@@ -203,6 +285,7 @@ export function App() {
         setProject(restored);
         setAutosaveProject(saved);
         if (storage.recoveredPreviousRevision) showNotice("Recovered the previous valid saved revision. Export a backup before continuing.");
+        refreshFigures();
         setRecentProjects(await storage.listRecent());
         historyRef.current = new ProjectHistory(restored);
         if (
@@ -217,13 +300,14 @@ export function App() {
       .catch(() => {
         if (active) {
           setSaveState("error");
+          refreshFigures();
           setReady(true);
         }
       });
     return () => {
       active = false;
     };
-  }, [showNotice]);
+  }, [showNotice, refreshFigures]);
 
   useEffect(() => {
     if (!ready || view !== "editor" || !canvasRef.current || editorRef.current)
@@ -232,21 +316,39 @@ export function App() {
       canvasRef.current,
       initialProjectRef.current,
       handleSnapshot,
+      error => showNotice(error instanceof InputError ? error.message : d(initialProjectRef.current.settings.locale, 'error')),
+      busy => { editorProcessingRef.current = busy; setEditorProcessing(busy); },
     );
     editorRef.current = editor;
     let active = true;
+    // A switch waiting for this editor's first load ends once it has settled, or once the editor is
+    // gone; the switch never outlives the editor it opened. Returns whether a switch was waiting.
+    const settleFirstLoad = (failed: boolean) => {
+      const settled = firstLoadSettled.current;
+      firstLoadSettled.current = null;
+      settled?.(failed);
+      return settled !== null;
+    };
+    // During a switch, the switch restores the shell when it ends, and reports a failed load after
+    // its own steps, so no later notice of the switch replaces this one.
     void editor.ready.then(() => {
-      if (active) setEditorReady(true);
+      if (!active) return;
+      loadedEditor.current = editor;
+      if (!switchActive.current) setEditorReady(true);
+      settleFirstLoad(false);
     }).catch(() => {
       if (active) {
-        setEditorReady(true);
-        showNotice("The figure could not be rendered. The saved project has been preserved.");
+        loadedEditor.current = editor;
+        if (!switchActive.current) setEditorReady(true);
+        if (!settleFirstLoad(true)) showNotice(RENDER_FAILED_NOTICE);
       }
     });
     return () => {
       active = false;
+      if (loadedEditor.current !== editor) settleFirstLoad(false);
       setEditorReady(false);
       editor.dispose();
+      editorProcessingRef.current = false; setEditorProcessing(false);
       editorRef.current = null;
     };
   }, [ready, view, handleSnapshot, showNotice]);
@@ -271,86 +373,162 @@ export function App() {
       window.removeEventListener("beforeunload", protectUnsavedChanges);
   }, [saveState]);
 
+  // Saves pending edits until none is left: an edit that arrives while an earlier save is in
+  // flight is saved by the next pass (D-4).
   const persistPending = useCallback(async () => {
-    const next = pendingSave.current;
-    if (!next) return;
-    if (autosaveTimer.current) window.clearTimeout(autosaveTimer.current);
-    autosaveTimer.current = null;
-    try {
-      await storage.save(next);
-      if (pendingSave.current === next) {
-        pendingSave.current = null;
-        setAutosaveProject(next);
-        setSaveState("saved");
-      }
-      await refreshRecent();
-    } catch {
-      setSaveState("error");
-      throw new InputError("save_failed", "Your current edits could not be saved locally. Download a project backup before switching figures.");
-    }
-  }, [refreshRecent]);
-
-  const activateProject = useCallback(
-    async (next: OpenBioFigureProject) => {
-      next = parseProject(next);
-      await persistPending();
+    for (let next = pendingSave.current; next; next = pendingSave.current) {
       if (autosaveTimer.current) window.clearTimeout(autosaveTimer.current);
-      initialProjectRef.current = next;
-      setProject(next);
-      setSelection(null);
-      setLayers([]);
-      historyRef.current = new ProjectHistory(next);
-      window.sessionStorage.setItem(ACTIVE_SESSION_KEY, "true");
-      setView("editor");
-      setSaveState("saving");
+      autosaveTimer.current = null;
       try {
         await storage.save(next);
-        setAutosaveProject(next);
+        if (pendingSave.current === next) {
+          pendingSave.current = null;
+          setAutosaveProject(next);
+          setSaveState("saved");
+        }
+        refreshFigures();
         await refreshRecent();
-        setSaveState("saved");
       } catch {
         setSaveState("error");
+        throw new InputError("save_failed", "Your current edits could not be saved locally. Download a project backup before switching figures.");
       }
-    },
-    [refreshRecent, persistPending],
-  );
+    }
+  }, [refreshRecent, refreshFigures]);
 
-  const replaceProject = useCallback(
-    async (next: OpenBioFigureProject, resetHistory = true) => {
-      if (!editorRef.current) return;
-      await persistPending();
+  // Opens `next` (from Home or Settings without an editor, otherwise in the editor) and saves it.
+  const showProject = useCallback(
+    async (next: OpenBioFigureProject, resetHistory: boolean) => {
       if (autosaveTimer.current) window.clearTimeout(autosaveTimer.current);
-      applyingHistory.current = true;
-      setEditorReady(false);
-      try {
-        await editorRef.current.load(next);
-        next = editorRef.current.getProject();
+      // A failed save leaves the opened target pending, so the next autosave or drain retries it,
+      // and rejects with the notice for the switch (the storage_full text for a full disk).
+      const saveTarget = async (target: OpenBioFigureProject) => {
+        try {
+          await storage.save(target);
+        } catch (error) {
+          if (!pendingSave.current) pendingSave.current = target;
+          setSaveState("error");
+          throw error instanceof InputError && error.code === "storage_full"
+            ? error
+            : new InputError("save_failed", "This figure is open but could not be saved locally. Download a project backup.");
+        }
+      };
+      const editor = editorRef.current;
+      if (!editor) {
+        next = parseProject(next);
+        initialProjectRef.current = next;
         setProject(next);
         setSelection(null);
-        setLayers(editorRef.current.getLayers());
+        setLayers([]);
+        historyRef.current = new ProjectHistory(next);
+        window.sessionStorage.setItem(ACTIVE_SESSION_KEY, "true");
+        // The switch lasts until the editor created for the target has finished its first load,
+        // whether that load or the target's save succeeds or fails. A failed load rejects the
+        // switch with the render notice, as a failed load in an open editor does.
+        const firstLoad = new Promise<boolean>((resolve) => {
+          firstLoadSettled.current = resolve;
+        });
+        setView("editor");
+        let failed = false;
+        try {
+          setSaveState("saving");
+          await saveTarget(next);
+          setAutosaveProject(next);
+          refreshFigures();
+          await refreshRecent();
+          setSaveState("saved");
+        } finally {
+          failed = await firstLoad;
+        }
+        if (failed) throw new InputError("render_failed", RENDER_FAILED_NOTICE);
+        return;
+      }
+      applyingHistory.current = true;
+      try {
+        // An editor still running its first load (a figure restored at startup) finishes it first, so
+        // that older load can never commit after the target; whether it failed does not matter here.
+        if (loadedEditor.current !== editor) await editor.ready.catch(() => undefined);
+        await editor.load(next);
+        next = editor.getProject();
+        setProject(next);
+        setSelection(null);
+        setLayers(editor.getLayers());
         if (resetHistory) historyRef.current = new ProjectHistory(next);
         else historyRef.current.replace(next);
       } finally {
         applyingHistory.current = false;
-        setEditorReady(true);
       }
-      await storage.save(next);
+      await saveTarget(next);
       setAutosaveProject(next);
+      refreshFigures();
       await refreshRecent();
       setSaveState("saved");
     },
-    [refreshRecent, persistPending],
+    [refreshRecent, refreshFigures],
+  );
+
+  // The switch boundary (D-4) around every change of document: the shell is inert before anything
+  // is flushed, every pending edit is saved, and only then is the target decided, loaded and saved.
+  // A failed flush rejects with `save_failed` before the target is touched, so the open figure stays.
+  // Only one switch runs at a time: a request made during it is ignored and resolves to false.
+  const switchDocument = useCallback(
+    async (target: () => OpenBioFigureProject | Promise<OpenBioFigureProject>, resetHistory = true) => {
+      if (switchActive.current) return false;
+      switchActive.current = true;
+      setSwitching(true);
+      setEditorReady(false);
+      try {
+        await persistPending();
+        let next = await target();
+        // An edit that completed during the lookup is saved first, and the target is looked up again
+        // against the committed content. The target is shown in the same task as the check that
+        // nothing is pending: `showProject` stops accepting edits for the old figure before it awaits.
+        while (pendingSave.current) {
+          await persistPending();
+          next = await target();
+        }
+        await showProject(next, resetHistory);
+        return true;
+      } finally {
+        switchActive.current = false;
+        setSwitching(false);
+        // Only this switch restores the shell, once the editor showing the target has rendered; a
+        // switch that created that editor has waited for its first load.
+        if (editorRef.current && loadedEditor.current === editorRef.current) setEditorReady(true);
+      }
+    },
+    [persistPending, showProject],
+  );
+
+  const activateProject = useCallback(
+    (next: OpenBioFigureProject) => switchDocument(() => next),
+    [switchDocument],
+  );
+
+  const replaceProject = useCallback(
+    async (next: OpenBioFigureProject, resetHistory = true) => {
+      if (!editorRef.current) return false;
+      return switchDocument(() => next, resetHistory);
+    },
+    [switchDocument],
+  );
+
+  // A file opens as decided by content once pending edits are saved (D-5).
+  const openProjectFile = useCallback(
+    (file: OpenBioFigureProject) => switchDocument(() => storage.resolveImport(file)),
+    [switchDocument],
   );
 
   const openOrReplaceProject = useCallback(
     async (next: OpenBioFigureProject) => {
-      if (editorRef.current) await replaceProject(next);
-      else await activateProject(next);
+      if (editorRef.current) return replaceProject(next);
+      return activateProject(next);
     },
     [activateProject, replaceProject],
   );
 
+  // History moves only when its switch can run.
   const undo = useCallback(async () => {
+    if (switchActive.current) return;
     const previous = historyRef.current.undo();
     if (previous) {
       await replaceProject(previous, false);
@@ -358,6 +536,7 @@ export function App() {
     }
   }, [replaceProject, showNotice]);
   const redo = useCallback(async () => {
+    if (switchActive.current) return;
     const next = historyRef.current.redo();
     if (next) {
       await replaceProject(next, false);
@@ -380,8 +559,9 @@ export function App() {
   }, [project.document.height, project.document.width]);
 
   useEffect(() => {
+    // While the delete confirmation is open, its keys and pastes stay with it and never reach the editor.
     const onKeyDown = (event: KeyboardEvent) => {
-      if (artworkTarget) return;
+      if (editorProcessingRef.current || artworkTarget || dataDialog || plotDialog || switchActive.current || figureToDelete) return;
       const target = event.target as HTMLElement;
       if (target.matches("input, textarea, select") || target.isContentEditable)
         return;
@@ -399,8 +579,9 @@ export function App() {
         editor.copy();
         showNotice("Copied");
       } else if (mod && event.key.toLowerCase() === "v") {
-        event.preventDefault();
-        void editor.paste();
+        // The paste event decides between a local image and the editor's
+        // internal object clipboard.
+        return;
       } else if (mod && event.key.toLowerCase() === "d") {
         event.preventDefault();
         void editor.duplicate();
@@ -438,13 +619,22 @@ export function App() {
     const onKeyUp = (event: KeyboardEvent) => {
       if (event.code === "Space") setPanning(false);
     };
+    const onPaste = (event: ClipboardEvent) => {
+      if (editorProcessingRef.current || artworkTarget || dataDialog || plotDialog || switchActive.current || figureToDelete || (event.target instanceof HTMLElement &&
+        (event.target.matches("input, textarea, select") || event.target.isContentEditable))) return;
+      const image = [...(event.clipboardData?.files ?? [])].find(file => file.type === "image/png" || file.type === "image/jpeg");
+      if (image) { event.preventDefault(); void importImageFile(image); }
+      else if (editorRef.current) { event.preventDefault(); void editorRef.current.paste(); }
+    };
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);
+    window.addEventListener("paste", onPaste);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
+      window.removeEventListener("paste", onPaste);
     };
-  }, [redo, undo, showNotice, fitToScreen, artworkTarget]);
+  }, [redo, undo, showNotice, fitToScreen, artworkTarget, importImageFile, figureToDelete, dataDialog, plotDialog]);
 
   useEffect(() => {
     if (!ready || view !== "editor" || !editorRef.current) return;
@@ -459,7 +649,8 @@ export function App() {
       const documentId = editor.getProject().metadata.id;
       try {
         const svg = sanitizeSvg(await seedProvider.loadSvg(asset)).svg;
-        if (editorRef.current !== editor || editor.getProject().metadata.id !== documentId) return;
+        // Dropped during a switch, as in importImageFile.
+        if (switchActive.current || editorRef.current !== editor || editor.getProject().metadata.id !== documentId) return;
         const { file, integrity, ...metadata } = asset;
         void file;
         void integrity;
@@ -480,16 +671,26 @@ export function App() {
   const handleDrop = async (event: DragEvent) => {
     event.preventDefault();
     const id = event.dataTransfer.getData("application/x-openbiofigure-asset");
-    const asset = await seedProvider.find(id);
-    if (!asset) return;
-    const canvas = document
-      .querySelector(".canvas-container")
-      ?.getBoundingClientRect();
-    if (!canvas) return;
-    await addAsset(asset, {
+    const canvas = document.querySelector(".canvas-container")?.getBoundingClientRect();
+    const point = canvas ? {
       x: (event.clientX - canvas.left) / zoom,
       y: (event.clientY - canvas.top) / zoom,
-    });
+    } : undefined;
+    // A browser may include the thumbnail as a file in a library drag. Resolve
+    // the catalog ID first; only its verified SVG may be inserted as artwork.
+    if (event.dataTransfer.types.includes("application/x-openbiofigure-asset")) {
+      const editor = editorRef.current;
+      const documentId = editor?.getProject().metadata.id;
+      const asset = await seedProvider.find(id);
+      // The drop belongs to the figure it was made in; discard a stale lookup.
+      if (!asset || !point || switchActive.current || editorRef.current !== editor || editor?.getProject().metadata.id !== documentId) return;
+      await addAsset(asset, point);
+      return;
+    }
+    const file = event.dataTransfer.files[0];
+    if (file) {
+      await importImageFile(file, point);
+    }
   };
 
   const handleSvgFile = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -590,12 +791,13 @@ export function App() {
     const file = await openDesktopTextFile([
       { name: "OpenBRender project", extensions: ["obf.json", "json"] },
     ]);
-    if (!file) return;
+    if (!file || switchActive.current) return;
+    clearNotice();
     try {
-      await openOrReplaceProject(
-        migrateProject(parseBoundedJson(file.contents)),
-      );
-      showNotice("Project opened");
+      await prepareProjectPlots(parseBoundedJson(file.contents));
+      if (await openProjectFile(
+        readPortableProject(file.contents),
+      )) showNotice("Project opened");
     } catch (error) {
       showNotice(
         error instanceof InputError ? error.message : "Project could not be opened",
@@ -623,17 +825,56 @@ export function App() {
   const openProject = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.currentTarget.files?.[0];
     event.currentTarget.value = "";
-    if (!file) return;
+    if (!file || switchActive.current) return;
+    clearNotice();
     try {
       assertFileSize(file.size, INPUT_LIMITS.projectBytes);
-      const next = migrateProject(parseBoundedJson(await file.text()));
-      await openOrReplaceProject(next);
-      showNotice("Project opened");
+      const contents = await file.text();
+      await prepareProjectPlots(parseBoundedJson(contents));
+      const next = readPortableProject(contents);
+      if (await openProjectFile(next)) showNotice("Project opened");
     } catch (error) {
       showNotice(
         error instanceof InputError ? error.message : "Project could not be opened",
       );
     }
+  };
+
+  const notifySwitchFailure = (error: unknown) =>
+    showNotice(error instanceof InputError ? error.message : "The figure could not be opened.");
+  // A save failure during a switch (the flush, or the target's own save) keeps its own notice.
+  const isSaveFailure = (error: unknown) =>
+    error instanceof InputError && (error.code === "save_failed" || error.code === "storage_full");
+
+  const openSavedFigure = (id: string) => {
+    if (id === project.metadata.id) return;
+    void switchDocument(() => storage.loadFigure(id)).catch(notifySwitchFailure);
+  };
+
+  const deleteSavedFigure = (figure: FigureSummary) => {
+    setFigureToDelete(null);
+    void storage.deleteFigure(figure.id).then(
+      () => {
+        refreshFigures();
+        void refreshRecent().catch(() => undefined);
+        // The deleted row held focus; the Figures tab is the nearest stable target.
+        window.requestAnimationFrame(() => document.getElementById(leftTabId("figures"))?.focus());
+      },
+      (error: unknown) =>
+        showNotice(error instanceof InputError && error.code === "figure_in_use"
+          ? error.message
+          : "The saved figure could not be deleted. Nothing was removed."),
+    );
+  };
+
+  // The search is found by its data attribute, because its label is translated.
+  const focusAssetSearch = () => {
+    setLeftTab("assets");
+    window.requestAnimationFrame(() =>
+      document
+        .querySelector<HTMLInputElement>("input[data-asset-search]")
+        ?.focus(),
+    );
   };
 
   const onPanStart = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -664,50 +905,63 @@ export function App() {
     return next;
   };
 
+  // While a switch owns the document, the file picker and the New dialog stay closed (D-4).
   const requestOpenProject = () => {
+    if (switchActive.current) return;
     if (isDesktopRuntime()) void openDesktopProject();
     else openProjectRef.current?.click();
+  };
+  const openNewDialog = () => {
+    if (!switchActive.current) setNewDialog(true);
   };
 
   useEffect(() => {
     const onApplicationShortcut = (event: KeyboardEvent) => {
-      if (artworkTarget) return;
+      if (editorProcessingRef.current || artworkTarget || dataDialog || plotDialog) return;
       const target = event.target as HTMLElement;
       const mod = event.ctrlKey || event.metaKey;
+      // A switch or the open delete confirmation blocks the shortcuts that open something; they still
+      // claim their keys. Ctrl+S keeps exporting, and `?` is blocked by the confirmation only.
+      const blocked = switchActive.current || figureToDelete !== null;
       if (mod && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setCommandPalette((open) => !open);
+        if (!blocked) setCommandPalette((open) => !open);
         return;
       }
       if (target.matches("input, textarea, select") || target.isContentEditable)
         return;
       if (mod && event.key.toLowerCase() === "n") {
         event.preventDefault();
-        setNewDialog(true);
+        if (!blocked) setNewDialog(true);
       } else if (mod && event.key.toLowerCase() === "o") {
         event.preventDefault();
-        requestOpenProject();
+        if (!blocked) requestOpenProject();
       } else if (mod && event.key.toLowerCase() === "s") {
         event.preventDefault();
         void exportProject();
       } else if (event.key === "?") {
         event.preventDefault();
-        setShortcutsDialog(true);
+        if (!figureToDelete) setShortcutsDialog(true);
       }
     };
     window.addEventListener("keydown", onApplicationShortcut);
     return () => window.removeEventListener("keydown", onApplicationShortcut);
   });
 
+  // Navigation is ignored while a switch owns the document, also when one starts during its save.
   const goHome = () => {
+    if (switchActive.current) return;
     void persistPending().then(() => {
+      if (switchActive.current) return;
       window.sessionStorage.removeItem(ACTIVE_SESSION_KEY);
       setView("home");
     }).catch(error => showNotice(error instanceof InputError ? error.message : "The current figure could not be saved."));
   };
 
   const openSettings = (returnTo: "home" | "editor") => {
+    if (switchActive.current) return;
     void persistPending().then(() => {
+      if (switchActive.current) return;
       setSettingsReturnView(returnTo);
       setView("settings");
     }).catch(error => showNotice(error instanceof InputError ? error.message : "The current figure could not be saved."));
@@ -715,6 +969,44 @@ export function App() {
 
   const exitApp = () => {
     goHome();
+  };
+
+  const openData = (dataset?: Dataset, readOnly = false, file?: File) => {
+    const editor = editorRef.current;
+    if (!editor || switchActive.current) return;
+    setDataDialog({ documentId: editor.getProject().metadata.id, dataset, readOnly, file });
+  };
+  const openPlot = (datasetId?: string) => {
+    const editor = editorRef.current;
+    if (!editor || switchActive.current) return;
+    setPlotDialog({ documentId: editor.getProject().metadata.id, datasetId });
+  };
+  const openSelectedPlot = () => {
+    const editor = editorRef.current;
+    if (!editor || switchActive.current) return;
+    const current = editor.getProject();
+    const find = (objects: ProjectObject[]): Extract<ProjectObject, { kind: 'plot' }> | undefined => {
+      for (const object of objects) {
+        if (object.kind === 'plot' && object.id === editor.getSelection()?.id) return object;
+        if (object.kind === 'group') { const found = find(object.children); if (found) return found; }
+      }
+    };
+    const target = find(current.objects);
+    if (target) setPlotDialog({ documentId: current.metadata.id, target });
+  };
+  const applyDataset = async (source: DataSource, dataset: Dataset, documentId: string) => {
+    const editor = editorRef.current;
+    if (!editor || switchActive.current || editor.getProject().metadata.id !== documentId) throw new InputError('data_stale', d(locale, 'error'));
+    const current = editor.getProject(), previous = current.datasets.find(item => item.id === dataset.id);
+    const remap = (objects: ProjectObject[]): ProjectObject[] => objects.map(object => {
+      if (object.kind === 'group') return { ...object, children: remap(object.children) };
+      if (object.kind !== 'plot' || object.plot.datasetId !== dataset.id || !previous) return object;
+      const key = (value: string) => dataset.columns.find(column => column.name === previous.columns.find(column => column.key === value)?.name)?.key ?? 'c999999';
+      const roles = Object.fromEntries(Object.entries(object.plot.roles).map(([role, value]) => [role, Array.isArray(value) ? value.map(key) : typeof value === 'string' ? key(value) : value]));
+      return { ...object, plot: { ...object.plot, roles } };
+    });
+    await editor.updateData(previous ? current.datasets.map(item => item.id === dataset.id ? dataset : item) : [...current.datasets, dataset], current.dataSources.some(item => item.id === source.id) ? current.dataSources : [...current.dataSources, source], remap(current.objects));
+    setLeftTab('data');
   };
 
   const commandActions: CommandAction[] = [
@@ -764,26 +1056,21 @@ export function App() {
           },
           {
             id: "command-create-chart",
-            label: "Create chart",
-            description: "Build an editable local bar or line chart",
+            label: d(locale, 'createPlot'),
+            description: d(locale, 'dataNote'),
             group: "Create" as const,
             keywords: ["graph", "data", "bar", "line"],
-            run: () => setChartDialog(true),
+            run: () => openPlot(),
           },
+          { id: 'command-import-data', label: d(locale, 'importData'), description: d(locale, 'dataNote'), group: 'Create' as const, keywords: ['csv', 'tsv', 'spreadsheet'], run: () => openData() },
+          { id: 'command-edit-plot', label: d(locale, 'editPlot'), description: d(locale, 'plotSettings'), group: 'Create' as const, keywords: ['statistics', 'graph'], run: () => openSelectedPlot() },
           {
             id: "command-search-assets",
             label: "Search scientific assets",
             description: "Move focus to the scientific asset panel",
             group: "View" as const,
             keywords: ["library", "cell", "icon", "bioicons"],
-            run: () =>
-              window.requestAnimationFrame(() =>
-                document
-                  .querySelector<HTMLInputElement>(
-                    "[aria-label='Search scientific assets']",
-                  )
-                  ?.focus(),
-              ),
+            run: focusAssetSearch,
           },
           {
             id: "command-open-layers",
@@ -837,15 +1124,30 @@ export function App() {
       run: () => openSettings(view === "editor" ? "editor" : "home"),
     },
   ];
+  // While a switch is active or the delete confirmation is open, palette actions are ignored, also
+  // in a palette left open when the switch started; otherwise they run as before.
+  const paletteActions = commandActions.map((action) => ({
+    ...action,
+    run: () => {
+      if (!switchActive.current && !figureToDelete) action.run();
+    },
+  }));
 
   const sharedFileInput = (
-    <input
+    <><input
       ref={openProjectRef}
       className="visually-hidden"
       type="file"
       accept=".json,.obf.json,application/json"
       onChange={(event) => void openProject(event)}
-    />
+    /><input ref={imageInputRef} className="visually-hidden" type="file"
+      accept="image/png,image/jpeg,.png,.jpg,.jpeg" onChange={event => {
+        const file = event.currentTarget.files?.[0];
+        event.currentTarget.value = "";
+        const replace = replacingImage.current;
+        replacingImage.current = false;
+        if (file) void importImageFile(file, undefined, replace);
+      }} /></>
   );
 
   const sharedOverlays = (
@@ -857,10 +1159,13 @@ export function App() {
           onCreateTemplate={(templateId) => {
             void openOrReplaceProject(
               applyPreferences(createTemplateProject(templateId)),
-            ).then(() => {
+            ).then((opened) => {
+              if (!opened) return;
               setNewDialog(false);
               window.requestAnimationFrame(fitToScreen);
-            }).catch(() => showNotice("The template could not be opened; your figure is still available."));
+            }).catch((error: unknown) => isSaveFailure(error)
+              ? notifySwitchFailure(error)
+              : showNotice("The template could not be opened; your figure is still available."));
           }}
           onCreate={(preset, width, height) => {
             const next = applyPreferences(
@@ -869,34 +1174,22 @@ export function App() {
             const operation = editorRef.current
               ? replaceProject(next)
               : activateProject(next);
-            void operation.then(() => {
+            void operation.then((opened) => {
+              if (!opened) return;
               setNewDialog(false);
               window.requestAnimationFrame(fitToScreen);
-            }).catch(() => showNotice("The figure could not be opened."));
+            }).catch((error: unknown) => isSaveFailure(error)
+              ? notifySwitchFailure(error)
+              : showNotice("The figure could not be opened."));
           }}
         />
       )}
       {shortcutsDialog && (
         <KeyboardShortcutsDialog onClose={() => setShortcutsDialog(false)} />
       )}
-      {chartDialog && (
-        <ChartDialog
-          onClose={() => setChartDialog(false)}
-          onCreate={async (spec) => {
-            await editorRef.current?.addProjectObject(
-              createChartObject(
-                spec,
-                project.document.width / 2,
-                project.document.height / 2,
-              ),
-            );
-            setChartDialog(false);
-          }}
-        />
-      )}
       {commandPalette && (
         <CommandPalette
-          actions={commandActions}
+          actions={paletteActions}
           onClose={() => setCommandPalette(false)}
         />
       )}
@@ -926,28 +1219,40 @@ export function App() {
     );
   }
 
+  // Home and Settings are inert and busy while a switch owns the document, as the editor shell is,
+  // and their navigation and storage actions are ignored then (D-4).
   if (view === "home") {
     return (
       <>
-        <StartScreen
-          autosave={autosaveProject}
-          recent={recentProjects.slice(0, preferences.recentProjectCount)}
-          onNew={() => setNewDialog(true)}
-          onOpen={requestOpenProject}
-          onContinue={() =>
-            autosaveProject && void activateProject(autosaveProject)
-          }
-          onOpenRecent={(next) => void activateProject(next)}
-          onRemoveRecent={(projectId) => {
-            void storage.removeRecent(projectId).then(refreshRecent);
-          }}
-          onCreateTemplate={(templateId) =>
-            void activateProject(
-              applyPreferences(createTemplateProject(templateId)),
-            )
-          }
-          onSettings={() => openSettings("home")}
-        />
+        <div style={{ height: "100%" }} inert={switching} aria-busy={switching || undefined}>
+          <StartScreen
+            autosave={autosaveProject}
+            recent={recentProjects.slice(0, preferences.recentProjectCount)}
+            onNew={openNewDialog}
+            onOpen={requestOpenProject}
+            onContinue={() =>
+              autosaveProject && void activateProject(autosaveProject).catch(notifySwitchFailure)
+            }
+            // A recent snapshot opens as decided by content once pending edits are saved (D-5), as a
+            // file does, so it never replaces a differing saved figure with its id.
+            onOpenRecent={(next) =>
+              void switchDocument(() => storage.resolveImport(next)).catch(notifySwitchFailure)
+            }
+            onRemoveRecent={(projectId) => {
+              if (switchActive.current) return;
+              void storage.removeRecent(projectId).then(() => {
+                refreshFigures();
+                return refreshRecent();
+              });
+            }}
+            onCreateTemplate={(templateId) =>
+              void activateProject(
+                applyPreferences(createTemplateProject(templateId)),
+              ).catch(notifySwitchFailure)
+            }
+            onSettings={() => openSettings("home")}
+          />
+        </div>
         {sharedFileInput}
         {sharedOverlays}
       </>
@@ -957,23 +1262,30 @@ export function App() {
   if (view === "settings") {
     return (
       <>
-        <SettingsScreen
-          initialSection={
-            settingsReturnView === "editor" ? "editor" : "general"
-          }
-          preferences={preferences}
-          recentCount={recentProjects.length}
-          onBack={() => {
-            if (settingsReturnView === "editor") void activateProject(project);
-            else setView("home");
-          }}
-          onPreferencesChange={(updates: Partial<AppPreferences>) =>
-            setPreferences((current) => ({ ...current, ...updates }))
-          }
-          onClearRecent={() => {
-            void storage.clearRecent().then(refreshRecent);
-          }}
-        />
+        <div style={{ height: "100%" }} inert={switching} aria-busy={switching || undefined}>
+          <SettingsScreen
+            initialSection={
+              settingsReturnView === "editor" ? "editor" : "general"
+            }
+            preferences={preferences}
+            recentCount={recentProjects.length}
+            onBack={() => {
+              if (switchActive.current) return;
+              if (settingsReturnView === "editor") void activateProject(project).catch(notifySwitchFailure);
+              else setView("home");
+            }}
+            onPreferencesChange={(updates: Partial<AppPreferences>) =>
+              setPreferences((current) => ({ ...current, ...updates }))
+            }
+            onClearRecent={() => {
+              if (switchActive.current) return;
+              void storage.clearRecent().then(() => {
+                refreshFigures();
+                return refreshRecent();
+              });
+            }}
+          />
+        </div>
         {sharedFileInput}
         {sharedOverlays}
       </>
@@ -982,7 +1294,7 @@ export function App() {
 
   return (
     <>
-    <div className="app-shell" inert={!editorReady || Boolean(artworkTarget)} aria-busy={!editorReady}>
+    <div className="app-shell" inert={!editorReady || editorProcessing || Boolean(artworkTarget || dataDialog || plotDialog)} aria-busy={!editorReady || editorProcessing}>
       <ApplicationMenuBar
         getEditor={() => editorRef.current}
         selection={selection}
@@ -994,7 +1306,7 @@ export function App() {
           editorRef.current?.setTitle(title);
         }}
         onHome={goHome}
-        onNew={() => setNewDialog(true)}
+        onNew={openNewDialog}
         onOpen={requestOpenProject}
         onSave={() => void exportProject()}
         onExportSvg={() => void exportSvg()}
@@ -1010,13 +1322,7 @@ export function App() {
           next.settings.grid.enabled = !next.settings.grid.enabled;
           void replaceProject(next, false);
         }}
-        onOpenAssets={() =>
-          document
-            .querySelector<HTMLInputElement>(
-              "[aria-label='Search scientific assets']",
-            )
-            ?.focus()
-        }
+        onOpenAssets={focusAssetSearch}
         onOpenLayers={() => setTab("layers")}
         onOpenLicensing={() => setTab("licensing")}
         onQuickActions={() => setCommandPalette(true)}
@@ -1031,9 +1337,12 @@ export function App() {
         canRedo={historyRef.current.canRedo}
         panning={panning}
         exportScale={exportScale}
-        onNew={() => setNewDialog(true)}
+        onNew={openNewDialog}
         onRequestOpenProject={requestOpenProject}
         onSaveProject={() => void exportProject()}
+        onRequestImage={() => { replacingImage.current = false; imageInputRef.current?.click(); }}
+        onInsertPlot={() => openPlot()}
+        insertPlotLabel={d(locale, 'createPlot')}
         onUndo={() => void undo()}
         onRedo={() => void redo()}
         onPanningChange={setPanning}
@@ -1049,30 +1358,52 @@ export function App() {
         onExportPdf={() => void exportPdf()}
       />
 
-      <div className="editor-grid" onDoubleClick={event => { if (event.target instanceof HTMLCanvasElement) openArtworkEditor(); }}>
-        <Suspense
-          fallback={
-            <aside className="left-panel panel-loading" aria-busy="true">
-              <h2>{localized.assets}</h2>
-              <p>Opening scientific asset tools…</p>
-            </aside>
+      <div className="editor-grid" onDoubleClick={event => { if (event.target instanceof HTMLCanvasElement) { if (selection?.kind === 'plot') openSelectedPlot(); else openArtworkEditor(); } }}>
+        <LeftSidebar
+          locale={locale}
+          tab={leftTab}
+          figureCount={figuresFailed ? null : (figures?.length ?? null)}
+          onTabChange={setLeftTab}
+          assets={
+            <Suspense
+              fallback={
+                <div className="left-panel panel-loading" aria-busy="true">
+                  <h2>{localized.assets}</h2>
+                  <p>Opening scientific asset tools…</p>
+                </div>
+              }
+            >
+              <AssetsPanel
+                locale={locale}
+                filters={filters}
+                setFilters={setFilters}
+                onAdd={addAsset}
+                onInsertScientific={(kind) =>
+                  editorRef.current?.addScientificElement(kind)
+                }
+                onCreateChart={() => openPlot()}
+                onFile={(event) => void handleSvgFile(event)}
+                onRequestFile={
+                  isDesktopRuntime() ? () => void importDesktopSvg() : undefined
+                }
+                onRevealSearch={() => {
+                  if (!switchActive.current && !figureToDelete) focusAssetSearch();
+                }}
+              />
+            </Suspense>
           }
-        >
-          <AssetsPanel
-            locale={locale}
-            filters={filters}
-            setFilters={setFilters}
-            onAdd={addAsset}
-            onInsertScientific={(kind) =>
-              editorRef.current?.addScientificElement(kind)
-            }
-            onCreateChart={() => setChartDialog(true)}
-            onFile={(event) => void handleSvgFile(event)}
-            onRequestFile={
-              isDesktopRuntime() ? () => void importDesktopSvg() : undefined
-            }
-          />
-        </Suspense>
+          figures={
+            <FiguresPanel
+              locale={locale}
+              figures={figures}
+              failed={figuresFailed}
+              currentId={project.metadata.id}
+              onOpen={openSavedFigure}
+              onDelete={setFigureToDelete}
+            />
+          }
+          data={<DataPanel project={project} locale={locale} onImport={() => openData()} onPlot={openPlot} onOpen={dataset => openData(dataset, true)} onReplace={dataset => openData(dataset)} onRename={(dataset, name) => { const editor = editorRef.current; if (editor && !switchActive.current) { const current = editor.getProject(); void editor.updateData(current.datasets.map(item => item.id === dataset.id ? { ...item, name } : item), current.dataSources).catch(error => showNotice(error instanceof Error ? error.message : d(locale, 'error'))); } }} onDelete={dataset => { const editor = editorRef.current; if (editor && !switchActive.current) { const current = editor.getProject(); if (datasetPlots(current.objects, dataset.id).length) return; void editor.updateData(current.datasets.filter(item => item.id !== dataset.id), current.dataSources).catch(error => showNotice(error instanceof Error ? error.message : d(locale, 'error'))); } }} onDrop={file => openData(undefined, false, file)} onError={showNotice} />}
+        />
         <WorkspaceCanvas
           project={project}
           zoom={zoom}
@@ -1103,6 +1434,10 @@ export function App() {
           onTabChange={setTab}
           onExportAttributions={(format) => void exportAttributions(format)}
           onEditArtwork={openArtworkEditor}
+          onReplaceImage={() => { replacingImage.current = true; imageInputRef.current?.click(); }}
+          onEditPlot={openSelectedPlot}
+          onUpdatePlot={(plot) => { if (selection?.id) void editorRef.current?.applyPlot(plot, selection.id).catch(error => showNotice(error instanceof Error ? error.message : d(locale, 'error'))); }}
+          locale={locale}
         />
       </div>
 
@@ -1130,6 +1465,14 @@ export function App() {
           }}
         />
       )}
+      {figureToDelete && (
+        <DeleteFigureDialog
+          locale={locale}
+          title={figureToDelete.title}
+          onCancel={() => setFigureToDelete(null)}
+          onConfirm={() => deleteSavedFigure(figureToDelete)}
+        />
+      )}
       {sharedOverlays}
     </div>
     {artworkTarget && <ArtworkEditor target={artworkTarget} onClose={() => setArtworkTarget(null)} onApply={async svg => {
@@ -1137,6 +1480,14 @@ export function App() {
       if (!editor) throw new InputError("artwork_closed", "Reopen the figure before applying artwork changes.");
       await editor.applyArtworkEdit(artworkTarget, svg);
       showNotice("Artwork updated. You can undo this change in the figure.");
+    }} />}
+    {dataDialog && <ImportDataDialog locale={locale} existing={dataDialog.dataset} source={project.dataSources.find(source => source.id === dataDialog.dataset?.sourceId)} readOnly={dataDialog.readOnly} initialFile={dataDialog.file} onClose={() => setDataDialog(null)} onApply={async (source, dataset) => {
+      await applyDataset(source, dataset, dataDialog.documentId);
+    }} />}
+    {plotDialog && <PlotWorkflow project={project} locale={locale} target={plotDialog.target} datasetId={plotDialog.datasetId} onClose={() => setPlotDialog(null)} onApply={async (plot: PlotSpec, data) => {
+      const editor = editorRef.current;
+      if (!editor || switchActive.current || editor.getProject().metadata.id !== plotDialog.documentId) throw new InputError('plot_stale', d(locale, 'error'));
+      await editor.applyPlot(plot, plotDialog.target?.id, data); setTab('properties');
     }} />}
     </>
   );

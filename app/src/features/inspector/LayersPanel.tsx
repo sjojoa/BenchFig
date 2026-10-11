@@ -47,6 +47,8 @@ export function LayersPanel({
             <button
               type="button"
               className="layer-main"
+              title={layer.description}
+              aria-description={layer.description}
               onClick={() => onSelect(layer.id)}
             >
               <span className={`kind-dot kind-${layer.kind}`} aria-hidden="true">

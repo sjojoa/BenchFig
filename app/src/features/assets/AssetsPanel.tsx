@@ -48,7 +48,7 @@ import {
   groupAssetsByTopic,
 } from "../../domain/assets/taxonomy";
 import type { ScientificElementKind } from "../../domain/scientific/elements";
-import { t, type Locale } from "../../i18n/messages";
+import { t, dataText, type Locale } from "../../i18n/messages";
 import { DEFAULT_ASSET_FILTERS } from "./filters";
 
 type AssetScope = "all" | "favorites" | "recent";
@@ -75,6 +75,8 @@ interface AssetsPanelProps {
   onCreateChart: () => void;
   onFile: (event: ChangeEvent<HTMLInputElement>) => void;
   onRequestFile?: () => void;
+  /** Shows this panel and focuses its search when `/` finds the panel hidden. */
+  onRevealSearch?: () => void;
 }
 
 export function AssetsPanel({
@@ -86,9 +88,12 @@ export function AssetsPanel({
   onCreateChart,
   onFile,
   onRequestFile,
+  onRevealSearch,
 }: AssetsPanelProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const revealSearchRef = useRef(onRevealSearch);
+  revealSearchRef.current = onRevealSearch;
   const resultsRef = useRef<HTMLDivElement>(null);
   const [scope, setScope] = useState<AssetScope>("all");
   const shelfIdPrefix = useId();
@@ -200,7 +205,10 @@ export function AssetsPanel({
       )
         return;
       event.preventDefault();
-      searchInputRef.current?.focus();
+      const search = searchInputRef.current;
+      search?.focus();
+      // A hidden panel's search cannot take focus; the host shows the panel and focuses it.
+      if (search && document.activeElement !== search) revealSearchRef.current?.();
     };
     window.addEventListener("keydown", focusSearch);
     return () => window.removeEventListener("keydown", focusSearch);
@@ -214,6 +222,7 @@ export function AssetsPanel({
       title={`${asset.title}\n${asset.source.provider} · ${asset.license.name}`}
       draggable
       onDragStart={(event) => {
+        event.dataTransfer.clearData();
         event.dataTransfer.effectAllowed = "copy";
         event.dataTransfer.setData(
           "application/x-openbiofigure-asset",
@@ -227,7 +236,7 @@ export function AssetsPanel({
       }}
     >
       <div className="asset-thumb" aria-hidden="true">
-        <img src={getSeedAssetUrl(asset)} alt="" loading="lazy" />
+        <img src={getSeedAssetUrl(asset)} alt="" loading="lazy" draggable={false} />
         {asset.license.attributionRequired && (
           <span className="credit-flag">credit</span>
         )}
@@ -266,7 +275,7 @@ export function AssetsPanel({
   );
 
   return (
-    <aside className="left-panel" aria-label="Scientific asset library">
+    <div className="left-panel">
       <div className="panel-heading">
         <h2>{t(locale, "assets")}</h2>
         <span className="count-badge" title="Bundled scientific drawings">
@@ -277,6 +286,7 @@ export function AssetsPanel({
         <Search aria-hidden="true" />
         <input
           ref={searchInputRef}
+          data-asset-search=""
           aria-label={t(locale, "searchAssets")}
           placeholder={t(locale, "searchAssets")}
           value={filters.query}
@@ -379,12 +389,12 @@ export function AssetsPanel({
           ))}
           <button
             type="button"
-            title="Create an editable chart"
+            title={dataText(locale, 'insertPlot')}
             onClick={onCreateChart}
             data-testid="create-chart"
           >
             <BarChart3 aria-hidden="true" />
-            <span>Chart</span>
+            <span>{dataText(locale, 'insertPlot')}</span>
           </button>
         </div>
       </details>
@@ -559,6 +569,6 @@ export function AssetsPanel({
         accept="image/svg+xml,.svg"
         onChange={onFile}
       />
-    </aside>
+    </div>
   );
 }

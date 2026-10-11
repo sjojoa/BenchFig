@@ -22,7 +22,9 @@ The supplied build needs Node.js 24.11 or newer, but no npm installation and no 
 
 Wait for Saved locally after an edit. Reload the page to check autosave. Home lists recent figures; Settings stores appearance and editor preferences locally.
 
-Favorites and recent artwork use this browser's localStorage. Projects and recovery copies use IndexedDB. They are not stored on a server and do not sync across browsers or devices. Clearing browser site data removes these local records; keep portable project backups.
+Every figure you edit is also kept as a saved figure. Open the Figures tab in the editor's left sidebar to see them, newest save first; the open figure is marked Open. Select another figure to switch to it: the open figure's pending edits are saved first. The delete key on a row asks for confirmation, then removes that figure's copy in this browser and its Recent projects entry; downloaded project files are not affected, and the open figure cannot be deleted. Opening a project file never overwrites a saved figure with different content: a file whose content matches a saved figure reopens that figure, and any other file is kept as a new saved figure. Clearing the recent list in Settings does not delete saved figures.
+
+Favorites and recent artwork use this browser's localStorage. Projects, saved figures and recovery copies use IndexedDB. They are not stored on a server and do not sync across browsers or devices. Clearing browser site data removes these local records, including every saved figure; keep portable project backups.
 
 Download a portable project with Save project file. It includes its artwork and rights records. Open the downloaded .obf.json again, or open any of the five projects under examples:
 
@@ -32,7 +34,7 @@ Download a portable project with Save project file. It includes its artwork and 
 - graphical-abstract: multi-panel abstract
 - schematic-with-plot: scientific schematic with synthetic chart values
 
-Portable backups are essential: browser storage can be cleared, denied or exhausted. A failed local save keeps the previous committed revision and leaves the current figure available for file download. The editor also recovers a damaged current revision from a valid previous revision.
+Portable backups are essential: browser storage can be cleared, denied or exhausted. A failed local save keeps the previous committed revision and leaves the current figure available for file download. The editor also recovers a damaged current revision from a valid previous revision, which opens as a separate figure when it differs from a saved figure with the same ID.
 
 To test on another computer without internet, copy the complete local distribution and portable project, install Node beforehand, start OpenBRender.cmd and open the project. The application folder is required as well as the project file.
 

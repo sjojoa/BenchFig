@@ -19,6 +19,11 @@
     "start": "node scripts/serve-local.mjs",
     "test:browser": "node tests/run-browser.mjs",
     "test:artwork-browser": "node tests/artwork-browser.mjs",
-    "test:library-browser": "node --import ./tests/register-source.mjs tests/library-browser.mjs"
+    "test:library-browser": "node --import ./tests/register-source.mjs tests/library-browser.mjs",
+    "test:svg-drag-browser": "node tests/svg-drag-browser.mjs",
+    "test:shapes-images-browser": "node tests/shapes-images-browser.mjs",
+    "test:plots-browser": "node tests/data-plots-browser.mjs",
+    "test:stats-browser": "node tests/analysis-browser.mjs",
+    "test:long-stats-browser": "node tests/long-stats-browser.mjs"
   }
 }

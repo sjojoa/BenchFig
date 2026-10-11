@@ -1,15 +1,24 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
 
 export function useDialogBehavior(
   ref: RefObject<HTMLElement | null>,
   onClose: () => void,
+  enabled = true,
 ) {
   const closeRef = useRef(onClose);
+  const previousRef = useRef<HTMLElement | null>(null);
   closeRef.current = onClose;
 
+  useLayoutEffect(() => {
+    if (enabled) previousRef.current = document.activeElement as HTMLElement | null;
+  }, [ref, enabled]);
+
   useEffect(() => {
-    const previous = document.activeElement as HTMLElement | null;
+    if (!enabled) return;
+    // Capture before a step sets focus; restore after the editor is no longer inert.
+    const previous = previousRef.current;
     const frame = window.requestAnimationFrame(() => {
+      if (ref.current?.contains(document.activeElement)) return;
       ref.current
         ?.querySelector<HTMLElement>("button, input, textarea, select")
         ?.focus();
@@ -23,7 +32,7 @@ export function useDialogBehavior(
       if (event.key !== "Tab" || !ref.current) return;
       const focusable = [
         ...ref.current.querySelectorAll<HTMLElement>(
-          "button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled)",
+          "button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [tabindex='0']",
         ),
       ].filter(element => !element.closest("[inert]") && element.getClientRects().length > 0);
       const first = focusable[0];
@@ -43,5 +52,5 @@ export function useDialogBehavior(
       document.removeEventListener("keydown", onKeyDown);
       previous?.focus();
     };
-  }, [ref]);
+  }, [ref, enabled]);
 }

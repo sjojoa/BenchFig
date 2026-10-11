@@ -10,6 +10,9 @@ import type {
 import { LayersPanel } from "../features/inspector/LayersPanel";
 import { PropertyInspector } from "../features/inspector/PropertyInspector";
 import { LicensingPanel } from "../features/licensing/LicensingPanel";
+import { PlotInspectorSection } from '../features/plots/PlotInspectorSection';
+import type { PlotSpec } from '../domain/plots/spec';
+import type { Locale } from '../i18n/messages';
 
 interface InspectorSidebarProps {
   tab: InspectorTab;
@@ -23,6 +26,10 @@ interface InspectorSidebarProps {
   onTabChange: (tab: InspectorTab) => void;
   onExportAttributions: (format: "markdown" | "text") => void;
   onEditArtwork: () => void;
+  onReplaceImage: () => void;
+  onEditPlot: () => void;
+  onUpdatePlot: (plot: PlotSpec) => void;
+  locale: Locale;
 }
 
 export function InspectorSidebar({
@@ -37,6 +44,10 @@ export function InspectorSidebar({
   onTabChange,
   onExportAttributions,
   onEditArtwork,
+  onReplaceImage,
+  onEditPlot,
+  onUpdatePlot,
+  locale,
 }: InspectorSidebarProps) {
   return (
     <aside className="right-panel" aria-label="Figure inspector">
@@ -80,13 +91,18 @@ export function InspectorSidebar({
         </button>
       </div>
       {tab === "properties" && (
+        <>
+        {selection?.plot && <PlotInspectorSection selection={selection} locale={locale} onEdit={onEditPlot} onUpdate={onUpdatePlot} />}
         <PropertyInspector
           selection={selection}
+          layers={layers}
           onUpdate={(value) => getEditor()?.updateSelection(value)}
           onAlign={(mode) => getEditor()?.align(mode)}
           onDistribute={(axis) => getEditor()?.distribute(axis)}
           onEditArtwork={onEditArtwork}
+          onReplaceImage={onReplaceImage}
         />
+        </>
       )}
       {tab === "layers" && (
         <LayersPanel

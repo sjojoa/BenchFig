@@ -33,7 +33,7 @@ export function normalizeFabricSvgIdentifiers(svg: string): string {
       });
     }
     if (names.has(element)) element.setAttribute("id", names.get(element)!);
-    else element.removeAttribute("id");
+    else if (!/^openrender_raster_slot_[0-9]+$/.test(element.getAttribute("id") ?? "")) element.removeAttribute("id");
   }
   return new XMLSerializer().serializeToString(doc.documentElement);
 }

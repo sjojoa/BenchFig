@@ -1,5 +1,6 @@
 import {
   ArrowDown,
+  ChartNoAxesCombined,
   ArrowDownToLine,
   ArrowRight,
   ArrowUp,
@@ -27,6 +28,7 @@ import {
 import type { MouseEvent, ReactNode } from "react";
 import { IconButton } from "../components/ui/IconButton";
 import type { FabricEditor, SelectionSnapshot } from "../editor/FabricEditor";
+import { ShapeGallery } from "./ShapeGallery";
 
 interface EditorToolbarProps {
   getEditor: () => FabricEditor | null;
@@ -38,6 +40,9 @@ interface EditorToolbarProps {
   onNew: () => void;
   onRequestOpenProject: () => void;
   onSaveProject: () => void;
+  onRequestImage: () => void;
+  onInsertPlot: () => void;
+  insertPlotLabel: string;
   onUndo: () => void;
   onRedo: () => void;
   onPanningChange: (active: boolean) => void;
@@ -107,6 +112,9 @@ export function EditorToolbar({
   onNew,
   onRequestOpenProject,
   onSaveProject,
+  onRequestImage,
+  onInsertPlot,
+  insertPlotLabel,
   onUndo,
   onRedo,
   onPanningChange,
@@ -189,6 +197,7 @@ export function EditorToolbar({
         />
       </ToolbarCell>
       <ToolbarCell label="Insert" className="object-tools">
+        <ToolButton label={insertPlotLabel} caption={insertPlotLabel} onClick={onInsertPlot} testId="insert-plot" icon={<ChartNoAxesCombined />} />
         <ToolButton
           label="Add text"
           caption="Text"
@@ -215,6 +224,9 @@ export function EditorToolbar({
           onClick={() => getEditor()?.addArrow()}
           icon={<ArrowRight />}
         />
+        <ShapeGallery onInsert={(shapeId) => void getEditor()?.addShape(shapeId)} />
+        <ToolButton label="Insert image" caption="Image" icon={<ImageDown />}
+          onClick={onRequestImage} />
         <details className="toolbar-more">
           <summary
             role="button"

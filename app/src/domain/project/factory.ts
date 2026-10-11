@@ -39,6 +39,9 @@ export function createProject(
     },
     objects: [],
     assets: [],
+    media: [],
+    dataSources: [],
+    datasets: [],
     settings: { grid: { enabled: false, size: 20, snap: false }, locale: "en" },
   };
 }

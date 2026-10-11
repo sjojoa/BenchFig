@@ -1,11 +1,10 @@
-import { sanitizeSvg } from "../assets/sanitize";
 import { parseProject, type OpenBioFigureProject } from "../project/schema";
 import { buildSvgExport } from "./exporters";
 let pageStyles: CSSStyleSheet | null = null;
 
 export async function preparePdfPrint(canvasSvg: string, project: OpenBioFigureProject): Promise<void> {
   project = parseProject(project);
-  const accepted = sanitizeSvg(buildSvgExport(canvasSvg, project)).svg;
+  const accepted = buildSvgExport(canvasSvg, project);
   const parsed = new DOMParser().parseFromString(accepted, "image/svg+xml");
   const previous = document.getElementById("publication-print");
   previous?.remove();

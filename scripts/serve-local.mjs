@@ -6,8 +6,7 @@ import { resolve, extname, sep } from 'node:path';
 const directory = fileURLToPath(new URL('../app/dist/', import.meta.url));
 const port = Number(process.env.OPENRENDER_PORT ?? 4173);
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Invalid local port.');
-const config = JSON.parse(await readFile(new URL('../app/vercel.json', import.meta.url), 'utf8'));
-const headers = Object.fromEntries(config.headers[0].headers.map(({key,value}) => [key,value]));
+const headers = JSON.parse(await readFile(new URL('./local-security-headers.json', import.meta.url), 'utf8'));
 const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2',
   '.json':'application/json','.txt':'text/plain; charset=utf-8','.png':'image/png'};

@@ -47,6 +47,11 @@ npm --prefix app exec -- playwright install chromium
 npm run test:browser
 npm run test:artwork-browser
 npm run test:library-browser
+npm run test:shapes-images-browser
+npm run test:svg-drag-browser
+npm run test:plots-browser
+npm run test:stats-browser
+npm run test:long-stats-browser
 ```
 
 Run browser checks with the production app already served at the default address.
@@ -59,6 +64,24 @@ charts, an SVG artwork editor, autosave/recovery, portable project files, and
 SVG/PNG/vector-PDF exports. The library includes 2,665 drawings across 39 categories
 from Bioicons, Servier Medical Art and NIH BioArt Source (CC0, CC BY 3.0, CC BY 4.0
 and public domain), with per-item provenance and credits.
+
+**Insert plot** imports local CSV/TSV files, pasted tables or typed values and
+creates 15 editable vector plot types. Back and Reset controls let you revise
+every step. Smart mappings support column means with SD error bars, time series,
+and long or wide grouped data. Statistical comparisons include paired and
+independent tests, one-way ANOVA with Tukey HSD / Tukey–Kramer, and
+Kruskal–Wallis with Dunn comparisons, with adjusted p-values and plot brackets.
+Read [the data analysis guide](docs/DATA_ANALYSIS.md) for assumptions and limits.
+
+The **Figures** tab reopens or deletes locally saved figures. The native shape
+gallery includes adjustable shapes and attached connectors; PNG/JPEG images
+support crop, replace and flip. Library SVGs can be dragged from their thumbnails
+without being mistaken for raster image files. All processing and storage remain
+in the browser, and portable project files include their data and artwork.
+
+Projects saved by the older release migrate when opened. Keep portable backups;
+the older application cannot open the newer project format containing data plots
+or native image/shape objects.
 
 This is a local browser evaluation release. It includes no native installer and
 claims no hosted deployment, scientific certification, broad external-tool export
@@ -75,3 +98,5 @@ the other files under `app/dist/licenses/`, and
 recorded in `docs/upstream-source.lock.json`.
 
 `RELEASE_NOTES.md` describes this snapshot.
+The local server's security policy is documented in
+[LOCAL_SECURITY.md](docs/LOCAL_SECURITY.md).

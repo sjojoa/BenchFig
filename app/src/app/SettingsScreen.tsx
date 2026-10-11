@@ -371,8 +371,10 @@ export function SettingsScreen({
               <div className="settings-info-banner">
                 <FileClock aria-hidden="true" />
                 <p>
-                  Autosave protects the active figure in this browser profile.
-                  Export an OpenBRender project for a portable backup.
+                  Every figure you edit is saved in this browser profile and
+                  listed in the Figures tab of the editor, where you can reopen
+                  or delete it. Clearing the recent list does not delete saved
+                  figures. Export an OpenBRender project for a portable backup.
                 </p>
               </div>
               <div className="settings-row">
@@ -491,14 +493,14 @@ export function SettingsScreen({
                   Upstream releases <ExternalLink />
                 </a>
                 <a
-                  href="https://github.com/GPTchatly/OpenBRender/issues/new"
+                  href="https://github.com/Voldigoade/openbiofigure/issues/new/choose"
                   target="_blank"
                   rel="noreferrer"
                 >
                   Report an issue <ExternalLink />
                 </a>
                 <a
-                  href="https://github.com/GPTchatly/OpenBRender/security/policy"
+                  href="https://github.com/Voldigoade/openbiofigure/security/policy"
                   target="_blank"
                   rel="noreferrer"
                 >
