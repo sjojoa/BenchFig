@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "application": "OpenBRender",
+  "version": "0.1.0",
+  "snapshot": "2026-10-11",
+  "projectFormat": "3.0.0",
+  "runtime": "local-browser",
+  "build": {
+    "files": 2708,
+    "indexSha256": "f1a6ccd3aeac57a296a6fd81399de101324d51a598bc1eaa24e11b2dc8454125",
+    "fileManifestSha256": "5602f1a4c0675429bee259e36e9d550ba03f4fb26e601f4ce290a1b73b9ae674"
+  },
+  "validation": {
+    "domainTests": {
+      "passed": 493,
+      "failed": 0
+    },
+    "browserChecks": {
+      "passed": 144,
+      "failed": 0,
+      "browser": "153.0.8010.12",
+      "suites": [
+        {
+          "report": "reports/browser-chromium.json",
+          "passed": 25,
+          "failed": 0
+        },
+        {
+          "report": "reports/svg-drag/results.json",
+          "passed": 8,
+          "failed": 0
+        },
+        {
+          "report": "reports/figure-library-chromium.json",
+          "passed": 35,
+          "failed": 0
+        },
+        {
+          "report": "reports/data-plots/results.json",
+          "passed": 21,
+          "failed": 0
+        },
+        {
+          "report": "reports/plot-workflow/results.json",
+          "passed": 13,
+          "failed": 0
+        },
+        {
+          "report": "reports/column-plots/results.json",
+          "passed": 7,
+          "failed": 0
+        },
+        {
+          "report": "reports/plot-types/results.json",
+          "passed": 6,
+          "failed": 0
+        },
+        {
+          "report": "reports/analysis/results.json",
+          "passed": 10,
+          "failed": 0
+        },
+        {
+          "report": "reports/smart-plots/results.json",
+          "passed": 13,
+          "failed": 0
+        },
+        {
+          "report": "reports/long-stats/results.json",
+          "passed": 6,
+          "failed": 0
+        }
+      ]
+    },
+    "shapesImagesWorkflow": "passed",
+    "localServerChecks": {
+      "passed": 7,
+      "failed": 0
+    },
+    "domainTypecheck": "passed",
+    "browserTypecheck": "passed",
+    "productionBuild": "passed",
+    "report": "docs/RELEASE_VALIDATION.md",
+    "cleanCheckoutRebuild": "byte-for-byte identical",
+    "releaseTreeFiles": 6230
+  },
+  "security": {
+    "review": "focused-source-review-and-dependency-audit",
+    "reachableFindings": 0,
+    "critical": 0,
+    "high": 0,
+    "moderate": 0,
+    "remainingLowAdvisoryPackages": 1,
+    "patchedDevelopmentDependency": "source-map-js 1.2.2",
+    "report": "docs/RELEASE_SECURITY.md"
+  },
+  "sourceCommit": "3f6e3c302e5875225217153ac0e5093f96b680e1"
+}
