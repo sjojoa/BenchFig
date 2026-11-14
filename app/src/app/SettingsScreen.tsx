@@ -1,3 +1,8 @@
+import { uiText, translateText } from "../i18n/runtime";
+import { LanguagePicker } from "../i18n/LanguageProvider";
+import { currentLocale } from '../i18n/runtime';
+import { localePath } from '../i18n/registry';
+import { product } from "../product";
 import {
   Accessibility,
   ArrowLeft,
@@ -67,7 +72,7 @@ const sectionCopy: Record<SettingsSection, { title: string; detail: string }> =
     general: {
       title: "General",
       detail:
-        "Choose how OpenBRender starts and how much recent work appears.",
+        'Choose how {{product}} starts and how much recent work appears.',
     },
     appearance: {
       title: "Appearance",
@@ -130,17 +135,18 @@ export function SettingsScreen({
     <main className="settings-screen">
       <header className="start-header">
         <Brand />
+        <LanguagePicker />
         <button className="button quiet" type="button" onClick={onBack}>
-          <ArrowLeft /> Back to OpenBRender
+          <ArrowLeft />{translateText('Back to {{product}}', undefined, {product: product.displayName})}
         </button>
       </header>
 
       <div className="settings-layout">
         <aside className="settings-sidebar">
           <div className="settings-sidebar-heading">
-            <h1>Settings</h1>
+            <h1>{uiText("Settings")}</h1>
           </div>
-          <nav aria-label="Settings sections">
+          <nav aria-label={uiText("Settings sections")}>
             {sections.map(({ id, label, icon: Icon }) => (
               <button
                 type="button"
@@ -150,31 +156,27 @@ export function SettingsScreen({
                 key={id}
               >
                 <Icon aria-hidden="true" />
-                {label}
+                {translateText(label)}
               </button>
             ))}
           </nav>
           <p className="settings-local-note">
-            <ShieldCheck aria-hidden="true" />
-            Preferences stay on this device.
-          </p>
+            <ShieldCheck aria-hidden="true" />{uiText("Preferences stay on this device.")}</p>
         </aside>
 
         <div className="settings-content">
           <header className="settings-page-heading">
-            <h2>{copy.title}</h2>
-            <p>{copy.detail}</p>
+            <h2>{translateText(copy.title)}</h2>
+            <p>{translateText(copy.detail, undefined, {product: product.displayName})}</p>
           </header>
 
           {activeSection === "general" && (
             <section aria-labelledby="general-behavior-title">
-              <h3 id="general-behavior-title">Startup and recents</h3>
+              <h3 id="general-behavior-title">{uiText("Startup and recents")}</h3>
               <label className="settings-row">
                 <span>
-                  <strong>When OpenBRender starts</strong>
-                  <small>
-                    Home is safest; reopen returns to local autosave.
-                  </small>
+                  <strong>{translateText('When {{product}} starts', undefined, {product: product.displayName})}</strong>
+                  <small>{uiText("Home is safest; reopen returns to local autosave.")}</small>
                 </span>
                 <select
                   value={preferences.startup}
@@ -185,14 +187,14 @@ export function SettingsScreen({
                     })
                   }
                 >
-                  <option value="home">Show Home</option>
-                  <option value="reopen">Reopen previous figure</option>
+                  <option value="home">{uiText("Show Home")}</option>
+                  <option value="reopen">{uiText("Reopen previous figure")}</option>
                 </select>
               </label>
               <label className="settings-row">
                 <span>
-                  <strong>Recent projects shown</strong>
-                  <small>Between 3 and 8 local projects.</small>
+                  <strong>{uiText("Recent projects shown")}</strong>
+                  <small>{uiText("Between 3 and 8 local projects.")}</small>
                 </span>
                 <input
                   type="number"
@@ -211,15 +213,13 @@ export function SettingsScreen({
 
           {activeSection === "appearance" && (
             <section aria-labelledby="appearance-title">
-              <h3 id="appearance-title">Interface</h3>
+              <h3 id="appearance-title">{uiText("Interface")}</h3>
               <div className="settings-choice">
                 <div>
-                  <strong>Theme</strong>
-                  <small>
-                    System follows your operating-system preference.
-                  </small>
+                  <strong>{uiText("Theme")}</strong>
+                  <small>{uiText("System follows your operating-system preference.")}</small>
                 </div>
-                <div className="theme-picker" role="group" aria-label="Theme">
+                <div className="theme-picker" role="group" aria-label={uiText("Theme")}>
                   {themeOptions.map(({ id, label, icon: Icon }) => (
                     <button
                       type="button"
@@ -228,22 +228,20 @@ export function SettingsScreen({
                       key={id}
                     >
                       <Icon aria-hidden="true" />
-                      {label}
+                      {translateText(label)}
                     </button>
                   ))}
                 </div>
               </div>
               <div className="settings-row">
                 <span>
-                  <strong>Interface density</strong>
-                  <small>
-                    Compact reduces spacing while preserving targets.
-                  </small>
+                  <strong>{uiText("Interface density")}</strong>
+                  <small>{uiText("Compact reduces spacing while preserving targets.")}</small>
                 </span>
                 <div
                   className="segmented-control"
                   role="group"
-                  aria-label="Interface density"
+                  aria-label={uiText("Interface density")}
                 >
                   {(["comfortable", "compact"] as DensityPreference[]).map(
                     (density) => (
@@ -253,7 +251,7 @@ export function SettingsScreen({
                         onClick={() => onPreferencesChange({ density })}
                         key={density}
                       >
-                        {density === "comfortable" ? "Comfortable" : "Compact"}
+                        {density === "comfortable" ? uiText("Comfortable") : uiText("Compact")}
                       </button>
                     ),
                   )}
@@ -264,15 +262,15 @@ export function SettingsScreen({
 
           {activeSection === "editor" && (
             <section aria-labelledby="editor-grid-title">
-              <h3 id="editor-grid-title">Grid and snapping</h3>
+              <h3 id="editor-grid-title">{uiText("Grid and snapping")}</h3>
               <label className="settings-row">
                 <span>
-                  <strong>Grid size</strong>
-                  <small>Spacing used by grid snapping in new figures.</small>
+                  <strong>{uiText("Grid size")}</strong>
+                  <small>{uiText("Spacing used by grid snapping in new figures.")}</small>
                 </span>
                 <span className="number-control">
                   <input
-                    aria-label="Default grid size"
+                    aria-label={uiText("Default grid size")}
                     type="number"
                     min="2"
                     max="200"
@@ -288,25 +286,56 @@ export function SettingsScreen({
               </label>
               <div className="settings-row">
                 <span>
-                  <strong>Snap to grid</strong>
-                  <small>Align moved objects to grid intersections.</small>
+                  <strong>{uiText("Snap to grid")}</strong>
+                  <small>{uiText("Align moved objects to grid intersections.")}</small>
                 </span>
                 <ToggleSwitch
                   checked={preferences.snapToGrid}
-                  label="Snap to grid by default"
+                  label={uiText("Snap to grid by default")}
                   onChange={(snapToGrid) => onPreferencesChange({ snapToGrid })}
                 />
               </div>
+              {([
+                ["smartGuides", "Smart guides", "Snap to page and object edges and centres while dragging. Hold Ctrl or ⌘ to drag freely; the grid takes precedence."],
+                ["spacingGuides", "Spacing guides", "Offer equal gaps between neighbouring objects."],
+                ["measurementLabels", "Measurement labels", "Show distances and sizes next to guides while dragging."],
+                ["scaleStrokes", "Scale strokes with objects", "Off keeps line weights constant when rectangles, ellipses and lines are resized."],
+              ] as const).map(([key, title, detail]) => (
+                <div className="settings-row" key={key}>
+                  <span>
+                    <strong>{uiText(title)}</strong>
+                    <small>{uiText(detail)}</small>
+                  </span>
+                  <ToggleSwitch checked={preferences[key]} label={uiText(title)} onChange={(value) => onPreferencesChange({ [key]: value } as Partial<AppPreferences>)} />
+                </div>
+              ))}
+              {([
+                ["snapTolerancePx", "Snap distance", 2, 12, 1, "px"],
+                ["nudgeIncrement", "Arrow-key nudge", 0.1, 100, 0.1, "px"],
+              ] as const).map(([key, title, min, max, step, unit]) => (
+                <label className="settings-row" key={key}>
+                  <span><strong>{uiText(title)}</strong></span>
+                  <span className="number-control">
+                    <input aria-label={uiText(title)} type="number" min={min} max={max} step={step} value={preferences[key]}
+                      onChange={(event) => {
+                        const next = event.currentTarget.valueAsNumber;
+                        if (Number.isFinite(next) && next >= min && next <= max && (key !== "snapTolerancePx" || Number.isInteger(next)))
+                          onPreferencesChange({ [key]: next } as Partial<AppPreferences>);
+                      }} />
+                    <small>{unit}</small>
+                  </span>
+                </label>
+              ))}
             </section>
           )}
 
           {activeSection === "documents" && (
             <section aria-labelledby="documents-title">
-              <h3 id="documents-title">New blank figures</h3>
+              <h3 id="documents-title">{uiText("New blank figures")}</h3>
               <label className="settings-row">
                 <span>
-                  <strong>Default size</strong>
-                  <small>Preselected when you open New figure.</small>
+                  <strong>{uiText("Default size")}</strong>
+                  <small>{uiText("Preselected when you open New figure.")}</small>
                 </span>
                 <select
                   value={preferences.defaultPreset}
@@ -320,27 +349,23 @@ export function SettingsScreen({
                   {Object.entries(DOCUMENT_PRESETS).map(
                     ([id, { label, width, height }]) => (
                       <option value={id} key={id}>
-                        {label} · {width}×{height} px
+                        {translateText(label)} · {width}×{height} px
                       </option>
                     ),
                   )}
                 </select>
               </label>
-              <p className="settings-footnote">
-                Custom dimensions remain available for every new figure. The
-                current project format uses pixels and does not infer print
-                units or DPI.
-              </p>
+              <p className="settings-footnote">{uiText("Custom dimensions remain available for every new figure. The current project format uses pixels and does not infer print units or DPI.")}</p>
             </section>
           )}
 
           {activeSection === "export" && (
             <section aria-labelledby="export-title">
-              <h3 id="export-title">PNG output</h3>
+              <h3 id="export-title">{uiText("PNG output")}</h3>
               <label className="settings-row">
                 <span>
-                  <strong>Default PNG scale</strong>
-                  <small>Higher scales create larger raster images.</small>
+                  <strong>{uiText("Default PNG scale")}</strong>
+                  <small>{uiText("Higher scales create larger raster images.")}</small>
                 </span>
                 <select
                   value={preferences.pngExportScale}
@@ -353,37 +378,27 @@ export function SettingsScreen({
                   }
                 >
                   <option value={1}>1×</option>
-                  <option value={2}>2× — recommended</option>
+                  <option value={2}>{uiText("2× — recommended")}</option>
                   <option value={3}>3×</option>
                   <option value={4}>4×</option>
                 </select>
               </label>
-              <p className="settings-footnote">
-                SVG export remains vector-first and is not affected by this
-                setting.
-              </p>
+              <p className="settings-footnote">{uiText("SVG export remains vector-first and is not affected by this setting.")}</p>
             </section>
           )}
 
           {activeSection === "files" && (
             <section aria-labelledby="files-title">
-              <h3 id="files-title">Local project history</h3>
+              <h3 id="files-title">{uiText("Local project history")}</h3>
               <div className="settings-info-banner">
                 <FileClock aria-hidden="true" />
-                <p>
-                  Every figure you edit is saved in this browser profile and
-                  listed in the Figures tab of the editor, where you can reopen
-                  or delete it. Clearing the recent list does not delete saved
-                  figures. Export an OpenBRender project for a portable backup.
-                </p>
+                <p>{translateText('Every edited figure is saved in this browser profile. Reopen or delete it in the Figures tab. Clearing recents does not delete saved figures. Export a {{product}} project for a portable backup.', undefined, {product: product.displayName})}</p>
               </div>
               <div className="settings-row">
                 <span>
-                  <strong>Recent projects</strong>
+                  <strong>{uiText("Recent projects")}</strong>
                   <small>
-                    {recentCount} project{recentCount === 1 ? "" : "s"} stored
-                    on this device.
-                  </small>
+                    {translateText('projectCount', undefined, {count: recentCount})}</small>
                 </span>
                 <button
                   className="button danger-outline"
@@ -391,26 +406,22 @@ export function SettingsScreen({
                   disabled={recentCount === 0}
                   onClick={onClearRecent}
                 >
-                  <Trash2 /> Clear recent list
-                </button>
+                  <Trash2 />{uiText("Clear recent list")}</button>
               </div>
             </section>
           )}
 
           {activeSection === "accessibility" && (
             <section aria-labelledby="accessibility-title">
-              <h3 id="accessibility-title">Motion</h3>
+              <h3 id="accessibility-title">{uiText("Motion")}</h3>
               <div className="settings-row">
                 <span>
-                  <strong>Reduce motion</strong>
-                  <small>
-                    Removes non-essential transitions. Your operating-system
-                    preference is respected even when this is off.
-                  </small>
+                  <strong>{uiText("Reduce motion")}</strong>
+                  <small>{uiText("Removes non-essential transitions. Your operating-system preference is respected even when this is off.")}</small>
                 </span>
                 <ToggleSwitch
                   checked={preferences.reduceMotion}
-                  label="Reduce interface motion"
+                  label={uiText("Reduce interface motion")}
                   onChange={(reduceMotion) =>
                     onPreferencesChange({ reduceMotion })
                   }
@@ -421,40 +432,32 @@ export function SettingsScreen({
 
           {activeSection === "privacy" && (
             <section aria-labelledby="privacy-title">
-              <h3 id="privacy-title">Local-first by design</h3>
+              <h3 id="privacy-title">{uiText("Local-first by design")}</h3>
               <div className="privacy-points">
                 <article>
                   <ShieldCheck aria-hidden="true" />
                   <div>
-                    <strong>No account required</strong>
-                    <p>Open, edit, save, and export without signing in.</p>
+                    <strong>{uiText("No account required")}</strong>
+                    <p>{uiText("Open, edit, save, and export without signing in.")}</p>
                   </div>
                 </article>
                 <article>
                   <Laptop aria-hidden="true" />
                   <div>
-                    <strong>Projects stay on-device</strong>
-                    <p>
-                      Nothing is uploaded unless you explicitly share an
-                      exported file.
-                    </p>
+                    <strong>{uiText("Projects stay on-device")}</strong>
+                    <p>{uiText("Nothing is uploaded unless you explicitly share an exported file.")}</p>
                   </div>
                 </article>
                 <article>
                   <WifiOff aria-hidden="true" />
                   <div>
-                    <strong>No telemetry</strong>
+                    <strong>{uiText("No telemetry")}</strong>
                     <p>
-                      OpenBRender does not send usage or analytics events.
-                    </p>
+                      {translateText('{{product}} does not send usage or analytics events.', undefined, {product: product.displayName})}</p>
                   </div>
                 </article>
               </div>
-              <p className="settings-footnote">
-                Opening external documentation, source, or release links uses
-                your browser and network. The artwork catalogue is awaiting
-                review. Save a project file for a portable backup.
-              </p>
+              <p className="settings-footnote">{uiText("Opening external documentation, source, or release links uses your browser and network. The artwork catalogue is awaiting review. Save a project file for a portable backup.")}</p>
             </section>
           )}
 
@@ -463,55 +466,46 @@ export function SettingsScreen({
               <div className="about-product">
                 <Brand />
                 <div>
-                  <h3 id="about-title">OpenBRender 0.1.0</h3>
-                  <p>
-                    Adapted from OpenBioFigure v0.3.0. Includes an open-license asset
-                    pack, editable scientific tools and local export.
-                  </p>
+                  <h3 id="about-title">{product.displayName} {product.version}</h3>
+                  <p>{uiText("Adapted from OpenBioFigure v0.3.0. Includes an open-license asset pack, editable scientific tools and local export.")}</p>
                 </div>
               </div>
               <div className="about-links">
                 <a
-                  href="/help.html"
+                  href={localePath(currentLocale(), 'help')}
                   target="_blank"
                   rel="noreferrer"
-                >
-                  Documentation <ExternalLink />
+                >{uiText("Documentation")}<ExternalLink />
                 </a>
                 <a
-                  href="https://github.com/Voldigoade/openbiofigure"
+                  href="https://github.com/GPTchatly/DrawPlotia"
                   target="_blank"
                   rel="noreferrer"
-                >
-                  Upstream source code <ExternalLink />
+                >{uiText("Source code")}<ExternalLink />
                 </a>
                 <a
-                  href="https://github.com/Voldigoade/openbiofigure/releases"
+                  href="https://github.com/GPTchatly/DrawPlotia/releases"
                   target="_blank"
                   rel="noreferrer"
-                >
-                  Upstream releases <ExternalLink />
+                >{uiText("Releases")}<ExternalLink />
                 </a>
                 <a
-                  href="https://github.com/Voldigoade/openbiofigure/issues/new/choose"
+                  href="https://github.com/GPTchatly/DrawPlotia/issues/new/choose"
                   target="_blank"
                   rel="noreferrer"
-                >
-                  Report an issue <ExternalLink />
+                >{uiText("Report an issue")}<ExternalLink />
                 </a>
                 <a
-                  href="https://github.com/Voldigoade/openbiofigure/security/policy"
+                  href="https://github.com/GPTchatly/DrawPlotia/security/policy"
                   target="_blank"
                   rel="noreferrer"
-                >
-                  Security policy <ExternalLink />
+                >{uiText("Security policy")}<ExternalLink />
                 </a>
                 <a
-                  href="./licenses/third-party.txt"
+                  href="/licenses/third-party.txt"
                   target="_blank"
                   rel="noreferrer"
-                >
-                  Third-party font licences <ExternalLink />
+                >{uiText("Third-party font licences")}<ExternalLink />
                 </a>
               </div>
             </section>

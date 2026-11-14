@@ -17,6 +17,7 @@ import {
 import {
   IndexedDbProjectStorage, MemoryProjectStorage, packState, readStoredState, storageFailure,
 } from '../app/src/domain/storage/projectStorage.ts';
+import { createFolder, folderOf, LIBRARY_FOLDER } from '../app/src/domain/storage/figureFolders.ts';
 
 const svg = '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0L10 10"/></svg>';
 const asset = () => ({
@@ -532,4 +533,33 @@ test('a missing current source recovers the independent previous source and can 
   const fake = fakeStore(), storage = new IndexedDbProjectStorage(fake.useStore), a = dataFixture('Group,Y\nA,1\nB,2').project, b = dataFixture('Group,Y\nA,3\nB,4').project;
   await storage.save(a); await storage.save(b); fake.data.delete(dataSourceKey(b.dataSources[0].id));
   assert.deepEqual(await storage.load(), a); assert.equal(storage.recoveredPreviousRevision, true); await storage.save(a); assert.deepEqual(await storage.load(), a);
+});
+
+test('an added figure is filed with its thumbnail without becoming recent, and deleting it takes both with it', async () => {
+  const thumbnail = 'data:image/png;base64,' + png.toString('base64'), paper = 'folder-00000000-0000-4000-8000-000000000001';
+  for (const fake of [null, fakeStore()]) {
+    const storage = fake ? new IndexedDbProjectStorage(fake.useStore) : new MemoryProjectStorage();
+    await storage.save(figure('Open', 'fig-open'));
+    const folders = await storage.updateFolders(state => createFolder(state, 'Paper', paper));
+    await storage.addFigure(figure('Part', 'fig-part'), { folder: LIBRARY_FOLDER, thumbnail });
+    await storage.addFigure(figure('Copy', 'fig-copy'), { folder: paper });
+    await storage.addFigure(figure('Stray', 'fig-stray'), { folder: 'folder-00000000-0000-4000-8000-00000000dead' });
+    await assert.rejects(storage.addFigure(figure('Again', 'fig-part')), code('figure_exists'));
+    assert.deepEqual((await storage.listFigures()).figures.map(item => item.id).sort(), ['fig-copy', 'fig-open', 'fig-part', 'fig-stray']);
+    assert.deepEqual((await storage.listRecent()).map(item => item.project.metadata.id), ['fig-open']);
+    const filed = await storage.readFolders();
+    assert.deepEqual(['fig-part', 'fig-copy', 'fig-stray'].map(id => folderOf(filed, id)), [LIBRARY_FOLDER, paper, null]);
+    assert.deepEqual([...await storage.readThumbnails(['fig-part', 'fig-copy'])], [['fig-part', thumbnail]]);
+    await storage.saveThumbnail('fig-copy', thumbnail);
+    assert.equal((await storage.readThumbnails(['fig-copy'])).get('fig-copy'), thumbnail);
+    await assert.rejects(storage.saveThumbnail('fig-open', 'data:image/svg+xml;base64,PHN2Zz4='), code('thumbnail_invalid'));
+
+    await storage.deleteFigure('fig-part'); await storage.deleteFigure('fig-copy');
+    const after = await storage.readFolders();
+    assert.deepEqual([folderOf(after, 'fig-part'), folderOf(after, 'fig-copy'), after.folders], [null, null, folders.folders]);
+    assert.equal((await storage.readThumbnails(['fig-part', 'fig-copy'])).size, 0);
+    await storage.saveThumbnail('fig-copy', thumbnail);
+    assert.equal((await storage.readThumbnails(['fig-copy'])).size, 0, 'a deleted figure gets no thumbnail back');
+    if (fake) assert.equal(mentions(fake.data, 'fig-part') || mentions(fake.data, 'fig-copy'), false);
+  }
 });

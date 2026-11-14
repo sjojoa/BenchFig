@@ -1,4 +1,4 @@
-OpenBRender 0.1.0 third-party notices
+DrawPlotia 0.1.0 third-party notices
 
 react 19.2.8 (MIT)
 MIT License
@@ -105,7 +105,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 
-zod 4.5.4 (MIT)
+zod 4.6.7 (MIT)
 MIT License
 
 Copyright (c) 2025 Colin McDonnell
@@ -15204,4 +15204,2589 @@ Tobacco mosaic virus — Servier Medical Art
 https://github.com/duerrsimon/bioicons/blob/d29e766ea7580b8063c4f47b29e872db40a4d979/static/icons/cc-by-3.0/Viruses/Servier/tobacco-mosaic-virus.svg
 Tobacco mosaic virus by Servier Medical Art (https://smart.servier.com/), vector edition distributed via Bioicons, licensed under CC BY 3.0 Unported (https://creativecommons.org/licenses/by/3.0/).
 License: https://creativecommons.org/licenses/by/3.0/
+
+
+Additional science artwork
+
+ANSI Current direction by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/annotation-current.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Voltage annotation by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/annotation-voltage.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Voltage contact by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/annotation-voltage-contact.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI capacitor by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/capacitor.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Adjustable capacitor by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/capacitor-adjustable.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Polarized capacitor by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/capacitor-polarized.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Earth ground by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/ground-earth.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Signal ground by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/ground-signal.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI inductor by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/inductor.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Coupled inductor by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/inductor-coupled.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Inductor with core by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/inductor-with-core.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Adjustable resistor by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/resistor-adjustable.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI resistor by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/resistor.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Light-dependent resistor by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/resistor-ldr.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Potentiometer by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/resistor-potentiometer.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Current source by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/source-current.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Controlled current source by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/source-current-controlled.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Controlled voltage source by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/source-voltage-controlled.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Voltage source by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/source-voltage.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Transformer by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/transformer.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Wire by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/wire.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Wire junction by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/wire-connection.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Wire crossing by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/wire-crossing.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Wire terminal by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/wire-terminal.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Diode by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/semiconductors/diode.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Light-emitting diode by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/semiconductors/diode-led.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Zener diode by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/semiconductors/diode-zener.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ANSI Differential-output operational amplifier by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/semiconductors/opamp-diff-output.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Operational amplifier by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/semiconductors/opamp-single-output.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Loudspeaker by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/transducers/loudspeaker.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Current direction by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/annotation-current.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Voltage annotation by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/annotation-voltage.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Voltage contact by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/annotation-voltage-contact.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Adjustable capacitor by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/capacitor-adjustable.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Capacitor by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/capacitor.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC polarized capacitor by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/capacitor-polarized.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Earth ground by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/ground-earth.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Signal ground by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/ground-signal.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Coupled inductor by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/inductor-coupled.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Inductor by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/inductor.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Inductor with core by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/inductor-with-core.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC resistor by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/resistor.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Adjustable resistor by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/resistor-adjustable.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Potentiometer by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/resistor-potentiometer.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Current source by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/source-current.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Controlled current source by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/source-current-controlled.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Voltage source by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/source-voltage.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Controlled voltage source by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/source-voltage-controlled.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC transformer by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/transformer.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Wire by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/wire.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Wire junction by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/wire-connection.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Wire crossing by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/wire-crossing.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Wire terminal by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/core/wire-terminal.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Diode by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/semiconductors/diode.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+LED by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/semiconductors/diode-led.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Zener diode by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/semiconductors/diode-zener.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Differential-output operational amplifier by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/semiconductors/opamp-diff-output.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+IEC Single-output operational amplifier by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)
+https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-iec/semiconductors/opamp-single-output.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Sparse rounded-grain texture (FGDC 101-K) by Daven Quinn; underlying FGDC federal symbology (https://github.com/davenquinn), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/davenquinn/geologic-patterns/blob/7fdb820b024395f140bd6edb60c99f6001458364/assets/svg/101-K.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Elongated pebble texture (FGDC 102-K) by Daven Quinn; underlying FGDC federal symbology (https://github.com/davenquinn), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/davenquinn/geologic-patterns/blob/7fdb820b024395f140bd6edb60c99f6001458364/assets/svg/102-K.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Rounded pebble texture (FGDC 103-K) by Daven Quinn; underlying FGDC federal symbology (https://github.com/davenquinn), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/davenquinn/geologic-patterns/blob/7fdb820b024395f140bd6edb60c99f6001458364/assets/svg/103-K.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Scattered solid-grain texture (FGDC 104-K) by Daven Quinn; underlying FGDC federal symbology (https://github.com/davenquinn), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/davenquinn/geologic-patterns/blob/7fdb820b024395f140bd6edb60c99f6001458364/assets/svg/104-K.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Fine regular-dot texture (FGDC 114-K) by Daven Quinn; underlying FGDC federal symbology (https://github.com/davenquinn), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/davenquinn/geologic-patterns/blob/7fdb820b024395f140bd6edb60c99f6001458364/assets/svg/114-K.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Clustered solid-grain texture (FGDC 116-K) by Daven Quinn; underlying FGDC federal symbology (https://github.com/davenquinn), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/davenquinn/geologic-patterns/blob/7fdb820b024395f140bd6edb60c99f6001458364/assets/svg/116-K.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Fine scattered-dot texture (FGDC 117-K) by Daven Quinn; underlying FGDC federal symbology (https://github.com/davenquinn), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/davenquinn/geologic-patterns/blob/7fdb820b024395f140bd6edb60c99f6001458364/assets/svg/117-K.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Regular dot-grid texture (FGDC 118-K) by Daven Quinn; underlying FGDC federal symbology (https://github.com/davenquinn), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/davenquinn/geologic-patterns/blob/7fdb820b024395f140bd6edb60c99f6001458364/assets/svg/118-K.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Dense scattered-dot texture (FGDC 119-K) by Daven Quinn; underlying FGDC federal symbology (https://github.com/davenquinn), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/davenquinn/geologic-patterns/blob/7fdb820b024395f140bd6edb60c99f6001458364/assets/svg/119-K.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Mixed-size scattered-grain texture (FGDC 120-K) by Daven Quinn; underlying FGDC federal symbology (https://github.com/davenquinn), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/davenquinn/geologic-patterns/blob/7fdb820b024395f140bd6edb60c99f6001458364/assets/svg/120-K.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Great egret: Roshni Nair-Gonzalez, Integration and Application Network (ian.umces.edu/media-library). CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+https://ian.umces.edu/media-library/ardea-alba-great-egret/
+https://creativecommons.org/licenses/by-sa/4.0/
+
+
+Marsh wren: Roshni Nair-Gonzalez, Integration and Application Network (ian.umces.edu/media-library). CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+https://ian.umces.edu/media-library/cistothorus-palustris-marsh-wren/
+https://creativecommons.org/licenses/by-sa/4.0/
+
+
+Construction excavator: Roshni Nair-Gonzalez, Integration and Application Network (ian.umces.edu/media-library). CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+https://ian.umces.edu/media-library/construction-excavator/
+https://creativecommons.org/licenses/by-sa/4.0/
+
+
+Dead bird: Roshni Nair-Gonzalez, Integration and Application Network (ian.umces.edu/media-library). CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+https://ian.umces.edu/media-library/dead-bird/
+https://creativecommons.org/licenses/by-sa/4.0/
+
+
+Common loon: Sidney Anderson, Integration and Application Network (ian.umces.edu/media-library). CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+https://ian.umces.edu/media-library/gavia-immer-common-loon-adult/
+https://creativecommons.org/licenses/by-sa/4.0/
+
+
+White perch: Ann Foo, Integration and Application Network (ian.umces.edu/media-library). CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+https://ian.umces.edu/media-library/morone-americana-white-perch/
+https://creativecommons.org/licenses/by-sa/4.0/
+
+
+Muskrat: Roshni Nair-Gonzalez, Integration and Application Network (ian.umces.edu/media-library). CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+https://ian.umces.edu/media-library/ondatra-zibethicus-muskrat/
+https://creativecommons.org/licenses/by-sa/4.0/
+
+
+Mountain goat: Roshni Nair-Gonzalez, Integration and Application Network (ian.umces.edu/media-library). CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+https://ian.umces.edu/media-library/oreamnos-americanus-mountain-goat/
+https://creativecommons.org/licenses/by-sa/4.0/
+
+
+Cobia: Roshni Nair-Gonzalez, Integration and Application Network (ian.umces.edu/media-library). CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+https://ian.umces.edu/media-library/rachycentron-canadum-cobia/
+https://creativecommons.org/licenses/by-sa/4.0/
+
+
+Spanish mackerel: Roshni Nair-Gonzalez, Integration and Application Network (ian.umces.edu/media-library). CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+https://ian.umces.edu/media-library/scomberomorus-maculatus-spanish-mackerel/
+https://creativecommons.org/licenses/by-sa/4.0/
+
+
+12-well plate by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/12wellPlate.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+24-well plate by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/24wellPlate.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+6-well plate by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/6wellPlate.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+96-well plate by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/96wellPlate.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Beaker by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/Beaker.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Burette by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/Burette.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Open chromatography column by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/ColumnOpen.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Capped packed column by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/ColumnPackedCapped.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Packed chromatography column by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/ColumnPacked.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Culture dish by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/CultureDish.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Cyclic voltammetry cell by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/CyclicVoltammetryCell.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Closed voltammetry cell by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/CyclicVoltammetryCellClosed.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Constant-temperature voltammetry cell by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/CyclicVoltammetryConstTempCell.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Saturated calomel electrode by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/CyclicVoltammetrySCE.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Cyclic voltammetry apparatus by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/CyclicVoltammetry.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Dimroth condenser by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/DimrothCondenser.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Ball-head glass stopper by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/FlaskStopperBallHead.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Flat-head glass stopper by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/FlaskStopperFlatHead.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Funnel by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/Funnel.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Glass syringe by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/GlassSyringe.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Kiriyama funnel by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/KiriyamaFunnel.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Lab towel by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/LabTowel.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Liebig condenser by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/LiebigCondenser.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Micropipette tip by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/MicroPipetteTip.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Microtube by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/MicroTube.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Closed microtube by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/MicroTubeClosed.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Microspatula by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/MicroSpatula.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Two-neck pear-shaped flask by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/PearShapedFlask2way.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Plastic syringe by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/PlasticSyringe.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Recovery flask by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/RecoveryFlask.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Recovery flask with Schlenk stopcock by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/RecoveryFlaskWithSchlenkCock.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Two-neck recovery flask by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/RecoveryFlask2way.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Rubber stopper by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/RubberStopper.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Three-way Schlenk stopcock by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/SchlenkCock3way.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Separatory funnel by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/SeparatoryFunnel.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Filled separatory funnel by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/SeparatoryFunnelFull.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Septum stopper by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/SeptumStopper.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Stirrer bar by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/StirrerBar.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Round stirrer bar by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/StirrerBarRound.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Test tube by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/TestTube.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Empty test tube by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/TestTubeEmpty.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Solid-phase peptide synthesis tube by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/TubeForSPPS.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Vacuum adapter by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/VacuumAdapter.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Vial by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/Vial.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Closed vial by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/VialClosed.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Open vial by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/VialOpen.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Wash bottle by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/WashBottle.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+aerialway map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/aerialway.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+airfield map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/airfield.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+airport map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/airport.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+aquarium map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/aquarium.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+barrier map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/barrier.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+beach map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/beach.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+bicycle map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/bicycle.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+bridge map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/bridge.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+building map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/building.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+bus map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/bus.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+campsite map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/campsite.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+car map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/car.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+charging station map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/charging-station.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+city map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/city.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+communications tower map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/communications-tower.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+construction map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/construction.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+dam map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/dam.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+danger map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/danger.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+drinking water map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/drinking-water.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+embassy map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/embassy.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+farm map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/farm.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+ferry map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/ferry.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+fire station map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/fire-station.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+fuel map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/fuel.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+harbor map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/harbor.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+heliport map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/heliport.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+hospital map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/hospital.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+industry map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/industry.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+lighthouse map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/lighthouse.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+mountain map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/mountain.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+natural map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/natural.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+park map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/park.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+rail map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/rail.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+rail light map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/rail-light.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+recycling map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/recycling.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+rocket map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/rocket.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+shelter map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/shelter.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+town map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/town.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+tunnel map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/tunnel.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+village map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/village.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+volcano map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/volcano.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+water map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/water.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+waterfall map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/waterfall.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+watermill map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/watermill.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+wetland map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/wetland.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+windmill map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/windmill.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Balanced detector by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/fiber/06_photodetectors/f-balanced-detector.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Distributed feedback laser by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/fiber/05_laser_sources/f-dfb-laser.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Photodetector by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/fiber/06_photodetectors/f-photodetector.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Photosensitive optical fiber by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/fiber/01_application_specific/f-photosensitive-fiber.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Single-photon avalanche diode by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/fiber/06_photodetectors/f-spad.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Spun optical fiber by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/fiber/01_application_specific/f-spun-fiber-side.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Vertical-cavity surface-emitting laser by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/fiber/05_laser_sources/f-vcsel.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Achromatic doublet by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_compound_lenses/fs-achromatic-doublet.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Avalanche photodiode by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/25_photodiodes/fs-apd.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Apochromatic triplet by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_compound_lenses/fs-apochromatic-triplet.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Aspheric lens by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_aspheric_specialty/fs-aspheric-lens.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Axicon by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_aspheric_specialty/fs-axicon.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Ball lens by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_singlet_lenses/fs-ball-lens.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Bandpass filter by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/18_interference_filters/fs-bandpass-filter.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Biconcave lens by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_singlet_lenses/fs-bcv-lens.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Biconvex lens by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_singlet_lenses/fs-bcx-lens.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Beam dump by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/23_apertures_beam_control/fs-beam-dump.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Blazed grating by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/19_gratings/fs-blazed-grating.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Bolometer by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/25_thermal_detectors/fs-bolometer.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Beamsplitter cube by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/15_nonpolarizing/fs-bs-cube.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Beamsplitter plate by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/15_nonpolarizing/fs-bs-plate.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+CCD camera by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/25_cameras/fs-ccd-camera.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Carbon-dioxide laser by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/26_gas_lasers/fs-co2-laser.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Compact spectrometer by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/30_instruments/fs-compact-spectrometer.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Concave mirror by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/14_curved_mirrors/fs-concave-mirror.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Convex mirror by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/14_curved_mirrors/fs-convex-mirror.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Cuvette by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/30_sample_handling/fs-cuvette.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Plano-convex cylindrical lens by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_cylindrical/fs-cylindrical-pcx.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Distributed-feedback laser by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/26_semiconductor_lasers/fs-dfb-laser.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Dichroic mirror by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/14_flat_mirrors/fs-dichroic-mirror.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Diode laser by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/26_semiconductor_lasers/fs-diode-laser.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Optical energy meter by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/25_power_energy/fs-energy-meter.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Equilateral prism by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/16_dispersive_prisms/fs-equilateral-prism.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Faraday isolator by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/17_isolators_rotators/fs-faraday-isolator.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Field lens by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_objectives_imaging/fs-field-lens.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Flat mirror by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/14_flat_mirrors/fs-flat-mirror.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Frequency comb by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/26_tunable_broadband/fs-frequency-comb.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Fresnel lens by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_aspheric_specialty/fs-fresnel-lens.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+F-theta lens by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_objectives_imaging/fs-ftheta-lens.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Gradient-index lens by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_aspheric_specialty/fs-grin-lens.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Half-ball lens by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_singlet_lenses/fs-half-ball-lens.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Helium–neon laser by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/26_gas_lasers/fs-hene-laser.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Integrating sphere by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/30_sample_handling/fs-integrating-sphere.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Iris diaphragm by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/23_apertures_beam_control/fs-iris.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+LED source by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/30_spectroscopy_sources/fs-led-source.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Longpass filter by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/18_interference_filters/fs-longpass-filter.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Meniscus lens by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_singlet_lenses/fs-meniscus-lens.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Michelson interferometer by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/29_configurations/fs-michelson-interferometer.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Microscope objective by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_objectives_imaging/fs-microscope-objective.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Mirror mount by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/27_mounts/fs-mirror-mount.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Neutral-density filter by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/18_nd_filters/fs-nd-filter.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Nd:YAG laser by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/26_solid_state_lasers/fs-ndyag-laser.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Nomarski prism by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/16_polarizing_prisms/fs-nomarski-prism.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Notch filter by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/18_interference_filters/fs-notch-filter.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Off-axis parabolic mirror by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/14_curved_mirrors/fs-oap-mirror.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Optical post by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/27_structural/fs-optical-post.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Optical table by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/27_structural/fs-optical-table.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Output coupler by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/14_flat_mirrors/fs-output-coupler.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Polarizing beamsplitter cube by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/15_polarizing/fs-pbs-cube.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Plano-concave lens by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_singlet_lenses/fs-pcv-lens.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Plano-convex lens by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_singlet_lenses/fs-pcx-lens.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Plano-convex lens (shaded) by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/pseudo_3d/svg/freespace/13_singlet_lenses/fs-pcx-lens.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Plano-convex lens (wireframe) by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/wireframe/svg/freespace/13_singlet_lenses/fs-pcx-lens.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Pellicle beamsplitter by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/15_nonpolarizing/fs-pellicle-bs.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Photodiode by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/25_photodiodes/fs-photodiode.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Photomultiplier tube by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/25_single_photon/fs-pmt.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Optical power meter by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/25_power_energy/fs-power-meter.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Quadrant photodetector by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/25_position_sensors/fs-quad-cell.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Raman spectrometer by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/30_instruments/fs-raman-spectrometer.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Reflective objective by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_objectives_imaging/fs-reflective-objective.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Relay lens by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_objectives_imaging/fs-relay-lens.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Retroreflector by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/14_scanning_steering/fs-retroreflector.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Right-angle prism by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/16_steering_prisms/fs-right-angle-prism.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Sagnac interferometer by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/29_configurations/fs-sagnac-interferometer.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Scientific CMOS camera by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/25_cameras/fs-scmos.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Shortpass filter by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/18_interference_filters/fs-shortpass-filter.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Supercontinuum source by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/26_tunable_broadband/fs-supercontinuum.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Telecentric lens by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_objectives_imaging/fs-telecentric-lens.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Ti:sapphire laser by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/26_solid_state_lasers/fs-tisaph-laser.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Translation stage by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/27_stages/fs-translation-stage.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Tube lens by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_objectives_imaging/fs-tube-lens.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Vertical-cavity surface-emitting laser by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/26_semiconductor_lasers/fs-vcsel.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Wollaston prism by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/16_polarizing_prisms/fs-wollaston-prism.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Beatragus hunteri silhouette: Matthew Speight. CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://www.phylopic.org/images/e8f56a6c-ad69-4298-903b-bc99cb9e87b6
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Caretta caretta silhouette: Caleb M. Gordon. CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://www.phylopic.org/images/d3c269f4-05cf-4c22-9a71-8d6912fe50ec
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Dugong dugon silhouette: Matthew Speight. CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://www.phylopic.org/images/5584723d-1756-48a0-8a0d-9bdb703d62ce
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Eudorcas rufifrons silhouette: Matthew Speight. CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://www.phylopic.org/images/d25f90ae-819d-4e1c-9e16-66a08e34252b
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Gazella subgutturosa silhouette: Matthew Speight. CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://www.phylopic.org/images/2f9faf80-66b5-48b0-b56c-3cd5ed447096
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Geronticus eremita silhouette: Matthew Speight. CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://www.phylopic.org/images/3bb0928f-f9d2-4163-b0ce-7a1b58e3a47a
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Kinixys erosa silhouette: Matthew Speight. CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://www.phylopic.org/images/aa172daf-5a48-4d75-8df1-62e747465af9
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Pelobates varaldii silhouette: Matthew Speight. CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://www.phylopic.org/images/3fba4e10-4c2a-40ca-8111-24952bb834cd
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Pelomedusa subrufa silhouette: Matthew Speight. CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://www.phylopic.org/images/ed2a36c7-df6d-4cb0-b248-e7a991cbc36a
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+Torgos tracheliotos silhouette: Matthew Speight. CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+https://www.phylopic.org/images/ea23d24f-3921-4cc1-9d65-fbb3fcdb12f6
+https://creativecommons.org/publicdomain/zero/1.0/
+
+
+96-well plate by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/laboratory/consumables/96-well-plate.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Animal cell by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/biology/cells/animal-cell.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Right arrow by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/general-science/arrow-right.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Coordinate axes by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/general-science/axes.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Benzene ring by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/chemistry/molecules/benzene-ring.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Cell membrane by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/biology/cells/cell-membrane.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Chromosome by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/biology/dna-rna/chromosome.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Curved arrow by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/general-science/curved-arrow.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+DNA double helix by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/biology/dna-rna/dna-double-helix.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Erlenmeyer flask by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/chemistry/glassware/erlenmeyer-flask.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Gene structure by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/bioinformatics/genomics/gene-structure.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Conceptual heatmap by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/bioinformatics/genomics/heatmap.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Layers by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/general-science/layers.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Magnifier by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/general-science/magnifier.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Microscope by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/laboratory/equipment/microscope.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Mitochondrion by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/biology/organelles/mitochondrion.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Neural network by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/bioinformatics/machine-learning/neural-network.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Neuron by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/biology/cells/neuron.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Peptide bond by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/chemistry/molecules/peptide-bond.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Petri dish by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/laboratory/consumables/petri-dish.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Phylogenetic tree by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/bioinformatics/networks/phylogenetic-tree.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Plasmid by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/biology/dna-rna/plasmid.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Protein–ligand binding by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/chemistry/molecules/protein-ligand-binding.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Reaction arrow by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/chemistry/reactions/reaction-arrow.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Ribosome by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/biology/organelles/ribosome.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Sequence alignment by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/bioinformatics/genomics/sequence-alignment.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Sequencing reads by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/bioinformatics/genomics/sequencing-reads.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Test-tube rack by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/laboratory/equipment/test-tube-rack.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Workflow pipeline by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/bioinformatics/workflows/workflow-pipeline.svg
+https://creativecommons.org/licenses/by/4.0/
+
+
+Barometer (weather symbol) by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Clear Day (weather symbol) by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Clear Night (weather symbol) by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Cloudy (weather symbol) by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Drizzle (weather symbol) by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+fog by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+hail by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+haze by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+humidity by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+hurricane by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+lightning bolt by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+mist by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+moon first quarter by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+moon full by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+moon last quarter by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+moon new by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+moon waning crescent by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+moon waning gibbous by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Moon Waxing Crescent (weather symbol) by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+moon waxing gibbous by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+pressure high by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+pressure low by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Rain (weather symbol) by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+raindrop by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Sleet (weather symbol) by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+smoke by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Snow (weather symbol) by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+snowflake by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+thermometer celsius by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+thermometer colder by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+thermometer fahrenheit by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Thermometer (weather symbol) by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+thermometer warmer by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+thunderstorms by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Tornado (weather symbol) by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Water Tide High (weather symbol) by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+water tide low by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+wind beaufort 0 by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Wind Beaufort 1 (weather symbol) by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+wind beaufort 2 by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+wind beaufort 3 by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Wind (weather symbol) by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+windsock by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).
+https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0
+https://opensource.org/license/mit
+MIT License
+
+Copyright (c) 2020-present Bas Milius
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 

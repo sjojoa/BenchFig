@@ -1,8 +1,13 @@
+import { uiText, translateText } from "../../i18n/runtime";
+import { LanguagePicker } from '../../i18n/LanguageProvider';
 import { File, LayoutTemplate, X } from "lucide-react";
 import { useRef, useState } from "react";
 import {
   DOCUMENT_PRESETS,
+  millimetresToPixels,
+  PHYSICAL_PRESETS,
   type DocumentPreset,
+  type PhysicalPreset,
 } from "../../domain/project/factory";
 import {
   FIGURE_TEMPLATES,
@@ -15,8 +20,53 @@ import { useDialogBehavior } from "./useDialogBehavior";
 interface NewDocumentDialogProps {
   initialPreset: Exclude<DocumentPreset, "custom">;
   onClose: () => void;
-  onCreate: (preset: DocumentPreset, width: number, height: number) => void;
+  onCreate: (preset: DocumentPreset, width: number, height: number, displayUnit?: "mm") => void;
   onCreateTemplate: (templateId: FigureTemplateId) => void;
+}
+
+const mm = (px: number) => (Math.round(px * 25.4 / 96 * 100) / 100).toFixed(2);
+
+/**
+ * Journal column sizes. The page is a whole number of CSS pixels (96 per inch), so the exact
+ * millimetre size it will have is shown before it is created: 183 mm becomes 692 px, 183.09 mm.
+ */
+function PhysicalSizes({ onCreate }: { onCreate: NewDocumentDialogProps["onCreate"] }) {
+  const [widthMm, setWidthMm] = useState(183);
+  const [heightMm, setHeightMm] = useState(120);
+  const valid = Number.isFinite(widthMm) && Number.isFinite(heightMm) && millimetresToPixels(widthMm) >= 100 && millimetresToPixels(heightMm) >= 100 &&
+    millimetresToPixels(widthMm) <= 10_000 && millimetresToPixels(heightMm) <= 10_000;
+  const preview = valid ? uiText("{{widthMm}} × {{heightMm}} mm becomes {{width}} × {{height}} px, exactly {{exactWidth}} × {{exactHeight}} mm.", {
+    widthMm, heightMm, width: millimetresToPixels(widthMm), height: millimetresToPixels(heightMm),
+    exactWidth: mm(millimetresToPixels(widthMm)), exactHeight: mm(millimetresToPixels(heightMm)) }) : uiText("Enter a size between 27 and 2645 mm.");
+  return (
+    <fieldset className="physical-sizes">
+      <legend>{uiText("Journal sizes")}</legend>
+      <div className="preset-grid">
+        {(Object.entries(PHYSICAL_PRESETS) as [PhysicalPreset, (typeof PHYSICAL_PRESETS)[PhysicalPreset]][]).map(([id, item]) => {
+          const width = millimetresToPixels(item.widthMm), height = millimetresToPixels(item.heightMm);
+          return (
+            <button type="button" className="preset-card" key={id}
+              onClick={(event) => { if (event.detail < 2) onCreate("custom", width, height, "mm"); }}>
+              <span className="preset-preview" style={{ aspectRatio: `${width}/${height}` }} />
+              <strong>{translateText(item.label)}</strong>
+              <small>{`${width} × ${height} px · ${mm(width)} × ${mm(height)} mm`}</small>
+            </button>
+          );
+        })}
+      </div>
+      <div className="dialog-fields two-columns">
+        <FormField label={uiText("Width (mm)")}>
+          <input type="number" min="27" max="2645" step="0.1" value={widthMm} onChange={(event) => setWidthMm(event.currentTarget.valueAsNumber)} />
+        </FormField>
+        <FormField label={uiText("Height (mm)")}>
+          <input type="number" min="27" max="2645" step="0.1" value={heightMm} onChange={(event) => setHeightMm(event.currentTarget.valueAsNumber)} />
+        </FormField>
+      </div>
+      <p className="physical-preview" role="status">{preview}</p>
+      <button type="button" className="button" disabled={!valid}
+        onClick={() => onCreate("custom", millimetresToPixels(widthMm), millimetresToPixels(heightMm), "mm")}>{uiText("Create at this size")}</button>
+    </fieldset>
+  );
 }
 
 export function NewDocumentDialog({
@@ -71,17 +121,18 @@ export function NewDocumentDialog({
         aria-labelledby="new-document-title"
       >
         <div className="dialog-header">
+          <LanguagePicker />
           <div>
-            <h2 id="new-document-title">Create a new figure</h2>
+            <h2 id="new-document-title">{uiText("Create a new figure")}</h2>
           </div>
-          <IconButton label="Close dialog" onClick={onClose}>
+          <IconButton label={uiText("Close dialog")} onClick={onClose}>
             <X />
           </IconButton>
         </div>
         <div
           className="new-document-modes"
           role="tablist"
-          aria-label="Figure starting point"
+          aria-label={uiText("Figure starting point")}
         >
           <button
             id="new-document-blank-tab"
@@ -93,8 +144,8 @@ export function NewDocumentDialog({
           >
             <File aria-hidden="true" />
             <span>
-              <strong>Blank figure</strong>
-              <small>Choose dimensions and begin freely</small>
+              <strong>{uiText("Blank figure")}</strong>
+              <small>{uiText("Choose dimensions and begin freely")}</small>
             </span>
           </button>
           <button
@@ -107,8 +158,8 @@ export function NewDocumentDialog({
           >
             <LayoutTemplate aria-hidden="true" />
             <span>
-              <strong>Use a template</strong>
-              <small>Start with an editable composition</small>
+              <strong>{uiText("Use a template")}</strong>
+              <small>{uiText("Start with an editable composition")}</small>
             </span>
           </button>
         </div>
@@ -132,17 +183,17 @@ export function NewDocumentDialog({
                     className="preset-preview"
                     style={{ aspectRatio: `${item.width}/${item.height}` }}
                   />
-                  <strong>{item.label}</strong>
+                  <strong>{translateText(item.label)}</strong>
                   <small>
                     {id === "custom"
-                      ? "Set dimensions"
+                      ? uiText("Set dimensions")
                       : `${item.width} × ${item.height} px`}
                   </small>
                 </button>
               ))}
             </div>
             <div className="dialog-fields two-columns">
-              <FormField label="Width (px)">
+              <FormField label={uiText("Width (px)")}>
                 <input
                   type="number"
                   min="100"
@@ -154,7 +205,7 @@ export function NewDocumentDialog({
                   }}
                 />
               </FormField>
-              <FormField label="Height (px)">
+              <FormField label={uiText("Height (px)")}>
                 <input
                   type="number"
                   min="100"
@@ -167,6 +218,7 @@ export function NewDocumentDialog({
                 />
               </FormField>
             </div>
+            <PhysicalSizes onCreate={onCreate} />
           </div>
         ) : (
           <div
@@ -197,26 +249,22 @@ export function NewDocumentDialog({
                   <i />
                 </span>
                 <span>
-                  <strong>{template.title}</strong>
-                  <small>{template.description}</small>
+                  <strong>{translateText(template.title)}</strong>
+                  <small>{translateText(template.description)}</small>
                 </span>
               </button>
             ))}
           </div>
         )}
         <div className="dialog-actions">
-          <button type="button" className="button" onClick={onClose}>
-            Cancel
-          </button>
+          <button type="button" className="button" onClick={onClose}>{uiText("Cancel")}</button>
           {mode === "blank" && (
             <button
               type="button"
               className="button primary"
               onClick={() => onCreate(preset, width, height)}
               disabled={!width || !height}
-            >
-              Create figure
-            </button>
+            >{uiText("Create figure")}</button>
           )}
         </div>
       </section>

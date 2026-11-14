@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { licenseNoticesSchema } from "../licensing/notices";
 
 const text = () => z.string().min(1).max(10_000);
 const absoluteUrl = z.string().max(2048).url().refine(value => {
@@ -39,6 +40,7 @@ const assetMetadataBaseSchema = z.object({
     modified: z.boolean(),
     modificationNotes: text().nullable(),
   }).strict(),
+  licenseNotices: licenseNoticesSchema.default([]),
 }).strict();
 
 function validateModificationState(
@@ -63,7 +65,7 @@ export const assetMetadataSchema = assetMetadataBaseSchema.superRefine(
   validateModificationState,
 );
 
-export const projectAssetSchema = assetMetadataBaseSchema
+const embeddedAssetSchema = assetMetadataBaseSchema
   .omit({ file: true, integrity: true, source: true })
   .extend({
     source: z.object({
@@ -76,8 +78,12 @@ export const projectAssetSchema = assetMetadataBaseSchema
     }).strict(),
     svg: z.string().min(1).max(2_000_000),
     verified: z.boolean(),
-  })
-  .superRefine(validateModificationState);
+  });
+
+export const projectAssetSchema = embeddedAssetSchema.superRefine(validateModificationState);
+// Preserve the exact pre-notice shape for 1/2/3 migrations. New fields in an
+// old-version envelope are rejected before defaults can be introduced.
+export const legacyProjectAssetSchema = embeddedAssetSchema.omit({ licenseNotices: true }).superRefine(validateModificationState);
 
 export type AssetMetadata = z.infer<typeof assetMetadataSchema>;
 export type ProjectAsset = z.infer<typeof projectAssetSchema>;

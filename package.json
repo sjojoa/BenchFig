@@ -9,21 +9,30 @@
     "dompurify": "file:vendor/dompurify",
     "jsdom": "https://registry.npmjs.org/jsdom/-/jsdom-26.1.0.tgz",
     "typescript": "5.9.3",
-    "zod": "4.5.4"
+    "zod": "4.6.7"
   },
   "scripts": {
     "test": "node --import ./tests/register-source.mjs --test tests/*.test.mjs",
+    "i18n:check": "node scripts/i18n-check.mjs",
+    "test:i18n-browser": "node tests/i18n-browser.mjs",
     "typecheck:domain": "node node_modules/typescript/bin/tsc -p tsconfig.audit.json",
     "dev": "npm --prefix app run dev",
     "build": "npm --prefix app run build",
     "start": "node scripts/serve-local.mjs",
     "test:browser": "node tests/run-browser.mjs",
     "test:artwork-browser": "node tests/artwork-browser.mjs",
+    "test:gesture-browser": "node tests/gesture-browser.mjs",
+    "test:snapping-browser": "node tests/snapping-browser.mjs",
+    "test:render-compare-browser": "node tests/render-compare-browser.mjs",
+    "test:perf-browser": "node --import ./tests/register-source.mjs tests/perf-browser.mjs",
+    "test:publication-browser": "node tests/publication-browser.mjs",
+    "test:writer-lock-browser": "node tests/writer-lock-browser.mjs",
+    "test:layers-browser": "node tests/layers-browser.mjs",
+    "test:authoring-browser": "node tests/authoring-browser.mjs",
+    "test:data-plots-browser": "node tests/data-plots-browser.mjs",
     "test:library-browser": "node --import ./tests/register-source.mjs tests/library-browser.mjs",
-    "test:svg-drag-browser": "node tests/svg-drag-browser.mjs",
-    "test:shapes-images-browser": "node tests/shapes-images-browser.mjs",
-    "test:plots-browser": "node tests/data-plots-browser.mjs",
-    "test:stats-browser": "node tests/analysis-browser.mjs",
-    "test:long-stats-browser": "node tests/long-stats-browser.mjs"
+    "test:science-browser": "node tests/science-library-browser.mjs",
+    "cache:prepare": "node scripts/cache/prepare-runtime.mjs",
+    "cache:check": "node scripts/cache/prepare-runtime.mjs --check"
   }
 }

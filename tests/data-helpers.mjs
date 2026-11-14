@@ -20,4 +20,19 @@ export function fixtureSpec(dataset, type) {
   if (type === 'manhattan') { spec.roles.chromosome = 'c8'; spec.roles.position = 'c9'; spec.roles.p = 'c10'; }
   return spec;
 }
+/**
+ * A deterministic xorshift32 generator for property tests. Failing assertions should include
+ * `random.seed`, and a shrunk failure is kept as a named test with that seed.
+ */
+export function xorshift(seed) {
+  let state = (seed >>> 0) || 0x9e3779b9;
+  const next = () => {
+    state ^= state << 13; state >>>= 0;
+    state ^= state >>> 17; state >>>= 0;
+    state ^= state << 5; state >>>= 0;
+    return state;
+  };
+  const int = (min, max) => min + (next() % (max - min + 1));
+  return { seed, next, int, float: () => next() / 0x100000000, pick: items => items[int(0, items.length - 1)], chance: probability => next() / 0x100000000 < probability };
+}
 export function plotObject(spec, id = 'plot-test') { return { id, name: spec.appearance.title, kind: 'plot', x: 400, y: 300, width: 520, height: 380, scaleX: 1, scaleY: 1, angle: 0, opacity: 1, visible: true, locked: false, fill: '#FFFFFF', stroke: '#263238', strokeWidth: 1, plot: spec }; }

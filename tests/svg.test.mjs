@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 import { sanitizeSvg } from '../app/src/domain/assets/sanitize.ts';
+import { preflightXml } from '../app/src/domain/assets/strictSvg.ts';
+import { INPUT_LIMITS } from '../app/src/domain/security/input.ts';
 
 const dom = new JSDOM('<!doctype html>');
 const svg = body => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' + body + '</svg>';
@@ -64,4 +66,23 @@ test('XML depth, element count, UTF-8 bytes and implicit path expansion are boun
     svg('<rect/>'.repeat(10_001)), svg('<desc>' + 'α'.repeat(1_000_001) + '</desc>'),
     svg('<path d="M0 0 ' + '1 1 '.repeat(100_001) + '"/>')])
     assert.throws(() => sanitize(input));
+});
+test('imported SVG keeps its element, byte and whole-document path-command limits; only explicit export limits widen them', () => {
+  // Grouped by 100, since jsdom walks a very long child list in quadratic time.
+  const elements = svg(('<g>' + '<rect/>'.repeat(100) + '</g>').repeat(INPUT_LIMITS.svgElements / 100)), bytes = svg('<desc>' + 'a'.repeat(INPUT_LIMITS.svgBytes) + '</desc>');
+  // Two paths, each within the per-path limit, together over the imported-SVG total.
+  const commands = svg(('<path d="M0 0' + ' L1 1'.repeat(INPUT_LIMITS.pathCommands / 2) + '"/>').repeat(2));
+  for (const check of [input => preflightXml(input), sanitize]) {
+    assert.throws(() => check(elements), error => error.code === 'unsupported_svg' && /element count/.test(error.message));
+    assert.throws(() => check(bytes), error => error.code === 'input_too_large');
+  }
+  assert.throws(() => sanitize(commands), /path commands exceed/);
+  const exported = { bytes: INPUT_LIMITS.exportSvgBytes, elements: INPUT_LIMITS.exportSvgElements, pathCommands: INPUT_LIMITS.exportPathCommands };
+  for (const input of [elements, bytes]) assert.doesNotThrow(() => preflightXml(input, exported));
+  assert.ok(sanitizeSvg(elements, dom.window, exported).elements > INPUT_LIMITS.svgElements);
+  assert.equal(sanitizeSvg(commands, dom.window, exported).pathCommands, INPUT_LIMITS.pathCommands + 2);
+  // Per-path, text and every other rule stay as they are.
+  assert.throws(() => sanitizeSvg(svg('<path d="M0 0 ' + '1 1 '.repeat(100_001) + '"/>'), dom.window, exported), /path commands exceed/);
+  assert.throws(() => sanitizeSvg(bytes, dom.window, exported), /text exceeds/);
+  assert.throws(() => sanitizeSvg(svg('<rect onload="steal()" width="10" height="10"/>'), dom.window, exported));
 });

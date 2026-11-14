@@ -113,7 +113,7 @@ try {
     await button('Reset').click(); await button('Cancel').click(); assert.deepEqual(await portable(), before);
   });
   await check('Edit plot keeps its target across data re-entry and commits the replacement atomically', async () => {
-    const before = await portable(); await page.getByRole('tab', { name: /^Layers/ }).click(); await page.locator('.layer-main').first().click(); await page.getByRole('tab', { name: 'Style', exact: true }).click(); await page.getByRole('button', { name: 'Edit plot', exact: true }).click();
+    const before = await portable(); await page.getByRole('tab', { name: /^Layers/ }).click(); await page.locator('.layer-main').first().click(); await page.getByRole('tab', { name: 'Style', exact: true }).click(); await page.getByRole('complementary', { name: 'Figure inspector' }).getByRole('button', { name: 'Edit plot', exact: true }).click();
     await button('Reset').click(); await enter(data.replaceAll('Treatment', 'New group'), 'Replacement draft'); await button('Back').click(); await button('Continue to plot').click(); await button('Apply').click(); await saved();
     const after = await portable(); assert.equal(after.objects.length, 1); assert.equal(after.objects[0].id, before.objects[0].id); assert.equal(after.datasets.length, 2); assert.deepEqual(after.datasets[0], before.datasets[0]); assert.equal(after.objects[0].plot.datasetId, after.datasets[1].id);
     await page.getByTestId('undo').click(); await saved(); const undone = await portable(); assert.deepEqual(undone.datasets, before.datasets); assert.deepEqual(undone.objects, before.objects);
@@ -125,10 +125,23 @@ try {
   });
   await check('Hostile dataset names and cells remain inert text in review and preview', async () => {
     const before = await portable(), hostile = '<img src=x onerror=alert(1)>';
+    // Evidence of execution, independent of the dialog's own legitimate markup: no alert, no request for `x`.
+    const fired = [], fetched = [];
+    const onDialog = dialogEvent => { fired.push(dialogEvent.message()); void dialogEvent.dismiss(); }, onRequest = request => { if (/\/x$/.test(new URL(request.url()).pathname)) fetched.push(request.url()); };
+    page.on('dialog', onDialog); page.on('request', onRequest);
     await page.getByTestId('insert-plot').click(); await button('Reset').click(); await button('Import data').click();
     await field('Paste data').fill('Group\tValue\n' + hostile + '\t1\n' + hostile + '\t2\nB\t3\nB\t4'); await field('Dataset name').fill(hostile);
-    await dialog.getByRole('grid').waitFor(); assert.equal(await dialog.locator('img, script, iframe, object').count(), 0);
-    await button('Continue to plot').click(); await dialog.locator('.plot-preview').waitFor(); assert.equal(await dialog.locator('img, script, iframe, object').count(), 0); assert.ok((await dialog.locator('.plot-preview').textContent()).includes(hostile));
+    // The surfaces that show the untrusted text hold it as text only, with no element made from it.
+    const grid = dialog.getByRole('grid'); await grid.waitFor();
+    assert.equal(await grid.locator('img, script, iframe, object, [onerror]').count(), 0);
+    assert.ok((await grid.textContent()).includes(hostile), 'the review grid shows the cell literally');
+    assert.equal(await field('Dataset name').inputValue(), hostile);
+    await button('Continue to plot').click(); const preview = dialog.locator('.plot-preview'); await preview.waitFor();
+    assert.equal(await preview.locator('img, script, iframe, object, [onerror]').count(), 0);
+    assert.ok((await preview.textContent()).includes(hostile), 'the preview shows the level literally');
+    await page.waitForTimeout(300);
+    page.off('dialog', onDialog); page.off('request', onRequest);
+    assert.deepEqual([fired, fetched], [[], []], 'nothing ran and nothing was requested');
     await button('Reset').click(); await button('Cancel').click(); assert.deepEqual(await portable(), before);
   });
   await check('Oversized local files are rejected before reading and reset recovers the import form', async () => {
@@ -152,9 +165,73 @@ try {
   });
   await check('French navigation and reset are localized', async () => {
     const project = await portable(); project.settings.locale = 'fr'; await page.locator('input[type=file][accept*=".obf"]').setInputFiles({name:'fr.obf.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(project))});
-    await page.locator('.app-shell:not([inert])').waitFor(); await page.getByTestId('insert-plot').click(); await button('Réinitialiser').click(); await button('Importer des données').click();
+    await page.locator('.app-shell:not([inert])').waitFor();
+    // Portable document locale is independent of the language selected in the URL.
+    const picker = page.locator('.application-menu-bar .language-picker');
+    await picker.locator('summary').click(); await picker.getByRole('link', {name:'Français',exact:true}).click();
+    await page.waitForFunction(() => document.documentElement.lang === 'fr');
+    await page.getByTestId('insert-plot').click(); await button('Réinitialiser').click(); await button('Importer des données').click();
     assert.equal(await button('Retour').count(), 1); assert.equal(await button('Continuer vers le graphique').isDisabled(), true); assert.doesNotMatch(await dialog.innerText(), /\bReset\b|Draft cleared|Review data/);
     await button('Réinitialiser').click(); await dialog.getByRole('status').filter({hasText:'Brouillon effacé'}).waitFor(); await button('Annuler').click();
+  });
+  await check('Plot group colours linked to a swatch follow palette edits and deletion inside nested groups, with unchanged statistics and resolved exports', async () => {
+    // Independent of the French check before it: the interface is back in English first.
+    const picker = page.locator('.application-menu-bar .language-picker');
+    if (await page.evaluate(() => document.documentElement.lang) !== 'en') {
+      await picker.locator('summary').click(); await picker.getByRole('link', {name:'English',exact:true}).click();
+      await page.waitForFunction(() => document.documentElement.lang === 'en');
+    }
+    await page.locator('.app-shell:not([inert])').waitFor();
+    // Its own new figure with a genuinely computed two-group comparison, so nothing earlier checks did to
+    // the open figure (undo, re-entered data, the French file) decides what this check starts from.
+    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
+    await page.getByRole('button', { name: 'New figure', exact: true }).click(); await page.getByRole('button', { name: 'Create figure', exact: true }).click();
+    await page.getByRole('dialog').waitFor({ state: 'detached' }); await page.getByTestId('workspace').waitFor(); await saved();
+    await page.getByTestId('insert-plot').click(); await button('Reset').click(); await enter(data, 'Palette measurements');
+    await dialog.getByLabel('Statistical test', { exact: false }).selectOption('welch');
+    await button('Apply').click(); await saved();
+    const current = await portable();
+    const plot = current.objects.find(object => object.kind === 'plot');
+    assert.ok(plot && plot.plot.result?.groups.length, 'a computed plot is open');
+    const level = plot.plot.result.groups[0].label;
+    const box = (id, extra) => ({ id, name: id, kind: 'rect', x: 80, y: 80, width: 40, height: 40, scaleX: 1, scaleY: 1, angle: 0, opacity: 1,
+      visible: true, locked: false, fill: '#cc79a7', stroke: null, strokeWidth: 0, ...extra });
+    const linked = structuredClone(current);
+    linked.styles.colors = [{ id: 'treatment', name: 'Treatment', color: '#cc79a7' }];
+    const { plot: spec, ...placement } = plot;
+    linked.objects = [
+      { ...placement, id: 'figure-panel', name: 'Figure panel', kind: 'group', fill: null, stroke: null, strokeWidth: 0, scaleX: 1, scaleY: 1, angle: 0,
+        children: [{ ...plot, x: 0, y: 0, plot: { ...spec, appearance: { ...spec.appearance, groupColors: [{ level, color: '#cc79a7', ref: 'treatment' }] } } },
+          box('linked-box', { x: -100, y: -100, fillRef: 'treatment' })] },
+      box('same-hex'),
+    ];
+    await page.locator('input[type=file][accept*=".obf"]').setInputFiles({ name: 'linked.obf.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(linked)) });
+    await page.getByText('Project opened', { exact: true }).waitFor(); await saved();
+    const opened = await portable();
+    const resultBefore = JSON.stringify(opened.objects[0].children[0].plot.result);
+    await page.getByRole('tab', { name: /^Styles/ }).click();
+    await page.getByText('2 linked', { exact: true }).waitFor();
+    await page.getByLabel('Treatment color', { exact: true }).fill('#009e73'); await saved();
+    const edited = await portable();
+    const panel = edited.objects[0], nestedPlot = panel.children[0];
+    assert.deepEqual(nestedPlot.plot.appearance.groupColors, [{ level, color: '#009e73', ref: 'treatment' }]);
+    assert.equal(panel.children[1].fill, '#009e73');
+    assert.equal(edited.objects[1].fill, '#cc79a7', 'an unlinked object of the same colour is unchanged');
+    assert.equal(JSON.stringify(nestedPlot.plot.result), resultBefore, 'statistics are unchanged by a palette edit');
+    const [svgFile] = await Promise.all([page.waitForEvent('download'), page.getByTestId('export-svg').click()]);
+    await svgFile.saveAs(directory + '/linked.svg');
+    const svg = (await readFile(directory + '/linked.svg', 'utf8')).toLowerCase();
+    assert.ok(svg.includes('#009e73') || svg.includes('rgb(0,158,115)'), 'the export uses the resolved colour');
+    assert.equal(svg.includes('treatment"'), false, 'no style reference reaches the export');
+    await page.getByRole('button', { name: 'Delete Treatment', exact: true }).click(); await saved();
+    const deleted = await portable();
+    assert.deepEqual(deleted.objects[0].children[0].plot.appearance.groupColors, [{ level, color: '#009e73' }]);
+    assert.equal(deleted.objects[0].children[1].fillRef, undefined);
+    assert.equal(deleted.objects[0].children[1].fill, '#009e73');
+    // The portable file reopens to the same figure.
+    await page.locator('input[type=file][accept*=".obf"]').setInputFiles({ name: 'deleted.obf.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(deleted)) });
+    await page.getByText('Project opened', { exact: true }).waitFor(); await saved();
+    assert.deepEqual((await portable()).objects[0].children[0].plot.appearance.groupColors, [{ level, color: '#009e73' }]);
   });
   assert.deepEqual(errors, []); assert.deepEqual(external, []);
 } finally {

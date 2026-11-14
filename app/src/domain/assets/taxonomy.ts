@@ -133,16 +133,12 @@ const topicIndex = (asset: AssetMetadata) =>
   topicOrder.get(getAssetTaxonomyForCategory(asset.category)?.id ?? "") ??
   assetTaxonomy.length;
 
-const nihFirst = (asset: AssetMetadata) =>
-  asset.source.provider === "NIH BioArt Source" ? 0 : 1;
-
-/** Browsing order: topic, then category name, NIH BioArt drawings first, then drawing title. */
+/** Legacy grouping order; provider does not override title relevance. */
 export function compareAssetsByTaxonomy(left: AssetMetadata, right: AssetMetadata) {
   return (
     topicIndex(left) - topicIndex(right) ||
     collator.compare(left.category, right.category) ||
-    nihFirst(left) - nihFirst(right) ||
-    collator.compare(left.title, right.title)
+    collator.compare(left.title, right.title) || left.id.localeCompare(right.id, "en")
   );
 }
 

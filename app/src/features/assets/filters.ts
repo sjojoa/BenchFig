@@ -7,4 +7,10 @@ export const DEFAULT_ASSET_FILTERS: AssetFilters = {
   provider: "",
   license: "",
   attribution: "all",
+  scienceId: "",
+  subcategoryId: "",
+  queryScope: "all",
+  kind: "",
+  style: "",
+  shareAlike: "all",
 };

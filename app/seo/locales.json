@@ -1,0 +1,74 @@
+{
+  "en": {
+    "title": "Scientific figure editor",
+    "description": "Create editable scientific figures with {product}. Browse scientific drawings, build diagrams and plots, and export locally without an account.",
+    "keywords": "scientific figure editor, scientific illustrations, research diagrams, scientific plots, vector graphics, local export",
+    "helpTitle": "Help and documentation",
+    "helpDescription": "Learn how to create figures, import data, build scientific plots, save projects and export artwork with {product}.",
+    "socialLocale": "en_US"
+  },
+  "fr": {
+    "title": "Éditeur de figures scientifiques",
+    "description": "Créez des figures scientifiques modifiables avec {product}. Explorez les illustrations, réalisez des schémas et des graphiques, puis exportez localement sans compte.",
+    "keywords": "éditeur de figures scientifiques, illustrations scientifiques, schémas de recherche, graphiques scientifiques, dessin vectoriel, export local",
+    "helpTitle": "Aide et documentation",
+    "helpDescription": "Apprenez à créer des figures, importer des données, réaliser des graphiques scientifiques, enregistrer des projets et exporter avec {product}.",
+    "socialLocale": "fr_FR"
+  },
+  "es": {
+    "title": "Editor de figuras científicas",
+    "description": "Crea figuras científicas editables con {product}. Explora ilustraciones, diseña diagramas y gráficos, y exporta en tu dispositivo sin crear una cuenta.",
+    "keywords": "editor de figuras científicas, ilustraciones científicas, diagramas de investigación, gráficos científicos, gráficos vectoriales, exportación local",
+    "helpTitle": "Ayuda y documentación",
+    "helpDescription": "Aprende a crear figuras, importar datos, diseñar gráficos científicos, guardar proyectos y exportar ilustraciones con {product}.",
+    "socialLocale": "es_ES"
+  },
+  "pt": {
+    "title": "Editor de figuras científicas",
+    "description": "Crie figuras científicas editáveis com {product}. Explore ilustrações, crie diagramas e gráficos e exporte no seu dispositivo, sem precisar de uma conta.",
+    "keywords": "editor de figuras científicas, ilustrações científicas, diagramas de pesquisa, gráficos científicos, gráficos vetoriais, exportação local",
+    "helpTitle": "Ajuda e documentação",
+    "helpDescription": "Aprenda a criar figuras, importar dados, criar gráficos científicos, salvar projetos e exportar ilustrações com {product}.",
+    "socialLocale": "pt_BR"
+  },
+  "de": {
+    "title": "Editor für wissenschaftliche Abbildungen",
+    "description": "Erstellen Sie bearbeitbare wissenschaftliche Abbildungen mit {product}. Nutzen Sie Illustrationen, zeichnen Sie Diagramme und exportieren Sie lokal ohne Konto.",
+    "keywords": "Editor für wissenschaftliche Abbildungen, wissenschaftliche Illustrationen, Forschungsdiagramme, wissenschaftliche Diagramme, Vektorgrafiken, lokaler Export",
+    "helpTitle": "Hilfe und Dokumentation",
+    "helpDescription": "Erfahren Sie, wie Sie mit {product} Abbildungen erstellen, Daten importieren, wissenschaftliche Diagramme zeichnen, Projekte speichern und Grafiken exportieren.",
+    "socialLocale": "de_DE"
+  },
+  "it": {
+    "title": "Editor di figure scientifiche",
+    "description": "Crea figure scientifiche modificabili con {product}. Esplora illustrazioni, realizza diagrammi e grafici ed esporta sul tuo dispositivo senza un account.",
+    "keywords": "editor di figure scientifiche, illustrazioni scientifiche, diagrammi di ricerca, grafici scientifici, grafica vettoriale, esportazione locale",
+    "helpTitle": "Guida e documentazione",
+    "helpDescription": "Scopri come creare figure, importare dati, realizzare grafici scientifici, salvare progetti ed esportare illustrazioni con {product}.",
+    "socialLocale": "it_IT"
+  },
+  "fi": {
+    "title": "Tieteellisten kuvien editori",
+    "description": "Luo muokattavia tieteellisiä kuvia {product}-sovelluksella. Selaa kuvituksia, laadi kaavioita ja kuvaajia sekä vie tiedostot omalle laitteellesi ilman käyttäjätiliä.",
+    "keywords": "tieteellisten kuvien editori, tieteellinen kuvitus, tutkimuskaaviot, tieteelliset kuvaajat, vektorigrafiikka, paikallinen vienti",
+    "helpTitle": "Ohjeet ja dokumentaatio",
+    "helpDescription": "Opi luomaan kuvia, tuomaan aineistoja, laatimaan tieteellisiä kuvaajia, tallentamaan projekteja ja viemään kuvituksia {product}-sovelluksella.",
+    "socialLocale": "fi_FI"
+  },
+  "pl": {
+    "title": "Edytor ilustracji naukowych",
+    "description": "Twórz edytowalne ilustracje naukowe w {product}. Przeglądaj rysunki, projektuj schematy i wykresy oraz eksportuj pliki na swoim urządzeniu bez zakładania konta.",
+    "keywords": "edytor ilustracji naukowych, ilustracje naukowe, schematy badawcze, wykresy naukowe, grafika wektorowa, eksport lokalny",
+    "helpTitle": "Pomoc i dokumentacja",
+    "helpDescription": "Dowiedz się, jak tworzyć ilustracje, importować dane, projektować wykresy naukowe, zapisywać projekty i eksportować rysunki w {product}.",
+    "socialLocale": "pl_PL"
+  },
+  "ru": {
+    "title": "Редактор научных иллюстраций",
+    "description": "Создавайте редактируемые научные иллюстрации в {product}. Выбирайте рисунки, стройте схемы и графики и экспортируйте файлы на своё устройство без регистрации.",
+    "keywords": "редактор научных иллюстраций, научные рисунки, исследовательские схемы, научные графики, векторная графика, локальный экспорт",
+    "helpTitle": "Справка и документация",
+    "helpDescription": "Узнайте, как создавать иллюстрации, импортировать данные, строить научные графики, сохранять проекты и экспортировать рисунки в {product}.",
+    "socialLocale": "ru_RU"
+  }
+}

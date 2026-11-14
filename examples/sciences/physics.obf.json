@@ -1,0 +1,315 @@
+{
+  "formatVersion": "4.0.0",
+  "metadata": {
+    "id": "science-example-physics",
+    "title": "Conceptual optical measurement layout",
+    "createdAt": "2026-10-12T00:00:00Z",
+    "updatedAt": "2026-10-12T00:00:00Z",
+    "applicationVersion": "OpenBRender 0.1.0"
+  },
+  "document": {
+    "width": 1200,
+    "height": 800,
+    "unit": "px",
+    "background": "#ffffff",
+    "preset": "journal"
+  },
+  "objects": [
+    {
+      "id": "title",
+      "name": "Conceptual optical measurement layout",
+      "x": 600,
+      "y": 70,
+      "width": 1100,
+      "height": 50,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Conceptual optical measurement layout",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 30,
+      "fontWeight": "bold",
+      "textAlign": "center"
+    },
+    {
+      "id": "drawing-0",
+      "name": "Light source",
+      "x": 240,
+      "y": 330,
+      "width": 190.65,
+      "height": 42.63706896551724,
+      "scaleX": 1.2588512981904012,
+      "scaleY": 1.2588512981904012,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": null,
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "svg",
+      "assetId": "photonics-fs-dfb-laser-d91497d240e5-7e44e143"
+    },
+    {
+      "id": "label-0",
+      "name": "Light source",
+      "x": 240,
+      "y": 550,
+      "width": 330,
+      "height": 90,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Light source",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 22,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    },
+    {
+      "id": "drawing-1",
+      "name": "Focusing component",
+      "x": 600,
+      "y": 330,
+      "width": 110.80000000000001,
+      "height": 62.637068965517244,
+      "scaleX": 2.166064981949458,
+      "scaleY": 2.166064981949458,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": null,
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "svg",
+      "assetId": "photonics-fs-bcx-lens-712ca515d7a8-7e44e143"
+    },
+    {
+      "id": "label-1",
+      "name": "Focusing component",
+      "x": 600,
+      "y": 550,
+      "width": 330,
+      "height": 90,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Focusing component",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 22,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    },
+    {
+      "id": "drawing-2",
+      "name": "Imaging detector",
+      "x": 960,
+      "y": 330,
+      "width": 130.65,
+      "height": 61.43706896551724,
+      "scaleX": 1.8369690011481055,
+      "scaleY": 1.8369690011481055,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": null,
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "svg",
+      "assetId": "photonics-fs-ccd-camera-7213b4e1f01b-7e44e143"
+    },
+    {
+      "id": "label-2",
+      "name": "Imaging detector",
+      "x": 960,
+      "y": 550,
+      "width": 330,
+      "height": 90,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Imaging detector",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 22,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    },
+    {
+      "id": "limitations",
+      "name": "Figure limitations",
+      "x": 600,
+      "y": 700,
+      "width": 1080,
+      "height": 60,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#475569",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Conceptual components; verify conventions and scientific suitability before publication.",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 18,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    }
+  ],
+  "assets": [
+    {
+      "id": "photonics-fs-dfb-laser-d91497d240e5-7e44e143",
+      "title": "Distributed-feedback laser",
+      "description": "Distributed-feedback laser. Conceptual component drawing; not a ray tracer or quantitative optical specification.",
+      "keywords": [
+        "distributed-feedback laser",
+        "physics",
+        "sources"
+      ],
+      "category": "Physics & optics / Lasers & light sources",
+      "creator": {
+        "name": "Photonics Component Library contributors",
+        "url": "https://github.com/itgall/photonics-component-library"
+      },
+      "license": {
+        "id": "CC-BY-4.0",
+        "name": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attributionRequired": true
+      },
+      "attribution": {
+        "text": "Distributed-feedback laser by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+        "modified": true,
+        "modificationNotes": "Pinned straight-line arrow marker expanded to an explicit polygon; Unused marker definitions removed after reference expansion."
+      },
+      "licenseNotices": [],
+      "source": {
+        "provider": "Photonics Component Library",
+        "sourceUrl": "https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/26_semiconductor_lasers/fs-dfb-laser.svg",
+        "assetUrl": "https://raw.githubusercontent.com/itgall/photonics-component-library/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/26_semiconductor_lasers/fs-dfb-laser.svg",
+        "retrievedAt": "2026-10-11",
+        "revision": "7e44e14341489b067d7c8e1390af87b9c423103e",
+        "upstreamPath": "unified/flat_2d/svg/freespace/26_semiconductor_lasers/fs-dfb-laser.svg"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 55\" width=\"200\" height=\"55\" font-family=\"Arial, Helvetica, sans-serif\">\n<defs>\n\n\n</defs>\n<rect x=\"15\" y=\"10\" width=\"110\" height=\"30\" rx=\"4\" fill=\"#404050\" stroke=\"#000000\" stroke-width=\"0.75\"/>\n<text x=\"70\" y=\"29\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"5.5\" fill=\"white\" text-anchor=\"middle\" font-weight=\"normal\">DFB (narrow dv)</text>\n<circle cx=\"125\" cy=\"25\" r=\"3\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n<line x1=\"128\" y1=\"25\" x2=\"195\" y2=\"25\" stroke=\"#CC0000\" stroke-width=\"0.8\" opacity=\"0.6\"/>\n<g><line x1=\"140\" y1=\"25\" x2=\"180\" y2=\"25\" stroke=\"#CC0000\" stroke-width=\"0.8\"/><g transform=\"translate(180 25) rotate(0) scale(0.8) translate(-5 -2)\"><polygon points=\"0,0 6,2 0,4\" fill=\"#CC0000\"/></g></g>\n<line x1=\"15\" y1=\"25\" x2=\"5\" y2=\"25\" stroke=\"#000000\" stroke-width=\"0.5\"/>\n<text x=\"100\" y=\"50\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"7\" fill=\"#000000\" text-anchor=\"middle\" font-weight=\"bold\">DFB laser (single freq)</text>\n</svg>",
+      "verified": true
+    },
+    {
+      "id": "photonics-fs-bcx-lens-712ca515d7a8-7e44e143",
+      "title": "Biconvex lens",
+      "description": "Biconvex lens. Representative source pilot; scientific suitability remains unassessed.",
+      "keywords": [
+        "biconvex lens",
+        "physics",
+        "lenses"
+      ],
+      "category": "Physics & optics / Lenses & mirrors",
+      "creator": {
+        "name": "Photonics Component Library contributors",
+        "url": "https://github.com/itgall/photonics-component-library"
+      },
+      "license": {
+        "id": "CC-BY-4.0",
+        "name": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attributionRequired": true
+      },
+      "attribution": {
+        "text": "Biconvex lens by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+        "modified": true,
+        "modificationNotes": "Pinned straight-line arrow marker expanded to an explicit polygon; Unused marker definitions removed after reference expansion."
+      },
+      "licenseNotices": [],
+      "source": {
+        "provider": "Photonics Component Library",
+        "sourceUrl": "https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_singlet_lenses/fs-bcx-lens.svg",
+        "assetUrl": "https://raw.githubusercontent.com/itgall/photonics-component-library/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/13_singlet_lenses/fs-bcx-lens.svg",
+        "retrievedAt": "2026-10-11",
+        "revision": "7e44e14341489b067d7c8e1390af87b9c423103e",
+        "upstreamPath": "unified/flat_2d/svg/freespace/13_singlet_lenses/fs-bcx-lens.svg"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 80\" width=\"120\" height=\"80\" font-family=\"Arial, Helvetica, sans-serif\">\n<defs>\n\n\n</defs>\n<line x1=\"5\" y1=\"40\" x2=\"48\" y2=\"40\" stroke=\"#CC0000\" stroke-width=\"0.8\" opacity=\"0.4\"/>\n<path d=\"M60,15.0 C74,27.5 74,52.5 60,65.0 C46,52.5 46,27.5 60,15.0 Z\" fill=\"#C8D8F0\" stroke=\"#000000\" stroke-width=\"0.75\"/>\n<line x1=\"72\" y1=\"40\" x2=\"115\" y2=\"40\" stroke=\"#CC0000\" stroke-width=\"0.8\" opacity=\"0.4\"/>\n<g><line x1=\"10\" y1=\"40\" x2=\"30\" y2=\"40\" stroke=\"#CC0000\" stroke-width=\"0.8\"/><g transform=\"translate(30 40) rotate(0) scale(0.8) translate(-5 -2)\"><polygon points=\"0,0 6,2 0,4\" fill=\"#CC0000\"/></g></g>\n<text x=\"60\" y=\"75\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"7\" fill=\"#000000\" text-anchor=\"middle\" font-weight=\"bold\">Bi-convex</text>\n</svg>",
+      "verified": true
+    },
+    {
+      "id": "photonics-fs-ccd-camera-7213b4e1f01b-7e44e143",
+      "title": "CCD camera",
+      "description": "CCD camera. Conceptual component drawing; not a ray tracer or quantitative optical specification.",
+      "keywords": [
+        "ccd camera",
+        "physics",
+        "detectors"
+      ],
+      "category": "Physics & optics / Detectors",
+      "creator": {
+        "name": "Photonics Component Library contributors",
+        "url": "https://github.com/itgall/photonics-component-library"
+      },
+      "license": {
+        "id": "CC-BY-4.0",
+        "name": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attributionRequired": true
+      },
+      "attribution": {
+        "text": "CCD camera by Photonics Component Library contributors (https://github.com/itgall/photonics-component-library), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+        "modified": true,
+        "modificationNotes": "Pinned straight-line arrow marker expanded to an explicit polygon; Unused marker definitions removed after reference expansion."
+      },
+      "licenseNotices": [],
+      "source": {
+        "provider": "Photonics Component Library",
+        "sourceUrl": "https://github.com/itgall/photonics-component-library/blob/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/25_cameras/fs-ccd-camera.svg",
+        "assetUrl": "https://raw.githubusercontent.com/itgall/photonics-component-library/7e44e14341489b067d7c8e1390af87b9c423103e/unified/flat_2d/svg/freespace/25_cameras/fs-ccd-camera.svg",
+        "retrievedAt": "2026-10-11",
+        "revision": "7e44e14341489b067d7c8e1390af87b9c423103e",
+        "upstreamPath": "unified/flat_2d/svg/freespace/25_cameras/fs-ccd-camera.svg"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 65\" width=\"140\" height=\"65\" font-family=\"Arial, Helvetica, sans-serif\">\n<defs>\n\n\n</defs>\n<line x1=\"5\" y1=\"32\" x2=\"30\" y2=\"32\" stroke=\"#CC0000\" stroke-width=\"0.8\" opacity=\"0.5\"/>\n<g><line x1=\"8\" y1=\"32\" x2=\"20\" y2=\"32\" stroke=\"#CC0000\" stroke-width=\"0.8\"/><g transform=\"translate(20 32) rotate(0) scale(0.8) translate(-5 -2)\"><polygon points=\"0,0 6,2 0,4\" fill=\"#CC0000\"/></g></g>\n<rect x=\"33\" y=\"8\" width=\"65\" height=\"48\" rx=\"3\" fill=\"#808088\" stroke=\"#000000\" stroke-width=\"0.75\"/>\n<rect x=\"36\" y=\"18\" width=\"14\" height=\"18\" rx=\"1\" fill=\"#101828\" stroke=\"#000000\" stroke-width=\"0.3\"/>\n<rect x=\"38\" y=\"20\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"38\" y=\"23\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"38\" y=\"26\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"38\" y=\"29\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"38\" y=\"32\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"41\" y=\"20\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"41\" y=\"23\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"41\" y=\"26\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"41\" y=\"29\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"41\" y=\"32\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"44\" y=\"20\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"44\" y=\"23\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"44\" y=\"26\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"44\" y=\"29\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"44\" y=\"32\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"47\" y=\"20\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"47\" y=\"23\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"47\" y=\"26\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"47\" y=\"29\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<rect x=\"47\" y=\"32\" width=\"2\" height=\"2\" fill=\"#333366\" opacity=\"0.3\"/>\n<line x1=\"55\" y1=\"8\" x2=\"55\" y2=\"3\" stroke=\"#666666\" stroke-width=\"0.35\"/>\n<line x1=\"60\" y1=\"8\" x2=\"60\" y2=\"3\" stroke=\"#666666\" stroke-width=\"0.35\"/>\n<line x1=\"65\" y1=\"8\" x2=\"65\" y2=\"3\" stroke=\"#666666\" stroke-width=\"0.35\"/>\n<line x1=\"70\" y1=\"8\" x2=\"70\" y2=\"3\" stroke=\"#666666\" stroke-width=\"0.35\"/>\n<line x1=\"75\" y1=\"8\" x2=\"75\" y2=\"3\" stroke=\"#666666\" stroke-width=\"0.35\"/>\n<line x1=\"80\" y1=\"8\" x2=\"80\" y2=\"3\" stroke=\"#666666\" stroke-width=\"0.35\"/>\n<line x1=\"85\" y1=\"8\" x2=\"85\" y2=\"3\" stroke=\"#666666\" stroke-width=\"0.35\"/>\n<line x1=\"90\" y1=\"8\" x2=\"90\" y2=\"3\" stroke=\"#666666\" stroke-width=\"0.35\"/>\n<rect x=\"98\" y=\"24\" width=\"14\" height=\"10\" rx=\"1\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n<line x1=\"112\" y1=\"29\" x2=\"135\" y2=\"29\" stroke=\"#000000\" stroke-width=\"0.5\"/>\n<text x=\"65\" y=\"62\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"7\" fill=\"#000000\" text-anchor=\"middle\" font-weight=\"bold\">CCD/CMOS camera</text>\n</svg>",
+      "verified": true
+    }
+  ],
+  "media": [],
+  "dataSources": [],
+  "datasets": [],
+  "settings": {
+    "grid": {
+      "enabled": false,
+      "size": 20,
+      "snap": false
+    },
+    "locale": "en"
+  }
+}

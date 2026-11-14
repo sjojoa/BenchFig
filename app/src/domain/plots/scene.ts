@@ -113,15 +113,25 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
     notices.push(`Statistics recomputed from ${spec.result.engine} to ${result.engine}.`);
     result.comparisons.forEach(comparison => { const previous = spec.result!.comparisons.find(item => item.a === comparison.a && item.b === comparison.b); if (previous && JSON.stringify(previous) !== JSON.stringify(comparison)) notices.push(`${comparison.a + 1} / ${comparison.b + 1}: stored statistic ${previous.result.statistic}, p ${previous.result.p}, adjusted p ${previous.adjustedP}; current statistic ${comparison.result.statistic}, p ${comparison.result.p}, adjusted p ${comparison.adjustedP}.`); });
   }
+  // Labels along one axis at increasing positions: when neighbours would overlap, only every k-th one is drawn,
+  // with the smallest k that keeps them apart (a 4 px gap), always starting with the first.
+  const spacedLabels = (at: number[], extent: (index: number) => number): Set<number> => {
+    const fits = (k: number) => { for (let i = k; i < at.length; i += k) if (at[i - k]! + extent(i - k) / 2 + 4 > at[i]! - extent(i) / 2) return false; return true; };
+    let step = 1;
+    while (step < at.length && !fits(step)) step++;
+    return new Set(at.flatMap((_, index) => index % step ? [] : [index]));
+  };
+  const labelWidth = (label: string) => measureText(label, font, spec.appearance.fontFamily);
   let marks = 0;
-  const mark = (x: number, y: number, fill: string, radius = spec.appearance.points.size) => { if (++marks > INPUT_LIMITS.plotMarks) throw new InputError('plot_marks', 'The plot exceeds 20,000 marks. Reduce data or choose an aggregate.'); primitives.push({ kind: 'circle', x: rounded(x), y: rounded(y), radius, fill, opacity: spec.appearance.points.opacity }); };
+  const mark = (x: number, y: number, fill: string, radius = spec.appearance.points.size) => { if (++marks > INPUT_LIMITS.plotMarks) throw new InputError('plot_marks', 'The plot exceeds 100,000 marks. Reduce data or choose an aggregate.'); primitives.push({ kind: 'circle', x: rounded(x), y: rounded(y), radius, fill, opacity: spec.appearance.points.opacity }); };
   const points = (observations: Observation[], position: (observation: Observation) => { x: number; y: number }, fill: string) => {
-    if (observations.length <= 500) { observations.forEach(observation => { const p = position(observation); mark(p.x, p.y, fill); }); return; }
+    // Few points are separate circles; a large group, or a plot of many observations, is batched into paths.
+    if (observations.length <= 500 && all.length <= 5_000) { observations.forEach(observation => { const p = position(observation); mark(p.x, p.y, fill); }); return; }
     const r = spec.appearance.points.size;
     for (let start = 0; start < observations.length; start += 500) {
       let d = '';
       for (const observation of observations.slice(start, start + 500)) {
-        if (++marks > INPUT_LIMITS.plotMarks) throw new InputError('plot_marks', 'The plot exceeds 20,000 marks. Reduce data or choose an aggregate.');
+        if (++marks > INPUT_LIMITS.plotMarks) throw new InputError('plot_marks', 'The plot exceeds 100,000 marks. Reduce data or choose an aggregate.');
         const p = position(observation); d += `M ${point(p.x - r, p.y)} a ${r} ${r} 0 1 0 ${2 * r} 0 a ${r} ${r} 0 1 0 ${-2 * r} 0 Z `;
       }
       path(d.trim(), fill, undefined, spec.appearance.points.opacity);
@@ -180,10 +190,13 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
     const labels = [...new Set(groups.map(group => group.series ?? group.level))]; let offset = left, row = 0;
     labels.forEach((label, index) => { const display = shortLabel(label, Math.max(8, Math.min(30, Math.floor((right - left - 25) / (font * .6))))), length = Math.min(right - left, measureText(display, font, spec.appearance.fontFamily) + 25); if (offset > left && offset + length > right) { row++; offset = left; } legendEntries.push({ label, display, x: offset, row, index }); offset += length; });
   }
-  const legendHeight = legendEntries.length ? (legendEntries.at(-1)!.row + 1) * (font + 8) : 0;
+  let legendHeight = legendEntries.length ? (legendEntries.at(-1)!.row + 1) * (font + 8) : 0;
   const globalLabel = spec.analysis?.showGlobal && result?.global?.p !== null && result?.global?.p !== undefined
     ? `${result.global.test}: ${result.global.df2 !== undefined ? `F(${result.global.df}, ${result.global.df2})` : `H(${result.global.df})`} = ${format(result.global.statistic!)}, p = ${format(result.global.p)}` : '';
-  const headingBottom = 14 + (spec.appearance.title ? font * 2 : 0) + (globalLabel ? font * 2 : 0), bottom = height - 32 - (spec.appearance.xLabel ? font + 8 : 0) - legendHeight;
+  const headingBottom = 14 + (spec.appearance.title ? font * 2 : 0) + (globalLabel ? font * 2 : 0), axisBottom = height - 32 - (spec.appearance.xLabel ? font + 8 : 0);
+  // A legend that would leave no room for the data is left out, with a notice, rather than refusing the plot.
+  if (legendHeight && axisBottom - legendHeight - headingBottom < 25 && axisBottom - headingBottom >= 25) { legendEntries.length = 0; legendHeight = 0; notices.push('legendHidden'); }
+  const bottom = axisBottom - legendHeight;
   if (right - left < 30 || bottom - headingBottom < 25) throw new InputError('plot_mapping', 'The frame is too small for its axis labels. Reduce the font size or enlarge the plot.');
   // Fit annotations into the available height without discarding the calculation
   // or hiding selected comparisons. Reserve space for the data in small frames.
@@ -199,19 +212,24 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
   if (globalLabel) text(width / 2, 10 + (spec.appearance.title ? font * 2 : 0) + font, globalLabel, Math.min(font, (width - 24) / Math.max(1, measureText(globalLabel, font, spec.appearance.fontFamily)) * font), 'middle');
   if (spec.type === 'heatmap') {
     const columns = [...new Set(all.map(observation => observation.series))];
-    if (columns.length > INPUT_LIMITS.plotGroups) throw new InputError('plot_groups', 'Heatmap exceeds 50 column groups.');
+    if (columns.length > INPUT_LIMITS.plotGroups) throw new InputError('plot_groups', 'Heatmap exceeds 1,000 column groups.');
     const cw = (right - left) / Math.max(1, columns.length), rh = (bottom - top) / groups.length;
+    // A 1 px gap between cells, narrowed to a quarter of a cell smaller than 4 px so that cells stay visible.
+    const gapX = Math.min(1, cw / 4), gapY = Math.min(1, rh / 4);
     const min = Math.min(...values), max = Math.max(...values);
+    const rowShown = spacedLabels(groups.map((_, row) => top + rh * (row + 0.5)), () => font);
+    const columnLabels = columns.map(column => shortLabel(String(column ?? 'Value'), 20));
+    const columnShown = spacedLabels(columns.map((_, index) => left + cw * (index + 0.5)), index => labelWidth(columnLabels[index]!));
     groups.forEach((group, row) => {
       const cells = new Map<string | null, Observation[]>(); group.observations.forEach(observation => cells.set(observation.series, [...cells.get(observation.series) ?? [], observation]));
       columns.forEach((column, index) => { const observations = cells.get(column); if (!observations) return;
         if (++marks > INPUT_LIMITS.plotMarks) throw new InputError('plot_marks', 'Heatmap exceeds the mark limit.');
         if (observations.length > 1) { prepared.combinedRows += observations.length - 1; if (spec.aggregate === 'none') throw new InputError('plot_mapping', 'Duplicate heatmap cells require an explicit aggregate.'); }
         const value = aggregate(observations.map(item => item.y), spec), ratio = spec.options.diverging ? (value / Math.max(Math.abs(min), Math.abs(max), 1) + 1) / 2 : (value - min) / (max - min || 1);
-        rect(left + index * cw, top + row * rh, cw - 1, rh - 1, heatColor(ratio, spec.options.diverging));
-      }); text(left - 6, top + rh * (row + 0.5), shortLabel(group.level, 30), font, 'end');
+        rect(left + index * cw, top + row * rh, cw - gapX, rh - gapY, heatColor(ratio, spec.options.diverging));
+      }); if (rowShown.has(row)) text(left - 6, top + rh * (row + 0.5), shortLabel(group.level, 30), font, 'end');
     });
-    columns.forEach((column, index) => text(left + cw * (index + 0.5), bottom + font + 4, shortLabel(String(column ?? 'Value'), 20), font, 'middle'));
+    columns.forEach((_, index) => { if (columnShown.has(index)) text(left + cw * (index + 0.5), bottom + font + 4, columnLabels[index]!, font, 'middle'); });
     text(left, height - 8, `${format(min)} → ${format(max)} · Missing cells are blank`, font);
   } else {
     let lastTickY = Infinity;
@@ -262,11 +280,16 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
         for (const [chromosome, observations] of series) text(x(observations[0]!) + (x(observations.at(-1)!) - x(observations[0]!)) / 2, bottom + font + 4, shortLabel(chromosome, 8), font, 'middle');
         if (spec.options.genomeLines) for (const threshold of [-Math.log10(5e-8), 5]) { line(left, y(threshold), right, y(threshold), '#A74732'); text(right, y(threshold) - 3, format(threshold), font, 'end'); }
       } else if (numeric) (prepared.xType === 'date' ? dateTicks(xmin, xmax) : niceTicks(xmin, xmax)).forEach(tick => text(sx(tick), bottom + font + 4, prepared.xType === 'date' ? new Date(tick).toISOString().slice(0, 10) : format(tick), font, 'middle'));
-      else categories.forEach((category, index) => text(sx(index), bottom + font + 4, shortLabel(category, 15), font, 'middle'));
+      else {
+        const categoryLabels = categories.map(category => shortLabel(category, 15)), shown = spacedLabels(categories.map((_, index) => sx(index)), index => labelWidth(categoryLabels[index]!));
+        categoryLabels.forEach((label, index) => { if (shown.has(index)) text(sx(index), bottom + font + 4, label, font, 'middle'); });
+      }
     } else {
       const stacked = new Map<string, { positive: number; negative: number }>(), levels = [...new Set(groups.map(group => group.level))];
       const densities = spec.type === 'violin' ? groups.map(group => kde(group.observations.map(value => value.y), spec.options.trim)) : [];
       const densityMaximum = densities.reduce((max, density) => Math.max(max, ...(density?.map(value => value.density) ?? [0])), 0);
+      const groupLabels = groups.map(group => shortLabel(group.label, Math.max(8, Math.floor(band / (font * 0.6)))));
+      const groupShown = spacedLabels(groups.map((_, index) => gx(index)), index => labelWidth(groupLabels[index]!));
       groups.forEach((group, index) => {
         const data = group.observations.map(value => value.y), stats = descriptive(data), fill = color(group.key, groupedColumns ? columnSeries.indexOf(group.series) : index), center = aggregate(data, spec), x = gx(index), half = Math.min(28, band * 0.3), [low, high] = intervals[index]!;
         const errorBar = () => { if (spec.error !== 'none') { line(x, y(low), x, y(high)); line(x - 5, y(low), x + 5, y(low)); line(x - 5, y(high), x + 5, y(high)); } };
@@ -294,11 +317,16 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
         } else if (spec.type === 'cleveland') { const measures = [...new Set(group.observations.map(observation => observation.measure))]; const items = measures.map(measure => { const observations = group.observations.filter(observation => observation.measure === measure); return { ...observations[0]!, y: aggregate(observations.map(observation => observation.y), spec) }; }); if (items.length === 2) line(x, y(items[0]!.y), x, y(items[1]!.y), fill); items.forEach((item, position) => mark(x, y(item.y), spec.appearance.palette[position % spec.appearance.palette.length]!)); }
         const show = spec.appearance.points.show || ['dot-bar', 'dot-column', 'grouped-dot-bar'].includes(spec.type) || spec.type === 'box' && data.length < 5 || spec.type === 'violin' && !densities[index];
         if (show && spec.type !== 'cleveland') points(group.observations, observation => ({ x: x + jitter(`${spec.datasetId}:${observation.row}:${group.key}`) * half * 2 * spec.appearance.points.jitter, y: y(observation.y) }), '#263238');
-        if (spec.type !== 'stacked-bar' && !groupedColumns) text(x, bottom + font + 4, shortLabel(group.label, Math.max(8, Math.floor(band / (font * 0.6)))), font, 'middle');
+        if (spec.type !== 'stacked-bar' && !groupedColumns && groupShown.has(index)) text(x, bottom + font + 4, groupLabels[index]!, font, 'middle');
         if (spec.appearance.showN) text(x, top + font, `n=${data.length}`, font, 'middle');
       });
-      if (spec.type === 'stacked-bar') levels.forEach((level, index) => text(left + (right - left) / levels.length * (index + 0.5), bottom + font + 4, shortLabel(level, 18), font, 'middle'));
-      if (groupedColumns) columnLevels.forEach((level, index) => text(left + levelBand * (index + 0.5), bottom + font + 4, shortLabel(level, Math.max(8, Math.floor(levelBand / (font * 0.6)))), font, 'middle'));
+      // Stacked and grouped bars label each level once, under its band.
+      const levelLabels = (names: string[], at: (index: number) => number, length: number) => {
+        const labels = names.map(name => shortLabel(name, length)), shown = spacedLabels(names.map((_, index) => at(index)), index => labelWidth(labels[index]!));
+        labels.forEach((label, index) => { if (shown.has(index)) text(at(index), bottom + font + 4, label, font, 'middle'); });
+      };
+      if (spec.type === 'stacked-bar') levelLabels(levels, index => left + (right - left) / levels.length * (index + 0.5), 18);
+      if (groupedColumns) levelLabels(columnLevels, index => left + levelBand * (index + 0.5), Math.max(8, Math.floor(levelBand / (font * 0.6))));
     }
     brackets.forEach(bracket => { const by = top - 8 * bracketScale - bracket.level * bracketStep, a = bracketX(bracket.a), b = bracketX(bracket.b); line(a, by + 5 * bracketScale, a, by); line(a, by, b, by); line(b, by, b, by + 5 * bracketScale); text((a + b) / 2, by - 4 * bracketScale, bracket.label, font * bracketScale, 'middle'); });
     if (spec.appearance.xLabel) text((left + right) / 2, height - legendHeight - 8, shortLabel(spec.appearance.xLabel, 80), font, 'middle');

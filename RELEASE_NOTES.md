@@ -1,48 +1,51 @@
-# OpenBRender 0.1.0 — open-source snapshot, 2026-10-11
+# DrawPlotia 0.1.0 — public snapshot 2026-11-14
 
-This release updates the supported local browser editor's source, production
-build, tests, examples and required licence notices. The application version
-remains 0.1.0; the date identifies this snapshot.
+This snapshot replaces the 2026-10-11 OpenBRender snapshot. The application is
+now named DrawPlotia; the old `OpenBRender.cmd` launcher still works.
 
-## Changes since 2026-10-08
+## New since 2026-10-11
 
-- Insert plot and the Data tab accept local CSV/TSV files, pasted tables and typed
-  values. Back, earlier-step navigation and Reset support revising the draft.
-- Fifteen editable vector plot types include ordinary and grouped columns,
-  dot plots with a cross bar or column, lines, areas, boxes and violins.
-- Initial mappings recognize column-header groups, mean values with SD error
-  bars, numeric X values, and long or wide time series. Mappings stay editable.
-- Independent and paired tests support explicit pairs, all pairs or a control.
-  Pair choices apply automatically. Matching rules and exclusions are visible.
-- One-way ANOVA supports Tukey HSD / Tukey–Kramer; Kruskal–Wallis supports Dunn
-  comparisons. Overall-test annotations and comparison brackets can be displayed
-  independently. Crowded brackets compact instead of blocking valid plots.
-- Long, wide, replicate-column and separate-series data share the analysis
-  engine. Statistical reference fixtures and browser regression checks ship
-  with the source, including the previously missing root test harness.
-- The Figures tab lists, reopens and deletes figures saved in this browser.
-- Adjustable native shapes, attached connectors and local PNG/JPEG images with
-  reversible crop, replace and flip travel with portable projects and exports.
-- Dragging library SVG thumbnails inserts verified catalogue artwork, even when
-  the browser also supplies a thumbnail file. External PNG/JPEG drops still work.
-- The local server uses its own security-header configuration. The Source link
-  points to this public project. The README, introductory GIF and existing
-  artwork attribution are preserved.
+- **Plots**: up to 1,000 groups and 100,000 points per plot. A legend that does
+  not fit is hidden with a notice instead of stopping the plot, crowded category
+  and heatmap labels are thinned, and large point sets are drawn as batched
+  paths. SVG and PDF export of your own figure use much larger export-only
+  limits; files from others are still checked against the import limits.
+- **Saved figures**: the Figures tab shows thumbnails, searches by title and
+  files figures in one level of folders. Figures can be duplicated, moved, or
+  inserted into the open figure; Save selection to Library keeps reusable parts,
+  and copy and paste work between figures.
+- **Editing**: components (linked instances) and repeats; nested group editing
+  with a searchable Layers tree; shared colour, text and line styles; smart
+  guides, rulers, a key object for alignment, unit-aware numeric fields and a
+  contextual action bar; one command list for menus, toolbar, Quick actions
+  (Ctrl+K) and shortcuts; labelled undo steps.
+- **Lines and shapes**: arrow, open-arrow, bar, circle and diamond line ends,
+  dashes, caps and joins, rounded rectangles, and exact path-anchor and Bézier
+  handle editing in the artwork editor.
+- **Export**: an Export dialog with several files at once, PNG at 72–2400 dpi,
+  SVG and PDF at physical size, per-panel output and an advisory publication
+  check. Journal column sizes in millimetres.
+- **Library**: 2,968 drawings from 12 sources (previously 2,665 from 3), with
+  science and subcategory browsing and preview thumbnails. Licences now also
+  include MIT and CC BY-SA 4.0 items; see NOTICE.
+- **Languages**: English, French, Spanish, Portuguese, German, Italian, Finnish,
+  Polish and Russian.
+- **Reliability**: a rejected edit is restored in place; one browser tab saves a
+  figure at a time; raster exports no longer fail with an open group or key
+  object.
+- **Dependencies**: DOMPurify 3.4.18, zod 4.6.7 and vite 7.3.8. `npm audit`
+  reports no advisories for either lockfile.
+- **Project format 6.** Formats 1–5 migrate when opened. Older releases cannot
+  open files saved by this one; keep portable backups.
 
-## Compatibility and scope
+## Not included in this snapshot
 
-The project format is 3.0.0. Older 1.0.0 and 2.0.0 projects migrate on opening;
-the older app cannot read newly saved projects. Keep portable backups before
-clearing browser data. Data, artwork and media remain in local browser storage.
+The upstream desktop shell, upstream tests and tooling, the artwork acquisition
+and screening tools, source audit records, internal planning documents and
+hosting configuration notes are not part of this snapshot. Documents may mention
+those tools; the shipped artwork, its manifest and its licence notices are
+complete. `scripts/serve-local.mjs` reads its security headers from
+`app/vercel.json`.
 
-One-way ANOVA here assumes independent groups; it is not repeated-measures or
-two-way ANOVA. Scientific suitability and publication rights remain the figure
-author's responsibility. PDF export uses the browser print dialog.
-
-Only selected product source, tests, fixtures, examples, licences and user
-documentation are distributed. Dependency installations, generated reports,
-credentials, agent configuration, machine-specific helpers and previous archives
-are excluded. Required third-party notices are retained.
-
-See [the validation record](docs/RELEASE_VALIDATION.md) for checks on this
-snapshot and [the local security policy](docs/LOCAL_SECURITY.md) for boundaries.
+See [validation](docs/RELEASE_VALIDATION.md) and
+[security review](docs/RELEASE_SECURITY.md).

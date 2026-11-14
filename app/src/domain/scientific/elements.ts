@@ -1,7 +1,8 @@
-import type { ProjectObject } from "../project/schema";
+import type { ComponentDefinition, ProjectObject, ProjectStyles } from "../project/schema";
 
 export type ScientificElementKind =
-  "cell" | "membrane" | "dna" | "panel" | "scale-bar";
+  "cell" | "membrane" | "dna" | "panel" | "scale-bar" | "activation" | "inhibition" | "dashed-interaction" | "well-plate";
+type LineStyle = ProjectStyles["lines"][number];
 
 const newId = () => globalThis.crypto.randomUUID();
 
@@ -124,16 +125,30 @@ function cell(x: number, y: number): ProjectObject {
   ]);
 }
 
+// One lipid pair, repeated: editing the pair in place updates every copy.
 function membrane(x: number, y: number): ProjectObject {
-  const children: ProjectObject[] = [];
-  for (let index = 0; index < 10; index += 1) {
-    const headX = -117 + index * 26;
-    children.push(ellipse(`Outer head ${index + 1}`, headX, -34, 13, 13));
-    children.push(ellipse(`Inner head ${index + 1}`, headX, 34, 13, 13));
-    children.push(line(`Outer tail ${index + 1}`, headX, -16, 30, 90));
-    children.push(line(`Inner tail ${index + 1}`, headX, 16, 30, -90));
-  }
-  return group("Phospholipid bilayer", x, y, 260, 90, children);
+  const pair = group("Lipid pair", -117, 0, 16, 90, [
+    ellipse("Outer head", 0, -34, 13, 13), ellipse("Inner head", 0, 34, 13, 13),
+    line("Outer tail", 0, -16, 30, 90), line("Inner tail", 0, 16, 30, -90),
+  ]);
+  return { ...common("Phospholipid bilayer", x, y, 260, 90), kind: "repeat", fill: null, stroke: null, strokeWidth: 0,
+    source: pair, arrangement: { kind: "linear", count: 10, spacingX: 26, spacingY: 0 } };
+}
+
+// A 96-well plate: one well repeated 8 × 12 inside a plate outline.
+function wellPlate(x: number, y: number): ProjectObject {
+  const well = ellipse("Well", -99, -63, 14, 14, "#ffffff");
+  return group("96-well plate", x, y, 236, 158, [
+    rect("Plate", 0, 0, 236, 158, "#f4f7f8"),
+    { ...common("Wells", 0, 0, 212, 140), kind: "repeat", fill: null, stroke: null, strokeWidth: 0,
+      source: well, arrangement: { kind: "grid", rows: 8, columns: 12, spacingX: 18, spacingY: 18 } },
+  ]);
+}
+
+/** The component an element is placed as, when it is one: a cell is reused as linked instances. */
+export function scientificComponent(kind: ScientificElementKind): ComponentDefinition | null {
+  if (kind !== "cell") return null;
+  return { id: "cell", name: "Editable cell", naturalSize: { width: 260, height: 190 }, object: cell(0, 0) };
 }
 
 function dna(x: number, y: number): ProjectObject {
@@ -180,13 +195,38 @@ function scaleBar(x: number, y: number): ProjectObject {
   ]);
 }
 
+type Interaction = "activation" | "inhibition" | "dashed-interaction";
+const INTERACTIONS: Record<Interaction, { name: string; ends: NonNullable<LineStyle["ends"]>; strokeStyle?: LineStyle["strokeStyle"] }> = {
+  activation: { name: "Activation", ends: { start: "none", end: "arrow", scale: 1 } },
+  inhibition: { name: "Inhibition", ends: { start: "none", end: "bar", scale: 1 } },
+  "dashed-interaction": { name: "Dashed interaction", ends: { start: "none", end: "none", scale: 1 },
+    strokeStyle: { cap: "butt", join: "miter", dash: [6, 4], dashOffset: 0 } },
+};
+
+// A pathway interaction: linked to the figure's line style of the same ID while it exists, otherwise
+// drawn with that style's default values.
+function interaction(kind: Interaction, x: number, y: number, styles: LineStyle[]): ProjectObject {
+  const fallback = INTERACTIONS[kind], style = styles.find(candidate => candidate.id === kind);
+  const strokeStyle = style ? style.strokeStyle : fallback.strokeStyle;
+  return {
+    ...common(fallback.name, x, y, 180, 14), kind: "line", fill: null,
+    stroke: style?.stroke ?? "#263238", strokeWidth: style?.strokeWidth ?? 2,
+    points: [-90, 0, 90, 0], ends: structuredClone(style?.ends ?? fallback.ends),
+    ...(strokeStyle ? { strokeStyle: structuredClone(strokeStyle) } : {}),
+    ...(style ? { lineStyleRef: style.id } : {}),
+  };
+}
+
 export function createScientificElement(
   kind: ScientificElementKind,
   x: number,
   y: number,
+  styles: LineStyle[] = [],
 ): ProjectObject {
+  if (kind === "activation" || kind === "inhibition" || kind === "dashed-interaction") return interaction(kind, x, y, styles);
   if (kind === "cell") return cell(x, y);
   if (kind === "membrane") return membrane(x, y);
+  if (kind === "well-plate") return wellPlate(x, y);
   if (kind === "dna") return dna(x, y);
   if (kind === "panel") return figurePanel(x, y);
   return scaleBar(x, y);

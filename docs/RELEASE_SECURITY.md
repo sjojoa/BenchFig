@@ -1,57 +1,57 @@
-# Public snapshot security review — 2026-10-11
+# Public snapshot security review — 2026-11-14
 
-The public local-app candidate received a focused source review, npm dependency
-audits, a release-tree privacy/credential scan, provenance checks and adversarial
-browser checks. No reachable application vulnerability was found in the paths
-reviewed. This record is not an independent security-service attestation.
+This snapshot received npm dependency audits of both lockfiles, a focused review
+of the local server and the SVG sanitizer call, and a release-tree privacy and
+credential scan. This record is not an independent security-service attestation.
 
-## Dependency finding addressed
+## Dependency audit
 
-The browser development lockfile contained source-map-js 1.2.1, affected by
-[GHSA-68fv-2mgg-jv7q](https://github.com/advisories/GHSA-68fv-2mgg-jv7q).
-It is updated to the patched 1.2.2. Only that package record changes; the public
-lockfile retains the complete optional-package records for other platforms.
-Both lockfile audits now report zero critical, high or moderate vulnerabilities.
+`npm audit` reports no advisories for either pinned lockfile (root and `app/`).
+This snapshot updates the packages flagged in the previous review:
 
-One low-severity package advisory remains for the vendored DOMPurify 3.4.15.
-Its two reported issues require IN_PLACE sanitization; one additionally requires
-node-removing afterSanitize hooks. The app uses serialized SVG strings, without
-IN_PLACE or registered hooks, in `app/src/domain/assets/strictSvg.ts:360`.
-Structural validation runs before sanitization and rechecks the result. The
-advisory preconditions are absent from the application path. References:
-[hook removal](https://github.com/advisories/GHSA-p98j-92pf-mc4p) and
-[rawtext root](https://github.com/advisories/GHSA-6688-9rhm-gjv2).
+| Package | Previous | Now | Advisories cleared |
+| --- | --- | --- | --- |
+| DOMPurify (vendored) | 3.4.14 | 3.4.18 | 5 ([GHSA-p98j-92pf-mc4p](https://github.com/advisories/GHSA-p98j-92pf-mc4p), [GHSA-mrv2-3pqr-j5jr](https://github.com/advisories/GHSA-mrv2-3pqr-j5jr), [GHSA-6688-9rhm-gjv2](https://github.com/advisories/GHSA-6688-9rhm-gjv2), [GHSA-cg2g-xh64-v4q7](https://github.com/advisories/GHSA-cg2g-xh64-v4q7), [GHSA-c6gr-qvv4-5v3f](https://github.com/advisories/GHSA-c6gr-qvv4-5v3f)) |
+| zod | 4.5.4 | 4.6.7 | [GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5) |
+| vite (development and build only) | 7.3.6 | 7.3.8 | 5 (launch-editor and dev-server middleware) |
+| source-map-js (build only) | 1.2.1 | 1.2.2 | [GHSA-68fv-2mgg-jv7q](https://github.com/advisories/GHSA-68fv-2mgg-jv7q) |
 
-## Boundaries reviewed
+**DOMPurify.** The vendored files in `vendor/dompurify/` are byte-identical to
+the `dompurify-3.4.18` npm tarball, and `UPSTREAM.json` records their Git blob
+IDs, which match the upstream `3.4.18` tag. The app's only call, in
+`app/src/domain/assets/strictSvg.ts`, sanitizes a serialized SVG string to a
+string with an element and attribute allowlist, `SAFE_FOR_XML`, and no hooks,
+`IN_PLACE`, `SAFE_FOR_TEMPLATES`, DOM output or parser media type. Structural
+validation runs before sanitizing and rechecks the result, and any removal
+other than DOMPurify's own wrapper or comments rejects the file. Hostile and
+benign SVG fixtures give the same results with 3.4.14 and 3.4.18.
 
-- Local server: loopback binding, exact local Host checks, GET/HEAD only,
-  path containment, bounded path input, MIME types, no-store errors and the
-  original restrictive security headers. Seven HTTP boundary checks passed.
-- Catalogue SVGs: manifest-derived paths, redirect rejection, timeouts, byte
-  hashes, structural sanitization and verified provenance. Internal drags resolve
-  catalogue IDs before files; unknown IDs never fall back to arbitrary content.
-- Local image imports: PNG/JPEG signatures, file-size and dimension limits,
-  full browser decoding and metadata validation before insertion.
-- Tables, projects and workers: strict schemas, cumulative budgets, source hashes,
-  immutable data-source binding, bounded plot expansion and cancellation. Imports,
-  storage reloads and portable projects use the public validated document model.
-- Presentation and export: user labels remain text, SVG content is sanitized,
-  CSV formula-leading strings are escaped, and exported raster references are
-  rebuilt only from validated project media.
-- Persistence and switching: transactional writes, recovery validation, stale
-  result guards and staged editor changes preserve the previous valid figure.
+**zod.** Project files are limited to 50 MiB before parsing, and hostile or
+oversized project and data fixtures are still rejected with the current figure
+kept.
+
+## Local server
+
+`scripts/serve-local.mjs` binds to `127.0.0.1`, accepts only the exact local Host
+header, allows only GET and HEAD, rejects control characters, backslashes and
+over-long paths, keeps resolved paths inside the build directory, and sends the
+security headers from `app/vercel.json` (Content Security Policy without inline
+scripts, nosniff, no referrer, frame denial, disabled camera, microphone and
+geolocation). The editor browser suite checks the production CSP, static MIME
+types, 404 handling and the absence of external document requests.
 
 ## Publication hygiene
 
-The tracked release tree was checked for credentials, private keys, recognizable
-provider tokens, personal home paths and excluded local tooling. No such content
-was detected. Required public third-party credits remain intact.
+The release tree was scanned for credentials, private keys, provider tokens,
+environment files, personal home paths, local machine paths, personal email
+addresses and image metadata. None was found. Email addresses in the tree are
+upstream authors' copyright lines in third-party licences and notices (Fabric,
+Apache POI, html-parse-stringify) and a reserved `example.org` test address.
 
-All 2,665 source artwork files and their 2,665 built copies matched the manifest's
-SHA-256 filenames. Pinned Apache POI source bytes and redistributed notices were
-checked in the Git index, with byte-preserving attributes for future checkouts.
-The public update contains selected release files and retains the existing
-public history; no private development history is imported.
+Internal planning documents, hosting notes, artwork acquisition tooling, source
+audit records, agent tooling and the upstream desktop shell are excluded. The
+public update contains selected release files on top of the existing public
+history; no private development history is imported.
 
 See [the validation record](RELEASE_VALIDATION.md) for build digests, commands
 and browser coverage. Review scope is the local browser application and its

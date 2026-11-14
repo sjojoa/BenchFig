@@ -1,79 +1,9 @@
 import { createProject } from "../project/factory";
-import type { OpenBioFigureProject, ProjectObject } from "../project/schema";
+import { legacyArrowToLine } from "../geometry/lineGeometry";
+import type { ComponentDefinition, OpenBioFigureProject, ProjectObject } from "../project/schema";
 
-export type FigureTemplateId =
-  | "experimental-workflow"
-  | "comparison-panels"
-  | "microscopy-grid"
-  | "pathway-mechanism"
-  | "treatment-timeline"
-  | "graphical-abstract";
-
-export interface FigureTemplate {
-  id: FigureTemplateId;
-  title: string;
-  description: string;
-  width: number;
-  height: number;
-  preview:
-    | "workflow"
-    | "comparison"
-    | "microscopy"
-    | "pathway"
-    | "timeline"
-    | "abstract";
-}
-
-export const FIGURE_TEMPLATES: FigureTemplate[] = [
-  {
-    id: "experimental-workflow",
-    title: "Experimental workflow",
-    description: "Four editable steps with directional flow",
-    width: 1600,
-    height: 900,
-    preview: "workflow",
-  },
-  {
-    id: "comparison-panels",
-    title: "Comparison A/B",
-    description: "Two labeled panels for conditions or groups",
-    width: 1200,
-    height: 800,
-    preview: "comparison",
-  },
-  {
-    id: "microscopy-grid",
-    title: "Microscopy grid",
-    description: "Four labeled image panels with scale bars",
-    width: 1200,
-    height: 1000,
-    preview: "microscopy",
-  },
-  {
-    id: "pathway-mechanism",
-    title: "Pathway mechanism",
-    description: "Signal, receptor, pathway, and cellular response",
-    width: 1600,
-    height: 900,
-    preview: "pathway",
-  },
-  {
-    id: "treatment-timeline",
-    title: "Treatment timeline",
-    description: "Editable study events across a clear time axis",
-    width: 1600,
-    height: 900,
-    preview: "timeline",
-  },
-  {
-    id: "graphical-abstract",
-    title: "Graphical abstract",
-    description: "Question, method, and finding in three concise stages",
-    width: 1800,
-    height: 1000,
-    preview: "abstract",
-  },
-];
+import { FIGURE_TEMPLATES, type FigureTemplateId } from "./catalog";
+export { FIGURE_TEMPLATES, type FigureTemplateId, type FigureTemplate } from "./catalog";
 
 const newId = () => globalThis.crypto.randomUUID();
 
@@ -145,20 +75,14 @@ function text(
   };
 }
 
+// A line with an arrow end, drawn exactly as the fixed template arrow of format 4.
 function arrow(
   name: string,
   x: number,
   y: number,
   width: number,
 ): ProjectObject {
-  return {
-    ...common(name, x, y, width, 3),
-    kind: "arrow",
-    fill: "#35545a",
-    stroke: "#35545a",
-    strokeWidth: 3,
-    points: [0, 1.5, width, 1.5],
-  };
+  return legacyArrowToLine({ ...common(name, x, y, width, 15), fill: "#35545a", stroke: "#35545a", strokeWidth: 3 });
 }
 
 function line(
@@ -224,6 +148,8 @@ function microscopyObjects(): ProjectObject[] {
   ] as const;
   panels.forEach(([label, x, y]) => {
     objects.push(rect(`Panel ${label}`, x, y, 500, 380, "#263238"));
+    // The badge behind each letter is one component: restyle it once for every panel.
+    objects.push(instance(`Panel ${label} badge`, "annotation-badge", x - 215, y - 155, BADGE));
     objects.push(text(`Panel ${label} label`, label, x - 215, y - 155, 28));
     objects.push(text(`Panel ${label} placeholder`, "Image", x, y, 23));
     objects.push(line(`Panel ${label} scale bar`, x + 155, y + 145, 110));
@@ -237,8 +163,8 @@ function pathwayObjects(): ProjectObject[] {
     text("Signal label", "Signal", 210, 320, 23),
     ellipse("Signal", 210, 410, 120, 120, "#fae8c8"),
     arrow("Signal to receptor", 290, 410, 180),
-    rect("Receptor", 540, 410, 190, 120, "#dff4f5"),
-    text("Receptor label", "Receptor", 540, 410, 23),
+    // The receptor (box and label) is a component, so further receptors stay identical when edited.
+    instance("Receptor", "receptor", 540, 410, RECEPTOR),
     arrow("Receptor to kinase", 650, 410, 150),
     ellipse("Kinase", 870, 410, 150, 110, "#e8e6f8"),
     text("Kinase label", "Kinase", 870, 410, 22),
@@ -297,6 +223,25 @@ function graphicalAbstractObjects(): ProjectObject[] {
   return objects;
 }
 
+// Reusable template parts. Each template that uses one receives its own definition (fresh IDs), at the
+// size and with the label the template drew before.
+const RECEPTOR = { width: 190, height: 120 }, BADGE = { width: 44, height: 44 };
+
+function instance(name: string, componentId: string, x: number, y: number, size: { width: number; height: number }): ProjectObject {
+  return { ...common(name, x, y, size.width, size.height), kind: "component", fill: null, stroke: null, strokeWidth: 0, componentId, tint: null };
+}
+
+function part(name: string, size: { width: number; height: number }, children: ProjectObject[]): ProjectObject {
+  return { ...common(name, 0, 0, size.width, size.height), kind: "group", fill: null, stroke: null, strokeWidth: 0, children };
+}
+
+const templateComponents: Partial<Record<FigureTemplateId, () => ComponentDefinition[]>> = {
+  "pathway-mechanism": () => [{ id: "receptor", name: "Receptor", naturalSize: RECEPTOR, object: part("Receptor",
+    RECEPTOR, [rect("Receptor body", 0, 0, RECEPTOR.width, RECEPTOR.height, "#dff4f5"), text("Receptor label", "Receptor", 0, 0, 23)]) }],
+  "microscopy-grid": () => [{ id: "annotation-badge", name: "Annotation badge", naturalSize: BADGE, object: part("Annotation badge",
+    BADGE, [{ ...rect("Badge", 0, 0, BADGE.width, BADGE.height, "#ffffff"), cornerRadius: 8 } as ProjectObject]) }],
+};
+
 const templateObjects: Record<FigureTemplateId, () => ProjectObject[]> = {
   "experimental-workflow": workflowObjects,
   "comparison-panels": comparisonObjects,
@@ -318,5 +263,6 @@ export function createTemplateProject(
   project.metadata.title = template.title;
   project.document.preset = `template:${template.id}`;
   project.objects = templateObjects[templateId]();
+  project.components = templateComponents[templateId]?.() ?? [];
   return project;
 }

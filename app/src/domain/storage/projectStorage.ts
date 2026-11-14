@@ -8,10 +8,11 @@ import type { ProjectImage } from "../media/images";
 import type { DataSource } from "../data/schema";
 import { INPUT_LIMITS, InputError } from "../security/input";
 import {
-  decodeSavedFigure, encodeFigureRecord, FIGURE_SUMMARY_PREFIX, figureIdsToSync, figureRecordKey, figureSummaryKey,
-  importCandidateIds, listFigureSummaries, resolveImportById, resolveImportByContent, resolveImportDecision,
+  decodeSavedFigure, encodeFigureRecord, encodeThumbnail, FIGURE_SUMMARY_PREFIX, figureIdsToSync, figureRecordKey, figureSummaryKey,
+  figureThumbnailKey, importCandidateIds, listFigureSummaries, parseThumbnail, resolveImportById, resolveImportByContent, resolveImportDecision,
   selectLibrarySync, stateWithoutFigure, summarizeFigure, type FigureList,
 } from "./figureLibrary";
+import { fileFigures, FOLDERS_KEY, forgetFigure, parseFolders, type FolderState } from "./figureFolders";
 
 const STATE_KEY = "openrender:documents:v2";
 const MAX_RECENT_PROJECTS = 8;
@@ -54,7 +55,28 @@ export interface ProjectStorage {
   deleteFigure(id: string): Promise<void>;
   /** The project to open for a validated file project, decided by content (D-5); writes nothing. */
   resolveImport(project: OpenBioFigureProject): Promise<OpenBioFigureProject>;
+  /**
+   * Adds a new figure to the saved figures only: it is neither opened nor recent. It is filed in
+   * `folder` (null for Unfiled) with its thumbnail, in the same transaction. Refuses an ID in use.
+   */
+  addFigure(project: OpenBioFigureProject, options?: { folder?: string | null; thumbnail?: string | null }): Promise<void>;
+  readFolders(): Promise<FolderState>;
+  /** Applies `change` to the folders as committed when it runs, and returns the result. */
+  updateFolders(change: (state: FolderState) => FolderState): Promise<FolderState>;
+  /** Stores a saved figure's thumbnail; needs the figure's ownership, and skips a figure no longer saved. */
+  saveThumbnail(id: string, url: string): Promise<void>;
+  /** The valid stored thumbnails of `ids`. */
+  readThumbnails(ids: readonly string[]): Promise<Map<string, string>>;
 }
+
+const figureInUse = () => new InputError("figure_exists", "A saved figure with this ID already exists.");
+// The filing of a new figure: a folder deleted meanwhile leaves it Unfiled rather than refusing it.
+const filedIn = (stored: unknown, id: string, folder: string | null | undefined): FolderState | null => {
+  if (!folder) return null;
+  try { return fileFigures(parseFolders(stored), [id], folder); }
+  catch { return null; }
+};
+const invalidThumbnail = () => new InputError("thumbnail_invalid", "The figure preview could not be stored.");
 const emptyState = (): StoredState => ({ version: 2, current: null, previous: null, recent: [] });
 
 /** A full disk gets its own code so the editor can say how to free space; other failures keep `otherwise`. */
@@ -172,10 +194,21 @@ export function readStoredState(value: unknown): {state: StoredState; recovered:
   }, recovered: Boolean(previous && !current)};
 }
 
+/** Who may write a figure (the tab holding its writer lock); absent, saving works as it always has. */
+export interface WriteOwnership {
+  canWrite(id: string): boolean;
+  /** Requests ownership of `id`; resolves whether this tab may now write it. */
+  acquire(id: string): Promise<boolean>;
+}
+
 export class IndexedDbProjectStorage implements ProjectStorage {
   readonly #store: UseStore;
+  #ownership: WriteOwnership | null = null;
   recoveredPreviousRevision = false;
   constructor(store: UseStore = createStore("openrender-documents", "documents")) { this.#store = store; }
+
+  /** Every save, including the one-time migration of the inherited autosave, then needs ownership. */
+  setOwnership(ownership: WriteOwnership | null) { this.#ownership = ownership; }
 
   private request(store: IDBObjectStore, key: string): Promise<unknown> {
     return new Promise((resolve, reject) => { const request = store.get(key); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
@@ -196,7 +229,13 @@ export class IndexedDbProjectStorage implements ProjectStorage {
     if (raw === undefined) {
       // Preserve the inherited database until a validated copy commits to the new store.
       const legacy: unknown = await get("openbiofigure:autosave:v1");
-      if (legacy) { const project = migrateProject(legacy); await this.save(project); return project; }
+      if (legacy) {
+        // Another tab may already be migrating or editing this figure: only its writer copies it over.
+        // A refused tab shows the migrated figure read-only and leaves the inherited copy in place.
+        const project = migrateProject(legacy);
+        if (!this.#ownership || await this.#ownership.acquire(project.metadata.id)) await this.save(project);
+        return project;
+      }
       return null;
     }
     await prepareStoredPlots(raw);
@@ -265,6 +304,10 @@ export class IndexedDbProjectStorage implements ProjectStorage {
   }
 
   async save(value: OpenBioFigureProject) {
+    // Ownership is checked before any preparation or write work.
+    const id = value && typeof value === "object" && value.metadata && typeof value.metadata.id === "string" ? value.metadata.id : "";
+    if (this.#ownership && !this.#ownership.canWrite(id))
+      throw new InputError("read_only", "This figure is being edited in another tab. Choose Edit here to take over.");
     await prepareProjectPlots(value);
     const project = parseProject(value); // Validation finishes before opening a write transaction.
     const savedAt = new Date().toISOString();
@@ -315,6 +358,62 @@ export class IndexedDbProjectStorage implements ProjectStorage {
     for (const {record} of records) if (record && typeof record === 'object' && 'project' in record) await prepareProjectPlots(record.project).catch(() => undefined);
     return resolveImportByContent(file, candidates.map((candidate, index) => [candidate, records[index]!.record] as const));
   }
+
+  // One readwrite transaction whose writes all commit or none do; `body` reads and writes through `store`.
+  async #transact(body: (store: IDBObjectStore) => Promise<void>, hasData = false): Promise<void> {
+    return this.#store("readwrite", store => new Promise<void>((resolve, reject) => {
+      const transaction = store.transaction;
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(storageFailure(transaction.error, new Error("The local save could not be committed."), hasData));
+      transaction.onabort = () => reject(storageFailure(transaction.error, new Error("The local save was cancelled; nothing was changed."), hasData));
+      void body(store).catch(error => failTransaction(transaction, reject, error, hasData));
+    }));
+  }
+
+  async addFigure(value: OpenBioFigureProject, options: { folder?: string | null; thumbnail?: string | null } = {}) {
+    await prepareProjectPlots(value);
+    const project = parseProject(value), id = project.metadata.id;
+    const thumbnail = options.thumbnail ? encodeThumbnail(id, options.thumbnail) : null;
+    await this.#transact(async store => {
+      const [summary, record] = await Promise.all([this.request(store, figureSummaryKey(id)), this.request(store, figureRecordKey(id))]);
+      if (summary !== undefined || record !== undefined) throw figureInUse();
+      const folders = options.folder ? filedIn(await this.request(store, FOLDERS_KEY), id, options.folder) : null;
+      await persistSourceReferences(store, undefined, undefined, [{ project, savedAt: new Date().toISOString() }]);
+      if (thumbnail) store.put(thumbnail, figureThumbnailKey(id));
+      if (folders) store.put(folders, FOLDERS_KEY);
+    }, project.datasets.length > 0);
+  }
+
+  async readFolders() {
+    return parseFolders(await this.#store("readonly", store => this.request(store, FOLDERS_KEY)));
+  }
+
+  async updateFolders(change: (state: FolderState) => FolderState) {
+    let next: FolderState | null = null;
+    await this.#transact(async store => {
+      next = change(parseFolders(await this.request(store, FOLDERS_KEY)));
+      store.put(next, FOLDERS_KEY);
+    });
+    return next!;
+  }
+
+  async saveThumbnail(id: string, url: string) {
+    if (this.#ownership && !this.#ownership.canWrite(id))
+      throw new InputError("read_only", "This figure is being edited in another tab. Choose Edit here to take over.");
+    const thumbnail = encodeThumbnail(id, url);
+    if (!thumbnail) throw invalidThumbnail();
+    await this.#transact(async store => {
+      // A figure deleted meanwhile, here or in another tab, gets no thumbnail back.
+      if (await this.request(store, figureSummaryKey(id)) !== undefined) store.put(thumbnail, figureThumbnailKey(id));
+    });
+  }
+
+  async readThumbnails(ids: readonly string[]) {
+    const values = await this.#store("readonly", store => Promise.all(ids.map(id => this.request(store, figureThumbnailKey(id)))));
+    const thumbnails = new Map<string, string>();
+    ids.forEach((id, index) => { const url = parseThumbnail(values[index], id); if (url) thumbnails.set(id, url); });
+    return thumbnails;
+  }
 }
 
 export class MemoryProjectStorage implements ProjectStorage {
@@ -356,6 +455,34 @@ export class MemoryProjectStorage implements ProjectStorage {
     this.#state = stateWithoutFigure(this.#state, id);
     this.#library.delete(figureSummaryKey(id));
     this.#library.delete(figureRecordKey(id));
+    this.#library.delete(figureThumbnailKey(id));
+    const folders = parseFolders(this.#library.get(FOLDERS_KEY));
+    if (Object.hasOwn(folders.members, id)) this.#library.set(FOLDERS_KEY, forgetFigure(folders, id));
+  }
+  async addFigure(value: OpenBioFigureProject, options: { folder?: string | null; thumbnail?: string | null } = {}) {
+    const project = parseProject(value), id = project.metadata.id;
+    if (this.#library.has(figureSummaryKey(id)) || this.#library.has(figureRecordKey(id))) throw figureInUse();
+    const folders = filedIn(this.#library.get(FOLDERS_KEY), id, options.folder);
+    const thumbnail = options.thumbnail ? encodeThumbnail(id, options.thumbnail) : null;
+    this.#putFigure(project, new Date().toISOString());
+    if (thumbnail) this.#library.set(figureThumbnailKey(id), thumbnail);
+    if (folders) this.#library.set(FOLDERS_KEY, structuredClone(folders));
+  }
+  async readFolders() { return parseFolders(this.#library.get(FOLDERS_KEY)); }
+  async updateFolders(change: (state: FolderState) => FolderState) {
+    const next = change(parseFolders(this.#library.get(FOLDERS_KEY)));
+    this.#library.set(FOLDERS_KEY, structuredClone(next));
+    return next;
+  }
+  async saveThumbnail(id: string, url: string) {
+    const thumbnail = encodeThumbnail(id, url);
+    if (!thumbnail) throw invalidThumbnail();
+    if (this.#library.has(figureSummaryKey(id))) this.#library.set(figureThumbnailKey(id), thumbnail);
+  }
+  async readThumbnails(ids: readonly string[]) {
+    const thumbnails = new Map<string, string>();
+    for (const id of ids) { const url = parseThumbnail(this.#library.get(figureThumbnailKey(id)), id); if (url) thumbnails.set(id, url); }
+    return thumbnails;
   }
   async resolveImport(value: OpenBioFigureProject) {
     const file = parseProject(value);

@@ -69,7 +69,7 @@ try {
     await page.getByTestId('undo').click(); await saved(); assert.equal((await portable()).datasets.length, 0);
     await page.getByTestId('redo').click(); await saved(); await page.reload(); await saved(); assert.deepEqual((await portable()).objects, committed.objects);
     await page.locator('input[type=file][accept*=".obf"]').setInputFiles({ name: 'columns.obf.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(committed)) }); await saved();
-    await page.getByRole('tab', { name: /^Layers/ }).click(); await page.locator('.layer-main').first().click(); await page.getByRole('tab', { name: 'Style', exact: true }).click(); await page.getByRole('button', { name: 'Edit plot', exact: true }).click(); await ready();
+    await page.getByRole('tab', { name: /^Layers/ }).click(); await page.locator('.layer-main').first().click(); await page.getByRole('tab', { name: 'Style', exact: true }).click(); await page.getByRole('complementary', { name: 'Figure inspector' }).getByRole('button', { name: 'Edit plot', exact: true }).click(); await ready();
     assert.deepEqual(await rows(), [['Control', '2', '3'], ['Treatment', '3', '6']]);
   });
   await check('A numeric-X plot leaves column mode cleanly and the column-mean action restores a valid chart', async () => {
@@ -81,14 +81,17 @@ try {
   await check('Column-header markup is inert and stays escaped in preview and summaries', async () => {
     await page.getByTestId('insert-plot').click(); await button('Reset').click(); await button('Import data').click();
     await field('Paste data').fill('<img src=x onerror=alert(1)>\tSafe\n1\t2\n3\t4'); await button('Continue to plot').click(); await field('Data arrangement').selectOption('columns'); await ready();
-    assert.equal(await dialog.locator('img, script, iframe, object').count(), 0); assert.ok((await rows())[0][0].includes('<img')); assert.equal(external.length, 0); await button('Cancel').click();
+    // The header's language picker draws its flags; nothing else in the dialog may become an element from the markup.
+    assert.equal(await dialog.locator('img, script, iframe, object').evaluateAll(nodes => nodes.filter(node => !node.closest('.language-picker')).length), 0); assert.ok((await rows())[0][0].includes('<img')); assert.equal(external.length, 0); await button('Cancel').click();
   });
   await check('Column means remain usable on narrow screens and French labels are localized', async () => {
-    await page.getByRole('button', { name: 'Edit plot', exact: true }).click(); await ready();
+    await page.getByRole('complementary', { name: 'Figure inspector' }).getByRole('button', { name: 'Edit plot', exact: true }).click(); await ready();
     await page.setViewportSize({ width: 390, height: 844 }); assert.equal(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth + 1), true); await summary().scrollIntoViewIfNeeded(); await page.screenshot({ path: directory + '/mean-bars-mobile.png' });
     await button('Cancel').click(); await page.setViewportSize({ width: 1440, height: 1000 });
     const project = structuredClone(committed); project.settings.locale = 'fr'; await page.locator('input[type=file][accept*=".obf"]').setInputFiles({ name: 'fr.obf.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(project)) }); await page.locator('.app-shell:not([inert])').waitFor();
-    await page.getByRole('tab', { name: /^Calques/ }).click(); await page.locator('.layer-main').first().click(); await page.getByRole('tab', { name: 'Style', exact: true }).click(); await page.getByRole('button', { name: 'Modifier le graphique', exact: true }).click();
+    // The interface language follows the route: the language picker switches the open editor to /fr/.
+    await page.locator('.language-picker summary').first().click(); await page.locator('.language-picker a[hreflang="fr"]').first().click(); await page.waitForURL(url => new URL(url).pathname === '/fr/');
+    await page.getByRole('tab', { name: /^Calques/ }).click(); await page.locator('.layer-main').first().click(); await page.getByRole('tab', { name: 'Style', exact: true }).click(); await page.locator('.right-panel').getByRole('button', { name: 'Modifier le graphique', exact: true }).click();
     await dialog.getByRole('region', { name: 'Résumé des colonnes' }).waitFor(); assert.equal(await field('Disposition des données').inputValue(), 'columns'); assert.doesNotMatch(await dialog.innerText(), /Column summaries|Column names on X|Plot column means/); await button('Annuler').click();
   });
   assert.deepEqual(errors, []); assert.deepEqual(external, []);

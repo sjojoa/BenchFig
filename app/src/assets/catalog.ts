@@ -1,17 +1,19 @@
 ﻿import type { AssetMetadata } from "../domain/assets/schema";
 import { InputError } from "../domain/security/input";
-import pack from "./packs/library-manifest.json" with { type: "json" };
+import pack from "./packs/runtime-gallery.json" with { type: "json" };
 import { sanitizeSvg } from "../domain/assets/sanitize";
 import { svgFingerprint } from "../domain/assets/svgFingerprint";
+import { registerAssetNames } from '../i18n/assetNames';
 
 export const seedCatalog: AssetMetadata[] = pack.map(record => {
-  const {fingerprint, verified, evidence, ...metadata} = record;
-  void fingerprint; void verified; void evidence;
-  return metadata;
+  const {fingerprint, ...metadata} = record;
+  void fingerprint;
+  return { ...metadata, licenseNotices: 'licenseNotices' in record ? record.licenseNotices as AssetMetadata['licenseNotices'] : [] };
 });
-// The library renders whole category shelves, so lookups must not scan the pack per card.
+registerAssetNames(seedCatalog);
+// Constant-time lookup for bounded gallery pages and insertion.
 const packById = new Map(pack.map(record => [record.id, record]));
-export function getSeedAssetUrl(asset: AssetMetadata): string {
+export function getSeedAssetUrl(asset: Pick<AssetMetadata, 'id'>): string {
   const record = packById.get(asset.id);
   if (!record) throw new InputError("missing_asset", "This asset is not in the local pack.");
   return "/artwork/" + record.integrity.slice(7).toLowerCase() + ".svg";

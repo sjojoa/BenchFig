@@ -1,4 +1,5 @@
 import { isWellFormedUnicode } from './unicode';
+import { NOTICE_LIMITS } from '../licensing/notices';
 // Policy v1. These are ceilings, not yet measured browser performance claims.
 export const INPUT_LIMITS = Object.freeze({
   projectBytes: 50 * 1_048_576,
@@ -29,13 +30,16 @@ export const INPUT_LIMITS = Object.freeze({
   datasetRows: 100_000,
   datasetColumns: 500,
   datasetCells: 1_000_000,
-  plotGroups: 50,
+  plotGroups: 1_000,
   plotComparisons: 190,
-  plotMarks: 20_000,
-  plotElements: 3_500,
-  plotPathCommands: 24_000,
-  plotText: 20_000,
-  plotBytes: 1_400_000,
+  plotMarks: 100_000,
+  plotElements: 50_000,
+  plotPathCommands: 450_000,
+  plotText: 200_000,
+  plotBytes: 15_000_000,
+  exportSvgBytes: 256 * 1_048_576,
+  exportSvgElements: 2_000_000,
+  exportPathCommands: 5_000_000,
 });
 
 export class InputError extends Error {
@@ -68,21 +72,27 @@ export function assertFileSize(size: number, maximum: number): void {
 export function preflightValue(value: unknown): void {
   // Track the exact root path. A property named `content` anywhere else is ordinary text.
   type SourcePath = "root" | "sources" | "source" | null;
+  type NoticePath = "root" | "assets" | "asset" | "notices" | "notice" | null;
   const pending: { value: unknown; depth: number; svg: boolean; image: boolean;
-    sourcePath: SourcePath; dataContent: boolean }[] = [
-    { value, depth: 0, svg: false, image: false, sourcePath: "root", dataContent: false },
+    sourcePath: SourcePath; dataContent: boolean; noticePath: NoticePath; noticeText: boolean }[] = [
+    { value, depth: 0, svg: false, image: false, sourcePath: "root", dataContent: false, noticePath: "root", noticeText: false },
   ];
   const seen = new WeakSet<object>();
   let nodes = 0;
   let text = 0;
   let embeddedBytes = 0;
   let dataBytes = 0;
+  let noticeBytes = 0;
   while (pending.length) {
     const item = pending.pop()!;
     if (++nodes > INPUT_LIMITS.jsonNodes || item.depth > INPUT_LIMITS.jsonDepth)
       throw new InputError("input_complexity", "Project nesting or complexity exceeds the supported limit.");
     if (typeof item.value === "string") {
-      if (item.svg || item.image || item.dataContent) {
+      if (item.noticeText) {
+        assertByteLimit(item.value, NOTICE_LIMITS.textBytes);
+        if (!isWellFormedUnicode(item.value) || (noticeBytes += utf8Bytes(item.value)) > NOTICE_LIMITS.projectBytes)
+          throw new InputError("notice_limit", "License notices exceed the project text budget.");
+      } else if (item.svg || item.image || item.dataContent) {
         assertByteLimit(item.value, item.dataContent ? INPUT_LIMITS.dataSourceBytes :
           item.image ? Math.ceil(INPUT_LIMITS.imageBytes / 3) * 4 : INPUT_LIMITS.svgBytes);
         const bytes = utf8Bytes(item.value);
@@ -124,8 +134,13 @@ export function preflightValue(value: unknown): void {
         const sourcePath: SourcePath = item.sourcePath === "root" && !Array.isArray(item.value) &&
           key === "dataSources" && Array.isArray(descriptor.value) ? "sources" :
           item.sourcePath === "sources" && Array.isArray(item.value) && /^(0|[1-9]\d*)$/.test(key) ? "source" : null;
+        const noticePath: NoticePath = item.noticePath === "root" && key === "assets" && Array.isArray(descriptor.value) ? "assets" :
+          item.noticePath === "assets" && Array.isArray(item.value) && /^(0|[1-9]\d*)$/.test(key) ? "asset" :
+          item.noticePath === "asset" && key === "licenseNotices" && Array.isArray(descriptor.value) ? "notices" :
+          item.noticePath === "notices" && Array.isArray(item.value) && /^(0|[1-9]\d*)$/.test(key) ? "notice" : null;
         pending.push({ value: descriptor.value, depth: item.depth + 1, svg: key === "svg", image: key === "data",
-          sourcePath, dataContent: item.sourcePath === "source" && !Array.isArray(item.value) && key === "content" });
+          sourcePath, dataContent: item.sourcePath === "source" && !Array.isArray(item.value) && key === "content",
+          noticePath, noticeText: item.noticePath === "notice" && !Array.isArray(item.value) && key === "text" });
       }
     } else if (item.value !== null && typeof item.value !== "boolean" && item.value !== undefined) {
       throw new InputError("invalid_data", "Project data must contain JSON values.");

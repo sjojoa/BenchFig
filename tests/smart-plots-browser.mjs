@@ -6,6 +6,8 @@ import { createHash } from 'node:crypto';
 import { chromium } from '../app/node_modules/playwright/index.mjs';
 const { dataFixture, plotObject } = await import('./data-helpers.mjs');
 const { initialPlotSpec } = await import('../app/src/domain/plots/recommend.ts');
+const { defaultPlotSpec } = await import('../app/src/domain/plots/spec.ts');
+const { INPUT_LIMITS } = await import('../app/src/domain/security/input.ts');
 const base='http://127.0.0.1:'+(process.env.OPENRENDER_PORT??4173), directory='reports/smart-plots';
 await mkdir(directory,{recursive:true});
 const browser=await chromium.launch({headless:true}), context=await browser.newContext({viewport:{width:1600,height:1050},acceptDownloads:true}),page=await context.newPage();
@@ -16,7 +18,7 @@ const ready=async()=>page.waitForFunction(()=>[...document.querySelectorAll('.pl
 const saved=async()=>{await page.locator('.app-shell:not([inert])').waitFor();await page.getByText('Saved locally',{exact:true}).waitFor();};
 const download=async(id,name)=>{const [file]=await Promise.all([page.waitForEvent('download'),page.getByTestId(id).click()]);await file.saveAs(directory+'/'+name);return readFile(directory+'/'+name);};
 const portable=async()=>JSON.parse(await download('save-project','current.obf.json'));
-const edit=async()=>{await page.getByRole('tab',{name:/^Layers/}).click();await page.locator('.layer-main').first().click();await page.getByRole('tab',{name:'Style',exact:true}).click();await page.getByRole('button',{name:'Edit plot',exact:true}).click();await ready();};
+const edit=async()=>{await page.getByRole('tab',{name:/^Layers/}).click();await page.locator('.layer-main').first().click();await page.getByRole('tab',{name:'Style',exact:true}).click();await page.getByRole('complementary',{name:'Figure inspector'}).getByRole('button',{name:'Edit plot',exact:true}).click();await ready();};
 const fresh=async(text)=>{await page.getByTestId('insert-plot').click();await button('Reset').click();await button('Import data').click();await field('Paste data').fill(text);await button('Continue to plot').click();await ready();};
 const open=async project=>{await page.getByText('Project opened',{exact:true}).waitFor({state:'hidden'});await page.locator('input[type=file][accept*=".obf"]').setInputFiles({name:'smart.obf.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(project))});await page.getByText('Project opened',{exact:true}).waitFor();await page.locator('.app-shell:not([inert])').waitFor();};
 const starTexts=()=>dialog.locator('.plot-preview text').evaluateAll(nodes=>nodes.filter(n=>/^\*+$/.test(n.textContent)).map(n=>n.textContent));
@@ -92,9 +94,37 @@ try{
   await check('Hostile headers stay inert in smart suggestions, series legends and SVG',async()=>{
     await fresh('Time,<svg onload=window.smartInjected=1>,Safe\n0,1,4\n1,2,5');assert.equal(await page.evaluate(()=>window.smartInjected??null),null);assert.equal(await dialog.locator('.plot-mapping svg').count(),0);assert.match(await dialog.locator('.plot-mapping').innerText(),/svg onload/);await button('Apply').click();await saved();const svg=(await download('export-svg','hostile-series.svg')).toString();assert.doesNotMatch(svg,/<svg onload|<script/);
   });
+  await check('A register of 104 unique company IDs applies its default grouped bar and exports SVG',async()=>{
+    // Synthetic stand-in for a company register export: unique IDs first, one country, a numeric count.
+    // Bars of the single series' colour (Okabe–Ito blue), leaving out 8 × 8 legend keys; the figure already holds earlier plots.
+    const bars=svg=>[...svg.matchAll(/<rect\b[^>]*fill: rgb\(0,114,178\)[^>]*>/g)].filter(match=>!/width="8" height="8"/.test(match[0])).length;
+    const before=bars((await download('export-svg','company-register-before.svg')).toString());
+    await fresh('company_id,country,contact_count\n'+Array.from({length:104},(_,i)=>`CO-${1001+i},Northland,${1+i%3}`).join('\n'));
+    assert.equal(await field('Plot type').inputValue(),'grouped-bar');assert.equal(await dialog.getByRole('alert').count(),0);
+    await button('Apply').click();await saved();
+    // Crowded group labels are thinned from the first one on; every one of the 104 groups is drawn as a bar.
+    const svg=(await download('export-svg','company-register.svg')).toString();assert.match(svg,/CO-1001/);assert.equal(bars(svg)-before,104);assert.doesNotMatch(svg,/<script/);
+    assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+  });
+  await check('1,000-group bar and box plots apply and export SVG beyond the imported-SVG limits',async()=>{
+    const data=dataFixture('Group,Value\n'+Array.from({length:3_000},(_,row)=>`G${Math.floor(row/3)},${row%7}`).join('\n'),undefined,[{key:'c0',name:'Group',type:'category',levels:null}]);
+    for(const type of ['bar','box']){
+      // The bars also show their 3,000 points: crowded group labels are thinned, and the figure must still exceed imported-SVG size.
+      const spec=defaultPlotSpec(data.dataset,type);spec.appearance.legend=false;spec.appearance.points.show=type==='bar';await open({...data.project,objects:[plotObject(spec)]});
+      await edit();assert.equal(await dialog.getByRole('alert').count(),0);await button('Apply').click();await saved();
+      const svg=(await download('export-svg','groups-1000-'+type+'.svg')).toString();
+      assert.ok((svg.match(/<rect\b/g)??[]).length>=1_000,type);
+      // More XML elements or UTF-8 bytes than an imported SVG may hold.
+      assert.ok((svg.match(/<[a-z]/gi)??[]).length>INPUT_LIMITS.svgElements||Buffer.byteLength(svg)>INPUT_LIMITS.svgBytes,type);
+    }
+    assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+  });
   await check('French smart defaults fit a narrow screen and keep editable mappings',async()=>{
     const f=dataFixture('Time,A,B\n0,1,4\n1,2,5');f.project.objects=[plotObject(initialPlotSpec(f.dataset))];f.project.settings.locale='fr';await open(f.project);
-    await page.getByRole('tab',{name:/^Calques/}).click();await page.locator('.layer-main').first().click();await page.getByRole('tab',{name:'Style',exact:true}).click();await page.getByRole('button',{name:'Modifier le graphique',exact:true}).click();await field('Disposition des données').waitFor();await page.setViewportSize({width:390,height:844});await dialog.locator('.plot-type-picker').scrollIntoViewIfNeeded();assert.equal(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth+1),true);assert.equal(await dialog.locator('[data-plot-type=line]').getAttribute('aria-pressed'),'true');assert.equal(await dialog.locator('.plot-smart-mapping').count(),0);await page.screenshot({path:directory+'/smart-french-mobile.png'});await button('Annuler').click();
+    // The interface language follows the route: the language picker switches the open editor to /fr/.
+    await page.locator('.language-picker summary').first().click();await page.locator('.language-picker a[hreflang="fr"]').first().click();
+    await page.waitForURL(url=>new URL(url).pathname==='/fr/');
+    await page.getByRole('tab',{name:/^Calques/}).click();await page.locator('.layer-main').first().click();await page.getByRole('tab',{name:'Style',exact:true}).click();await page.locator('.right-panel').getByRole('button',{name:'Modifier le graphique',exact:true}).click();await field('Disposition des données').waitFor();await page.setViewportSize({width:390,height:844});await dialog.locator('.plot-type-picker').scrollIntoViewIfNeeded();assert.equal(await dialog.evaluate(e=>e.scrollWidth<=e.clientWidth+1),true);assert.equal(await dialog.locator('[data-plot-type=line]').getAttribute('aria-pressed'),'true');assert.equal(await dialog.locator('.plot-smart-mapping').count(),0);await page.screenshot({path:directory+'/smart-french-mobile.png'});await button('Annuler').click();
   });
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
 }finally{await writeFile(directory+'/results.json',JSON.stringify({build:createHash('sha256').update(await readFile('app/dist/index.html')).digest('hex'),results,errors,external},null,2));await browser.close();}

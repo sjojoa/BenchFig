@@ -1,3 +1,4 @@
+import { uiText, translateText } from "../i18n/runtime";
 import { useState } from "react";
 import { Shapes } from "lucide-react";
 import { SHAPE_DEFINITIONS, shapeGeometry, type ShapeId } from "../domain/shapes/registry";
@@ -9,8 +10,8 @@ export function ShapeGallery({ onInsert }: { onInsert: (id: ShapeId) => void }) 
   const normalized = query.trim().toLocaleLowerCase("en");
   return (
     <details className="shape-gallery">
-      <summary className="toolbar-tool" aria-label="Insert shapes" title="Insert shapes">
-        <Shapes aria-hidden="true" /><span>Shapes</span>
+      <summary className="toolbar-tool" aria-label={uiText("Insert shapes")} title={uiText("Insert shapes")}>
+        <Shapes aria-hidden="true" /><span>{uiText("Shapes")}</span>
       </summary>
       <div className="shape-gallery-panel" onKeyDown={event => {
         if (event.key === "Escape") {
@@ -20,22 +21,22 @@ export function ShapeGallery({ onInsert }: { onInsert: (id: ShapeId) => void }) 
         }
       }}>
         <label className="shape-gallery-search">
-          <span className="visually-hidden">Search shapes</span>
-          <input type="search" placeholder="Search shapes" value={query} onChange={event => setQuery(event.currentTarget.value)} />
+          <span className="visually-hidden">{uiText("Search shapes")}</span>
+          <input type="search" placeholder={uiText("Search shapes")} value={query} onChange={event => setQuery(event.currentTarget.value)} />
         </label>
         <div className="shape-gallery-scroll">
           {CATEGORIES.map(category => {
             const matches = SHAPE_DEFINITIONS.filter(shape => shape.category === category &&
-              (!normalized || `${shape.name} ${shape.id} ${category}`.toLocaleLowerCase("en").includes(normalized)));
+              (!normalized || `${shape.name} ${translateText(shape.name)} ${shape.id} ${translateText(category)}`.toLocaleLowerCase("en").includes(normalized)));
             if (!matches.length) return null;
-            return <section key={category} aria-label={category}>
-              <h3>{category}</h3>
+            return <section key={category} aria-label={translateText(category)}>
+              <h3>{translateText(category)}</h3>
               <div className="shape-gallery-grid">
                 {matches.map(shape => <button
                   type="button"
                   key={shape.id}
-                  title={shape.name}
-                  aria-label={`Insert ${shape.name}`}
+                  title={translateText(shape.name)}
+                  aria-label={uiText("Insert {{shape}}", {shape: translateText(shape.name)})}
                   onClick={event => {
                     onInsert(shape.id);
                     (event.currentTarget.closest("details") as HTMLDetailsElement).open = false;
@@ -47,12 +48,12 @@ export function ShapeGallery({ onInsert }: { onInsert: (id: ShapeId) => void }) 
                         stroke={path.stroke ? "currentColor" : "none"} strokeWidth="1.4"
                         vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />)}
                   </svg>
-                  <span>{shape.name}</span>
+                  <span>{translateText(shape.name)}</span>
                 </button>)}
               </div>
             </section>;
           })}
-          {!SHAPE_DEFINITIONS.some(shape => `${shape.name} ${shape.id} ${shape.category}`.toLocaleLowerCase("en").includes(normalized)) && <p>No matching shapes</p>}
+          {!SHAPE_DEFINITIONS.some(shape => `${shape.name} ${translateText(shape.name)} ${shape.id} ${translateText(shape.category)}`.toLocaleLowerCase("en").includes(normalized)) && <p>{uiText("No matching shapes")}</p>}
         </div>
       </div>
     </details>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="svg8" version="1.1" viewBox="0 0 16.797828 29.816883" height="112.69373" width="63.48785">
+  <defs id="defs2"/>
+  
+  
+  <g transform="translate(-32.805636,-341.26672)" id="layer1">
+    <path d="m 38.823289,344.62522 0.26462,5.55625 c 0,0 -12.154795,19.44693 2.116629,19.44693 14.271424,0 2.116705,-19.44701 2.116705,-19.44701 l 0.264545,-5.55617 c 0,0 -0.623159,0.59598 -2.381212,0.59598 -1.758053,10e-6 -2.381287,-0.59598 -2.381287,-0.59598 z" id="path2982-8" fill="none" stroke="#000000" stroke-width="0.264583px" stroke-linecap="butt" stroke-linejoin="miter" stroke-opacity="1"/>
+    <path d="m 39.087909,350.18139 c 0,0 0.512561,0.62921 2.116667,0.62921 1.604105,0 2.116667,-0.62921 2.116667,-0.62921" id="path3706-7" fill="none" stroke="#000000" stroke-width="0.079375" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" stroke-dasharray="none" stroke-opacity="1"/>
+    <ellipse id="path3708-8" cx="41.204575" cy="344.23663" rx="2.6486475" ry="0.98837036" fill="none" stroke="#000000" stroke-width="0.258955" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0" stroke-opacity="1"/>
+    <ellipse id="path3712" cx="41.204575" cy="343.70749" rx="2.6486475" ry="0.98837036" fill="#ffffff" stroke="#000000" stroke-width="0.258955" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0" stroke-opacity="1"/>
+  </g>
+</svg>

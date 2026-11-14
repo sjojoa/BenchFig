@@ -1,28 +1,45 @@
+import { uiText } from "../i18n/runtime";
+import { LanguagePicker } from "../i18n/LanguageProvider";
+import { localePath } from '../i18n/registry';
+import { product } from "../product";
 import { Settings } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
-import type { FabricEditor, SelectionSnapshot } from "../editor/FabricEditor";
+import type { CommandSurface } from "../editor/commands";
+import { PROOF_VIEWS, type ContextBarMode, type ProofView } from "../domain/preferences/preferences";
+import type { UiKey } from "../i18n/runtime";
 import { Brand } from "./Brand";
+import { t, type Locale } from "../i18n/messages";
 
 interface MenuActionProps {
   children: ReactNode;
-  disabled?: boolean;
-  shortcut?: string;
-  onSelect: () => void;
+  commands: CommandSurface;
+  /** The registry command this item dispatches. */
+  command: string;
+  params?: Record<string, unknown>;
+  /** A checkbox or radio item reports its state. */
+  checked?: { role: "menuitemcheckbox" | "menuitemradio"; value: boolean };
 }
 
+// Enablement, the disabled reason and the shortcut all come from the command registry.
 function MenuAction({
   children,
-  disabled,
-  shortcut,
-  onSelect,
+  commands,
+  command,
+  params,
+  checked,
 }: MenuActionProps) {
+  const reason = commands.reason(command, params);
+  const shortcut = commands.shortcut(command);
   return (
     <button
       type="button"
-      role="menuitem"
-      disabled={disabled}
+      role={checked?.role ?? "menuitem"}
+      aria-checked={checked?.value}
+      disabled={reason !== null}
+      title={reason ?? undefined}
+      aria-description={reason ?? undefined}
       onClick={(event) => {
-        onSelect();
+        commands.run(command, params);
         event.currentTarget.closest("details")?.removeAttribute("open");
       }}
     >
@@ -33,63 +50,36 @@ function MenuAction({
 }
 
 interface ApplicationMenuBarProps {
-  getEditor: () => FabricEditor | null;
-  selection: SelectionSnapshot | null;
-  canUndo: boolean;
-  canRedo: boolean;
+  locale: Locale;
+  commands: CommandSurface;
+  /** The translated names of the steps Undo and Redo would revert and restore. */
+  undoLabel: string | null;
+  redoLabel: string | null;
   gridEnabled: boolean;
   title: string;
-  onTitleChange: (title: string) => void;
-  onHome: () => void;
-  onNew: () => void;
-  onOpen: () => void;
-  onSave: () => void;
-  onExportSvg: () => void;
-  onExportPng: () => void;
-  onExportPdf: () => void;
-  onUndo: () => void;
-  onRedo: () => void;
-  onFit: () => void;
-  onZoomIn: () => void;
-  onZoomOut: () => void;
-  onToggleGrid: () => void;
-  onOpenAssets: () => void;
-  onOpenLayers: () => void;
-  onOpenLicensing: () => void;
-  onQuickActions: () => void;
-  onShortcuts: () => void;
-  onSettings: () => void;
-  onExit: () => void;
+  smartGuides: boolean;
+  rulers: boolean;
+  guidesLocked: boolean;
+  proofView: ProofView;
+  contextBar: ContextBarMode;
 }
 
+const PROOF_LABELS: Record<ProofView, UiKey> = {
+  none: "Normal vision", deuteranopia: "Deuteranopia", protanopia: "Protanopia", tritanopia: "Tritanopia",
+};
+
 export function ApplicationMenuBar({
-  getEditor,
-  selection,
-  canUndo,
-  canRedo,
+  locale,
+  commands,
+  undoLabel,
+  redoLabel,
   gridEnabled,
   title,
-  onTitleChange,
-  onHome,
-  onNew,
-  onOpen,
-  onSave,
-  onExportSvg,
-  onExportPng,
-  onExportPdf,
-  onUndo,
-  onRedo,
-  onFit,
-  onZoomIn,
-  onZoomOut,
-  onToggleGrid,
-  onOpenAssets,
-  onOpenLayers,
-  onOpenLicensing,
-  onQuickActions,
-  onShortcuts,
-  onSettings,
-  onExit,
+  smartGuides,
+  rulers,
+  guidesLocked,
+  proofView,
+  contextBar,
 }: ApplicationMenuBarProps) {
   const menuRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -115,140 +105,128 @@ export function ApplicationMenuBar({
     <nav
       ref={menuRef}
       className="application-menu-bar"
-      aria-label="Application menu"
+      aria-label={uiText("Application menu")}
     >
       <button
         className="menu-brand"
         type="button"
-        aria-label="OpenBRender Home"
-        onClick={onHome}
+        aria-label={uiText('{{product}} Home', {product: product.displayName})}
+        onClick={() => commands.run("command-home")}
       >
         <Brand compact />
       </button>
       <details className="app-menu" name="application-menu">
-        <summary>File</summary>
+        <summary>{uiText("File")}</summary>
         <div role="menu">
-          <MenuAction shortcut="Ctrl+N" onSelect={onNew}>
-            New figure
-          </MenuAction>
-          <MenuAction shortcut="Ctrl+O" onSelect={onOpen}>
-            Open project…
-          </MenuAction>
-          <MenuAction shortcut="Ctrl+S" onSelect={onSave}>
-            Save project
-          </MenuAction>
+          <MenuAction commands={commands} command="command-new-figure">{uiText("New figure")}</MenuAction>
+          <MenuAction commands={commands} command="command-open-project">{uiText("Open project…")}</MenuAction>
+          <MenuAction commands={commands} command="command-save-project">{uiText("Save project")}</MenuAction>
           <span className="menu-divider" role="separator" />
-          <MenuAction onSelect={onExportSvg}>Export SVG…</MenuAction>
-          <MenuAction onSelect={onExportPng}>Export PNG…</MenuAction>
-          <MenuAction onSelect={onExportPdf}>Export PDF…</MenuAction>
+          <MenuAction commands={commands} command="command-export-svg">{uiText("Export SVG…")}</MenuAction>
+          <MenuAction commands={commands} command="command-export-png">{uiText("Export PNG…")}</MenuAction>
+          <MenuAction commands={commands} command="command-export-pdf">{uiText("Export PDF…")}</MenuAction>
+          <MenuAction commands={commands} command="command-export-credits">{t(locale, "exportCredits")}</MenuAction>
+          <MenuAction commands={commands} command="command-export-dialog">{uiText("Export…")}</MenuAction>
           <span className="menu-divider" role="separator" />
-          <MenuAction onSelect={onHome}>Home</MenuAction>
-          <MenuAction onSelect={onExit}>Exit</MenuAction>
+          <MenuAction commands={commands} command="command-home">{uiText("Home")}</MenuAction>
+          <MenuAction commands={commands} command="command-home">{uiText("Exit")}</MenuAction>
         </div>
       </details>
       <details className="app-menu" name="application-menu">
-        <summary>Edit</summary>
+        <summary>{uiText("Edit")}</summary>
         <div role="menu">
-          <MenuAction shortcut="Ctrl+Z" disabled={!canUndo} onSelect={onUndo}>
-            Undo
+          <MenuAction commands={commands} command="command-undo">
+            {undoLabel ? uiText("Undo {{action}}", {action: undoLabel}) : uiText("Undo")}
           </MenuAction>
-          <MenuAction shortcut="Ctrl+Y" disabled={!canRedo} onSelect={onRedo}>
-            Redo
+          <MenuAction commands={commands} command="command-redo">
+            {redoLabel ? uiText("Redo {{action}}", {action: redoLabel}) : uiText("Redo")}
           </MenuAction>
           <span className="menu-divider" role="separator" />
-          <MenuAction
-            shortcut="Ctrl+X"
-            disabled={!selection}
-            onSelect={() => {
-              getEditor()?.copy();
-              getEditor()?.deleteSelection();
-            }}
-          >
-            Cut
-          </MenuAction>
-          <MenuAction
-            shortcut="Ctrl+C"
-            disabled={!selection}
-            onSelect={() => getEditor()?.copy()}
-          >
-            Copy
-          </MenuAction>
-          <MenuAction
-            shortcut="Ctrl+V"
-            onSelect={() => void getEditor()?.paste()}
-          >
-            Paste
-          </MenuAction>
-          <MenuAction
-            shortcut="Ctrl+D"
-            disabled={!selection}
-            onSelect={() => void getEditor()?.duplicate()}
-          >
-            Duplicate
-          </MenuAction>
-          <MenuAction
-            shortcut="Delete"
-            disabled={!selection}
-            onSelect={() => getEditor()?.deleteSelection()}
-          >
-            Delete
-          </MenuAction>
+          <MenuAction commands={commands} command="command-cut">{uiText("Cut")}</MenuAction>
+          <MenuAction commands={commands} command="command-copy">{uiText("Copy")}</MenuAction>
+          <MenuAction commands={commands} command="command-paste">{uiText("Paste")}</MenuAction>
+          <MenuAction commands={commands} command="command-paste-in-place">{uiText("Paste in place")}</MenuAction>
+          <MenuAction commands={commands} command="command-paste-front">{uiText("Paste in front")}</MenuAction>
+          <MenuAction commands={commands} command="command-paste-behind">{uiText("Paste behind")}</MenuAction>
+          <MenuAction commands={commands} command="command-enter-group">{uiText("Edit inside group")}</MenuAction>
+          <MenuAction commands={commands} command="command-exit-group">{uiText("Leave group")}</MenuAction>
+          <MenuAction commands={commands} command="command-make-component">{uiText("Make component")}</MenuAction>
+          <MenuAction commands={commands} command="command-detach-instance">{uiText("Detach instance")}</MenuAction>
+          <MenuAction commands={commands} command="command-make-repeat" params={{ kind: "linear" }}>{uiText("Repeat in a row")}</MenuAction>
+          <MenuAction commands={commands} command="command-make-repeat" params={{ kind: "grid" }}>{uiText("Repeat in a grid")}</MenuAction>
+          <MenuAction commands={commands} command="command-make-repeat" params={{ kind: "radial" }}>{uiText("Repeat in a circle")}</MenuAction>
+          <MenuAction commands={commands} command="command-expand-repeat">{uiText("Expand repeat")}</MenuAction>
+          <MenuAction commands={commands} command="command-duplicate">{uiText("Duplicate")}</MenuAction>
+          <MenuAction commands={commands} command="command-delete">{uiText("Delete")}</MenuAction>
+          <span className="menu-divider" role="separator" />
+          <MenuAction commands={commands} command="command-copy-style">{uiText("Copy style")}</MenuAction>
+          <MenuAction commands={commands} command="command-paste-style">{uiText("Paste style")}</MenuAction>
         </div>
       </details>
       <details className="app-menu" name="application-menu">
-        <summary>View</summary>
+        <summary>{uiText("View")}</summary>
         <div role="menu">
-          <MenuAction shortcut="0" onSelect={onFit}>
-            Fit to screen
+          <MenuAction commands={commands} command="command-fit">{uiText("Fit to screen")}</MenuAction>
+          <MenuAction commands={commands} command="command-zoom-in">{uiText("Zoom in")}</MenuAction>
+          <MenuAction commands={commands} command="command-zoom-out">{uiText("Zoom out")}</MenuAction>
+          <MenuAction commands={commands} command="command-toggle-grid">
+            {gridEnabled ? uiText("Hide grid") : uiText("Show grid")}
           </MenuAction>
-          <MenuAction shortcut="Ctrl++" onSelect={onZoomIn}>
-            Zoom in
+          <MenuAction commands={commands} command="command-toggle-smart-guides" checked={{ role: "menuitemcheckbox", value: smartGuides }}>
+            {uiText("Smart guides")}
           </MenuAction>
-          <MenuAction shortcut="Ctrl+-" onSelect={onZoomOut}>
-            Zoom out
+          <MenuAction commands={commands} command="command-toggle-rulers" checked={{ role: "menuitemcheckbox", value: rulers }}>
+            {uiText("Show rulers")}
           </MenuAction>
-          <MenuAction onSelect={onToggleGrid}>
-            {gridEnabled ? "Hide grid" : "Show grid"}
+          <MenuAction commands={commands} command="command-lock-guides" checked={{ role: "menuitemcheckbox", value: guidesLocked }}>
+            {uiText("Lock guides")}
+          </MenuAction>
+          <MenuAction commands={commands} command="command-clear-guides">{uiText("Clear guides")}</MenuAction>
+          <MenuAction commands={commands} command="command-context-bar" params={{ mode: contextBar === "hidden" ? "auto" : "hidden" }}
+            checked={{ role: "menuitemcheckbox", value: contextBar !== "hidden" }}>
+            {uiText("Context bar")}
           </MenuAction>
           <span className="menu-divider" role="separator" />
-          <MenuAction onSelect={onOpenAssets}>Assets panel</MenuAction>
-          <MenuAction onSelect={onOpenLayers}>Layers panel</MenuAction>
-          <MenuAction onSelect={onOpenLicensing}>Licensing panel</MenuAction>
+          <span className="menu-group-label" aria-hidden="true">{uiText("Color vision proof")}</span>
+          {PROOF_VIEWS.map(mode => (
+            <MenuAction key={mode} commands={commands} command="command-proof-view" params={{ mode }}
+              checked={{ role: "menuitemradio", value: proofView === mode }}>
+              {uiText(PROOF_LABELS[mode])}
+            </MenuAction>
+          ))}
+          <span className="menu-divider" role="separator" />
+          <MenuAction commands={commands} command="command-search-assets">{uiText("Assets panel")}</MenuAction>
+          <MenuAction commands={commands} command="command-open-layers">{uiText("Layers panel")}</MenuAction>
+          <MenuAction commands={commands} command="command-open-styles">{uiText("Styles panel")}</MenuAction>
+          <MenuAction commands={commands} command="command-publication-check">{uiText("Licensing panel")}</MenuAction>
         </div>
       </details>
       <details className="app-menu" name="application-menu">
-        <summary>Help</summary>
+        <summary>{uiText("Help")}</summary>
         <div role="menu">
-          <MenuAction shortcut="Ctrl+K" onSelect={onQuickActions}>
-            Quick actions
-          </MenuAction>
-          <MenuAction shortcut="?" onSelect={onShortcuts}>
-            Keyboard shortcuts
-          </MenuAction>
+          <MenuAction commands={commands} command="command-quick-actions">{uiText("Quick actions")}</MenuAction>
+          <MenuAction commands={commands} command="command-shortcuts">{uiText("Keyboard shortcuts")}</MenuAction>
           <a
             role="menuitem"
-            href="/help.html"
+            href={localePath(locale, 'help')}
             target="_blank"
             rel="noreferrer"
-          >
-            Documentation
-          </a>
-          <MenuAction onSelect={onSettings}>About OpenBRender</MenuAction>
+          >{uiText("Documentation")}</a>
+          <MenuAction commands={commands} command="command-settings">{uiText('About {{product}}', {product: product.displayName})}</MenuAction>
         </div>
       </details>
       <label className="title-field">
-        <span>Title</span>
+        <span>{uiText("Title")}</span>
         <input
-          aria-label="Figure title"
+          aria-label={uiText("Figure title")}
           value={title}
           spellCheck={false}
-          onChange={(event) => onTitleChange(event.currentTarget.value)}
+          onChange={(event) => commands.run("command-set-title", {title: event.currentTarget.value})}
         />
       </label>
-      <button className="menu-settings" type="button" onClick={onSettings}>
-        <Settings aria-hidden="true" />
-        Settings
-      </button>
+      <LanguagePicker />
+      <button className="menu-settings" type="button" onClick={() => commands.run("command-settings")}>
+        <Settings aria-hidden="true" />{uiText("Settings")}</button>
     </nav>
   );
 }

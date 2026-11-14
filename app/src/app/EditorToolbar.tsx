@@ -1,3 +1,4 @@
+import { uiText } from "../i18n/runtime";
 import {
   ArrowDown,
   ChartNoAxesCombined,
@@ -26,30 +27,47 @@ import {
   Ungroup,
 } from "lucide-react";
 import type { MouseEvent, ReactNode } from "react";
-import { IconButton } from "../components/ui/IconButton";
-import type { FabricEditor, SelectionSnapshot } from "../editor/FabricEditor";
+import type { CommandSurface } from "../editor/commands";
 import { ShapeGallery } from "./ShapeGallery";
 
 interface EditorToolbarProps {
-  getEditor: () => FabricEditor | null;
-  selection: SelectionSnapshot | null;
-  canUndo: boolean;
-  canRedo: boolean;
+  commands: CommandSurface;
   panning: boolean;
   exportScale: number;
-  onNew: () => void;
-  onRequestOpenProject: () => void;
-  onSaveProject: () => void;
-  onRequestImage: () => void;
-  onInsertPlot: () => void;
   insertPlotLabel: string;
-  onUndo: () => void;
-  onRedo: () => void;
-  onPanningChange: (active: boolean) => void;
-  onExportScaleChange: (scale: number) => void;
-  onExportSvg: () => void;
-  onExportPng: () => void;
-  onExportPdf: () => void;
+}
+
+// The icon-button markup, with the registry's enablement and disabled reason.
+function CommandIconButton({
+  commands,
+  command,
+  params,
+  label,
+  testId,
+  children,
+}: {
+  commands: CommandSurface;
+  command: string;
+  params?: Record<string, unknown>;
+  label: string;
+  testId?: string;
+  children: ReactNode;
+}) {
+  const reason = commands.reason(command);
+  return (
+    <button
+      type="button"
+      className="icon-button"
+      onClick={() => commands.run(command, params)}
+      disabled={reason !== null}
+      aria-label={label}
+      aria-description={reason ?? undefined}
+      title={reason ? `${label} — ${reason}` : label}
+      data-testid={testId}
+    >
+      {children}
+    </button>
+  );
 }
 
 function ToolbarCell({
@@ -103,135 +121,103 @@ function ToolButton({
 }
 
 export function EditorToolbar({
-  getEditor,
-  selection,
-  canUndo,
-  canRedo,
+  commands,
   panning,
   exportScale,
-  onNew,
-  onRequestOpenProject,
-  onSaveProject,
-  onRequestImage,
-  onInsertPlot,
   insertPlotLabel,
-  onUndo,
-  onRedo,
-  onPanningChange,
-  onExportScaleChange,
-  onExportSvg,
-  onExportPng,
-  onExportPdf,
 }: EditorToolbarProps) {
   const runMoreAction = (
     event: MouseEvent<HTMLButtonElement>,
-    action: () => void,
+    command: string,
   ) => {
-    action();
+    commands.run(command);
     event.currentTarget.closest("details")?.removeAttribute("open");
   };
 
   return (
     <header className="topbar">
-      <ToolbarCell label="File" className="document-actions">
-        <IconButton label="New document" onClick={onNew}>
+      <ToolbarCell label={uiText("File")} className="document-actions">
+        <CommandIconButton commands={commands} command="command-new-figure" label={uiText("New document")}>
           <FilePlus2 />
-        </IconButton>
-        <IconButton label="Open project" onClick={onRequestOpenProject}>
+        </CommandIconButton>
+        <CommandIconButton commands={commands} command="command-open-project" label={uiText("Open project")}>
           <FolderOpen />
-        </IconButton>
-        <IconButton
-          label="Save project file"
-          onClick={onSaveProject}
+        </CommandIconButton>
+        <CommandIconButton
+          commands={commands}
+          command="command-save-project"
+          label={uiText("Save project file")}
           testId="save-project"
         >
           <Save />
-        </IconButton>
+        </CommandIconButton>
       </ToolbarCell>
-      <ToolbarCell label="Edit">
-        <IconButton
-          label="Undo"
-          onClick={onUndo}
-          disabled={!canUndo}
-          testId="undo"
-        >
+      <ToolbarCell label={uiText("Edit")}>
+        <CommandIconButton commands={commands} command="command-undo" label={uiText("Undo")} testId="undo">
           <Undo2 />
-        </IconButton>
-        <IconButton
-          label="Redo"
-          onClick={onRedo}
-          disabled={!canRedo}
-          testId="redo"
-        >
+        </CommandIconButton>
+        <CommandIconButton commands={commands} command="command-redo" label={uiText("Redo")} testId="redo">
           <Redo2 />
-        </IconButton>
-        <IconButton
-          label="Duplicate selection"
-          onClick={() => void getEditor()?.duplicate()}
-          disabled={!selection}
-        >
+        </CommandIconButton>
+        <CommandIconButton commands={commands} command="command-duplicate" label={uiText("Duplicate selection")}>
           <Copy />
-        </IconButton>
-        <IconButton
-          label="Delete selection"
-          onClick={() => getEditor()?.deleteSelection()}
-          disabled={!selection}
-        >
+        </CommandIconButton>
+        <CommandIconButton commands={commands} command="command-delete" label={uiText("Delete selection")}>
           <Trash2 />
-        </IconButton>
+        </CommandIconButton>
       </ToolbarCell>
-      <ToolbarCell label="Tool" className="mode-tools">
+      <ToolbarCell label={uiText("Tool")} className="mode-tools">
         <ToolButton
-          label="Select tool"
-          caption="Select"
+          label={uiText("Select tool")}
+          caption={uiText("Select")}
           active={!panning}
-          onClick={() => onPanningChange(false)}
+          onClick={() => commands.run("command-pan", {active: false})}
           icon={<MousePointer2 />}
         />
         <ToolButton
-          label="Pan tool"
-          caption="Pan"
+          label={uiText("Pan tool")}
+          caption={uiText("Pan")}
           active={panning}
-          onClick={() => onPanningChange(!panning)}
+          onClick={() => commands.run("command-pan", {active: !panning})}
           icon={<Hand />}
         />
       </ToolbarCell>
-      <ToolbarCell label="Insert" className="object-tools">
-        <ToolButton label={insertPlotLabel} caption={insertPlotLabel} onClick={onInsertPlot} testId="insert-plot" icon={<ChartNoAxesCombined />} />
+      <ToolbarCell label={uiText("Insert")} className="object-tools">
+        <ToolButton label={insertPlotLabel} caption={insertPlotLabel} onClick={() => commands.run("command-create-chart")} testId="insert-plot" icon={<ChartNoAxesCombined />} />
         <ToolButton
-          label="Add text"
-          caption="Text"
-          onClick={() => getEditor()?.addText()}
+          label={uiText("Add text")}
+          caption={uiText("Text")}
+          onClick={() => commands.run("command-add-text")}
           testId="add-text"
           icon={<TextCursorInput />}
         />
         <ToolButton
-          label="Add rectangle"
-          caption="Rectangle"
-          onClick={() => getEditor()?.addRect()}
+          label={uiText("Add rectangle")}
+          caption={uiText("Rectangle")}
+          onClick={() => commands.run("command-add-rectangle")}
           testId="add-rectangle"
           icon={<Square />}
         />
         <ToolButton
-          label="Add ellipse"
-          caption="Ellipse"
-          onClick={() => getEditor()?.addEllipse()}
+          label={uiText("Add ellipse")}
+          caption={uiText("Ellipse")}
+          onClick={() => commands.run("command-add-ellipse")}
           icon={<Circle />}
         />
         <ToolButton
-          label="Add arrow"
-          caption="Arrow"
-          onClick={() => getEditor()?.addArrow()}
+          label={uiText("Add arrow")}
+          caption={uiText("Arrow")}
+          onClick={() => commands.run("command-add-arrow")}
           icon={<ArrowRight />}
         />
-        <ShapeGallery onInsert={(shapeId) => void getEditor()?.addShape(shapeId)} />
-        <ToolButton label="Insert image" caption="Image" icon={<ImageDown />}
-          onClick={onRequestImage} />
+        <ShapeGallery onInsert={(shapeId) => commands.run("command-add-shape", {shapeId})} />
+        <ToolButton label={uiText("Insert image")} caption={uiText("Image")} icon={<ImageDown />}
+          onClick={() => commands.run("command-insert-image")} />
         <details className="toolbar-more">
           <summary
             role="button"
-            aria-label="More drawing tools"
-            title="More drawing tools"
+            aria-label={uiText("More drawing tools")}
+            title={uiText("More drawing tools")}
           >
             <MoreHorizontal />
           </summary>
@@ -239,74 +225,44 @@ export function EditorToolbar({
             <button
               type="button"
               role="menuitem"
-              onClick={(event) =>
-                runMoreAction(event, () => getEditor()?.addLine())
-              }
+              onClick={(event) => runMoreAction(event, "command-add-line")}
             >
-              <Minus /> Add line
-            </button>
+              <Minus />{uiText("Add line")}</button>
             <button
               type="button"
               role="menuitem"
-              onClick={(event) =>
-                runMoreAction(event, () => getEditor()?.addLine("connector"))
-              }
+              onClick={(event) => runMoreAction(event, "command-add-connector")}
             >
-              <BoxSelect /> Add connector
-            </button>
+              <BoxSelect />{uiText("Add connector")}</button>
           </div>
         </details>
       </ToolbarCell>
-      <ToolbarCell label="Arrange" className="arrange-tools">
-        <IconButton
-          label="Group selection"
-          onClick={() => getEditor()?.group()}
-          disabled={!selection || selection.count < 2}
-        >
+      <ToolbarCell label={uiText("Arrange")} className="arrange-tools">
+        <CommandIconButton commands={commands} command="command-group" label={uiText("Group selection")}>
           <Group />
-        </IconButton>
-        <IconButton
-          label="Ungroup selection"
-          onClick={() => getEditor()?.ungroup()}
-          disabled={selection?.kind !== "group"}
-        >
+        </CommandIconButton>
+        <CommandIconButton commands={commands} command="command-ungroup" label={uiText("Ungroup selection")}>
           <Ungroup />
-        </IconButton>
-        <IconButton
-          label="Bring to front"
-          onClick={() => getEditor()?.arrange("front")}
-          disabled={!selection}
-        >
+        </CommandIconButton>
+        <CommandIconButton commands={commands} command="command-arrange" params={{action: "front"}} label={uiText("Bring to front")}>
           <ArrowUpToLine />
-        </IconButton>
-        <IconButton
-          label="Bring forward"
-          onClick={() => getEditor()?.arrange("forward")}
-          disabled={!selection}
-        >
+        </CommandIconButton>
+        <CommandIconButton commands={commands} command="command-arrange" params={{action: "forward"}} label={uiText("Bring forward")}>
           <ArrowUp />
-        </IconButton>
-        <IconButton
-          label="Send backward"
-          onClick={() => getEditor()?.arrange("backward")}
-          disabled={!selection}
-        >
+        </CommandIconButton>
+        <CommandIconButton commands={commands} command="command-arrange" params={{action: "backward"}} label={uiText("Send backward")}>
           <ArrowDown />
-        </IconButton>
-        <IconButton
-          label="Send to back"
-          onClick={() => getEditor()?.arrange("back")}
-          disabled={!selection}
-        >
+        </CommandIconButton>
+        <CommandIconButton commands={commands} command="command-arrange" params={{action: "back"}} label={uiText("Send to back")}>
           <ArrowDownToLine />
-        </IconButton>
+        </CommandIconButton>
       </ToolbarCell>
       <span className="toolbar-spacer" />
-      <ToolbarCell label="Export" className="export-actions">
+      <ToolbarCell label={uiText("Export")} className="export-actions">
         <button
           type="button"
           className="button primary export-button"
-          onClick={onExportSvg}
+          onClick={() => commands.run("command-export-svg")}
           data-testid="export-svg"
         >
           <Download /> SVG
@@ -314,7 +270,7 @@ export function EditorToolbar({
         <button
           type="button"
           className="button export-button"
-          onClick={onExportPdf}
+          onClick={() => commands.run("command-export-pdf")}
           data-testid="export-pdf"
         >
           PDF
@@ -323,18 +279,18 @@ export function EditorToolbar({
           <button
             type="button"
             className="button export-button"
-            onClick={onExportPng}
+            onClick={() => commands.run("command-export-png")}
             data-testid="export-png"
           >
             <ImageDown /> PNG {exportScale}×
           </button>
           <label className="export-scale">
-            <span className="visually-hidden">PNG export scale</span>
+            <span className="visually-hidden">{uiText("PNG export scale")}</span>
             <select
-              aria-label="PNG export scale"
+              aria-label={uiText("PNG export scale")}
               value={exportScale}
               onChange={(event) =>
-                onExportScaleChange(Number(event.currentTarget.value))
+                commands.run("command-set-png-scale", {scale: Number(event.currentTarget.value)})
               }
             >
               {[1, 2, 3, 4].map((scale) => (

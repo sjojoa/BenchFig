@@ -24,7 +24,7 @@ const projectFile = async () => JSON.parse(await download('save-project','curren
 const png = async () => createHash('sha256').update(await download('export-png','roundtrip.png')).digest('hex');
 const openEditor = async () => {
   await page.getByRole('tab',{name:'Style',exact:true}).click();
-  await page.getByRole('button',{name:'Edit artwork',exact:true}).click(); await dialog.waitFor();
+  await page.getByRole('complementary',{name:'Figure inspector'}).getByRole('button',{name:'Edit artwork',exact:true}).click(); await dialog.waitFor();
 };
 const check = async (name, action) => {
   await action(); results.push({name,pass:true}); console.log('PASS '+name);
@@ -40,7 +40,7 @@ try {
     await page.getByRole('heading',{name:'Provenance metadata'}).waitFor();
     await page.getByLabel('Creator',{exact:true}).fill('Local researcher');
     await page.getByRole('button',{name:'Import SVG',exact:true}).click(); await saved();
-    await page.getByRole('button',{name:'Duplicate selection',exact:true}).click(); await saved();
+    await page.locator('.toolbar-group').getByRole('button',{name:'Duplicate selection',exact:true}).click(); await saved();
     await page.getByRole('tab',{name:'Style',exact:true}).click();
     await page.getByLabel('X',{exact:true}).fill('820');
     await page.getByLabel('Rotation',{exact:true}).fill('25'); await saved();
@@ -171,6 +171,159 @@ try {
     assert.deepEqual(after.assets.find(asset=>asset.id===original.id),original);
     assert.equal(after.assets.at(-1).verified,false);
     assert.deepEqual(after.assets.at(-1).license,original.license);
+    assert.deepEqual(errors,[]); assert.deepEqual(external,[]);
+  });
+  // ---- Points: anchors and handles of one path, with real pointer and keyboard input ----
+  const points = () => dialog.getByRole('application', {name:/^Path points/});
+  const anchor = key => dialog.locator(`[data-anchor="${key}"]`);
+  const handle = key => dialog.locator(`[data-handle="${key}"]`);
+  const pathText = () => dialog.getByLabel('Path commands',{exact:true}).inputValue();
+  const centre = async locator => { const box = await locator.boundingBox(); return {x:box.x+box.width/2, y:box.y+box.height/2}; };
+  // A path point on screen, as the editor maps it.
+  const onScreen = (x, y) => points().evaluate((svg, [x, y]) => { const point = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM());
+    return {x:point.x, y:point.y}; }, [x, y]);
+  // Presses on `locator`, drags by (dx, dy) screen pixels, holding `modifier` once the press has landed;
+  // `cancel` presses Escape before the release.
+  const dragBy = async (locator, dx, dy, {modifier, cancel} = {}) => {
+    const from = await centre(locator);
+    await page.mouse.move(from.x, from.y); await page.mouse.down();
+    if (modifier) await page.keyboard.down(modifier);
+    await page.mouse.move(from.x+dx/2, from.y+dy/2, {steps:3}); await page.mouse.move(from.x+dx, from.y+dy, {steps:3});
+    if (cancel) await page.keyboard.press('Escape');
+    await page.mouse.up();
+    if (modifier) await page.keyboard.up(modifier);
+  };
+  const shiftClick = async locator => { const at = await centre(locator); await page.keyboard.down('Shift'); await page.mouse.click(at.x, at.y); await page.keyboard.up('Shift'); };
+  const pointsSource = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><clipPath id="pt-clip"><rect x="0" y="0" width="200" height="200"/></clipPath></defs>'
+    + '<path id="pt-blob" d="M40 100 C40 60 100 60 100 100 S160 140 160 100 Z" fill="#2a9d8f" fill-rule="evenodd" clip-path="url(#pt-clip)"/>'
+    + '<path id="pt-wave" d="M20 170 q20 -20 40 0 t40 0 M120 170 l30 0 l20 10" fill="none" stroke="#264653" stroke-width="3"/>'
+    + '<path id="pt-arc" d="M150 40 a20 20 0 0 1 20 20" fill="none" stroke="#e76f51"/></svg>';
+  const wave = 'M20 170 q20 -20 40 0 t40 0 M120 170 l30 0 l20 10', blob = 'M40 100 C40 60 100 60 100 100 S160 140 160 100 Z';
+  let pointsBefore;
+  await check('opening Points and applying nothing keeps the raw path; a press without a move writes nothing', async () => {
+    await page.setViewportSize({width:1440,height:1000}); await page.emulateMedia({colorScheme:'light'});
+    await page.locator('input[type=file][accept*=".svg"]').setInputFiles({name:'points.svg',mimeType:'image/svg+xml',buffer:Buffer.from(pointsSource)});
+    await page.getByRole('heading',{name:'Provenance metadata'}).waitFor();
+    await page.getByLabel('Creator',{exact:true}).fill('Local researcher');
+    await page.getByRole('button',{name:'Import SVG',exact:true}).click(); await saved();
+    pointsBefore = await projectFile();
+    await openEditor(); await part('pt-wave').click(); await points().waitFor();
+    assert.equal(await dialog.locator('[data-anchor]').count(), 6);
+    await anchor('1:2').click();
+    assert.equal(await pathText(), wave);
+    assert.equal(await button('Apply to figure').isDisabled(), true, 'nothing to apply');
+    await button('Cancel').click(); await dialog.waitFor({state:'hidden'});
+    assert.deepEqual(await projectFile(), pointsBefore);
+  });
+  await check('a Shift drag stays horizontal and rewrites only its own segment; Escape abandons a drag with no history; multi-select nudges', async () => {
+    await openEditor(); await part('pt-wave').click(); await points().waitFor();
+    await anchor('1:2').click();
+    await dragBy(anchor('1:2'), 40, 6, {modifier:'Shift'});
+    const dragged = await pathText();
+    assert.ok(dragged.startsWith('M20 170 q20 -20 40 0 t40 0 M120 170 l30 0 L'), dragged);
+    assert.match(dragged, / 180$/, 'Shift kept the drag on the horizontal');
+    // Escape during a drag: nothing changes, nothing is recorded, and the release does nothing.
+    await dragBy(anchor('0:0'), 30, 30, {cancel:true});
+    assert.equal(await pathText(), dragged);
+    assert.equal(await dialog.count(), 1, 'Escape ended the drag, not the editor');
+    await button('Undo artwork change').click();
+    assert.equal(await pathText(), wave, 'one undo removes the drag; the cancelled one left no step');
+    // Two anchors selected with Shift move together with the keyboard.
+    await anchor('1:1').click(); await shiftClick(anchor('1:2'));
+    await page.keyboard.press('ArrowUp');
+    assert.equal(await pathText(), 'M20 170 q20 -20 40 0 t40 0 M120 170 L150 169 L170 179');
+    await button('Undo artwork change').click();
+    assert.equal(await pathText(), wave);
+  });
+  await check('handles come before anchors; a smooth anchor turns its twin, Alt moves one handle and makes a corner', async () => {
+    await part('pt-blob').click(); await points().waitFor();
+    await anchor('0:1').click();
+    assert.equal(await dialog.getByRole('button',{name:'Smooth',exact:true}).getAttribute('aria-pressed'), 'true', 'S draws a smooth anchor');
+    const unit = await points().evaluate(svg => 1 / svg.getScreenCTM().a);
+    await dragBy(handle('0:1:out'), 20 / unit, 0);
+    const turned = await pathText();
+    assert.ok(!turned.startsWith('M40 100 C40 60 100 60 100 100 '), 'the twin handle of the smooth anchor turned');
+    await button('Undo artwork change').click();
+    await anchor('0:1').click();
+    await dragBy(handle('0:1:out'), 20 / unit, 0, {modifier:'Alt'});
+    const free = await pathText();
+    assert.ok(free.startsWith('M40 100 C40 60 100 60 100 100 C'), `Alt left the incoming segment byte for byte (${free})`);
+    assert.ok(free.endsWith(' Z'), 'the path stays closed');
+    await anchor('0:1').click();
+    assert.equal(await dialog.getByRole('button',{name:'Corner',exact:true}).getAttribute('aria-pressed'), 'true');
+    await button('Undo artwork change').click();
+    assert.equal(await pathText(), blob);
+  });
+  await check('double-click adds a point on a segment, Delete removes one, Split and Join rebuild subpaths, and an unrepresentable value is refused visibly', async () => {
+    const before = await dialog.locator('[data-anchor]').count();
+    const middle = await onScreen(70, 70);
+    await page.mouse.dblclick(middle.x, middle.y);
+    assert.equal(await dialog.locator('[data-anchor]').count(), before + 1);
+    await anchor('0:1').click(); await page.keyboard.press('Delete');
+    assert.equal(await dialog.locator('[data-anchor]').count(), before);
+    await button('Undo artwork change').click(); await button('Undo artwork change').click();
+    assert.equal(await pathText(), blob);
+    await part('pt-wave').click(); await points().waitFor();
+    await anchor('1:1').click(); await button('Split').click();
+    assert.equal((await pathText()).match(/M/gi).length, 3);
+    // Both ends of the split share one place: a marquee selects them together, then Join.
+    const from = await onScreen(141, 161), to = await onScreen(159, 176);
+    await page.mouse.move(from.x, from.y); await page.mouse.down(); await page.mouse.move(to.x, to.y, {steps:4}); await page.mouse.up();
+    await button('Join').click();
+    assert.equal((await pathText()).match(/M/gi).length, 2);
+    await button('Undo artwork change').click(); await button('Undo artwork change').click();
+    assert.equal(await pathText(), wave);
+    // A change the model cannot make is refused visibly (the X field itself clamps to ±1 000 000, a coordinate
+    // the path accepts): joining endpoints that do not coincide. The path and the draft stay as they were.
+    await anchor('0:2').click(); await shiftClick(anchor('1:0'));
+    await button('Join').click();
+    await dialog.getByRole('alert').filter({hasText:'Endpoints must coincide to be joined.'}).waitFor();
+    assert.equal(await pathText(), wave);
+    assert.equal(await button('Undo artwork change').isDisabled(), true, 'no step was recorded');
+  });
+  await check('an applied Points edit becomes a variant with notes, keeps closure, fill rule, clip and sibling bytes, and survives undo, redo, save and reopen', async () => {
+    await part('pt-blob').click(); await points().waitFor();
+    await anchor('0:2').click(); await page.keyboard.press('ArrowRight');
+    const edited = await pathText();
+    assert.ok(edited.startsWith('M40 100 C40 60 100 60 100 100 ') && edited.endsWith(' Z'), edited);
+    await button('Apply to figure').click(); await dialog.waitFor({state:'hidden'}); await saved();
+    const after = await projectFile();
+    const variant = after.assets.at(-1), source = pointsBefore.assets.at(-1);
+    assert.deepEqual(after.assets.find(asset => asset.id === source.id), source, 'the original artwork is untouched');
+    assert.equal(variant.verified, false); assert.equal(variant.attribution.modified, true);
+    assert.match(variant.attribution.modificationNotes, /Artwork parts edited in/);
+    assert.ok(variant.svg.includes(`d="${edited}"`), 'the edited path');
+    assert.ok(variant.svg.includes(`d="${wave}"`) && variant.svg.includes('d="M150 40 a20 20 0 0 1 20 20"'), 'sibling paths keep their bytes');
+    assert.match(variant.svg, /fill-rule="evenodd"/); assert.match(variant.svg, /<clipPath/); assert.match(variant.svg, /clip-path="url\(#/);
+    await page.getByTestId('undo').click(); await saved();
+    assert.deepEqual((await projectFile()).assets, pointsBefore.assets);
+    await page.getByTestId('redo').click(); await saved();
+    const redone = await projectFile();
+    assert.deepEqual(redone.assets, after.assets);
+    await page.locator('input[type=file][accept*=".obf"]').setInputFiles({name:'points.obf.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(redone))});
+    await page.getByText('Project opened',{exact:true}).waitFor(); await saved();
+    await page.getByRole('tab',{name:/^Layers/}).click();
+    await page.locator('.layer-row').first().getByRole('button').first().click();
+    await openEditor(); await part('pt-blob').click(); await points().waitFor();
+    assert.equal(await pathText(), edited, 'the reopened artwork has the edited path');
+    await button('Cancel').click();
+  });
+  await check('Points edits on reviewed library artwork demote the copy, keep its licence and credit it once', async () => {
+    await page.getByRole('textbox',{name:'Search scientific assets'}).fill('Mitochondria');
+    await page.locator('.asset-card').filter({has:page.getByText('Mitochondria',{exact:true})}).first().locator('.asset-add').click(); await saved();
+    const before = await projectFile(); const reviewed = before.assets.find(asset => asset.verified);
+    assert.ok(reviewed);
+    await openEditor();
+    const count = await dialog.locator('.artwork-part').count();
+    for (let index = 0; index < count && !(await points().count()); index++) await dialog.locator('.artwork-part').nth(index).click();
+    await points().waitFor();
+    // An inner anchor: a library drawing may close a subpath with its last anchor on its first.
+    await dialog.locator('[data-anchor="0:1"]').click(); await page.keyboard.press('ArrowRight');
+    await button('Apply to figure').click(); await dialog.waitFor({state:'hidden'}); await saved();
+    const after = await projectFile(), variant = after.assets.at(-1);
+    assert.deepEqual(after.assets.find(asset => asset.id === reviewed.id), reviewed);
+    assert.equal(variant.verified, false); assert.deepEqual(variant.license, reviewed.license);
+    assert.match(variant.attribution.modificationNotes, /Artwork parts edited in/);
     assert.deepEqual(errors,[]); assert.deepEqual(external,[]);
   });
 } catch (error) {

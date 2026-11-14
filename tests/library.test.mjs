@@ -14,6 +14,17 @@ import {assetTaxonomy,compareAssetsByTaxonomy,getAssetTaxonomyForCategory,groupA
 import legacy from '../app/src/assets/packs/local-cc0.json' with {type:'json'};
 import {parseProject} from '../app/src/domain/project/schema.ts';
 import {createProject} from '../app/src/domain/project/factory.ts';
+import {getAssetClassification} from '../app/src/assets/classification.ts';
+import {getLicensePolicy} from '../app/src/domain/licensing/licensePolicies.ts';
+import archived from '../app/src/assets/packs/archived-approved.json' with {type:'json'};
+
+test('withdrawn catalog drawings keep exact approved provenance when older portable projects reopen',()=>{
+  for(const record of archived.filter(record=>record.integrity)){
+    const {file,integrity,evidence,fingerprint,...metadata}=record,project=createProject();
+    project.assets=[{...metadata,svg:readFileSync('app/public-browser/artwork/'+integrity.slice(7).toLowerCase()+'.svg','utf8'),licenseNotices:metadata.licenseNotices??[]}];
+    assert.equal(parseProject(project).assets[0].verified,true,record.id);
+  }
+});
 
 test('synchronous SHA-256 matches independent crypto across UTF-8 and padding boundaries',()=>{
   for(const text of ['', 'abc', 'αβ DNA μm 🧬', ...Array.from({length:140},(_,n)=>'x'.repeat(n)), 'a'.repeat(100_000)])
@@ -38,8 +49,8 @@ test('every shipped public drawing has strict validation, integrity and approved
   assert.ok(new Set(manifest.map(x=>x.category)).size>=25);
   for(const record of manifest){
     const {fingerprint,evidence,verified,...metadata}=record;assetMetadataSchema.parse(metadata);
-    assert.ok(['CC0-1.0','CC-BY-4.0','CC-BY-3.0','Public-Domain'].includes(record.license.id),record.license.id);
-    assert.ok(getAssetTaxonomyForCategory(record.category),record.category);
+    assert.ok(getLicensePolicy(record.license.id)?.admitted,record.license.id);
+    assert.ok(getAssetClassification(record.id),record.category);
     // Servier drawings ship only from the Bioicons vector edition, credited under CC BY 3.0.
     if(/servier/i.test(JSON.stringify(record))){
       assert.equal(record.source.provider,'Servier Medical Art via Bioicons');assert.equal(record.license.id,'CC-BY-3.0');
@@ -52,32 +63,30 @@ test('every shipped public drawing has strict validation, integrity and approved
     assert.equal(svgFingerprint(sanitizeSvg(raw).svg),fingerprint,record.title);
     assert.equal(verified,true);
     if(record.source.provider==='NIH BioArt Source')assert.ok(Number.isInteger(evidence.upstreamFile.file));
-    else assert.match(evidence.upstreamBlob,/^[a-f0-9]{40}$/);
+    else assert.match(evidence.upstreamBlob,evidence.upstreamHashScheme==='sha256-file'?/^[a-f0-9]{64}$/:/^[a-f0-9]{40}$/);
   }
 });
 test('library shelves hold every drawing once, in taxonomy order when browsing and match order when ranked',()=>{
   const topics=groupAssetsByTopic([...seedCatalog].sort(compareAssetsByTaxonomy));
-  assert.deepEqual(topics.map(x=>x.id),assetTaxonomy.map(x=>x.id));
+  const hasUnlistedCategories=seedCatalog.some(asset=>!getAssetTaxonomyForCategory(asset.category));
+  assert.deepEqual(topics.map(x=>x.id),[...assetTaxonomy.map(x=>x.id),...(hasUnlistedCategories?['other']:[])]);
   assert.equal(new Set(topics.flatMap(topic=>topic.shelves.flatMap(shelf=>shelf.assets))).size,seedCatalog.length);
   const byName=new Intl.Collator('en',{sensitivity:'base',numeric:true}).compare;
   for(const topic of topics){
     const names=topic.shelves.map(shelf=>shelf.category);assert.deepEqual(names,[...names].sort(byName));
     assert.equal(topic.count,topic.shelves.reduce((sum,shelf)=>sum+shelf.assets.length,0));
-    for(const shelf of topic.shelves)assert.ok(shelf.assets.every(asset=>asset.category===shelf.category&&getAssetTaxonomyForCategory(asset.category).id===topic.id));
+    for(const shelf of topic.shelves)assert.ok(shelf.assets.every(asset=>asset.category===shelf.category&&(getAssetTaxonomyForCategory(asset.category)?.id??'other')===topic.id));
   }
   const [virus,otherVirus]=seedCatalog.filter(x=>x.category==='Viruses'),animal=seedCatalog.find(x=>x.category==='Animals');
   const ranked=groupAssetsByTopic([animal,virus,{...otherVirus,category:'Unlisted'},otherVirus]);
   assert.deepEqual(ranked.map(topic=>[topic.id,topic.shelves.map(shelf=>[shelf.category,shelf.assets.length])]),
     [['anatomy-organisms',[['Animals',1]]],['microbes-viruses',[['Viruses',2]]],['other',[['Unlisted',1]]]]);
 });
-test('browsing shelves list NIH BioArt drawings before other sources, each in title order',()=>{
+test('legacy browsing sorts drawings by title without a provider preference',()=>{
   const byName=new Intl.Collator('en',{sensitivity:'base',numeric:true}).compare;
   const shelves=groupAssetsByTopic([...seedCatalog].sort(compareAssetsByTaxonomy)).flatMap(topic=>topic.shelves);
-  assert.ok(shelves.some(({assets})=>assets[0].source.provider==='NIH BioArt Source'&&assets.at(-1).source.provider!=='NIH BioArt Source'));
   for(const {assets} of shelves){
-    const nih=assets.filter(x=>x.source.provider==='NIH BioArt Source');
-    assert.deepEqual(assets.slice(0,nih.length),nih);
-    for(const part of [nih,assets.slice(nih.length)]){const titles=part.map(x=>x.title);assert.deepEqual(titles,[...titles].sort(byName));}
+    const titles=assets.map(x=>x.title);assert.deepEqual(titles,[...titles].sort(byName));
   }
 });
 test('maintainer normalization preserves CSS cascade, gradient stops and local references',()=>{

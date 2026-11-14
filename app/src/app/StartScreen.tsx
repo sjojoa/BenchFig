@@ -1,3 +1,7 @@
+import { uiText, translateText, currentLocale } from "../i18n/runtime";
+import { LanguagePicker, useLocale } from "../i18n/LanguageProvider";
+import { intlLocale } from "../i18n/registry";
+import { product } from "../product";
 import {
   ArrowRight,
   Check,
@@ -28,7 +32,7 @@ const SHEET_COLUMNS = ["1", "2", "3", "4", "5", "6"];
 const SHEET_ROWS = ["A", "B", "C", "D"];
 
 function projectDimensions(project: RecentProject["project"]) {
-  return `${project.document.width} × ${project.document.height} px · ${project.objects.length} object${project.objects.length === 1 ? "" : "s"}`;
+  return `${project.document.width} × ${project.document.height} px · ${translateText('objectCount', currentLocale(), {count: project.objects.length})}`;
 }
 
 export function StartScreen({
@@ -42,26 +46,28 @@ export function StartScreen({
   onCreateTemplate,
   onSettings,
 }: StartScreenProps) {
+  const locale = useLocale();
   return (
     <main className="start-screen">
       <header className="start-header">
         <Brand />
         <div className="start-header-actions">
+          <LanguagePicker />
           <a
             className="button quiet"
-            href="https://github.com/GPTchatly/OpenBRender"
+            href="https://github.com/GPTchatly/DrawPlotia"
             target="_blank"
             rel="noreferrer"
           >
-            <Github /> Source code
-          </a>
+            <Github />{uiText("Source code")}</a>
           <button className="button quiet" type="button" onClick={onSettings}>
-            <Settings /> Settings
-          </button>
+            <Settings />{uiText("Settings")}</button>
         </div>
       </header>
 
       <div className="start-content">
+        {window.location.origin === product.siteOrigin && <p className="settings-info-banner">{uiText("Used the previous website? Your saved figures stay in that browser's storage.")}{" "}<a href={product.legacySiteOrigin + "/"}>{uiText("Open the previous website")}</a>
+          {" "}{uiText("to save portable project files, then open them here.")}</p>}
         <div className="sheet-frame">
           <ol className="sheet-zones is-columns" aria-hidden="true">
             {SHEET_COLUMNS.map((zone) => (
@@ -76,45 +82,36 @@ export function StartScreen({
 
           <div className="start-hero-layout">
             <section className="start-intro" aria-labelledby="start-title">
-              <h1 id="start-title">Create an editable scientific figure</h1>
-              <p>
-                Build clear vector figures with reusable scientific assets.
-                Keep provenance attached and export locally—without an
-                account.
-              </p>
+              <h1 id="start-title">{uiText("Create an editable scientific figure")}</h1>
+              <p>{uiText("Build clear vector figures with reusable scientific assets. Keep provenance attached and export locally—without an account.")}</p>
               <div className="start-actions">
                 <button
                   className="button primary large"
                   type="button"
                   onClick={onNew}
                 >
-                  <FilePlus2 /> New figure
-                </button>
+                  <FilePlus2 />{uiText("New figure")}</button>
                 <button
                   className="button large"
                   type="button"
                   onClick={onOpen}
                 >
-                  <FolderOpen /> Open project
-                </button>
+                  <FolderOpen />{uiText("Open project")}</button>
               </div>
               <ul className="start-trust-line">
                 <li>
-                  <Check aria-hidden="true" /> Local-first
-                </li>
+                  <Check aria-hidden="true" />{uiText("Local-first")}</li>
                 <li>
-                  <Check aria-hidden="true" /> Local file export
-                </li>
+                  <Check aria-hidden="true" />{uiText("Local file export")}</li>
                 <li>
-                  <Check aria-hidden="true" /> No telemetry
-                </li>
+                  <Check aria-hidden="true" />{uiText("No telemetry")}</li>
               </ul>
             </section>
 
             <aside className="start-companion" aria-labelledby="companion-title">
               {autosave ? (
                 <>
-                  <h2 id="companion-title">Continue your work</h2>
+                  <h2 id="companion-title">{uiText("Continue your work")}</h2>
                   <button
                     className="continue-card"
                     type="button"
@@ -124,26 +121,26 @@ export function StartScreen({
                     <span>
                       <strong>{autosave.metadata.title}</strong>
                       <small>{projectDimensions(autosave)}</small>
-                      <span>Saved locally</span>
+                      <span>{uiText("Saved locally")}</span>
                     </span>
                     <ArrowRight aria-hidden="true" />
                   </button>
                 </>
               ) : (
                 <>
-                  <h2 id="companion-title">Your first figure</h2>
+                  <h2 id="companion-title">{uiText("Your first figure")}</h2>
                   <ol className="start-steps">
                     <li>
-                      <strong>Choose a starting point</strong>
-                      <small>Blank canvas or editable template</small>
+                      <strong>{uiText("Choose a starting point")}</strong>
+                      <small>{uiText("Blank canvas or editable template")}</small>
                     </li>
                     <li>
-                      <strong>Find scientific assets</strong>
-                      <small>Use scientific shapes or import a local SVG</small>
+                      <strong>{uiText("Find scientific assets")}</strong>
+                      <small>{uiText("Use scientific shapes or import a local SVG")}</small>
                     </li>
                     <li>
-                      <strong>Export with confidence</strong>
-                      <small>SVG, PNG, and attribution report</small>
+                      <strong>{uiText("Export with confidence")}</strong>
+                      <small>{uiText("SVG, PNG, and attribution report")}</small>
                     </li>
                   </ol>
                 </>
@@ -153,8 +150,8 @@ export function StartScreen({
 
           <section className="start-section" aria-labelledby="templates-title">
             <div className="section-heading">
-              <h2 id="templates-title">Figure templates</h2>
-              <span>Fully editable</span>
+              <h2 id="templates-title">{uiText("Figure templates")}</h2>
+              <span>{uiText("Fully editable")}</span>
             </div>
             <div className="start-template-grid">
               {FIGURE_TEMPLATES.map((template) => (
@@ -177,8 +174,8 @@ export function StartScreen({
                       <i />
                     </span>
                   </span>
-                  <strong>{template.title}</strong>
-                  <small>{template.description}</small>
+                  <strong>{translateText(template.title)}</strong>
+                  <small>{translateText(template.description)}</small>
                 </button>
               ))}
             </div>
@@ -189,8 +186,8 @@ export function StartScreen({
             aria-labelledby="recent-title"
           >
             <div className="section-heading">
-              <h2 id="recent-title">Recent projects</h2>
-              <span>Stored only on this device</span>
+              <h2 id="recent-title">{uiText("Recent projects")}</h2>
+              <span>{uiText("Stored only on this device")}</span>
             </div>
             {recent.length === 0 ? (
               <div className="empty-state">
@@ -198,11 +195,10 @@ export function StartScreen({
                   <FolderOpen aria-hidden="true" />
                 </span>
                 <div>
-                  <strong>No recent projects yet</strong>
-                  <p>Create a figure or open a project to see it here.</p>
+                  <strong>{uiText("No recent projects yet")}</strong>
+                  <p>{uiText("Create a figure or open a project to see it here.")}</p>
                 </div>
-                <button className="button quiet" type="button" onClick={onNew}>
-                  Create your first figure <ArrowRight />
+                <button className="button quiet" type="button" onClick={onNew}>{uiText("Create your first figure")}<ArrowRight />
                 </button>
               </div>
             ) : (
@@ -216,7 +212,7 @@ export function StartScreen({
                         <small>{projectDimensions(project)}</small>
                       </span>
                       <time dateTime={lastOpenedAt}>
-                        {new Intl.DateTimeFormat("en", {
+                        {new Intl.DateTimeFormat(intlLocale(locale), {
                           month: "short",
                           day: "numeric",
                         }).format(new Date(lastOpenedAt))}
@@ -225,8 +221,8 @@ export function StartScreen({
                     <button
                       className="recent-remove"
                       type="button"
-                      aria-label={`Remove ${project.metadata.title} from recent projects`}
-                      title="Remove from recent projects"
+                      aria-label={uiText('Remove {{title}} from recent projects', {title: project.metadata.title})}
+                      title={uiText("Remove from recent projects")}
                       onClick={() => onRemoveRecent(project.metadata.id)}
                     >
                       <Trash2 />
@@ -237,25 +233,25 @@ export function StartScreen({
             )}
           </section>
 
-          <dl className="sheet-title-block" aria-label="About OpenBRender">
+          <dl className="sheet-title-block" aria-label={uiText('About {{product}}', {product: product.displayName})}>
             <div className="is-title">
-              <dt>Drawn with</dt>
-              <dd>OpenBRender</dd>
+              <dt>{uiText("Drawn with")}</dt>
+              <dd>{product.displayName}</dd>
             </div>
             <div>
-              <dt>Rev</dt>
+              <dt>{uiText("Rev")}</dt>
               <dd>0.1.0</dd>
             </div>
             <div>
-              <dt>Exports</dt>
-              <dd>SVG · PNG · PDF</dd>
+              <dt>{uiText("Exports")}</dt>
+              <dd>{uiText("SVG · PNG · PDF")}</dd>
             </div>
             <div>
-              <dt>Files</dt>
-              <dd>This device only</dd>
+              <dt>{uiText("Files")}</dt>
+              <dd>{uiText("This device only")}</dd>
             </div>
             <div>
-              <dt>Code</dt>
+              <dt>{uiText("Code")}</dt>
               <dd>Apache-2.0</dd>
             </div>
           </dl>

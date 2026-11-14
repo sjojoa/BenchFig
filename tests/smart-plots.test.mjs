@@ -2,7 +2,7 @@ import './dom-environment.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { dataFixture, analysisConfig, plotObject } from './data-helpers.mjs';
-import { initialPlotSpec, recommendPlots } from '../app/src/domain/plots/recommend.ts';
+import { applyPlotSuggestion, initialPlotSpec, recommendPlots } from '../app/src/domain/plots/recommend.ts';
 import { defaultPlotSpec, plotSpecSchema } from '../app/src/domain/plots/spec.ts';
 import { prepareObservations } from '../app/src/domain/analysis/observations.ts';
 import { buildPlotScene, sceneToSvg } from '../app/src/domain/plots/scene.ts';
@@ -10,6 +10,8 @@ import { dataArrangement, arrangePlot } from '../app/src/domain/plots/mapping.ts
 import { parseProject } from '../app/src/domain/project/schema.ts';
 import { readPortableProject } from '../app/src/domain/project/portable.ts';
 import { initialAnalysisConfig, statisticalChoices } from '../app/src/domain/stats/guidance.ts';
+import { INPUT_LIMITS } from '../app/src/domain/security/input.ts';
+import { prepareWithMeasurements } from '../app/src/domain/plots/prepare.ts';
 
 const setup = text => { const f = dataFixture(text); return { ...f, spec: initialPlotSpec(f.dataset) }; };
 const sceneFor = f => buildPlotScene(f.source, f.dataset, f.spec, 520, 380);
@@ -46,6 +48,48 @@ test('category plus measure is a mean bar; two factors or category plus measures
   f.spec.appearance.legend=false;const scene=sceneFor(f);assert.equal(scene.error,null);assert.deepEqual(scene.observations.groups.map(g=>g.label),['A · Pre','A · Post','B · Pre','B · Post']);
   const bars=scene.primitives.filter(p=>p.kind==='rect'&&f.spec.appearance.palette.includes(p.fill));assert.equal(bars.length,4);assert.equal(new Set(bars.map(p=>p.x)).size,4);assert.equal(new Set(bars.map(p=>p.fill)).size,2);
 });
+test('a register of 104 unique company IDs, one country and a count draws its default grouped bar at the default size', () => {
+  // Synthetic stand-in for a company register export: unique IDs first, a single-level category, a numeric count.
+  const f=setup('company_id,country,contact_count\n'+Array.from({length:104},(_,i)=>`CO-${String(1001+i)},Northland,${1+i%3}`).join('\n'));
+  assert.equal(f.spec.type,'grouped-bar');assert.equal(f.spec.layout,'long');assert.deepEqual(f.spec.roles,{x:'c0',series:'c1',y:'c2'});assert.equal(f.spec.appearance.legend,true);
+  const scene=sceneFor(f);assert.equal(scene.error,null);assert.equal(scene.observations.groups.length,104);
+});
+// Synthetic register of 104 companies: unique IDs or long names first, one country, a numeric count.
+const register=name=>setup('company_id,country,contact_count\n'+Array.from({length:104},(_,i)=>`${name(1001+i)},Northland,${1+i%3}`).join('\n'));
+const longName=n=>`Example Trading Company ${n} Holdings Ltd`;
+const legendKeys=scene=>scene.primitives.filter(p=>p.kind==='rect'&&p.width===8&&p.height===8).length;
+test('a legend that does not fit is hidden with a notice; a fitting legend stays; a frame too small without one still errors', () => {
+  const f=register(longName);
+  for(const type of ['bar','heatmap']){
+    const spec=applyPlotSuggestion(f.spec,f.dataset,recommendPlots(f.dataset).find(s=>s.type===type&&s.layout==='long'));assert.equal(spec.appearance.legend,true,type);
+    const scene=buildPlotScene(f.source,f.dataset,spec,520,380);
+    assert.equal(scene.error,null,type);assert.equal(scene.observations.groups.length,104,type);assert.equal(legendKeys(scene),0,type);assert.ok(scene.notices.includes('legendHidden'),type);
+  }
+  const fitting=sceneFor(f);assert.equal(fitting.error,null);assert.equal(legendKeys(fitting),1);assert.ok(!fitting.notices.includes('legendHidden'));
+  const small=setup('Group,Value\nA,1\nA,2\nB,3\nB,4\nC,5\nC,6');assert.equal(small.spec.appearance.legend,true);
+  const drawn=sceneFor(small);assert.equal(drawn.error,null);assert.equal(legendKeys(drawn),3);assert.ok(!drawn.notices.includes('legendHidden'));
+  assert.match(buildPlotScene(small.source,small.dataset,small.spec,520,100).error,/frame is too small/);
+});
+test('every suggestion for a register of 104 company IDs or long names draws at the default size', () => {
+  for(const name of [n=>`CO-${n}`,longName]){
+    const f=register(name);
+    for(const suggestion of recommendPlots(f.dataset))assert.equal(buildPlotScene(f.source,f.dataset,applyPlotSuggestion(f.spec,f.dataset,suggestion),520,380).error,null,suggestion.id);
+  }
+});
+test('prepared figures measure every label they draw, so wide thinned labels never overlap', async () => {
+  // The real preparation worker, driven as the browser drives it; widths wider than the 0.6 em estimate.
+  let response; const worker = { onmessage: null, postMessage: value => { response = value; } }, previous = globalThis.self;
+  try { globalThis.self = worker; await import('../app/src/workers/dataWorker.ts'); } finally { if (previous === undefined) delete globalThis.self; else globalThis.self = previous; }
+  const f = setup('Group,Value\n' + Array.from({ length: 104 }, (_, i) => `WWWWW${String(i).padStart(3, '0')},${1 + i % 3}`).join('\n'));
+  const project = { ...f.project, objects: [plotObject(f.spec)] }, width = (text, size) => text.length * size * 0.95;
+  const request = async measurements => { worker.onmessage({ data: { kind: 'prepare-project', project, ...(measurements ? { measurements } : {}) } }); assert.equal(response.ok, true, response.error); return response.value; };
+  const labels = prepared => prepared.plots[0].scene.primitives.filter(p => p.kind === 'text' && p.anchor === 'middle' && /^W{5}\d{3}$/.test(p.text));
+  const overlaps = drawn => drawn.slice(1).some((label, i) => drawn[i].x + width(drawn[i].text, drawn[i].size) / 2 > label.x - width(label.text, label.size) / 2);
+  // One measured pass leaves the labels it newly selects estimated, and they overlap.
+  assert.equal(overlaps(labels(await prepareWithMeasurements(request, (_project, _id, text, size) => width(text, size), 1))), true);
+  const drawn = labels(await prepareWithMeasurements(request, (_project, _id, text, size) => width(text, size)));
+  assert.ok(drawn.length > 1); assert.equal(overlaps(drawn), false);
+});
 test('explicit numeric X headers suggest scatter; ambiguous two measures remain column means', () => {
   assert.equal(setup('X,Y\n1,3\n2,6').spec.type,'scatter');
   assert.equal(setup('Dose,Response\n1,3\n2,6').spec.type,'scatter');
@@ -60,7 +104,10 @@ test('series mapping rejects X as a measure, mixed row series, unsupported types
   assert.throws(()=>prepareObservations(f.table,{...f.spec,type:'bar'}),/Separate column series/);
   assert.equal(plotSpecSchema.safeParse({...f.spec,roles:{x:'c0',values:['c1','c1']}}).success,false);
   const large=setup('Time,'+Array.from({length:51},(_,i)=>'M'+i).join(',')+'\n0,'+Array(51).fill('1').join(','));
-  assert.deepEqual(large.spec.roles.values,[]);assert.match(sceneFor(large).error,/at least one value/);
+  assert.deepEqual(large.spec.roles.values,Array.from({length:51},(_,i)=>'c'+(i+1)));
+  // More measures than the group cap (only reachable in memory, above the import column limit) are never silently truncated.
+  const measures=Array.from({length:INPUT_LIMITS.plotGroups+1},(_,i)=>({key:'c'+(i+1),name:'M'+i,type:'number',unit:null,levels:null}));
+  assert.deepEqual(initialPlotSpec({...large.dataset,columns:[large.dataset.columns[0],...measures]}).roles.values,[]);
   const rows=Array.from({length:500001},(_,i)=>({row:i,cells:f.table.rows[0].cells}));
   assert.throws(()=>prepareObservations({...f.table,rows},f.spec),/observation limit/);
 });

@@ -12,6 +12,7 @@
     ,"resolveJsonModule": true
   },
   "include": [
+    "app/src/vite-env.d.ts",
     "app/src/domain/data/**/*.ts",
     "app/src/domain/analysis/**/*.ts",
     "app/src/domain/plots/**/*.ts",

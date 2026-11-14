@@ -9,6 +9,26 @@ export const FIGURE_SUMMARY_PREFIX = "openrender:figure-summary:v1:";
 const FIGURE_RECORD_PREFIX = "openrender:figure:v1:";
 export const figureSummaryKey = (id: string) => FIGURE_SUMMARY_PREFIX + id;
 export const figureRecordKey = (id: string) => FIGURE_RECORD_PREFIX + id;
+// A small picture of each figure's page, kept beside it so the Figures tab can show it unopened.
+const FIGURE_THUMBNAIL_PREFIX = "openrender:figure-thumbnail:v1:";
+export const figureThumbnailKey = (id: string) => FIGURE_THUMBNAIL_PREFIX + id;
+export const THUMBNAIL_LIMITS = Object.freeze({ side: 240, bytes: 200_000 });
+const thumbnailSchema = z.object({
+  version: z.literal(1),
+  id: z.string().min(1).max(128),
+  url: z.string().max(THUMBNAIL_LIMITS.bytes).regex(/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/),
+}).strict();
+
+/** The stored thumbnail record for `id`, or null when `url` is not a bounded PNG data URL. */
+export function encodeThumbnail(id: string, url: string) {
+  const record = thumbnailSchema.safeParse({ version: 1, id, url });
+  return record.success ? record.data : null;
+}
+/** A stored thumbnail's PNG data URL, or null when it is missing, malformed or another figure's. */
+export function parseThumbnail(value: unknown, expectedId: string): string | null {
+  const record = thumbnailSchema.safeParse(value);
+  return record.success && record.data.id === expectedId ? record.data.url : null;
+}
 
 // Bounds equal the project schema's, so every saved project has a valid summary.
 const figureSummarySchema = z.object({

@@ -4,9 +4,11 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { inflateSync } from 'node:zlib';
 const base='http://127.0.0.1:'+(process.env.OPENRENDER_PORT??4173);
-const library=JSON.parse(await readFile('app/src/assets/packs/library-manifest.json','utf8'));
+const candidate=process.env.OPENRENDER_CANDIDATE??null;
+if(candidate&&!/^pilot-[a-z0-9-]{1,60}$/.test(candidate))throw new Error('Invalid browser candidate.');
+const library=JSON.parse(await readFile(candidate?'.local-audit/artwork-staging/'+candidate+'/library-manifest.json':'app/src/assets/packs/library-manifest.json','utf8'));
 const engine=process.env.OPENRENDER_BROWSER ?? 'chromium';
-const buildIdentifier=createHash('sha256').update(await readFile('app/dist/index.html')).digest('hex');
+const buildIdentifier=createHash('sha256').update(await readFile(candidate?'.local-audit/artwork-staging/'+candidate+'/build/index.html':'app/dist/index.html')).digest('hex');
 const browser=await ({chromium,firefox,webkit}[engine]).launch({headless:true,...(process.env.OPENRENDER_BROWSER_EXECUTABLE ? {executablePath:process.env.OPENRENDER_BROWSER_EXECUTABLE} : {})});
 const reportDirectory='reports/'+engine;
 await mkdir(reportDirectory,{recursive:true});
@@ -19,7 +21,8 @@ context.on('page',page=>{
 });
 const page=await context.newPage();
 page.setDefaultTimeout(8000);
-const check=async(name,run)=>{const started=Date.now();try{await run();results.push({name,pass:true,ms:Date.now()-started});console.log('PASS '+name);}catch(error){results.push({name,pass:false,error:error.message});console.error('FAIL '+name+' '+error.message);await page.screenshot({path:reportDirectory+'/failure-'+results.length+'.png',fullPage:true});}};
+// A failed check leaves no dialog open behind it, so the next check starts from the editor.
+const check=async(name,run)=>{const started=Date.now();try{await run();results.push({name,pass:true,ms:Date.now()-started});console.log('PASS '+name);}catch(error){results.push({name,pass:false,error:error.message});console.error('FAIL '+name+' '+error.message);await page.screenshot({path:reportDirectory+'/failure-'+results.length+'.png',fullPage:true});for(let guard=0;guard<3&&await page.getByRole('dialog').count();guard++)await page.keyboard.press('Escape');}};
 const openProject=async(name)=> {
   await page.locator('input[type=file][accept*=".obf"]').setInputFiles('examples/'+name+'.obf.json');
   await page.getByText('Project opened',{exact:true}).waitFor();await page.getByTestId('workspace').waitFor();await saved();
@@ -27,7 +30,7 @@ const openProject=async(name)=> {
 const saved=async()=>{await page.getByText('Saved locally',{exact:true}).waitFor({timeout:12000});};
 const pixels=async()=>createHash('sha256').update(await download('export-png','pixel-probe.png')).digest('hex');
 const download=async(button,name)=>{
-  const waiting=page.waitForEvent('download');await page.getByTestId(button).click();const file=await waiting;
+  const [file]=await Promise.all([page.waitForEvent('download'),page.getByTestId(button).click()]);
   const path=reportDirectory+'/'+name;await file.saveAs(path);return readFile(path);
 };
 const projectFile=async()=>JSON.parse(await download('save-project','current.obf.json'));
@@ -37,30 +40,55 @@ const capture=async(name)=>{
   await download('export-svg',name+'.svg');
 };
 try{
-  await page.goto(base);
+  const response=await page.goto(base);assert.equal(createHash('sha256').update(await response.body()).digest('hex'),buildIdentifier);
   await check('first run, settings, fonts and local library',async()=>{
     await page.getByRole('heading',{name:'Create an editable scientific figure'}).waitFor();
     await page.getByRole('button',{name:'Settings',exact:true}).click();
-    await page.getByRole('button',{name:/Back to OpenBRender/}).click();
+    await page.getByRole('button',{name:/Back to DrawPlotia/}).click();
     await page.getByRole('button',{name:'New figure',exact:true}).click();
     await page.getByRole('button',{name:'Create figure',exact:true}).click();await saved();
     // The whole library opens as closed category shelves; no drawing tile renders until one is opened.
-    assert.equal(await page.locator('.asset-shelf-header[aria-expanded=false]').count(),new Set(library.map(x=>x.category)).size);
+    await page.locator('[data-navigation-id^="science-"]').nth(1).waitFor();
+    assert.ok(await page.locator('[data-navigation-id^="science-"]').count() >= 2);
     assert.equal(await page.locator('.asset-card').count(),0);
+    // The editor requests the bundled figure faces before it lays out any text; wait for that load to settle.
+    await page.waitForFunction(()=>document.fonts.status==='loaded'&&document.fonts.check('16px "IBM Plex Sans"'));
     assert.equal(await page.evaluate(()=>document.fonts.check('16px "IBM Plex Sans"')),true);
   });
   await check('one click on a New figure template or format opens it',async()=>{
-    await page.getByRole('button',{name:'OpenBRender Home',exact:true}).click();
+    await page.getByRole('button',{name:'DrawPlotia Home',exact:true}).click();
     await page.getByRole('button',{name:'New figure',exact:true}).click();
     await page.getByRole('dialog').getByRole('tab',{name:/^Use a template/}).click();
-    await page.getByRole('dialog').getByRole('button',{name:/^Pathway mechanism/}).click();await saved();
+    // The old figure already says Saved locally: wait for the dialog to close and the target to be saved.
+    await page.getByRole('dialog').getByRole('button',{name:/^Pathway mechanism/}).click();
+    await page.getByRole('dialog').waitFor({state:'detached'});await page.locator('.app-shell:not([inert])').waitFor();await saved();
     assert.equal(await page.getByRole('dialog').count(),0);
     assert.equal((await projectFile()).document.preset,'template:pathway-mechanism');
-    await page.getByRole('button',{name:'OpenBRender Home',exact:true}).click();
+    await page.getByRole('button',{name:'DrawPlotia Home',exact:true}).click();
     await page.getByRole('button',{name:'New figure',exact:true}).click();
-    await page.getByRole('dialog').getByRole('button',{name:/^Journal figure/}).click();await saved();
+    await page.getByRole('dialog').getByRole('button',{name:/^Journal figure/}).click();
+    await page.getByRole('dialog').waitFor({state:'detached'});await page.locator('.app-shell:not([inert])').waitFor();await saved();
     assert.equal(await page.getByRole('dialog').count(),0);
     const project=await projectFile();assert.equal(project.document.preset,'journal');assert.equal(project.objects.length,0);
+  });
+  await check('the palette lists disabled commands with the registry reason',async()=>{
+    await page.keyboard.press('Control+k');
+    const palette=page.getByRole('dialog',{name:'Quick actions'});await palette.waitFor();
+    for(const [id,reason] of [['command-undo','Nothing to undo.'],['command-edit-plot','Select a plot first.'],['command-group','Select at least two objects.']]){
+      const option=palette.locator('#'+id);
+      assert.equal(await option.getAttribute('aria-disabled'),'true',id);
+      assert.equal(await option.getAttribute('aria-description'),reason,id);
+    }
+    assert.equal(await palette.locator('#command-add-text').getAttribute('aria-disabled'),null);
+    // Choosing a disabled command closes the palette and announces the reason without changing the figure.
+    // A real pointer click on the visible, still aria-disabled option (Playwright's click refuses disabled
+    // elements), once the opening animation has settled.
+    const option=palette.locator('#command-undo');let box=await option.boundingBox();
+    for(let guard=0;guard<20;guard++){await page.waitForTimeout(50);const next=await option.boundingBox();if(next&&box&&next.x===box.x&&next.y===box.y)break;box=next;}
+    assert.equal(await option.getAttribute('aria-disabled'),'true');
+    await page.mouse.click(box.x+box.width/2,box.y+box.height/2);await palette.waitFor({state:'detached'});
+    await page.locator('.toast').filter({hasText:'Nothing to undo.'}).waitFor();
+    assert.equal((await projectFile()).objects.length,0);
   });
   await check('text/shapes, metadata editing, undo and redo',async()=>{
     await page.getByRole('button',{name:'Add text',exact:true}).click();
@@ -105,20 +133,26 @@ try{
     await page.getByText('Project opened',{exact:true}).waitFor();
     await saved();assert.equal(await pixels(),before);assert.equal((await projectFile()).assets[0].verified,true);
   });
-  await check('category shelves show every drawing, CC BY artwork, public caching and export credits',async()=>{
+  await check('science galleries append on scroll, CC BY artwork, public caching and export credits',async()=>{
     await page.getByRole('textbox',{name:'Search scientific assets'}).fill('');
-    const sizes=library.reduce((map,x)=>map.set(x.category,(map.get(x.category)??0)+1),new Map());
-    const [category,size]=[...sizes].sort((a,b)=>b[1]-a[1])[0];
-    const shelf=page.getByRole('button',{name:category+', '+size+' drawings',exact:true});
-    await shelf.click();assert.equal(await shelf.getAttribute('aria-expanded'),'true');
-    assert.equal(await page.locator('.asset-card').count(),size);
-    await shelf.click();assert.equal(await page.locator('.asset-card').count(),0);
+    await page.locator('[data-navigation-id="science-medicine"]').click();
+    await page.locator('[data-navigation-id="category-anatomy"]').click();
+    assert.equal(await page.locator('.asset-card').count(),12);
+    const firstId=await page.locator('.asset-card').first().getAttribute('data-asset-id');
+    await page.locator('.science-assets-panel .asset-results').evaluate(element=>element.scrollTop=element.scrollHeight);
+    await page.waitForFunction(()=>document.querySelectorAll('.asset-card').length===24);
+    assert.equal(await page.locator('.asset-card').first().getAttribute('data-asset-id'),firstId);
+    await page.getByRole('navigation',{name:'Library location'}).getByRole('button',{name:'All sciences',exact:true}).click();
     const art=library.find(x=>x.license.id==='CC-BY-4.0');
     await page.getByRole('textbox',{name:'Search scientific assets'}).fill(art.title);
     const card=page.locator('[data-asset-id="'+art.id+'"]');await card.waitFor();
     const response=await page.request.get(base+'/artwork/'+art.integrity.slice(7).toLowerCase()+'.svg');
     assert.equal(response.status(),200);assert.match(response.headers()['cache-control'],/max-age=31536000, immutable/);
+    // The insertion finishes by selecting Style. Start it from License, so that switch marks its end.
+    await page.getByRole('tab',{name:/^License/}).click();
+    await page.locator('[role=tab][aria-selected=true]',{hasText:'License'}).waitFor();
     await card.locator('.asset-add').click();
+    await page.locator('[role=tab][aria-selected=true]',{hasText:'Style'}).waitFor();
     await page.getByRole('tab',{name:/^License/}).click();
     await page.locator('.credit-card').filter({hasText:art.title}).waitFor();await saved();
     const file=await projectFile(),asset=file.assets.find(x=>x.id===art.id);
@@ -182,13 +216,14 @@ try{
     const canvas=page.locator('canvas.upper-canvas'),box=await canvas.boundingBox();
     const click=async(x,y)=>canvas.click({position:{x:x*box.width/fixture.document.width,y:y*box.height/fixture.document.height}});
     await click(200,200);await page.keyboard.down('Shift');await click(500,200);await page.keyboard.up('Shift');
-    await page.getByRole('button',{name:'Group selection',exact:true}).click();await saved();
+    // The toolbar's Arrange buttons; the selection's context bar offers the same commands separately.
+    await page.getByRole('group',{name:'Arrange'}).getByRole('button',{name:'Group selection',exact:true}).click();await saved();
     const group=(await projectFile()).objects[0];assert.equal(group.kind,'group');assert.equal(group.children.length,2);
-    await page.getByRole('button',{name:'Duplicate selection',exact:true}).click();await saved();
+    await page.locator('.toolbar-group').getByRole('button',{name:'Duplicate selection',exact:true}).click();await saved();
     const duplicated=await projectFile();assert.equal(duplicated.objects.length,2);
     assert.equal(duplicated.objects[1].x,group.x+18);assert.equal(duplicated.objects[1].children[0].x,group.children[0].x);
-    await page.getByRole('button',{name:'Delete selection',exact:true}).click();await saved();
-    await click(200,200);await page.getByRole('button',{name:'Ungroup selection',exact:true}).click();await saved();
+    await page.locator('.toolbar-group').getByRole('button',{name:'Delete selection',exact:true}).click();await saved();
+    await click(200,200);await page.getByRole('group',{name:'Arrange'}).getByRole('button',{name:'Ungroup selection',exact:true}).click();await saved();
     const restored=(await projectFile()).objects;assert.equal(restored.length,2);assert.equal(restored[0].x,200);assert.equal(restored[1].x,500);
     await page.getByRole('tab',{name:/Layers/}).click();
     await page.getByRole('button',{name:'Hide Edit A',exact:true}).click();await saved();assert.equal((await projectFile()).objects[0].visible,false);
@@ -242,7 +277,7 @@ try{
   });
   await check('leaving the editor flushes a pending edit before autosave delay',async()=>{
     await page.getByRole('textbox',{name:'Figure title'}).fill('Immediate home transition');
-    await page.getByRole('button',{name:'OpenBRender Home',exact:true}).click();
+    await page.getByRole('button',{name:'DrawPlotia Home',exact:true}).click();
     await page.getByRole('heading',{name:'Create an editable scientific figure'}).waitFor();
     await page.locator('.continue-card').filter({hasText:'Immediate home transition'}).click();
     await page.getByTestId('workspace').waitFor();await saved();
@@ -298,7 +333,7 @@ try{
       await page.getByRole('textbox',{name:'Search scientific assets'}).fill(art.title);
       const request=page.waitForRequest(r=>r.url()===url&&r.resourceType()==='fetch');
       await page.locator('[data-asset-id="'+art.id+'"] .asset-add').click();await request;
-      await page.getByRole('button',{name:'OpenBRender Home',exact:true}).click();
+      await page.getByRole('button',{name:'DrawPlotia Home',exact:true}).click();
       await page.getByRole('button',{name:'New figure',exact:true}).click();
       await page.getByRole('button',{name:'Create figure',exact:true}).click();await saved();
       const response=page.waitForResponse(r=>r.url()===url&&r.request().resourceType()==='fetch');

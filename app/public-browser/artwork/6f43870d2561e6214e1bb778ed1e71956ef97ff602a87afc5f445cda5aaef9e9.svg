@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="svg8" version="1.1" viewBox="0 0 8.0594515 39.193601" height="148.13329" width="30.460917">
+  <defs id="defs2"/>
+  
+  
+  <g transform="translate(-93.520797,-380.56462)" id="layer1">
+    <path d="m 94.976232,382.28649 v 9.88284 m 0.529167,0.17133 v 10.68721 c 0,0 1.345801,15.27514 2.045173,15.27514 0.699372,0 2.045161,-15.27514 2.045161,-15.27514 v -10.68721 m 0.529167,-0.17133 v -9.88284" id="path3844" fill="none" stroke="#000000" stroke-width="0.264583" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="4" stroke-dasharray="none" stroke-opacity="1"/>
+    <ellipse id="path847" cx="97.55056" cy="382.29306" rx="2.5743959" ry="0.2732366" opacity="1" fill="none" fill-opacity="0" fill-rule="nonzero" stroke="#000000" stroke-width="0.264583" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0" stroke-opacity="1"/>
+    <path id="ellipse849" d="m 100.12496,383.91544 a 2.5743959,0.2732366 0 0 1 -1.287202,0.23663 2.5743959,0.2732366 0 0 1 -2.574396,0 2.5743959,0.2732366 0 0 1 -1.287198,-0.23663" opacity="1" fill="none" fill-opacity="0" fill-rule="nonzero" stroke="#000000" stroke-width="0.132292" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0" stroke-opacity="1"/>
+    <path d="m 100.12496,385.50296 a 2.5743959,0.2732366 0 0 1 -1.287202,0.23663 2.5743959,0.2732366 0 0 1 -2.574396,0 2.5743959,0.2732366 0 0 1 -1.287198,-0.23663" id="path851" opacity="1" fill="none" fill-opacity="0" fill-rule="nonzero" stroke="#000000" stroke-width="0.132292" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0" stroke-opacity="1"/>
+    <path d="m 94.976005,392.13789 c 0.0012,0.0598 0.187085,0.11787 0.529166,0.16536 m 4.090708,-5.2e-4 c 0.341071,-0.0474 0.526901,-0.10525 0.529161,-0.16485" id="path853" opacity="1" fill="none" fill-opacity="0" fill-rule="nonzero" stroke="#000000" stroke-width="0.264583" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0" stroke-opacity="1"/>
+    <path d="m 100.12496,392.13766 a 2.5743959,0.2732366 0 0 1 -1.287202,0.23663 2.5743959,0.2732366 0 0 1 -2.574396,0 2.5743959,0.2732366 0 0 1 -1.287198,-0.23663" id="path855" opacity="1" fill="none" fill-opacity="0" fill-rule="nonzero" stroke="#000000" stroke-width="0.132292" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0" stroke-opacity="1"/>
+  </g>
+</svg>

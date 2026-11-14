@@ -9,10 +9,19 @@
     />
     <meta name="theme-color" content="#f3f5f5" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111b2c" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <title>OpenBRender — Scientific figure editor</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>DrawPlotia — Scientific figure editor</title>
   </head>
   <body>
+    <!--
+      DIRECTION CONTRACT (impeccable, seed 1af96c97)
+      THESIS: every figure is a drawing sheet; the editor is the drafting table and its title block. Refuses the rounded-card SaaS editor.
+      OWN-WORLD: drafting-film greys, ink-navy lines and keys, non-photo blue for never-exported things (grid, guides, selection, focus), correction red only for revisions; three ISO line weights; square corners; ruled title-block cells with corner labels; Barlow technical lettering; tabular figures.
+      STORY: the researcher sees the page dimensioned, operates labeled cells, and reads provenance before exporting.
+      FIRST VIEWPORT: nameplate menubar with centered sheet title; captioned toolbar cells, ink SVG export at right; catalog grid left; white page with blue dimension lines and trim marks; inspector as title-block cells; status strip below.
+      FORM: Drawing Title Block, #1 on my list (pick), seed 1af96c97.
+      FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+    -->
     <div id="root"></div>
     <script type="module" src="/src/browser-main.tsx"></script>
   </body>

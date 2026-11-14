@@ -13,7 +13,7 @@ const shared = z.object({
   roles: z.object({ x: column.optional(), y: column.optional(), series: column.optional(), values: mappedColumns(INPUT_LIMITS.plotGroups).optional(), replicates: mappedColumns(INPUT_LIMITS.datasetColumns).optional(), id: column.optional(), label: column.optional(), low: column.optional(), high: column.optional(), chromosome: column.optional(), position: column.optional(), p: column.optional() }).strict(),
   aggregate: z.enum(['none', 'mean', 'median', 'sum', 'count']), error: z.enum(['none', 'sd', 'sem', 'ci95', 'range', 'iqr']),
   appearance: z.object({ title: text, xLabel: text, yLabel: text, fontFamily: z.string().min(1).max(128).regex(/^[A-Za-z][A-Za-z0-9 ,'-]*$/), fontSize: z.number().finite().min(6).max(60),
-    palette: z.array(paint).min(1).max(50), groupColors: z.array(z.object({ level: z.string().max(INPUT_LIMITS.textLength), color: paint }).strict()).max(50), legend: z.boolean(), yScale: z.enum(['linear', 'log10']), yMin: z.number().finite().nullable(), yMax: z.number().finite().nullable(), showN: z.boolean(),
+    palette: z.array(paint).min(1).max(50), groupColors: z.array(z.object({ level: z.string().max(INPUT_LIMITS.textLength), color: paint, ref: z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/).optional() }).strict()).max(INPUT_LIMITS.plotGroups), legend: z.boolean(), yScale: z.enum(['linear', 'log10']), yMin: z.number().finite().nullable(), yMax: z.number().finite().nullable(), showN: z.boolean(),
     points: z.object({ show: z.boolean(), jitter: z.number().min(0).max(1), size: z.number().min(0.5).max(10), opacity: z.number().min(0).max(1) }).strict(), decimal: z.enum(['.', ',']) }).strict(),
   analysis: analysisConfigSchema.nullable(), result: analysisResultSchema.nullable(),
 }).strict();

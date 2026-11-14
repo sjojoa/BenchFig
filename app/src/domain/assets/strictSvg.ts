@@ -52,13 +52,30 @@ export interface SanitizeResult {
   elements: number;
 }
 type SanitizerWindow = Pick<typeof globalThis, "DOMParser" | "XMLSerializer">;
+/**
+ * The size rules of one SVG document: UTF-8 bytes, XML elements and path commands across every path; nesting depth;
+ * text characters; attribute and path-data length; commands in one path; the numeric range of geometry and of
+ * transforms; and the length of a font family. Every allow-list and content rule is the same for all callers.
+ */
+export interface SvgLimits {
+  readonly bytes: number; readonly elements: number; readonly pathCommands: number;
+  readonly depth: number; readonly text: number; readonly attributeLength: number; readonly pathLength: number;
+  readonly pathCommandsPerPath: number; readonly coordinate: number; readonly transform: number; readonly fontFamily: number;
+}
+// Every imported, library and project SVG. Only the export of the app's own figure passes larger limits.
+const IMPORTED_SVG_LIMITS: SvgLimits = Object.freeze({ bytes: INPUT_LIMITS.svgBytes, elements: INPUT_LIMITS.svgElements, pathCommands: INPUT_LIMITS.pathCommands,
+  depth: INPUT_LIMITS.svgDepth, text: INPUT_LIMITS.aggregateText, attributeLength: INPUT_LIMITS.attributeLength, pathLength: INPUT_LIMITS.pathLength,
+  pathCommandsPerPath: INPUT_LIMITS.pathCommands, coordinate: INPUT_LIMITS.coordinate, transform: 10_000, fontFamily: 121 });
+// Callers name only the limits they widen; every other limit stays at the imported-SVG value.
+const resolve = (limits: Partial<SvgLimits>): SvgLimits => ({ ...IMPORTED_SVG_LIMITS, ...limits });
 function reject(message = "SVG contains active, external or unsupported content."): never {
   throw new InputError("unsupported_svg", message);
 }
 
 // This scan bounds work before DOM parsing. It is not the sanitizer.
-export function preflightXml(svg: string): void {
-  assertByteLimit(svg, INPUT_LIMITS.svgBytes);
+export function preflightXml(svg: string, widened: Partial<SvgLimits> = {}): void {
+  const limits = resolve(widened);
+  assertByteLimit(svg, limits.bytes);
   let depth = 0;
   let elements = 0;
   for (let i = 0; i < svg.length; i++) {
@@ -89,7 +106,7 @@ export function preflightXml(svg: string): void {
     if (end === svg.length) reject("SVG is not well-formed XML.");
     if (svg[i + 1] === "/") depth--;
     else {
-      if (++elements > INPUT_LIMITS.svgElements || depth + 1 > INPUT_LIMITS.svgDepth)
+      if (++elements > limits.elements || depth + 1 > limits.depth)
         reject("SVG nesting or element count exceeds the supported limit.");
       if (svg[end - 1] !== "/") depth++;
     }
@@ -110,14 +127,14 @@ export function isSafePaint(value: string): boolean {
     });
 }
 
-function numericValues(value: string, units = false): number[] {
+function numericValues(value: string, limits: SvgLimits, units = false): number[] {
   const values: number[] = [];
   let rest = value.trim();
   while (rest) {
     const match = /^[,\s]*([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(%|px|pt|mm|cm|in)?/i.exec(rest);
     if (!match || (match[2] && !units)) reject("SVG contains invalid numeric geometry.");
     const number = Number(match[1]);
-    if (!Number.isFinite(number) || Math.abs(number) > INPUT_LIMITS.coordinate)
+    if (!Number.isFinite(number) || Math.abs(number) > limits.coordinate)
       reject("SVG geometry exceeds the coordinate budget.");
     values.push(number);
     rest = rest.slice(match[0].length);
@@ -126,21 +143,21 @@ function numericValues(value: string, units = false): number[] {
   return values;
 }
 
-function validateTransform(value: string): void {
+function validateTransform(value: string, limits: SvgLimits): void {
   let rest = value.trim();
   while (rest) {
     const match = /^(matrix|translate|scale|rotate|skewX|skewY)\s*\(([^()]*)\)\s*/.exec(rest);
     if (!match) reject("SVG contains an unsupported transform.");
-    const numbers = numericValues(match[2]!);
+    const numbers = numericValues(match[2]!, limits);
     const lengths: Record<string, number[]> = { matrix: [6], translate: [1, 2], scale: [1, 2], rotate: [1, 3], skewX: [1], skewY: [1] };
     if (!lengths[match[1]!]!.includes(numbers.length)) reject("SVG contains an invalid transform.");
-    if (numbers.some(n => Math.abs(n) > 10_000)) reject("SVG transform exceeds the initial supported range.");
+    if (numbers.some(n => Math.abs(n) > limits.transform)) reject("SVG transform exceeds the initial supported range.");
     rest = rest.slice(match[0].length).replace(/^[,\s]+/, "");
   }
 }
 
-function countPathCommands(value: string): number {
-  if (value.length > INPUT_LIMITS.pathLength) reject("SVG path exceeds its length limit.");
+function countPathCommands(value: string, limits: SvgLimits): number {
+  if (value.length > limits.pathLength) reject("SVG path exceeds its length limit.");
   const arity: Record<string, number> = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, T: 2, A: 7, Z: 0 };
   const token = /[MmZzLlHhVvCcSsQqTtAa]|[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/iy;
   let position = 0;
@@ -163,7 +180,7 @@ function countPathCommands(value: string): number {
       if (command === "Z") count++;
     } else {
       const number = Number(item);
-      if (!command || command === "Z" || !Number.isFinite(number) || Math.abs(number) > INPUT_LIMITS.coordinate)
+      if (!command || command === "Z" || !Number.isFinite(number) || Math.abs(number) > limits.coordinate)
         reject("SVG path exceeds the geometry budget.");
       if (command === "A" && (numbers === 3 || numbers === 4) && ![0, 1].includes(number))
         reject("SVG arc flags must be zero or one.");
@@ -173,14 +190,14 @@ function countPathCommands(value: string): number {
         needsNumbers = false;
       }
     }
-    if (count > INPUT_LIMITS.pathCommands) reject("SVG path commands exceed the supported limit.");
+    if (count > limits.pathCommandsPerPath) reject("SVG path commands exceed the supported limit.");
   }
   if (numbers || needsNumbers) reject("SVG has incomplete path geometry.");
   return count;
 }
 
 type Reference = { from: Element; id: string; property: string };
-function validateProperty(name: string, value: string, element: Element, refs: Reference[]): void {
+function validateProperty(name: string, value: string, element: Element, refs: Reference[], limits: SvgLimits): void {
   if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\\]/.test(value)) reject();
   if (["fill", "stroke", "stop-color"].includes(name)) {
     const local = /^url\(#([A-Za-z_][A-Za-z0-9_.-]{0,127})\)$/.exec(value.trim());
@@ -191,23 +208,23 @@ function validateProperty(name: string, value: string, element: Element, refs: R
     const local = /^url\(#([A-Za-z_][A-Za-z0-9_.-]{0,127})\)$/.exec(value);
     if (!local) reject();
     refs.push({ from: element, id: local[1]!, property: name });
-  } else if (name === "transform" || name === "gradientTransform") validateTransform(value);
+  } else if (name === "transform" || name === "gradientTransform") validateTransform(value, limits);
   else if (name === "id") {
     if (!/^[A-Za-z_][A-Za-z0-9_.-]{0,127}$/.test(value)) reject("SVG has an unsupported identifier.");
   } else if (name.endsWith("opacity") || name === "opacity") {
     if (!/^(?:0(?:\.\d+)?|1(?:\.0+)?)$/.test(value.trim())) reject("SVG has invalid opacity.");
-  } else if (NUMERIC.has(name)) numericValues(value, true);
+  } else if (NUMERIC.has(name)) numericValues(value, limits, true);
   else if (name === "viewBox") {
-    const numbers = numericValues(value);
+    const numbers = numericValues(value, limits);
     if (numbers.length !== 4 || numbers[2]! <= 0 || numbers[3]! <= 0) reject("SVG has an invalid viewBox.");
   } else if (name === "points" || name === "stroke-dasharray") {
     if (name === "stroke-dasharray" && value === "none") return;
-    const numbers = numericValues(value);
+    const numbers = numericValues(value, limits);
     if (name === "points" && numbers.length % 2) reject("SVG has invalid points.");
   } else if (ENUMS[name]) {
     if (!ENUMS[name]!.includes(value)) reject("SVG has an unsupported presentation value.");
   } else if (name === "font-family") {
-    if (!/^[A-Za-z][A-Za-z0-9 ,'-]{0,120}$/.test(value)) reject();
+    if (!/^[A-Za-z][A-Za-z0-9 ,'-]*$/.test(value) || value.length > limits.fontFamily) reject();
   } else if (name === "font-weight") {
     if (!/^(?:normal|bold|[1-9]00)$/.test(value)) reject();
   } else if (name === "paint-order") {
@@ -223,7 +240,7 @@ function validateProperty(name: string, value: string, element: Element, refs: R
   } else if (name !== "d") reject();
 }
 
-function inspectSvg(document: Document): { elements: number; pathCommands: number } {
+function inspectSvg(document: Document, limits: SvgLimits): { elements: number; pathCommands: number } {
   const root = document.documentElement;
   if (document.querySelector("parsererror") || root.localName !== "svg" || root.namespaceURI !== SVG_NS)
     reject("The file is not a valid SVG document.");
@@ -267,12 +284,12 @@ function inspectSvg(document: Document): { elements: number; pathCommands: numbe
         textLength += text.length;
       } else if (![1, 8].includes(node.nodeType)) reject();
     }
-    if (textLength > INPUT_LIMITS.aggregateText) reject("SVG text exceeds the supported limit.");
+    if (textLength > limits.text) reject("SVG text exceeds the supported limit.");
     for (const attribute of Array.from(element.attributes)) {
       const name = attribute.name;
       if (!COMMON.includes(name) && !permitted.includes(name)) reject("SVG contains an unsupported attribute: " + name.slice(0,80));
       if (attribute.namespaceURI && !["http://www.w3.org/2000/xmlns/", "http://www.w3.org/XML/1998/namespace"].includes(attribute.namespaceURI)) reject();
-      if (name !== "d" && attribute.value.length > INPUT_LIMITS.attributeLength) reject("SVG attribute exceeds its length limit.");
+      if (name !== "d" && attribute.value.length > limits.attributeLength) reject("SVG attribute exceeds its length limit.");
       if (name === "style") {
         for (const declaration of attribute.value.split(";")) {
           if (!declaration.trim()) continue;
@@ -281,14 +298,14 @@ function inspectSvg(document: Document): { elements: number; pathCommands: numbe
           const value = declaration.slice(split + 1).trim();
           const stopPresentation = element.localName === "stop" && ["stop-color", "stop-opacity"].includes(property);
           if (split < 1 || (!COMMON.includes(property) && !stopPresentation && !STYLE_ONLY.includes(property)) || ["id", "style", "transform"].includes(property)) reject();
-          validateProperty(property, value, element, refs);
+          validateProperty(property, value, element, refs, limits);
         }
       } else if (name === "d") {
-        const commands = countPathCommands(attribute.value);
+        const commands = countPathCommands(attribute.value, limits);
         commandsByElement.set(element, commands);
         pathCommands += commands;
-        if (pathCommands > INPUT_LIMITS.pathCommands) reject("SVG path commands exceed the supported limit.");
-      } else validateProperty(name, attribute.value, element, refs);
+        if (pathCommands > limits.pathCommands) reject("SVG path commands exceed the supported limit.");
+      } else validateProperty(name, attribute.value, element, refs, limits);
     }
   }
   const edges = new Map<Element, Element[]>();
@@ -305,7 +322,7 @@ function inspectSvg(document: Document): { elements: number; pathCommands: numbe
   const active = new Set<Element>();
   const done = new Set<Element>();
   const visit = (element: Element, depth: number): void => {
-    if (active.has(element) || depth > INPUT_LIMITS.svgDepth) reject("SVG references are cyclic or too deeply expanded.");
+    if (active.has(element) || depth > limits.depth) reject("SVG references are cyclic or too deeply expanded.");
     if (done.has(element)) return;
     active.add(element);
     for (const next of edges.get(element) ?? []) visit(next, depth + 1);
@@ -317,6 +334,10 @@ function inspectSvg(document: Document): { elements: number; pathCommands: numbe
   // Fabric copies every clipping drawable for each referencing drawable,
   // including references inherited from groups. Charge copies before rendering;
   // the cycle-check cache above must not deduplicate their allocation cost.
+  // Imported SVG stays at the project vector budget; only the export limits, for the app's own already
+  // accepted figure, raise these ceilings (to their element and path-command limits).
+  const expandedCeiling = Math.max(INPUT_LIMITS.documentVectorElements, limits.elements);
+  const expandedCommands = Math.max(INPUT_LIMITS.documentPathCommands, limits.pathCommands);
   const clipMetrics = new Map<Element, { elements: number; pathCommands: number }>();
   let expandedElements = elements.length;
   const clipTarget = (clipping: string) =>
@@ -351,17 +372,18 @@ function inspectSvg(document: Document): { elements: number; pathCommands: numbe
     }
     expandedElements += cost.elements;
     pathCommands += cost.pathCommands;
-    if (expandedElements > INPUT_LIMITS.documentVectorElements || pathCommands > INPUT_LIMITS.documentPathCommands)
+    if (expandedElements > expandedCeiling || pathCommands > expandedCommands)
       throw new InputError("vector_limit", "Expanded artwork exceeds the project vector budget.");
   }
   return { elements: expandedElements, pathCommands };
 }
 
-export function sanitizeSvg(svg: string, domWindow: SanitizerWindow = globalThis): SanitizeResult {
-  preflightXml(svg);
+export function sanitizeSvg(svg: string, domWindow: SanitizerWindow = globalThis, widened: Partial<SvgLimits> = {}): SanitizeResult {
+  const limits = resolve(widened);
+  preflightXml(svg, limits);
   const parser = new domWindow.DOMParser();
   const document = parser.parseFromString(svg, "image/svg+xml");
-  const metrics = inspectSvg(document);
+  const metrics = inspectSvg(document, limits);
   const purifier = createDOMPurify(domWindow as unknown as WindowLike);
   const canonical = new domWindow.XMLSerializer().serializeToString(document.documentElement);
   const sanitized = purifier.sanitize(canonical, {
@@ -375,9 +397,9 @@ export function sanitizeSvg(svg: string, domWindow: SanitizerWindow = globalThis
     reject("SVG requires unsupported sanitization; no artwork was imported.");
   const removedComments = purifier.removed.some(item => "element" in item && item.element?.nodeType === 8);
   const finalDocument = parser.parseFromString(sanitized, "image/svg+xml");
-  inspectSvg(finalDocument);
+  inspectSvg(finalDocument, limits);
   const output = new domWindow.XMLSerializer().serializeToString(finalDocument.documentElement);
-  assertByteLimit(output, INPUT_LIMITS.svgBytes);
+  assertByteLimit(output, limits.bytes);
   return { svg: output, changed: removedComments,
     warnings: removedComments ? ["Non-rendering SVG comments were removed."] : [], ...metrics };
 }

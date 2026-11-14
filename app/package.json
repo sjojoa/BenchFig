@@ -10,7 +10,9 @@
     "dev": "vite --config vite.browser.config.ts --configLoader native",
     "build": "tsc -p tsconfig.browser.json && vite build --config vite.browser.config.ts --configLoader native",
     "typecheck": "tsc -p tsconfig.browser.json",
-    "preview": "node ../scripts/serve-local.mjs"
+    "preview": "node ../scripts/serve-local.mjs",
+    "prebuild": "node ../scripts/i18n-check.mjs && node ../scripts/cache/prepare-runtime.mjs --check",
+    "predev": "node ../scripts/i18n-check.mjs && node ../scripts/cache/prepare-runtime.mjs --check"
   },
   "dependencies": {
     "dompurify": "file:../vendor/dompurify",
@@ -19,7 +21,9 @@
     "lucide-react": "0.475.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "zod": "4.5.4"
+    "zod": "4.6.7",
+    "i18next": "26.4.4",
+    "react-i18next": "17.0.16"
   },
   "devDependencies": {
     "@types/node": "24.13.3",
@@ -28,6 +32,6 @@
     "@vitejs/plugin-react": "5.2.0",
     "playwright": "1.63.0",
     "typescript": "5.9.3",
-    "vite": "7.3.6"
+    "vite": "7.3.8"
   }
 }

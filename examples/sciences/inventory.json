@@ -1,0 +1,82 @@
+{
+  "candidate": "pilot-release-06",
+  "examples": [
+    {
+      "science": "chemistry",
+      "title": "Glassware for preparation and separation",
+      "file": "examples/sciences/chemistry.obf.json",
+      "sha256": "8b0e11743fb26e22d8debaa8034e0cb56b1eec116c855c4d6b6aef903ef0238b",
+      "assetIds": [
+        "lab-equipment-beaker-8e7342695766-702ca002",
+        "lab-equipment-columnpacked-d3446893e301-702ca002",
+        "lab-equipment-burette-98c61a6d0fb6-702ca002"
+      ]
+    },
+    {
+      "science": "physics",
+      "title": "Conceptual optical measurement layout",
+      "file": "examples/sciences/physics.obf.json",
+      "sha256": "5b34aada85212bb9bfa0bc384aca2917e7381cddd4eeb28ecb9bb94f1bbc5904",
+      "assetIds": [
+        "photonics-fs-dfb-laser-d91497d240e5-7e44e143",
+        "photonics-fs-bcx-lens-712ca515d7a8-7e44e143",
+        "photonics-fs-ccd-camera-7213b4e1f01b-7e44e143"
+      ]
+    },
+    {
+      "science": "earth",
+      "title": "Map legend and observation cues",
+      "file": "examples/sciences/earth.obf.json",
+      "sha256": "0d9cce90bd2efcf79725c6f99bcdc00601a86d75589ae63054ccefaf80c12bb5",
+      "assetIds": [
+        "geology-fgdc-101-k-c610878fd5a0-7fdb820b",
+        "maki-bridge-dc1c671d1c66-28e2a360",
+        "weather-rain-flat-a4a2f1ab2926-0-1-0"
+      ]
+    },
+    {
+      "science": "ecology",
+      "title": "Wetland survey: wildlife and disturbance",
+      "file": "examples/sciences/ecology.obf.json",
+      "sha256": "bfbd6b8e9473bcab6f764fd0db4aef2744b22eb611c810dfb5e02dbf16e094df",
+      "assetIds": [
+        "ian-ardea-alba-great-egret-0e7b0ab5de8e-ian-5f35",
+        "ian-morone-americana-white-perch-0ee46ce5b18e-ian-5f35",
+        "ian-construction-excavator-d90f834d0e4e-ian-5f35"
+      ]
+    },
+    {
+      "science": "mathematics",
+      "title": "Three mathematical diagram representations",
+      "file": "examples/sciences/mathematics.obf.json",
+      "sha256": "1ce27db5187fb74f1a8ff45f498be13bd545b4c29f9e85f4ea7a1ba7248a0067",
+      "assetIds": [
+        "scisvg-axes-d6663d332fae-b8a2b60a",
+        "scisvg-heatmap-4cd97bf25881-b8a2b60a",
+        "scisvg-phylogenetic-tree-f52d90b8e767-b8a2b60a"
+      ]
+    },
+    {
+      "science": "computing",
+      "title": "Conceptual machine-learning workflow components",
+      "file": "examples/sciences/computing.obf.json",
+      "sha256": "717fa3076ea632c634328b07854440b652f15520a266791d5defd30332969f97",
+      "assetIds": [
+        "scisvg-layers-4b10dd793193-b8a2b60a",
+        "scisvg-neural-network-862026b05b1c-b8a2b60a",
+        "scisvg-workflow-pipeline-9540abdad522-b8a2b60a"
+      ]
+    },
+    {
+      "science": "engineering",
+      "title": "Passive circuit components and measurement annotations",
+      "file": "examples/sciences/engineering.obf.json",
+      "sha256": "9031c68823d7c58618f685c0d166559e64ce5fed70c362b570c4c10c9819d7b8",
+      "assetIds": [
+        "electrical-analog-ansi-core-resistor-fff0dde37132-ed1c2a3a",
+        "electrical-analog-ansi-core-capacitor-869ebfde5406-ed1c2a3a",
+        "electrical-analog-ansi-core-annotation-voltage-34c6a1f3bc11-ed1c2a3a"
+      ]
+    }
+  ]
+}

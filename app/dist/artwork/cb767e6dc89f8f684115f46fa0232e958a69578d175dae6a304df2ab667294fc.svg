@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="svg8" version="1.1" viewBox="0 0 29.633335 24.859583" height="93.957474" width="112">
+  <defs id="defs2"/>
+  
+  
+  <g transform="translate(-0.55826492,-318.97404)" id="layer1">
+    <g transform="matrix(0.26458335,0,0,0.26458335,-34.895904,66.666969)" id="g3911">
+      <g id="g3763" transform="translate(120,-10.00002)">
+        <ellipse ry="18.399618" rx="51.265244" cy="61.356564" cx="62.376919" id="path3765" transform="matrix(0.9655662,0,0,-1.8750382,9.7709554,1132.4081)" fill="#ffffff" stroke="#000000" stroke-width="0.743217" stroke-miterlimit="4" stroke-dasharray="none"/>
+        <path d="m 20.5,1017.5051 v -9.9999" id="path3767" fill="none" stroke="#000000" stroke-width="1px" stroke-linecap="butt" stroke-linejoin="miter" stroke-opacity="1"/>
+        <path id="path3769" d="m 119.5,1017.5051 v -9.9999" fill="none" stroke="#000000" stroke-width="1px" stroke-linecap="butt" stroke-linejoin="miter" stroke-opacity="1"/>
+        <ellipse ry="18.399618" rx="51.265244" cy="61.356564" cx="62.376919" transform="matrix(0.9655662,0,0,-1.8750382,9.7709554,1122.4081)" id="path3771" fill="none" stroke="#000000" stroke-width="0.743217" stroke-miterlimit="4" stroke-dasharray="none"/>
+      </g>
+      <g id="g3773" transform="matrix(1.02,0,0,1.02,118.6,66.952755)">
+        <path id="path3775" d="M 113.64216,61.356564 A 51.265244,18.399618 0 0 1 88.00954,77.2911 a 51.265244,18.399618 0 0 1 -51.265244,0 51.265244,18.399618 0 0 1 -25.632621,-15.934536" transform="matrix(0.9655662,0,0,1.8750382,9.7709554,802.31628)" fill="#ffffff" stroke="#000000" stroke-width="0.743217" stroke-linecap="round" stroke-miterlimit="4" stroke-dasharray="none"/>
+        <ellipse ry="18.399618" rx="51.265244" cy="61.356564" cx="62.376919" transform="matrix(0.9655662,0,0,1.8750382,9.7709554,794.31628)" id="path3777" fill="#ffffff" stroke="#000000" stroke-width="0.743217" stroke-miterlimit="4" stroke-dasharray="none"/>
+        <path id="path3779" d="m 20.5,907.21932 v 9.99986" fill="none" stroke="#000000" stroke-width="1px" stroke-linecap="butt" stroke-linejoin="miter" stroke-opacity="1"/>
+        <path d="m 119.5,907.21932 v 9.99986" id="path3781" fill="none" stroke="#000000" stroke-width="1px" stroke-linecap="butt" stroke-linejoin="miter" stroke-opacity="1"/>
+      </g>
+    </g>
+  </g>
+</svg>

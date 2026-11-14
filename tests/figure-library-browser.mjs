@@ -2,11 +2,12 @@
 // app on 127.0.0.1:$OPENRENDER_PORT. Every probe waits on UI state or IndexedDB reads.
 const { chromium } = await import(process.env.OPENRENDER_PLAYWRIGHT_MODULE ?? '../app/node_modules/playwright/index.mjs');
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
+import { randomUUID, createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const base = 'http://127.0.0.1:' + (process.env.OPENRENDER_PORT ?? 4173);
 const STATE = 'openrender:documents:v2', SUMMARY = 'openrender:figure-summary:v1:', RECORD = 'openrender:figure:v1:';
+const THUMBNAIL = 'openrender:figure-thumbnail:v1:';
 const QUOTA_NOTICE = 'Local storage is full. Delete saved figures you no longer need or download a project backup.';
 const DAMAGED_NOTICE = 'This saved figure is missing or damaged and could not be opened.';
 const IN_USE_NOTICE = 'This figure was saved most recently and may be open in another tab, so it was not deleted.';
@@ -98,7 +99,7 @@ const bounded = (promise, what) => {
   return Promise.race([promise, expired]).finally(() => clearTimeout(timer));
 };
 // IndexedDB access through a separate connection; the cursor read leaves patched getAll/get untouched.
-const dump = () => bounded(page.evaluate(() => new Promise((resolve, reject) => {
+const dumpAll = () => bounded(page.evaluate(() => new Promise((resolve, reject) => {
   const open = indexedDB.open('openrender-documents');
   open.onerror = () => reject(open.error);
   open.onsuccess = () => {
@@ -109,7 +110,10 @@ const dump = () => bounded(page.evaluate(() => new Promise((resolve, reject) => 
     transaction.onerror = () => { db.close(); reject(transaction.error); };
   };
 })), 'reading the documents store');
-const writeStore = (puts, deletes = []) => bounded(page.evaluate(([puts, deletes]) => new Promise((resolve, reject) => {
+// A figure's thumbnail is drawn a moment after its save and stored on its own, so what an action wrote
+// is compared without thumbnails; `stored` and `libraryKeys` still see them.
+const dump = async () => (await dumpAll()).filter(([key]) => !key.startsWith(THUMBNAIL));
+const writeStore =(puts, deletes = []) => bounded(page.evaluate(([puts, deletes]) => new Promise((resolve, reject) => {
   const open = indexedDB.open('openrender-documents');
   open.onerror = () => reject(open.error);
   open.onsuccess = () => {
@@ -125,9 +129,9 @@ const state = async () => (await entries()).get(STATE);
 const summaries = async () => [...await entries()].filter(([key]) => key.startsWith(SUMMARY)).map(([, value]) => value);
 const summary = async id => (await entries()).get(SUMMARY + id);
 const record = async id => (await entries()).get(RECORD + id);
-const libraryKeys = async () => (await dump()).map(([key]) => key).filter(key => key.startsWith('openrender:figure'));
+const libraryKeys = async () => (await dumpAll()).map(([key]) => key).filter(key => key.startsWith('openrender:figure'));
 const library = async () => (await dump()).filter(([key]) => key.startsWith('openrender:figure'));
-const stored = async text => JSON.stringify(await dump()).includes(text);
+const stored = async text => JSON.stringify(await dumpAll()).includes(text);
 const packedId = packed => packed?.body?.metadata?.id;
 // Polls an IndexedDB or UI condition; the interval only paces the reads.
 const until = async (probe, message, timeout = 12000) => {
@@ -207,8 +211,8 @@ const newFigure = async title => {
   await titleBox().fill(title);
   await saved();
 };
-const viewMenu = async item => {
-  await page.locator('summary').filter({ hasText: /^View$/ }).click();
+const viewMenu = async (item, summary = 'View') => {
+  await page.locator('summary').filter({ hasText: new RegExp('^'+summary+'$') }).click();
   await page.getByRole('menuitem', { name: item }).click();
 };
 // A small PNG drawn in the page, inserted through the image file input.
@@ -379,12 +383,13 @@ try {
   await check('AC-3 the left tabs follow the WAI-ARIA tabs pattern and keep the asset search', async () => {
     const sidebar = page.getByRole('complementary', { name: 'Library', exact: true });
     const tablist = sidebar.getByRole('tablist', { name: 'Library panels' });
-    assert.equal(await tablist.getByRole('tab').count(), 3);
+    // Assets, Figures, Data and (since shared styles) Styles, in that order.
+    assert.deepEqual(await tablist.getByRole('tab').allInnerTexts().then(texts => texts.map(text => text.trim().split(/\s/)[0])), ['Assets', 'Figures', 'Data', 'Styles']);
     assert.equal(await assetsTab().getAttribute('aria-selected'), 'true');
     assert.equal(await figuresTab().getAttribute('aria-selected'), 'false');
     assert.equal(await assetsTab().getAttribute('tabindex'), '0');
     assert.equal(await figuresTab().getAttribute('tabindex'), '-1');
-    for (const tab of [assetsTab(), figuresTab(), page.getByRole('tab',{name:'Data',exact:true})]) {
+    for (const tab of [assetsTab(), figuresTab(), page.getByRole('tab',{name:'Data',exact:true}), tablist.getByRole('tab',{name:/^Styles/})]) {
       const panel = page.locator('#' + await tab.getAttribute('aria-controls'));
       assert.equal(await panel.getAttribute('role'), 'tabpanel');
       assert.equal(await panel.getAttribute('aria-labelledby'), await tab.getAttribute('id'));
@@ -428,7 +433,7 @@ try {
     await searchFocused();
     assert.equal(await assetsTab().getAttribute('aria-selected'), 'true');
     assert.equal(await search.inputValue(), 'Mitochondria');
-    await page.locator('.asset-scopes').getByRole('button', { name: 'All', exact: true }).click();
+    await page.locator('.asset-scopes').getByRole('button', { name: 'All sciences', exact: true }).click();
     await search.fill('');
   });
 
@@ -606,7 +611,7 @@ try {
     await row('Library A').waitFor({ state: 'detached' });
     assert.equal(await stored(idA), false);
     assert.deepEqual(await listedTitles(), [titleB]);
-    await page.getByRole('button', { name: 'OpenBRender Home', exact: true }).click();
+    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
     await page.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
     assert.doesNotMatch(await page.locator('.recent-list').innerText(), /Library A/);
     await page.locator('.continue-card').click();
@@ -955,7 +960,7 @@ try {
       return opened.metadata.id;
     };
     // From Home, Continue opens the recovered revision and saves it as its own figure.
-    await page.getByRole('button', { name: 'OpenBRender Home', exact: true }).click();
+    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
     await page.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
     await seed();
     await page.reload();
@@ -987,7 +992,7 @@ try {
     await until(async () => (await record(fork))?.project.objects.length === newer.objects.length + 1, 'the edit was not saved');
     await unchanged();
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
-    await settled(() => page.getByRole('button', { name: 'Back to OpenBRender', exact: true }).click());
+    await settled(() => page.getByRole('button', { name: 'Back to DrawPlotia', exact: true }).click());
     assert.equal(await titleBox().inputValue(), 'Resume figure');
     assert.equal(packedId((await state()).current), fork);
     assert.equal(await page.locator('.save-status.status-error').count(), 0, 'the save status shows an error');
@@ -1022,7 +1027,7 @@ try {
       const now = await entries();
       for (const [key, value] of xEntries) assert.deepEqual(now.get(key), value, key);
     };
-    await page.getByRole('button', { name: 'OpenBRender Home', exact: true }).click();
+    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
     await page.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
     // The Recent item is older than X's newer save, so the startup sync keeps that save.
     await writeStore([[STATE, { ...readable, current: { body: { damaged: true }, mediaIds: [] }, previous: old,
@@ -1074,7 +1079,7 @@ try {
       const now = await entries();
       for (const [key, value] of xEntries) assert.deepEqual(now.get(key), value, key);
     };
-    await page.getByRole('button', { name: 'OpenBRender Home', exact: true }).click();
+    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
     await page.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
     await writeStore([[STATE, { ...readable, current: null, previous: { body, mediaIds: readable.current.mediaIds, dataSourceIds: readable.current.dataSourceIds }, recent: [] }], ...xEntries]);
     await page.reload();
@@ -1194,7 +1199,7 @@ try {
     await until(async () => (await record(id))?.project.objects.some(object => object.kind === 'image'), 'the image was not saved');
     await quiet();
     await showFigures();
-    await page.getByRole('button', { name: 'OpenBRender Home', exact: true }).click();
+    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
     await page.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
     const before = await entries(), opened = await lastSave();
     await page.evaluate(other => {
@@ -1373,7 +1378,7 @@ try {
     await quiet();
     const id = packedId((await state()).current), file = (await record(id)).project;
     await showFigures();
-    await page.getByRole('button', { name: 'OpenBRender Home', exact: true }).click();
+    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
     await page.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
     const before = await entries();
     await page.evaluate(() => {
@@ -1403,7 +1408,7 @@ try {
   await check('AC-5 a file opened from Home keeps Home inert and busy while it is looked up and ignores Settings, New and Open', async () => {
     await quiet();
     const id = packedId((await state()).current), file = (await record(id)).project;
-    await page.getByRole('button', { name: 'OpenBRender Home', exact: true }).click();
+    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
     await page.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
     const before = await entries();
     const newDialog = page.getByRole('dialog', { name: 'Create a new figure' });
@@ -1441,7 +1446,7 @@ try {
   await check('AC-5 a file opened from Settings keeps Settings inert and busy while it is looked up and ignores Clear recent and Back', async () => {
     await quiet();
     const id = packedId((await state()).current), file = (await record(id)).project;
-    await page.getByRole('button', { name: 'OpenBRender Home', exact: true }).click();
+    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
     await page.locator('.start-screen').getByRole('button', { name: 'Settings', exact: true }).click();
     await page.getByRole('navigation', { name: 'Settings sections' }).getByRole('button', { name: 'Files', exact: true }).click();
     const clear = page.getByRole('button', { name: 'Clear recent list', exact: true });
@@ -1453,7 +1458,7 @@ try {
       await page.locator('input[type=file][accept*=".obf"]').setInputFiles({ name: 'settings-lookup.obf.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)) });
       await page.waitForFunction(() => window.__lateEdit.holding);
       const surface = await busySurface('.settings-screen', 'Clear recent list');
-      await pressDuringSwitch('.settings-screen', ['Clear recent list', 'Back to OpenBRender']);
+      await pressDuringSwitch('.settings-screen', ['Clear recent list', 'Back to DrawPlotia']);
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       assert.deepEqual({
         ...surface,
@@ -1491,13 +1496,15 @@ try {
     // `/` must not pull the focus out of the dialog to the asset search either.
     for (const key of ['Delete', 'Backspace', 'Control+z', 'Control+v', '/']) await page.keyboard.press(key);
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    // A blocking dialog makes the figure busy on every surface: the toolbar's Undo shows the same refusal dispatch gives.
     assert.deepEqual({
       dialogs: await dialog.count(),
       pendingSaves: await page.locator('.save-status.status-saving').count(),
       undoDisabled: await page.getByTestId('undo').isDisabled(),
+      undoReason: await page.getByTestId('undo').getAttribute('aria-description'),
       figuresSelected: await figuresTab().getAttribute('aria-selected'),
       focus: await page.evaluate(() => document.activeElement?.textContent.trim()),
-    }, { dialogs: 1, pendingSaves: 0, undoDisabled: false, figuresSelected: 'true', focus: 'Cancel' });
+    }, { dialogs: 1, pendingSaves: 0, undoDisabled: true, undoReason: 'Not available while the figure is busy.', figuresSelected: 'true', focus: 'Cancel' });
     // Nor do the application shortcuts: no palette, New dialog, file picker or shortcuts dialog opens.
     const choosers = [], onChooser = chooser => choosers.push(chooser);
     page.on('filechooser', onChooser);
@@ -1649,7 +1656,7 @@ try {
     await assertBothSaved(before, titleB, idB, target);
   });
 
-  await check('AC-3 in a French figure, / and the asset-search actions from Figures focus the translated search', async () => {
+  await check('AC-3 a French interface retains search and scope; document locale does not choose interface language', async () => {
     await quiet();
     const english = await projectFile();
     const french = structuredClone(english);
@@ -1658,6 +1665,10 @@ try {
     await page.locator('input[type=file][accept*=".obf"]').setInputFiles({ name: 'french-figure.obf.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(french)) });
     await page.getByText('Project opened', { exact: true }).waitFor();
     await settle();
+    await assetsTab().waitFor(); // Opening a legacy French project leaves the explicit English URL authoritative.
+    await page.locator('.application-menu-bar .language-picker summary').click();
+    await page.locator('.application-menu-bar .language-picker a[lang=fr]').click();
+    await page.waitForFunction(() => document.documentElement.lang === 'fr');
     const ressources = page.getByRole('tab', { name: 'Ressources', exact: true });
     const search = page.getByRole('textbox', { name: 'Rechercher des ressources scientifiques', exact: true });
     const favorites = page.locator('.asset-scopes').getByRole('button', { name: 'Favoris', exact: true });
@@ -1672,15 +1683,18 @@ try {
         { selected: 'true', text: 'Mitochondria', scope: 'true' });
     };
     await reveal(() => page.keyboard.press('/'));
-    await reveal(() => viewMenu('Assets panel'));
+    await reveal(() => viewMenu('Panneau des ressources', 'Affichage'));
     await reveal(async () => {
       await page.keyboard.press('Control+k');
-      await page.getByRole('combobox', { name: 'Search commands' }).fill('Search scientific assets');
+      await page.getByRole('combobox', { name: 'Rechercher des commandes' }).fill('Rechercher des ressources scientifiques');
       await page.keyboard.press('Enter');
     });
-    await page.locator('.asset-scopes').getByRole('button', { name: 'Toutes', exact: true }).click();
+    await page.locator('.asset-scopes').getByRole('button', { name: 'Toutes les sciences', exact: true }).click();
     await search.fill('');
-    // The English figure reopens in English, and the French one is removed again.
+    // Restore the English interface explicitly; reopening a figure never chooses a language.
+    await page.locator('.application-menu-bar .language-picker summary').click();
+    await page.locator('.application-menu-bar .language-picker a[lang=en]').click();
+    await page.waitForFunction(() => document.documentElement.lang === 'en');
     await showFigures();
     await openFromList(english.metadata.title);
     await assetsTab().waitFor();
@@ -1757,9 +1771,11 @@ try {
       tab.on('request', request => { if (!request.url().startsWith(base) && !request.url().startsWith('data:')) requests.push(request.url()); });
       tab.on('dialog', dialog => { issues.push('dialog: ' + dialog.message()); void dialog.dismiss(); });
       await tab.goto(base);
-      // Home as for a first visit replaces the loading screen.
+      // Home as for a first visit replaces the loading screen. The prerendered startup shell shows the same
+      // heading before the app starts, so the app must have replaced that shell first.
+      await tab.locator('[data-startup-shell]').waitFor({ state: 'detached' });
       await tab.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
-      assert.equal(await tab.getByText('Opening OpenBRender…').count(), 0);
+      assert.equal(await tab.getByText('Opening DrawPlotia…').count(), 0);
       assert.equal(await tab.locator('.continue-card').count(), 0);
       await tab.getByText('No recent projects yet', { exact: true }).waitFor();
       // New figure opens the editor; its own save fails, so the New dialog stays open with the notice.
@@ -1849,6 +1865,34 @@ try {
     assert.equal(await stored('hostile-missing'), false);
   });
 
+  await check('AC-V16 a second tab on the open figure is read-only, writes nothing, and takes over only after the first has saved', async () => {
+    const readOnly = tab => tab.getByText('Read-only: this figure is open for editing in another tab.', { exact: true });
+    const title = 'Library writer';
+    await newFigure(title);
+    const id = packedId((await state()).current);
+    const other = await context.newPage();
+    await other.goto(base);
+    await other.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
+    await other.locator('.recent-list button').filter({ hasText: title }).first().click();
+    await other.getByTestId('workspace').waitFor();
+    await readOnly(other).waitFor();
+    const before = await dump();
+    await other.waitForTimeout(900);
+    assert.deepEqual(await dump(), before, 'opening the figure read-only wrote nothing');
+    // An edit still waiting for its autosave is saved by the holder before the other tab may write.
+    await titleBox().fill(title + ' final');
+    await other.getByRole('button', { name: 'Edit here', exact: true }).click();
+    await readOnly(other).waitFor({ state: 'detached' });
+    await readOnly(page).waitFor();
+    assert.equal(await other.getByRole('textbox', { name: 'Figure title' }).inputValue(), title + ' final', 'the successor reloaded the final save');
+    assert.equal(packedId((await state()).current), id);
+    await other.close();
+    // The first tab reads the figure again when it regains focus and, the other tab gone, edits it.
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await readOnly(page).waitFor({ state: 'detached' });
+    assert.equal(await titleBox().inputValue(), title + ' final');
+  });
+
   await check('AC-SEC-2 the library stays local and figure content never leaves IndexedDB', async () => {
     const view = await page.evaluate(async () => ({
       localKeys: Object.keys(localStorage).sort(),
@@ -1857,7 +1901,8 @@ try {
       url: location.href,
       databases: (await indexedDB.databases()).map(database => database.name).sort(),
     }));
-    assert.deepEqual(view.localKeys, localKeys);
+    assert.deepEqual(view.localKeys, [...localKeys, 'drawplotia:interface-language:v1'].sort());
+    assert.equal(await page.evaluate(() => localStorage.getItem('drawplotia:interface-language:v1')), 'en');
     for (const title of usedTitles) {
       for (const [where, text] of [['localStorage', view.local], ['sessionStorage', view.session], ['URL', view.url], ['console', consoleTexts.join('\n')]])
         assert.equal(text.includes(title), false, title + ' found in ' + where);
@@ -1869,7 +1914,7 @@ try {
   });
 } finally {
   await writeFile('reports/figure-library-chromium.json',
-    JSON.stringify({ engine: 'chromium', version: browser.version(), results, errors, network, dialogs }, null, 2) + '\n');
+    JSON.stringify({ engine: 'chromium', version: browser.version(), buildIdentifier: createHash('sha256').update(await readFile('app/dist/index.html')).digest('hex'), results, errors, network, dialogs }, null, 2) + '\n');
   await browser.close();
 }
 if (results.some(item => !item.pass) || errors.length || network.length || dialogs.length) process.exitCode = 1;

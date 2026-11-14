@@ -1,0 +1,271 @@
+import './dom-environment.mjs';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createProject } from '../app/src/domain/project/factory.ts';
+import { FORMAT_VERSION, parseProject } from '../app/src/domain/project/schema.ts';
+import { migrateProject } from '../app/src/domain/project/migrations.ts';
+import { expandInPlace, instanceCount, insertInstance, makeComponent, makeRepeat, redefineComponent, setInstanceTint, updateRepeat } from '../app/src/domain/project/components.ts';
+import { expandToGroup, repeatPlacements, walkSemantic } from '../app/src/domain/project/semantic.ts';
+import { getUsedAssets } from '../app/src/domain/licensing/attribution.ts';
+import { InputError } from '../app/src/domain/security/input.ts';
+import { addColorStyle, deleteStyle, linkedCount, setSwatchColor } from '../app/src/domain/styles/styles.ts';
+import { createTemplateProject } from '../app/src/domain/templates/templates.ts';
+import { createScientificElement, scientificComponent } from '../app/src/domain/scientific/elements.ts';
+
+const base = { scaleX: 1, scaleY: 1, angle: 0, opacity: 1, visible: true, locked: false, fill: '#ffffff', stroke: '#263238', strokeWidth: 1 };
+const rect = (id, x = 0, y = 0, extra = {}) => ({ ...base, id, name: id, kind: 'rect', x, y, width: 40, height: 20, ...extra });
+const group = (id, children, extra = {}) => ({ ...base, id, name: id, kind: 'group', x: 0, y: 0, width: 100, height: 100, fill: null, stroke: null, strokeWidth: 0, children, ...extra });
+const instance = (id, componentId, extra = {}) => ({ ...base, id, name: id, kind: 'component', x: 100, y: 100, width: 40, height: 20, fill: null, stroke: null, strokeWidth: 0, componentId, tint: null, ...extra });
+const repeat = (id, source, arrangement, extra = {}) => ({ ...base, id, name: id, kind: 'repeat', x: 300, y: 300, width: 100, height: 100, fill: null, stroke: null, strokeWidth: 0, source, arrangement, ...extra });
+const definition = (id, object) => ({ id, name: id, naturalSize: { width: 40, height: 20 }, object });
+const refuse = (project, code, message) => assert.throws(() => parseProject(project), error => error instanceof InputError && error.code === code && (!message || message.test(error.message)));
+
+test('format 6 starts with no components; formats 5 and 4 migrate strictly through each step', () => {
+  const fresh = createProject();
+  assert.equal(fresh.formatVersion, FORMAT_VERSION);
+  assert.deepEqual(fresh.components, []);
+  const { components, ...five } = { ...structuredClone(fresh), formatVersion: '5.0.0' };
+  void components;
+  assert.deepEqual(migrateProject(five).components, []);
+  assert.throws(() => migrateProject({ ...five, components: [] }), InputError, 'a format 5 file cannot carry components');
+  assert.throws(() => migrateProject({ ...five, objects: [instance('i', 'x')] }), InputError, 'nor instances');
+  assert.throws(() => migrateProject({ ...five, objects: [repeat('r', rect('s'), { kind: 'linear', count: 2, spacingX: 10, spacingY: 0 })] }), InputError);
+  const { displayUnit, export: exported, ...document } = fresh.document;
+  void displayUnit; void exported;
+  const four = { formatVersion: '4.0.0', metadata: fresh.metadata, document, objects: [rect('a')], assets: [], media: [], dataSources: [], datasets: [], settings: { grid: fresh.settings.grid, locale: 'en' } };
+  const upgraded = migrateProject(four);
+  assert.equal(upgraded.formatVersion, '6.0.0');
+  assert.deepEqual([upgraded.components, upgraded.guides, upgraded.document.displayUnit], [[], [], 'px']);
+});
+
+test('instances and repeats validate references, cycles, nesting and grid size before anything is drawn', () => {
+  const project = createProject();
+  refuse({ ...project, objects: [instance('i', 'missing')] }, 'missing_component');
+  refuse({ ...project, components: [definition('a', instance('ia', 'b')), definition('b', instance('ib', 'a'))] }, 'component_cycle');
+  refuse({ ...project, components: [definition('self', group('g', [instance('inner', 'self')]))] }, 'component_cycle');
+  // A fresh arrangement for every repeat: project data is a tree, never shared objects.
+  const linear = () => ({ kind: 'linear', count: 3, spacingX: 50, spacingY: 0 });
+  refuse({ ...project, objects: [repeat('r', repeat('inner', rect('s'), linear()), linear())] }, 'repeat_nested');
+  refuse({ ...project, components: [definition('has-repeat', repeat('dr', rect('s'), linear()))], objects: [repeat('r', instance('i', 'has-repeat'), linear())] }, 'repeat_nested');
+  refuse({ ...project, objects: [repeat('r', rect('s'), { kind: 'grid', rows: 21, columns: 20, spacingX: 10, spacingY: 10 })] }, 'repeat_limit', /400/);
+  // A definition nobody uses is still checked.
+  refuse({ ...project, components: [definition('unused', instance('ghost', 'nowhere'))] }, 'missing_component');
+  const ok = parseProject({ ...project, components: [definition('cell', group('g', [rect('nucleus')]))],
+    objects: [instance('a', 'cell'), instance('b', 'cell'), repeat('r', instance('c', 'cell'), linear())] });
+  assert.equal(ok.objects.length, 3);
+});
+
+test('expanded budgets are charged before materialising: 12 × 12 × 40 objects and 200 × 3000 commands are refused', () => {
+  const project = createProject();
+  const forty = group('forty', Array.from({ length: 39 }, (_, index) => rect('r' + index)));
+  refuse({ ...project, objects: [repeat('grid', forty, { kind: 'grid', rows: 12, columns: 12, spacingX: 10, spacingY: 10 })] }, 'object_limit', /repeat/);
+  const path = 'M0 0 ' + Array.from({ length: 2999 }, (_, index) => `L${index % 50} ${index % 7}`).join(' ');
+  const asset = { id: 'heavy', title: 'heavy', description: 'Fixture drawing', keywords: ['fixture'], category: 'Cells', source: { provider: 'Private import', sourceUrl: null, assetUrl: null, retrievedAt: '2026-10-14' },
+    creator: { name: 'R', url: null }, license: { id: 'CC0-1.0', name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/', attributionRequired: false },
+    attribution: { text: 'heavy', modified: false, modificationNotes: null }, svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 10"><path d="${path}"/></svg>`, verified: false, licenseNotices: [] };
+  const drawing = { ...base, id: 'art', name: 'art', kind: 'svg', assetId: 'heavy', x: 0, y: 0, width: 50, height: 10, fill: null, stroke: null, strokeWidth: 0 };
+  refuse({ ...project, assets: [asset], objects: [repeat('many', drawing, { kind: 'linear', count: 200, spacingX: 60, spacingY: 0 })] }, 'vector_limit', /repeat/);
+  assert.equal(parseProject({ ...project, assets: [asset], objects: [repeat('few', drawing, { kind: 'linear', count: 100, spacingX: 60, spacingY: 0 })] }).objects.length, 1);
+});
+
+test('a repeat keeps its first copy in place when its count changes, and a refused change leaves it as it was', () => {
+  const project = parseProject({ ...createProject(), objects: [rect('source', 200, 150)] });
+  const made = makeRepeat(project, 'source', { kind: 'linear', count: 10, spacingX: 50, spacingY: 0 });
+  const first = r => { const object = r.objects[0]; return [object.x + object.source.x, object.y + object.source.y]; };
+  assert.deepEqual(first(made.project), [200, 150]);
+  const twelve = updateRepeat(made.project, made.id, { arrangement: { kind: 'linear', count: 12, spacingX: 50, spacingY: 0 } });
+  assert.deepEqual(first(twelve.project).map(Math.round), [200, 150]);
+  assert.equal(twelve.project.objects[0].width, 50 * 11 + 40);
+  assert.throws(() => updateRepeat(made.project, made.id, { arrangement: { kind: 'grid', rows: 32, columns: 32, spacingX: 1, spacingY: 1 } }),
+    error => error instanceof InputError && error.code === 'repeat_limit');
+  assert.equal(made.project.objects[0].arrangement.count, 10, 'the previous parameters are untouched');
+  const radial = repeatPlacements({ kind: 'radial', count: 4, radius: 10, startAngle: 0, endAngle: 360 });
+  assert.deepEqual(radial.map(item => [Math.round(item.dx), Math.round(item.dy), item.angle]), [[0, 0, 0], [-10, 10, 90], [-20, 0, 180], [-10, -10, 270]]);
+});
+
+test('components: make, insert, redefine with natural-size ratio, detach with fresh IDs and attachments that follow', () => {
+  const connector = { ...base, id: 'link', name: 'link', kind: 'connector', x: 0, y: 0, width: 10, height: 10, fill: null, points: [0, 0, 10, 10], start: { objectId: 'shape', site: 'center' }, end: null, routing: 'straight' };
+  let project = parseProject({ ...createProject(), objects: [group('shape', [rect('part')], { x: 120, y: 80, width: 40, height: 20 }), rect('other', 500, 500, { fill: '#ffffff' }), connector] });
+  const made = makeComponent(project, 'shape', 'Receptor');
+  project = parseProject(made.project);
+  assert.equal(project.objects[0].kind, 'component');
+  assert.equal(project.objects[2].start.objectId, made.id, 'the connector now attaches to the instance');
+  project = parseProject(insertInstance(project, 'receptor', { x: 300, y: 300 }).project);
+  project.objects[3].scaleX = 2; project.objects[3].scaleY = 2;
+  assert.equal(instanceCount(project, 'receptor'), 2);
+  const redefined = redefineComponent(project, 'receptor', group('shape', [rect('part'), rect('extra', 10, 0)]), { width: 80, height: 40 });
+  assert.equal(redefined.affected, 2);
+  const [one, two] = redefined.project.objects.filter(object => object.kind === 'component');
+  assert.deepEqual([one.width, one.height, two.width * two.scaleX], [80, 40, 160], 'every instance keeps its own scale of the new natural size');
+  assert.deepEqual(redefined.project.objects[1], project.objects[1], 'unlinked objects are unchanged');
+  const detached = expandInPlace(redefined.project, one.id);
+  const plain = detached.project.objects[0];
+  assert.equal(plain.kind, 'group');
+  assert.notEqual(plain.children[0].id, 'shape');
+  assert.equal(detached.project.objects[2].start.objectId, plain.id);
+  assert.doesNotThrow(() => parseProject(detached.project));
+});
+
+test('artwork inside definitions and repeat sources is credited once; semantic traversal multiplies copies', () => {
+  const project = createProject();
+  const asset = { id: 'icon', title: 'icon', description: 'Fixture drawing', keywords: ['fixture'], category: 'Cells', source: { provider: 'Private import', sourceUrl: null, assetUrl: null, retrievedAt: '2026-10-14' },
+    creator: { name: 'R', url: null }, license: { id: 'CC0-1.0', name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/', attributionRequired: false },
+    attribution: { text: 'icon', modified: false, modificationNotes: null }, svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4"/></svg>', verified: false, licenseNotices: [] };
+  const drawing = { ...base, id: 'svg', name: 'svg', kind: 'svg', assetId: 'icon', x: 0, y: 0, width: 10, height: 10, fill: null, stroke: null, strokeWidth: 0 };
+  const figure = parseProject({ ...project, assets: [asset], components: [definition('badge', drawing)],
+    objects: [instance('a', 'badge'), instance('b', 'badge'), repeat('r', instance('c', 'badge'), { kind: 'grid', rows: 2, columns: 3, spacingX: 20, spacingY: 20 })] });
+  assert.deepEqual(getUsedAssets(figure).map(item => item.id), ['icon']);
+  let drawn = 0;
+  walkSemantic(figure.objects, { components: figure.components, visit: (object, context) => { if (object.kind === 'svg') drawn += context.multiplicity; } });
+  assert.equal(drawn, 2 + 6);
+});
+
+// Every stored ID: figure objects, repeat sources and definitions, each once.
+function storedIds(project) {
+  const ids = [];
+  const visit = objects => objects.forEach(object => {
+    ids.push(object.id);
+    if (object.kind === 'group') visit(object.children);
+    if (object.kind === 'repeat') visit([object.source]);
+  });
+  visit(project.objects);
+  visit(project.components.map(item => item.object));
+  return ids;
+}
+
+test('templates place reusable receptor and badge components at the size and with the labels they drew before', () => {
+  const pathway = parseProject(createTemplateProject('pathway-mechanism'));
+  assert.deepEqual(pathway.components.map(item => [item.id, item.naturalSize]), [['receptor', { width: 190, height: 120 }]]);
+  const receptor = pathway.objects.find(object => object.kind === 'component');
+  assert.deepEqual([receptor.name, receptor.x, receptor.y, receptor.width, receptor.height, receptor.scaleX, receptor.angle, receptor.tint],
+    ['Receptor', 540, 410, 190, 120, 1, 0, null]);
+  const parts = pathway.components[0].object.children;
+  assert.deepEqual(parts.map(part => [part.kind, part.x, part.y]), [['rect', 0, 0], ['text', 0, 0]]);
+  assert.deepEqual([parts[0].width, parts[0].height, parts[0].fill], [190, 120, '#dff4f5']);
+  assert.deepEqual([parts[1].text, parts[1].fontSize], ['Receptor', 23], 'the label stays centred inside the receptor');
+  assert.ok(!pathway.objects.some(object => object.name === 'Receptor label'), 'the label is not duplicated beside the instance');
+
+  const microscopy = parseProject(createTemplateProject('microscopy-grid'));
+  const badges = microscopy.objects.filter(object => object.kind === 'component');
+  assert.equal(badges.length, 4);
+  assert.ok(badges.every(badge => badge.componentId === 'annotation-badge' && badge.width === 44 && badge.height === 44));
+  for (const letter of ['A', 'B', 'C', 'D']) {
+    const label = microscopy.objects.findIndex(object => object.name === `Panel ${letter} label`);
+    const badge = microscopy.objects.findIndex(object => object.name === `Panel ${letter} badge`);
+    assert.ok(badge >= 0 && badge < label, 'each badge sits under its panel letter');
+    assert.deepEqual([microscopy.objects[badge].x, microscopy.objects[badge].y], [microscopy.objects[label].x, microscopy.objects[label].y]);
+  }
+
+  // Two figures from one template share no IDs, and no ID repeats within a figure.
+  const again = createTemplateProject('pathway-mechanism');
+  for (const project of [pathway, microscopy, again]) assert.equal(new Set(storedIds(project)).size, storedIds(project).length);
+  const shared = storedIds(again).filter(id => storedIds(pathway).includes(id));
+  assert.deepEqual(shared, []);
+  // Templates without a reusable part keep an empty component list.
+  assert.deepEqual(createTemplateProject('experimental-workflow').components, []);
+});
+
+test('a template component is edited once for every instance, keeps each instance scale, and detaches with fresh IDs', () => {
+  let project = parseProject(createTemplateProject('microscopy-grid'));
+  const [first, second] = project.objects.filter(object => object.kind === 'component');
+  project.objects.find(object => object.id === second.id).scaleX = 2;
+  project.objects.find(object => object.id === second.id).scaleY = 2;
+  const definition = project.components[0];
+  const wider = { ...definition.object, width: 66, children: definition.object.children.map(child => ({ ...child, width: 66, fill: '#fde68a' })) };
+  const edited = redefineComponent(project, 'annotation-badge', wider, { width: 66, height: 44 });
+  assert.equal(edited.affected, 4, 'every badge instance follows the edit');
+  project = parseProject(edited.project);
+  const after = project.objects.filter(object => object.kind === 'component');
+  assert.ok(after.every(object => object.width === 66 && object.height === 44));
+  assert.equal(after.find(object => object.id === second.id).width * after.find(object => object.id === second.id).scaleX, 132,
+    'the instance drawn at twice the size stays at twice the new natural size');
+  const detached = expandInPlace(project, first.id);
+  const plain = detached.project.objects.find(object => object.id === detached.id);
+  assert.equal(plain.kind, 'group');
+  assert.equal(plain.children[0].children[0].fill, '#fde68a', 'the detached group draws the edited definition');
+  const ids = storedIds(parseProject(detached.project));
+  assert.equal(new Set(ids).size, ids.length, 'detaching copies the definition with fresh IDs');
+  assert.equal(instanceCount(detached.project, 'annotation-badge'), 3);
+  assert.deepEqual(getUsedAssets(detached.project), [], 'templates carry no artwork to credit');
+});
+
+test('the cell element is a component with fresh IDs each time; membrane and well plate stay repeats', () => {
+  const one = scientificComponent('cell'), two = scientificComponent('cell');
+  assert.deepEqual([one.id, one.name, one.naturalSize], ['cell', 'Editable cell', { width: 260, height: 190 }]);
+  const ids = project => storedIds({ objects: [], components: [project] });
+  assert.equal(ids(one).filter(id => ids(two).includes(id)).length, 0);
+  assert.equal(scientificComponent('membrane'), null);
+  const membrane = createScientificElement('membrane', 100, 100, []);
+  assert.deepEqual([membrane.kind, membrane.arrangement.kind, membrane.arrangement.count], ['repeat', 'linear', 10]);
+  const plate = createScientificElement('well-plate', 100, 100, []);
+  const wells = plate.children.find(child => child.kind === 'repeat');
+  assert.deepEqual([wells.arrangement.rows, wells.arrangement.columns], [8, 12]);
+  const figure = parseProject({ ...createProject(), components: [one], objects: [insertInstance({ ...createProject(), components: [one] }, 'cell', { x: 10, y: 10 }).project.objects[0], membrane, plate] });
+  assert.equal(figure.objects.length, 3);
+  // A component holding a repeat (the plate) detaches with fresh IDs for the repeat source too.
+  const made = parseProject(makeComponent(figure, plate.id, 'Plate').project);
+  const placed = made.objects.find(object => object.kind === 'component' && object.componentId === 'plate');
+  const detached = parseProject(expandInPlace(made, placed.id).project);
+  const all = storedIds(detached);
+  assert.equal(new Set(all).size, all.length);
+  assert.ok(!storedIds({ objects: [], components: made.components.filter(item => item.id === 'plate') }).some(id =>
+    storedIds({ objects: detached.objects, components: [] }).includes(id)), 'no ID of the plate definition reappears in the figure');
+});
+
+test('instance tint: literal, linked to a palette colour that it follows, unlinked on delete, cleared; unlinked colours untouched', () => {
+  let project = parseProject({ ...createProject(), components: [definition('cell', rect('body'))],
+    objects: [instance('a', 'cell'), instance('b', 'cell'), instance('c', 'cell', { tint: { color: '#087f8c' } })] });
+  const swatch = addColorStyle(project, 'Accent', '#087f8c');
+  project = parseProject(swatch.project);
+
+  const literal = setInstanceTint(project, 'a', { color: '#ff0000' });
+  assert.deepEqual(literal.project.objects[0].tint, { color: '#ff0000' });
+  assert.deepEqual(project.objects[0].tint, null, 'the source project is not changed');
+
+  const linked = parseProject(setInstanceTint(literal.project, 'b', { color: '#000000', ref: swatch.id }).project);
+  assert.deepEqual(linked.objects[1].tint, { color: '#087f8c', ref: swatch.id }, 'a linked tint stores the swatch colour, not the one passed');
+  assert.equal(linkedCount(linked, 'colors', swatch.id), 1);
+  assert.throws(() => setInstanceTint(linked, 'b', { color: '#000000', ref: 'gone' }), error => error instanceof InputError && error.code === 'missing_style');
+  assert.throws(() => setInstanceTint(linked, 'nowhere', null), error => error instanceof InputError);
+
+  const recoloured = setSwatchColor(linked, swatch.id, '#22aa55');
+  assert.equal(recoloured.affected, linkedCount(linked, 'colors', swatch.id), 'the label count matches the linked instances');
+  const after = parseProject(recoloured.project);
+  assert.deepEqual(after.objects[1].tint, { color: '#22aa55', ref: swatch.id });
+  assert.deepEqual(after.objects[2].tint, { color: '#087f8c' }, 'an unlinked tint of the old colour stays as it was');
+  assert.deepEqual(after.objects[0].tint, { color: '#ff0000' });
+
+  const deleted = parseProject(deleteStyle(after, 'colors', swatch.id).project);
+  assert.deepEqual(deleted.objects[1].tint, { color: '#22aa55' }, 'deleting the swatch keeps the colour shown');
+  const cleared = setInstanceTint(deleted, 'b', null);
+  assert.equal(cleared.project.objects[1].tint, null);
+
+  // A stale resolved colour or a missing swatch is refused when the file is read.
+  const stale = structuredClone(linked);
+  stale.objects[1].tint.color = '#123456';
+  assert.throws(() => parseProject(stale), InputError);
+  assert.throws(() => parseProject({ ...linked, styles: { ...linked.styles, colors: [] } }), InputError);
+
+  // A tint inside a repeat source and a definition follows the swatch too, and is drawn expanded.
+  const nested = parseProject({ ...linked, components: [...linked.components, definition('wrap', instance('inner', 'cell', { tint: { color: '#087f8c', ref: swatch.id } }))],
+    objects: [...linked.objects, repeat('r', instance('src', 'cell', { tint: { color: '#087f8c', ref: swatch.id } }), { kind: 'linear', count: 3, spacingX: 50, spacingY: 0 })] });
+  const followed = setSwatchColor(nested, swatch.id, '#334455');
+  assert.equal(followed.affected, 3);
+  const group = expandToGroup(parseProject(followed.project).objects.at(-1), followed.project.components);
+  assert.ok(JSON.stringify(group).includes('#334455'));
+  assert.doesNotThrow(() => parseProject(followed.project));
+});
+
+test('a tint that recolours artwork in its component records the modification once; clearing it records nothing new', () => {
+  const asset = { id: 'icon', title: 'icon', description: 'Fixture drawing', keywords: ['fixture'], category: 'Cells', source: { provider: 'Private import', sourceUrl: null, assetUrl: null, retrievedAt: '2026-10-14' },
+    creator: { name: 'R', url: null }, license: { id: 'CC0-1.0', name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/', attributionRequired: false },
+    attribution: { text: 'icon', modified: false, modificationNotes: null }, svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4"/></svg>', verified: false, licenseNotices: [] };
+  const drawing = { ...base, id: 'svg', name: 'svg', kind: 'svg', assetId: 'icon', x: 0, y: 0, width: 10, height: 10, fill: null, stroke: null, strokeWidth: 0 };
+  const project = parseProject({ ...createProject(), assets: [asset], components: [definition('badge', group('g', [drawing]))], objects: [instance('a', 'badge'), instance('b', 'badge')] });
+  const cleared = setInstanceTint(project, 'a', null).project;
+  assert.equal(cleared.assets[0].attribution.modified, false, 'no tint, no modification');
+  const tinted = setInstanceTint(setInstanceTint(project, 'a', { color: '#ff0000' }).project, 'b', { color: '#00ff00' }).project;
+  assert.equal(tinted.assets[0].attribution.modified, true);
+  assert.equal(tinted.assets[0].attribution.modificationNotes.match(/Visual style adjusted/g).length, 1, 'noted once');
+  assert.deepEqual(getUsedAssets(parseProject(tinted)).map(item => item.id), ['icon'], 'credited once');
+});

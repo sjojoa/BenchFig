@@ -1,15 +1,19 @@
+import { uiText, currentLocale } from "../../i18n/runtime";
 import { Search, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { IconButton } from "../ui/IconButton";
 import { useDialogBehavior } from "./useDialogBehavior";
 
+/** A registry command as the palette shows it; every text is already translated. */
 export interface CommandAction {
   id: string;
   label: string;
-  description: string;
-  group: "Document" | "Create" | "View" | "Export" | "Application";
-  keywords?: string[];
+  description?: string;
+  group: string;
+  keywords?: readonly string[];
   shortcut?: string;
+  /** Why the command cannot run now, or null. Disabled commands stay listed with their reason. */
+  reason: string | null;
   run: () => void;
 }
 
@@ -30,7 +34,7 @@ function matchScore(action: CommandAction, term: string) {
     (action.keywords ?? []).some((keyword) => normalize(keyword).includes(term))
   )
     return 2;
-  return normalize(action.description).includes(term) ? 3 : -1;
+  return normalize(action.description ?? "").includes(term) ? 3 : -1;
 }
 
 export function CommandPalette({ actions, onClose }: CommandPaletteProps) {
@@ -47,10 +51,12 @@ export function CommandPalette({ actions, onClose }: CommandPaletteProps) {
       .filter(({ score }) => score >= 0)
       .sort((left, right) => left.score - right.score)
       .map(({ action }) => action);
-  }, [actions, query]);
+  }, [actions, query, currentLocale()]);
 
   useEffect(() => setActiveIndex(0), [query]);
 
+  // The palette closes and dispatches in the same call, before React renders again; the shell
+  // re-evaluates the command against the state at that moment and reports a refusal.
   const run = (action: CommandAction) => {
     onClose();
     action.run();
@@ -67,9 +73,7 @@ export function CommandPalette({ actions, onClose }: CommandPaletteProps) {
       >
         <div className="command-search">
           <Search aria-hidden="true" />
-          <label className="visually-hidden" htmlFor="command-query">
-            Search commands
-          </label>
+          <label className="visually-hidden" htmlFor="command-query">{uiText("Search commands")}</label>
           <input
             id="command-query"
             type="search"
@@ -77,7 +81,7 @@ export function CommandPalette({ actions, onClose }: CommandPaletteProps) {
             aria-expanded="true"
             aria-controls="command-results"
             aria-activedescendant={results[activeIndex]?.id}
-            placeholder="Search actions…"
+            placeholder={uiText("Search actions…")}
             autoComplete="off"
             value={query}
             onChange={(event) => setQuery(event.currentTarget.value)}
@@ -96,18 +100,16 @@ export function CommandPalette({ actions, onClose }: CommandPaletteProps) {
               }
             }}
           />
-          <IconButton label="Close commands" onClick={onClose}>
+          <IconButton label={uiText("Close commands")} onClick={onClose}>
             <X />
           </IconButton>
         </div>
-        <h2 id="command-title" className="visually-hidden">
-          Quick actions
-        </h2>
+        <h2 id="command-title" className="visually-hidden">{uiText("Quick actions")}</h2>
         <div
           id="command-results"
           className="command-results"
           role="listbox"
-          aria-label="Available commands"
+          aria-label={uiText("Available commands")}
         >
           {results.length ? (
             results.map((action, index) => (
@@ -116,6 +118,8 @@ export function CommandPalette({ actions, onClose }: CommandPaletteProps) {
                 type="button"
                 role="option"
                 aria-selected={activeIndex === index}
+                aria-disabled={action.reason ? true : undefined}
+                aria-description={action.reason ?? undefined}
                 className={activeIndex === index ? "is-active" : undefined}
                 onMouseEnter={() => setActiveIndex(index)}
                 onClick={() => run(action)}
@@ -123,7 +127,7 @@ export function CommandPalette({ actions, onClose }: CommandPaletteProps) {
               >
                 <span>
                   <strong>{action.label}</strong>
-                  <small>{action.description}</small>
+                  {(action.reason ?? action.description) && <small>{action.reason ?? action.description}</small>}
                 </span>
                 <span className="command-meta">
                   {action.shortcut && <kbd>{action.shortcut}</kbd>}
@@ -133,21 +137,18 @@ export function CommandPalette({ actions, onClose }: CommandPaletteProps) {
             ))
           ) : (
             <div className="command-empty">
-              <strong>No matching action</strong>
-              <span>Try “asset”, “export”, “text”, or “settings”.</span>
+              <strong>{uiText("No matching action")}</strong>
+              <span>{uiText("Try “asset”, “export”, “text”, or “settings”.")}</span>
             </div>
           )}
         </div>
         <footer className="command-footer">
           <span>
-            <kbd>↑</kbd> <kbd>↓</kbd> Navigate
-          </span>
+            <kbd>↑</kbd> <kbd>↓</kbd>{uiText("Navigate")}</span>
           <span>
-            <kbd>Enter</kbd> Run
-          </span>
+            <kbd>{uiText("Enter")}</kbd>{uiText("Run")}</span>
           <span>
-            <kbd>Esc</kbd> Close
-          </span>
+            <kbd>{uiText("Esc")}</kbd>{uiText("Close")}</span>
         </footer>
       </section>
     </div>

@@ -2,9 +2,12 @@ import './dom-environment.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dataFixture, fixtureSpec } from './data-helpers.mjs';
+import { INPUT_LIMITS } from '../app/src/domain/security/input.ts';
 
 test('live preview rejects an oversized scene before posting primitives to the UI', async () => {
-  const fixture = dataFixture('X,Y\n' + Array.from({ length: 1500 }, (_, index) => `${index},${index % 100}`).join('\n'));
+  // Each point draws three error-bar lines of three budget elements: twice the points whose error bars alone fill the element budget.
+  const points = 2 * Math.ceil(INPUT_LIMITS.plotElements / 9);
+  const fixture = dataFixture('X,Y\n' + Array.from({ length: points }, (_, index) => `${index},${index % 100}`).join('\n'));
   const spec = fixtureSpec(fixture.dataset, 'line'); spec.roles = { x: 'c0', y: 'c1' }; spec.error = 'sem';
   const previous = globalThis.self;
   let response;

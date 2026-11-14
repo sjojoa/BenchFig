@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="svg8" version="1.1" viewBox="0 0 84.651562 9.4744696" height="35.809017" width="319.9429">
+  <defs id="defs2"/>
+  
+  
+  <g transform="translate(33.466498,-350.3332)" id="layer1">
+    <path d="M 48.556188,352.62614 H -8.5938147 c 0,0 -1.5253523,0.0548 -2.1166673,0.52916 -0.591312,0.47434 -1.058333,0.52906 -1.058333,0.52906 l -11.246641,1.3e-4 -8.731251,0.52924 c 0,0 -0.264583,0.14723 -0.264583,0.52916 0,0.38194 0.264583,0.52917 0.264583,0.52917 l 8.731251,0.5291 11.246641,-1.3e-4 c 0,0 0.467021,0.0549 1.058333,0.52927 0.591315,0.47434 2.1166673,0.52917 2.1166673,0.52917 H 48.556188 Z" id="path2982-1" fill="none" stroke="#000000" stroke-width="0.264583px" stroke-linecap="butt" stroke-linejoin="miter" stroke-opacity="1"/>
+    <ellipse ry="2.1515195" rx="0.88867116" cy="354.73331" cx="48.312019" id="path3871" fill="#ffffff" fill-opacity="1" fill-rule="nonzero" stroke="#000000" stroke-width="0.264583"/>
+    <path d="m -15.811865,352.21457 v 5.11393 h 2.556965 v -1.52747 c 0,0 -0.328716,-0.40496 -0.328716,-1.05833 0,-0.65338 0.328716,-1.05834 0.328716,-1.05834 v -1.46979 c 0,0 -0.291161,-0.42616 -1.278483,-0.42616 -0.987321,0 -1.278482,0.42616 -1.278482,0.42616 z" id="path3096" fill="#ffffff" stroke="#000000" stroke-width="0.264583" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" stroke-dasharray="none" stroke-opacity="1"/>
+    <ellipse ry="0.43912324" rx="1.3849851" cy="-357.16248" cx="14.543552" id="path3708" transform="scale(-1)" fill="none" stroke="#000000" stroke-width="0.264583" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0" stroke-opacity="1"/>
+    <ellipse ry="0.43912324" rx="1.3849851" cy="-357.5029" cx="14.543552" transform="scale(-1)" id="path3830" fill="#ffffff" stroke="#000000" stroke-width="0.264583" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0" stroke-opacity="1"/>
+    <path id="path3845" d="m -12.360944,358.10418 c -0.349771,-0.32396 -1.357628,-0.6145 -2.058292,-0.6145 -0.700664,0 -1.70852,0.29054 -2.058292,0.6145 -0.349771,0.32398 1.357628,0.23783 2.058292,0.23783 0.700664,0 2.408063,0.0861 2.058292,-0.23783 z" fill="#ffffff" stroke="#000000" stroke-width="0.264583" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" stroke-dasharray="none" stroke-opacity="1"/>
+    <ellipse ry="2.1515195" rx="0.88867116" cy="354.73331" cx="48.841187" id="path3847" fill="#ffffff" fill-opacity="1" fill-rule="nonzero" stroke="#000000" stroke-width="0.264583"/>
+  </g>
+</svg>

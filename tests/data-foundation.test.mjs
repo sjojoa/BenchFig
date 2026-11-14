@@ -12,6 +12,7 @@ import { buildProjectJson } from '../app/src/domain/export/exporters.ts';
 import { INPUT_LIMITS, InputError, preflightValue } from '../app/src/domain/security/input.ts';
 import { packState, readStoredState, MemoryProjectStorage, storageFailure } from '../app/src/domain/storage/projectStorage.ts';
 import { canonicalFigureContent, encodeFigureRecord, decodeFigureRecord, stateWithoutFigure } from '../app/src/domain/storage/figureLibrary.ts';
+import { legacyShape } from './legacy-shape.mjs';
 
 const at = '2026-10-10T12:00:00.000Z';
 const hasCode = code => error => error instanceof InputError && error.code === code;
@@ -33,18 +34,18 @@ function figure(content = 'Group,Value\nA,1\nB,2\n', origin) {
 function state(current, previous = null, recent = []) {
   return { version: 2, current, previous, recent: recent.map(project => ({ project, lastOpenedAt: at })) };
 }
-function oldProject(version) {
-  const { dataSources, datasets, ...project } = createProject();
-  project.formatVersion = version;
-  if (version === '1.0.0') delete project.media;
-  return project;
+// The exact shape of an older format's file (no data arrays before format 3; no images in format 1).
+function oldProject(version, current = createProject()) {
+  return legacyShape(current, version);
 }
 
-test('new projects and every migration branch reach format 3 with empty data arrays', () => {
-  assert.equal(FORMAT_VERSION, '3.0.0');
+test('new projects and every migration branch reach format 4 with empty data arrays', () => {
+  assert.equal(FORMAT_VERSION, '6.0.0');
   for (const version of ['1.0.0', '2.0.0']) {
-    const old = oldProject(version), before = structuredClone(old), migrated = migrateProject(old);
-    assert.deepEqual(migrated, { ...old, formatVersion: FORMAT_VERSION, media: old.media ?? [], dataSources: [], datasets: [] });
+    // Every field a later format added starts empty or at its default, so the result is the current project.
+    const current = createProject(), old = oldProject(version, current), before = structuredClone(old), migrated = migrateProject(old);
+    assert.deepEqual(migrated, current);
+    assert.deepEqual([migrated.media, migrated.dataSources, migrated.datasets], [[], [], []]);
     assert.deepEqual(old, before);
   }
   const legacy = migrateProject({ formatVersion: 0, title: 'Legacy' });

@@ -320,5 +320,1999 @@
       "modificationNotes": null
     },
     "fingerprint": "d641297d4ff330baa96166fd8950ad82eb6edcd03256cdaa921cd1bed910daa4"
+  },
+  {
+    "id": "nih-bioart-121-dis3l2-exonuclease-629171",
+    "title": "Dis3l2 Exonuclease",
+    "description": "Dis3l2 Exonuclease",
+    "keywords": [
+      "germline",
+      "dis3l2e xonuclease",
+      "molecules",
+      "gene",
+      "dis3l2",
+      "exonuclease",
+      "nih bioart"
+    ],
+    "category": "Molecules",
+    "file": "nih-bioart-121-629171.svg",
+    "integrity": "sha256-BA887FA81559DE12FCDFC1700CECB67E7B6F35C111C5E883C93CE11AF0C51A24",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/121",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/121/files/629171",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 121 updated 2024-10-07T20:32:01.017Z",
+      "upstreamPath": "bioart/121/files/629171"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). Dis3l2 Exonuclease. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/121. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed."
+    },
+    "verified": true,
+    "fingerprint": "7ecf02bfd97d988d3c6b0677806f03013670bc169ca20708c4edf70bd5beeb37",
+    "evidence": {
+      "originalIntegrity": "sha256-9605D879B6721BE11301D4C8B227E7BC0768C28D897BC92B11DAA650CC3F9630",
+      "upstreamFile": {
+        "entry": 121,
+        "file": 629171,
+        "group": 529
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-209-human-blastocyst-630603",
+    "title": "Human Blastocyst",
+    "description": "Human Blastocyst",
+    "keywords": [
+      "early pregnancy",
+      "cells and organelles",
+      "early embryo",
+      "ball of cells",
+      "humanblastocyst",
+      "human",
+      "blastocyst",
+      "nih bioart"
+    ],
+    "category": "Cells and organelles",
+    "file": "nih-bioart-209-630603.svg",
+    "integrity": "sha256-8C99BDE2E9CAEEE055063E706214CFB104AECAE4F8E08B0AD26422808A4A6A78",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/209",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/209/files/630603",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 209 updated 2024-10-07T20:37:31.672Z",
+      "upstreamPath": "bioart/209/files/630603"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). Human Blastocyst. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/209. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed."
+    },
+    "verified": true,
+    "fingerprint": "ce086e72f74486729a3b74720392a147dd0adc5389875cea24d5a5a97a759a50",
+    "evidence": {
+      "originalIntegrity": "sha256-F11390626E4B8971F75732D34CBFF429E6720B7E267266F1B7585BCA7310E800",
+      "upstreamFile": {
+        "entry": 209,
+        "file": 630603,
+        "group": 819
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-22-argonaute-protein-626975",
+    "title": "Argonaute Protein",
+    "description": "Argonaute protein",
+    "keywords": [
+      "gene silencing",
+      "argonaute proteins",
+      "immunity",
+      "proteins",
+      "protein",
+      "eukaryotes",
+      "argonaute",
+      "nih bioart"
+    ],
+    "category": "Proteins",
+    "file": "nih-bioart-22-626975.svg",
+    "integrity": "sha256-AD0B9C878695B04CAB3FC51F7A5A5CB45306E0F510115F4F6F1B2DA9786EF28D",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/22",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/22/files/626975",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 22 updated 2025-01-30T21:27:39.216Z",
+      "upstreamPath": "bioart/22/files/626975"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). Argonaute Protein. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/22. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed."
+    },
+    "verified": true,
+    "fingerprint": "abe168235cf9a02e4b04ca2686f32ee04dce6408fb01fe19078c5c6c8b8b2f06",
+    "evidence": {
+      "originalIntegrity": "sha256-9020276118F37DD48A006705007DFB45D44DD48A11BCCCBA5C963EBEEB232285",
+      "upstreamFile": {
+        "entry": 22,
+        "file": 626975,
+        "group": 87
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-287-leishmania-amastigote-631521",
+    "title": "Leishmania Amastigote",
+    "description": "Leishmania amastigote",
+    "keywords": [
+      "parasite",
+      "leishmania amastigote",
+      "amastigote",
+      "obligate intracellular parasites",
+      "sand fly bite",
+      "protozoa parasite",
+      "leishmania",
+      "parasites",
+      "leishmaniasis",
+      "intracellular parasite",
+      "nih bioart"
+    ],
+    "category": "Parasites",
+    "file": "nih-bioart-287-631521.svg",
+    "integrity": "sha256-7B5BE7C8DB132C1E439BEB1E36D44C589C91F7F04C89DE5612D197059E6A787B",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/287",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/287/files/631521",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 287 updated 2024-10-07T20:41:28.684Z",
+      "upstreamPath": "bioart/287/files/631521"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). Leishmania Amastigote. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/287. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed."
+    },
+    "verified": true,
+    "fingerprint": "e14566711ba8dbbfb9e424a81fa4ac011583ddda44c4d02489fe53b74f4a415a",
+    "evidence": {
+      "originalIntegrity": "sha256-2B2ADBD7A8B538377E519FE484FEC1FA594A86F545AA9B5E4415C79C8F092E5E",
+      "upstreamFile": {
+        "entry": 287,
+        "file": 631521,
+        "group": 1005
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-288-leishmania-amastigote-631526",
+    "title": "Leishmania Amastigote",
+    "description": "Leishmania amastigote",
+    "keywords": [
+      "parasite",
+      "leishmania amastigote",
+      "amastigote",
+      "obligate intracellular parasites",
+      "sand fly bite",
+      "protozoa parasite",
+      "leishmania",
+      "parasites",
+      "leishmaniasis",
+      "intracellular parasite",
+      "nih bioart"
+    ],
+    "category": "Parasites",
+    "file": "nih-bioart-288-631526.svg",
+    "integrity": "sha256-DCB7C9A830D04D4C0523E1B13B780C612A0BEE4DC410561FE6D7853C305C4903",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/288",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/288/files/631526",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 288 updated 2024-10-07T20:41:30.257Z",
+      "upstreamPath": "bioart/288/files/631526"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). Leishmania Amastigote. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/288. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed."
+    },
+    "verified": true,
+    "fingerprint": "dc244d96e3c5608662e0719220e12902cc0be071e3ed45c210334d2773361104",
+    "evidence": {
+      "originalIntegrity": "sha256-0C24BAF3376DF216F69FCE9106998D70BE81D6158785F03F6FD895B58D19A7AF",
+      "upstreamFile": {
+        "entry": 288,
+        "file": 631526,
+        "group": 1006
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-299-lin28-b-631661",
+    "title": "Lin28 B",
+    "description": "Lin28B",
+    "keywords": [
+      "proteins",
+      "cells and organelles",
+      "human",
+      "hepatocellular carcinoma",
+      "rna-binding protein",
+      "mrna translation",
+      "oncofetal",
+      "lin-28 homolog b",
+      "lin28b",
+      "cancer stem cell",
+      "lin28",
+      "b",
+      "nih bioart"
+    ],
+    "category": "Proteins",
+    "file": "nih-bioart-299-631661.svg",
+    "integrity": "sha256-B347D3A745B39FF4BA5363DF7663232A14CFFC37516917790D5C7F502027627E",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/299",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/299/files/631661",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 299 updated 2025-01-30T21:30:04.587Z",
+      "upstreamPath": "bioart/299/files/631661"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). Lin28 B. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/299. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed."
+    },
+    "verified": true,
+    "fingerprint": "6c51ef5cd89aea64f69410c79cf110faafe044d0d91d2e2c932229eda710c4f4",
+    "evidence": {
+      "originalIntegrity": "sha256-5007B6896CA55622B842493301A0E43925A5CE3A8D5439AE7566E4CF02BD4F53",
+      "upstreamFile": {
+        "entry": 299,
+        "file": 631661,
+        "group": 1033
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-377-neutrophil-632732",
+    "title": "Neutrophil",
+    "description": "Neutrophil cell",
+    "keywords": [
+      "cells and organelles",
+      "immunity",
+      "skin",
+      "neutrophil",
+      "biology",
+      "science",
+      "cell",
+      "innate",
+      "nih bioart"
+    ],
+    "category": "Cells and organelles",
+    "file": "nih-bioart-377-632732.svg",
+    "integrity": "sha256-B8FF82391001237A90EE03BA3D72910F307AA1D5E3742C4D82F58519E98B5475",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/377",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/377/files/632732",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 377 updated 2024-10-07T20:46:25.113Z",
+      "upstreamPath": "bioart/377/files/632732"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). Neutrophil. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/377. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed."
+    },
+    "verified": true,
+    "fingerprint": "faba4608b7dbd413670acca4b011874988e5fb428eed2f3cb1d7e520d1ef0224",
+    "evidence": {
+      "originalIntegrity": "sha256-78683C7EB312C1404362E70894E1ABB15C0BA05CD70D1EC2C2A90FEEEA54F57B",
+      "upstreamFile": {
+        "entry": 377,
+        "file": 632732,
+        "group": 1249
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-380-neutrophil-632887",
+    "title": "Neutrophil",
+    "description": "Neutrophil cell",
+    "keywords": [
+      "vector",
+      "neutrophil",
+      "cell",
+      "immunity",
+      "schematic",
+      "skin",
+      "flat",
+      "innate",
+      "color",
+      "watercolor",
+      "cells and organelles",
+      "nih bioart"
+    ],
+    "category": "Cells and organelles",
+    "file": "nih-bioart-380-632887.svg",
+    "integrity": "sha256-53FD097C11B67BCBFDA0E3F1C42E173007648ED6E62E86D5E696715EFCB7264A",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/380",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/380/files/632887",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 380 updated 2025-02-03T20:23:51.762Z",
+      "upstreamPath": "bioart/380/files/632887"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). Neutrophil. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/380. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed."
+    },
+    "verified": true,
+    "fingerprint": "efdf9b5dce5b434a7b9a6e53ca4cbe2456d8389e0279b89f5ae34c869c95d02f",
+    "evidence": {
+      "originalIntegrity": "sha256-84C365FF11ECCB815FFDBDE4274ED01DC7D3F8B9C6A9D936E58950340456198B",
+      "upstreamFile": {
+        "entry": 380,
+        "file": 632887,
+        "group": 1280
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-381-neutrophil-632942",
+    "title": "Neutrophil",
+    "description": "Neutrophil",
+    "keywords": [
+      "biology",
+      "science",
+      "immunity",
+      "white blood cells",
+      "wbc",
+      "immune system",
+      "cells",
+      "blood cells",
+      "neutrophils",
+      "neutrophil",
+      "cells and organelles",
+      "nih bioart"
+    ],
+    "category": "Cells and organelles",
+    "file": "nih-bioart-381-632942.svg",
+    "integrity": "sha256-176631174642855B30498DF9B16144ABDAB51DDADA404136335668F0FC593B86",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/381",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/381/files/632942",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 381 updated 2025-02-03T20:27:06.527Z",
+      "upstreamPath": "bioart/381/files/632942"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). Neutrophil. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/381. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed."
+    },
+    "verified": true,
+    "fingerprint": "b52c17b1ded698dfa1d7fc25749bd92f64024eac1a01248f1734f98babbed72c",
+    "evidence": {
+      "originalIntegrity": "sha256-E89E8C320A6052CC272CA3BE20A16D7EA703230BB485E7AB95C4EFE60498B377",
+      "upstreamFile": {
+        "entry": 381,
+        "file": 632942,
+        "group": 1291
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-383-neutrophil-633052",
+    "title": "Neutrophil",
+    "description": "Neutrophil illustration",
+    "keywords": [
+      "biology",
+      "science",
+      "immunity",
+      "white blood cells",
+      "wbc",
+      "immune system",
+      "cells",
+      "blood cells",
+      "neutrophils",
+      "neutrophil",
+      "cells and organelles",
+      "nih bioart"
+    ],
+    "category": "Cells and organelles",
+    "file": "nih-bioart-383-633052.svg",
+    "integrity": "sha256-601AEAE239B890CCD74414830F3163010FA5679CABFDAFB38802C3DB84C1354B",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/383",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/383/files/633052",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 383 updated 2024-11-06T23:36:03.913Z",
+      "upstreamPath": "bioart/383/files/633052"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). Neutrophil. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/383. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed."
+    },
+    "verified": true,
+    "fingerprint": "2b6f18769d20943c6ee60da9eb67d38125f1b0524ff877b7463f6901a262b8cb",
+    "evidence": {
+      "originalIntegrity": "sha256-705272F6B4D2AFCB940466571D6D4789DC7D8C23C288CD1A1771B9DDC9CAE93F",
+      "upstreamFile": {
+        "entry": 383,
+        "file": 633052,
+        "group": 1313
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-414-plasmodium-633679",
+    "title": "Plasmodium",
+    "description": "plasmodium illustration",
+    "keywords": [
+      "protozoan",
+      "plasmodium",
+      "unicellular",
+      "science",
+      "infection",
+      "biology",
+      "malaria",
+      "parasites",
+      "nih bioart"
+    ],
+    "category": "Parasites",
+    "file": "nih-bioart-414-633679.svg",
+    "integrity": "sha256-CD8BAFD0D686DD79F47C5AE489E6FDD805ED89DEA525881A4F3D82B7F95B22C9",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/414",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/414/files/633679",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 414 updated 2024-10-07T20:50:16.695Z",
+      "upstreamPath": "bioart/414/files/633679"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). Plasmodium. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/414. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed."
+    },
+    "verified": true,
+    "fingerprint": "24718c4c586c063a9b7881eaadf316fe42cb0b6aaa59803737c388b6487779ff",
+    "evidence": {
+      "originalIntegrity": "sha256-13251ECE5E8133287ED675E27EF94C9BBCB8CCFEC8B08641A52B80A19FBF3A9C",
+      "upstreamFile": {
+        "entry": 414,
+        "file": 633679,
+        "group": 1439
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-430-receptor-protein-634069",
+    "title": "Receptor Protein",
+    "description": "Receptor protein",
+    "keywords": [
+      "receptors",
+      "glycoproteins",
+      "receptor proteins",
+      "proteins",
+      "binding",
+      "receptor",
+      "protein",
+      "shapes",
+      "nih bioart"
+    ],
+    "category": "Proteins",
+    "file": "nih-bioart-430-634069.svg",
+    "integrity": "sha256-0485768A81B0DD92E895765BA8CB9CCEC07CE5D90E7A540A62B0C9631D06CF0A",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/430",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/430/files/634069",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 430 updated 2024-12-13T22:10:01.616Z",
+      "upstreamPath": "bioart/430/files/634069"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). Receptor Protein. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/430. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed."
+    },
+    "verified": true,
+    "fingerprint": "9caf5e112da5de43470dd8edcf36793446e93da517a3f86b87f420879c46a3c3",
+    "evidence": {
+      "originalIntegrity": "sha256-CCA3DBFF96CBB31A819C1AB7F00FAD2539AA542E4473FCE5A0399F37F9FF1566",
+      "upstreamFile": {
+        "entry": 430,
+        "file": 634069,
+        "group": 1517
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-465-sars-cov-2-635012",
+    "title": "SARS-CoV-2",
+    "description": "SARS-CoV-2 illustration",
+    "keywords": [
+      "viruses",
+      "enveloped rna virus",
+      "covid",
+      "single-stranded",
+      "pandemic",
+      "spike proteins",
+      "corona",
+      "coronavirus",
+      "sars",
+      "cov",
+      "2",
+      "nih bioart"
+    ],
+    "category": "Viruses",
+    "file": "nih-bioart-465-635012.svg",
+    "integrity": "sha256-A3BC339330CE600037AAC760C14CBFA433C3E70120499794BEACBE2F33BD40B9",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/465",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/465/files/635012",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 465 updated 2024-12-13T21:54:26.999Z",
+      "upstreamPath": "bioart/465/files/635012"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). SARS-CoV-2. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/465. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed."
+    },
+    "verified": true,
+    "fingerprint": "c8628ca37b1b2747f93aaf72de7da18a9d486eb87e3b04eb8ff46c5963d2bb13",
+    "evidence": {
+      "originalIntegrity": "sha256-B9A6B1D1CD201F176FD59F84C92A4C62B539D82091F67DF24C5557123CCA1EF0",
+      "upstreamFile": {
+        "entry": 465,
+        "file": 635012,
+        "group": 1708
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-52-bdblood-vial-627974",
+    "title": "BDBlood Vial",
+    "description": "BD vial filled with blood",
+    "keywords": [
+      "blood",
+      "tube",
+      "lab",
+      "equipment",
+      "biology",
+      "vial",
+      "science",
+      "lab equipment",
+      "bd",
+      "cap",
+      "bdblood",
+      "lab apparatus",
+      "nih bioart"
+    ],
+    "category": "Lab apparatus",
+    "file": "nih-bioart-52-627974.svg",
+    "integrity": "sha256-314BE4C41BB03A35A4858E7B6B23C5944776458DC1EA384ED58CEA5B16C4F09C",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/52",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/52/files/627974",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 52 updated 2024-12-13T21:52:56.073Z",
+      "upstreamPath": "bioart/52/files/627974"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). BDBlood Vial. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/52. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed; Numeric presentation syntax normalized."
+    },
+    "verified": true,
+    "fingerprint": "e7b15d3ed42623f7d08bcd18e4dbe0e9a0f12bf085a36efcdeb69bc099de3ba2",
+    "evidence": {
+      "originalIntegrity": "sha256-E8CA581F37BFB6F1120577EFE6BB06842987DAB3278DDC6DF6FE3DF1D3A5A354",
+      "upstreamFile": {
+        "entry": 52,
+        "file": 627974,
+        "group": 288
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed",
+        "Numeric presentation syntax normalized"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-526-tubeand-box-636704",
+    "title": "Tubeand Box",
+    "description": "Tube and box. Tube for ointment",
+    "keywords": [
+      "tube",
+      "box",
+      "monochrome",
+      "tubeand",
+      "equipment",
+      "lab apparatus",
+      "nih bioart"
+    ],
+    "category": "Lab apparatus",
+    "file": "nih-bioart-526-636704.svg",
+    "integrity": "sha256-AC2A4F1FCC126ACD342DE3761AD8A367171A1247667B0762A4C25BC72F6C82D3",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/526",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/526/files/636704",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 526 updated 2024-12-13T22:31:53.942Z",
+      "upstreamPath": "bioart/526/files/636704"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). Tubeand Box. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/526. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed; Numeric presentation syntax normalized."
+    },
+    "verified": true,
+    "fingerprint": "15f37393e97da17e8a80e3c011bb073ad16370ee6f677aa55e9d5cc86cf3ac20",
+    "evidence": {
+      "originalIntegrity": "sha256-D254ED28CB3491519A479E166E9458C5B1D0A07C69B04DFAAEC7506C7A40507D",
+      "upstreamFile": {
+        "entry": 526,
+        "file": 636704,
+        "group": 2047
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed",
+        "Numeric presentation syntax normalized"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-528-type4-secretion-system-636769",
+    "title": "Type4 Secretion System",
+    "description": "Type IV sectretion system",
+    "keywords": [
+      "protein",
+      "biege",
+      "gram negative bacteria",
+      "t4ss",
+      "type 4 secretion system",
+      "gram postiive bacteria",
+      "type4",
+      "secretion",
+      "system",
+      "proteins",
+      "nih bioart"
+    ],
+    "category": "Proteins",
+    "file": "nih-bioart-528-636769.svg",
+    "integrity": "sha256-676FA61D4C12D8DB9E86279B17387B33A4B6FBEA5443C9821AF6F8FEFBE37993",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/528",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/528/files/636769",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 528 updated 2025-01-30T22:36:37.156Z",
+      "upstreamPath": "bioart/528/files/636769"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). Type4 Secretion System. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/528. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed."
+    },
+    "verified": true,
+    "fingerprint": "dff059f79cf4c3c2044fd52f854c72f5600d65790e18f26fb65fa6b4cac0ecfb",
+    "evidence": {
+      "originalIntegrity": "sha256-CE382426697578B737AC54234249B67367331CC801405493E2A1C2BC1DC1B6F7",
+      "upstreamFile": {
+        "entry": 528,
+        "file": 636769,
+        "group": 2060
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-57-borrelia-628009",
+    "title": "Borrelia",
+    "description": "Illustration of a borellia burgdorferi spirochete",
+    "keywords": [
+      "spirochete",
+      "bacteria",
+      "borrelia burgdorferi",
+      "tick",
+      "borrelia",
+      "microbiology",
+      "nih bioart"
+    ],
+    "category": "Microbiology",
+    "file": "nih-bioart-57-628009.svg",
+    "integrity": "sha256-A61761EB9E4170DCFFA7783A2F9A361DA3239C31B06A50D4E72AB1F496EBC54A",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/57",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/57/files/628009",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 57 updated 2025-01-30T22:19:16.755Z",
+      "upstreamPath": "bioart/57/files/628009"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). Borrelia. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/57. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed."
+    },
+    "verified": true,
+    "fingerprint": "dc43b55ad928bf88ef6e663caf4120290da184bacea35116970993da5125ff9a",
+    "evidence": {
+      "originalIntegrity": "sha256-566B65E8FECF5704CC9003BD9A2616823589C60810C2BC3BD19E19BE4961F13A",
+      "upstreamFile": {
+        "entry": 57,
+        "file": 628009,
+        "group": 295
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-581-western-blot-gel-653079",
+    "title": "Western Blot Gel",
+    "description": "A western blot is a laboratory technique that detects specific proteins in a sample.",
+    "keywords": [
+      "western blot",
+      "proteins",
+      "electrophoresis",
+      "gel",
+      "western",
+      "blot",
+      "equipment",
+      "techniques",
+      "lab apparatus",
+      "nih bioart"
+    ],
+    "category": "Lab apparatus",
+    "file": "nih-bioart-581-653079.svg",
+    "integrity": "sha256-CFB634041AD3209785E536785E147E5834B20C81BB67FEB8A434ED52E990A4C6",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/581",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/581/files/653079",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 581 updated 2026-09-29T19:26:25.429Z",
+      "upstreamPath": "bioart/581/files/653079"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (02/10/2025). Western Blot Gel. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/581. Public domain.",
+      "modified": true,
+      "modificationNotes": "Class styles expanded into presentation attributes; Non-rendering editor metadata removed."
+    },
+    "verified": true,
+    "fingerprint": "3e2346c56aad4b12c42877bae53aa9160b75b4639af0a91751561ca35527538e",
+    "evidence": {
+      "originalIntegrity": "sha256-761512EAC479038EFF653E1906E3CAB50D29851D871BCE5C011F38EE04A65848",
+      "upstreamFile": {
+        "entry": 581,
+        "file": 653079,
+        "group": 2169
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-634-trypanosoma-cruzi-661974",
+    "title": "Trypanosoma cruzi",
+    "description": "Trypanosoma is a genus of unicellular, parasitic flagellates belonging to the class Kinetoplastida (family Trypanosomatidae), a monophyletic group within the phylum Euglenozoa. The name \"Trypanosoma\" comes from Ancient Greek—trypano meaning \"borer\" and soma meaning \"body\"—a reference to their distinctive corkscrew-like movement. Most species of Trypanosoma are heteroxenous, meaning they require more than one host to complete their life cycle, and are typically transmitted by blood-feeding…",
+    "keywords": [
+      "trypanosoma",
+      "trypanosome",
+      "parasite",
+      "cell",
+      "unicellular parasitic flagellate protozoa",
+      "kinetoplastida",
+      "flagellates",
+      "cruzi",
+      "parasites",
+      "nih bioart"
+    ],
+    "category": "Parasites",
+    "file": "nih-bioart-634-661974.svg",
+    "integrity": "sha256-01007C0F524975C28DDA3205AC471BE38ECB98F1138E8FADE51163BBDF089C20",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/634",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/634/files/661974",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 634 updated 2025-04-11T15:49:51.738Z",
+      "upstreamPath": "bioart/634/files/661974"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (04/11/2025). Trypanosoma cruzi. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/634. Public domain.",
+      "modified": true,
+      "modificationNotes": "Class styles expanded into presentation attributes; Non-rendering editor metadata removed; Inert comments removed."
+    },
+    "verified": true,
+    "fingerprint": "698e021d3c5ed2806fc3f4396936cb873f862bff2a21b57e220db2a18069cedc",
+    "evidence": {
+      "originalIntegrity": "sha256-142DA12F8B458C1FCF3991540EA8615B49F059C383E56D1E05C7964068760CA0",
+      "upstreamFile": {
+        "entry": 634,
+        "file": 661974,
+        "group": 2251
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed",
+        "Inert comments removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-667-proteasome-758768",
+    "title": "Proteasome",
+    "description": "Proteasomes are vital protein complexes that degrade unneeded or damaged proteins through proteolysis—a chemical reaction that breaks peptide bonds.",
+    "keywords": [
+      "protein degradation;",
+      "degradation pathway",
+      "proteolytic degradation",
+      "proteolytic",
+      "proteasome",
+      "proteins",
+      "cellular processes",
+      "nih bioart"
+    ],
+    "category": "Proteins",
+    "file": "nih-bioart-667-758768.svg",
+    "integrity": "sha256-7C0EA64B6FEED7EFB1F265B325861735632355CEC2676AC82BD57F17A9058F72",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/667",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/667/files/758768",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 667 updated 2025-10-31T21:46:29.526Z",
+      "upstreamPath": "bioart/667/files/758768"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/31/2025). Proteasome. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/667. Public domain.",
+      "modified": true,
+      "modificationNotes": "Class styles expanded into presentation attributes; Non-rendering editor metadata removed."
+    },
+    "verified": true,
+    "fingerprint": "23b51c26d2bd13489d94a88d759cc4bea1115f350598f779016a64aa57243b34",
+    "evidence": {
+      "originalIntegrity": "sha256-A193786D74351C1C3A363EC87A5756CD1C0DA3B24F92A40CED8224DB9772A02C",
+      "upstreamFile": {
+        "entry": 667,
+        "file": 758768,
+        "group": 2324
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-683-toxoplasma-gondii-tachyzoite-782316",
+    "title": "Toxoplasma gondii Tachyzoite",
+    "description": "Toxoplasma gondii is a globally distributed parasitic protozoan that causes toxoplasmosis. It can infect nearly all warm-blooded animals, including humans, birds, and other mammals. However, members of the cat family (Felidae) are the only known definitive hosts in which the parasite completes its sexual reproductive cycle. As a result, cats play a central role in the transmission and life cycle of T. gondii.",
+    "keywords": [
+      "toxoplasmosis",
+      "toxoplasma",
+      "gondii",
+      "tachyzoite",
+      "parasites",
+      "nih bioart"
+    ],
+    "category": "Parasites",
+    "file": "nih-bioart-683-782316.svg",
+    "integrity": "sha256-39F0BA038D07E1FC68BC5A9732C588083F7B8B9F88A27BD8FF993B42C9B94BFD",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/683",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/683/files/782316",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 683 updated 2026-06-01T22:05:02.014Z",
+      "upstreamPath": "bioart/683/files/782316"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (06/01/2026). Toxoplasma gondii Tachyzoite. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/683. Public domain.",
+      "modified": true,
+      "modificationNotes": "Class styles expanded into presentation attributes; Non-rendering editor metadata removed; Inert comments removed."
+    },
+    "verified": true,
+    "fingerprint": "29b8cc26be970379f1ca6791ae31bbbbb0da5caf0dceb8f8d9e5b5c7ebfa1940",
+    "evidence": {
+      "originalIntegrity": "sha256-08DD8A64443E5F670E6ADE5450AF586DB7E7684484AD701B6D5D90369C0358B7",
+      "upstreamFile": {
+        "entry": 683,
+        "file": 782316,
+        "group": 2426
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed",
+        "Inert comments removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-686-rna-seq-782331",
+    "title": "RNA-Seq",
+    "description": "RNA sequencing machine",
+    "keywords": [
+      "sequencer",
+      "rna",
+      "seq",
+      "equipment",
+      "lab apparatus",
+      "nih bioart"
+    ],
+    "category": "Lab apparatus",
+    "file": "nih-bioart-686-782331.svg",
+    "integrity": "sha256-B65E90745E7F5850C4D5B93B2A8B96EC7CB546B1A4EBF3B5151FE0FF95620569",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/686",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/686/files/782331",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 686 updated 2026-06-01T22:35:56.954Z",
+      "upstreamPath": "bioart/686/files/782331"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (06/01/2026). RNA-Seq. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/686. Public domain.",
+      "modified": true,
+      "modificationNotes": "Class styles expanded into presentation attributes; Non-rendering editor metadata removed; Numeric presentation syntax normalized; Inert comments removed."
+    },
+    "verified": true,
+    "fingerprint": "23b1a62af885072d9efa441ee4b5b5ba1a8bf26ab7c8fc02737845eba6b14665",
+    "evidence": {
+      "originalIntegrity": "sha256-496D99A0A4A01D7937377DE6963BD613E8BD9D76F0456D71FDB4618F82CBF58D",
+      "upstreamFile": {
+        "entry": 686,
+        "file": 782331,
+        "group": 2429
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed",
+        "Numeric presentation syntax normalized",
+        "Inert comments removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-699-babesia-infected-red-blood-cell-783370",
+    "title": "Babesia Infected Red Blood Cell",
+    "description": "This illustration depicts a red blood cell infected with Babesia, a malaria-like protozoan parasite that invades and reproduces within red blood cells. The image shows four teardrop-shaped parasite forms arranged in a characteristic flower-like pattern within a single host cell, with visible internal structures representing the parasites’ cellular organization.",
+    "keywords": [
+      "babesiosis",
+      "babesia microti",
+      "apicomplexa",
+      "protozoan",
+      "hemoparasite",
+      "erythrocyte",
+      "intraerythrocytic",
+      "parasitology",
+      "hematology",
+      "vector-borne disease",
+      "tick-borne illness",
+      "pathogen",
+      "infectious disease",
+      "theileria",
+      "divergens",
+      "babesia",
+      "infected",
+      "red",
+      "blood",
+      "cell",
+      "cells and organelles",
+      "parasites",
+      "nih bioart"
+    ],
+    "category": "Cells and organelles",
+    "file": "nih-bioart-699-783370.svg",
+    "integrity": "sha256-49CF6E2CEA0072FD7C9ECFC8C94CDCA6CE7412ED53CDF3052AC59A77B11FD797",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/699",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/699/files/783370",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 699 updated 2026-06-09T20:39:18.361Z",
+      "upstreamPath": "bioart/699/files/783370"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (06/09/2026). Babesia Infected Red Blood Cell. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/699. Public domain.",
+      "modified": true,
+      "modificationNotes": "Class styles expanded into presentation attributes; Non-rendering editor metadata removed; Inert comments removed."
+    },
+    "verified": true,
+    "fingerprint": "cc4cd25164c58df11f19032dd40e70f246f94e10738788d23f47849051e5f3f6",
+    "evidence": {
+      "originalIntegrity": "sha256-4024819C2057A9F734FD20807D0B8FEF4A1085442237B1991E43A1E097902BFD",
+      "upstreamFile": {
+        "entry": 699,
+        "file": 783370,
+        "group": 2468
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed",
+        "Inert comments removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-708-conical-sample-tube-788970",
+    "title": "Conical Sample Tube",
+    "description": "An empty conical tube.",
+    "keywords": [
+      "equipment",
+      "labware",
+      "conical",
+      "sample",
+      "tube",
+      "lab apparatus",
+      "nih bioart"
+    ],
+    "category": "Lab apparatus",
+    "file": "nih-bioart-708-788970.svg",
+    "integrity": "sha256-91EAF680A1360C24DE3F6FB0FC4CCD37080C590B64617EB4DBD7CE0717374028",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/708",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/708/files/788970",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 708 updated 2026-08-18T20:20:35.071Z",
+      "upstreamPath": "bioart/708/files/788970"
+    },
+    "creator": {
+      "name": "Ryan Kissinger, Austin Athman",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (08/18/2026). Conical Sample Tube. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/708. Public domain.",
+      "modified": true,
+      "modificationNotes": "Class styles expanded into presentation attributes; Non-rendering editor metadata removed; Numeric presentation syntax normalized; Inert comments removed."
+    },
+    "verified": true,
+    "fingerprint": "54eb72ae0000a7ef8e32f2ae77646b558e59c9db8be17090ac9fb9ec67ea1ad7",
+    "evidence": {
+      "originalIntegrity": "sha256-455B3731D8F61FB41A2BA83F85BB25B525D8183B1458AE8FE0D7AD56F6E7013A",
+      "upstreamFile": {
+        "entry": 708,
+        "file": 788970,
+        "group": 2532
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed",
+        "Numeric presentation syntax normalized",
+        "Inert comments removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-725-plasmodium-falciparum-infected-rbc-790975",
+    "title": "Plasmodium falciparum infected rbc",
+    "description": "An illustration of a red blood cell infected with Plasmodium falciparum, the protozoan parasite that causes malaria.",
+    "keywords": [
+      "plasmodium falciparum",
+      "infected red blood cell",
+      "red blood cell",
+      "erythrocyte",
+      "malaria parasite",
+      "malaria",
+      "parasite",
+      "parasitic infection",
+      "protozoan",
+      "blood cell",
+      "host cell",
+      "infectious disease",
+      "parasitology",
+      "microbiology",
+      "pathogen",
+      "cell biology",
+      "biomedical research",
+      "life sciences",
+      "plasmodium",
+      "falciparum",
+      "infected",
+      "rbc",
+      "parasites",
+      "cells and organelles",
+      "nih bioart"
+    ],
+    "category": "Parasites",
+    "file": "nih-bioart-725-790975.svg",
+    "integrity": "sha256-A789C39564F06306FFCC612800796B1144A5341E571CBC06AC2BC64E83362C5E",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/725",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/725/files/790975",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 725 updated 2026-09-11T18:25:16.149Z",
+      "upstreamPath": "bioart/725/files/790975"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (09/11/2026). Plasmodium falciparum infected rbc. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/725. Public domain.",
+      "modified": true,
+      "modificationNotes": "Class styles expanded into presentation attributes; Non-rendering editor metadata removed; Inert comments removed."
+    },
+    "verified": true,
+    "fingerprint": "17bf9056838d8d3eec963c47c6a5fd77122747ffe879332cb00ca39a2dfc47d0",
+    "evidence": {
+      "originalIntegrity": "sha256-07C1768EC98F78BAD4B610E0667EB4639DE5F35C2100CBE4D01810D784104396",
+      "upstreamFile": {
+        "entry": 725,
+        "file": 790975,
+        "group": 2630
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed",
+        "Inert comments removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-731-incubator-791157",
+    "title": "Incubator",
+    "description": "An illustration of a glass doored lab incubator.",
+    "keywords": [
+      "equipment",
+      "lab equipment",
+      "incubator",
+      "temperature control",
+      "lab apparatus",
+      "nih bioart"
+    ],
+    "category": "Lab apparatus",
+    "file": "nih-bioart-731-791157.svg",
+    "integrity": "sha256-CE80969F8BEDAAE96A6006E30078654B92CB22E9E32160CD92BD07C9DD63BF36",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/731",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/731/files/791157",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 731 updated 2026-09-11T18:25:50.504Z",
+      "upstreamPath": "bioart/731/files/791157"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (09/11/2026). Incubator. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/731. Public domain.",
+      "modified": true,
+      "modificationNotes": "Class styles expanded into presentation attributes; Non-rendering editor metadata removed; Numeric presentation syntax normalized; Inert comments removed."
+    },
+    "verified": true,
+    "fingerprint": "13eca97787bb7393b489d034ccefd4400d202a55f399cc24a4ac02b5faf621ad",
+    "evidence": {
+      "originalIntegrity": "sha256-8F4DED6C85E75590477F7AC14B9CA21F47EB19C6E3252A6DB10260851CA70704",
+      "upstreamFile": {
+        "entry": 731,
+        "file": 791157,
+        "group": 2674
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed",
+        "Numeric presentation syntax normalized",
+        "Inert comments removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-827-computer-monitor-795708",
+    "title": "Computer Monitor",
+    "description": "A dark grey square computer monitor.",
+    "keywords": [
+      "equipment",
+      "computer",
+      "screen",
+      "blank",
+      "monitor",
+      "lab apparatus",
+      "nih bioart"
+    ],
+    "category": "Lab apparatus",
+    "file": "nih-bioart-827-795708.svg",
+    "integrity": "sha256-697DE698BE9F74D5E04FA20D3DC200B4B9B9653C050260B975095676092DA2C7",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/827",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/827/files/795708",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 827 updated 2026-09-11T23:22:38.759Z",
+      "upstreamPath": "bioart/827/files/795708"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (09/11/2026). Computer Monitor. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/827. Public domain.",
+      "modified": true,
+      "modificationNotes": "Class styles expanded into presentation attributes; Non-rendering editor metadata removed; Inert comments removed."
+    },
+    "verified": true,
+    "fingerprint": "6481229065d8dd45e396e1b659260832c211d1efe638e48c7498d51b7624b25c",
+    "evidence": {
+      "originalIntegrity": "sha256-0939C41481D267334823EB849CC00CCC7E9FADC31D8A384058DDFE4783958A7D",
+      "upstreamFile": {
+        "entry": 827,
+        "file": 795708,
+        "group": 3656
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed",
+        "Inert comments removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-828-computer-monitor-with-microscopy-image-795768",
+    "title": "Computer Monitor with Microscopy Image",
+    "description": "A dark grey square computer monitor showing fluorescent stained cell components.",
+    "keywords": [
+      "equipment",
+      "computer",
+      "screen",
+      "fluorescent",
+      "super resolution microscopy",
+      "monitor",
+      "with",
+      "microscopy",
+      "image",
+      "lab apparatus",
+      "nih bioart"
+    ],
+    "category": "Lab apparatus",
+    "file": "nih-bioart-828-795768.svg",
+    "integrity": "sha256-48701839203229F95D0EB523269F4C8E529935D197C37E4CF5658E88B1ABB44D",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/828",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/828/files/795768",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 828 updated 2026-09-11T18:45:25.335Z",
+      "upstreamPath": "bioart/828/files/795768"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (09/11/2026). Computer Monitor with Microscopy Image. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/828. Public domain.",
+      "modified": true,
+      "modificationNotes": "Class styles expanded into presentation attributes; Non-rendering editor metadata removed; Inert comments removed."
+    },
+    "verified": true,
+    "fingerprint": "8687a563b86a33ef03162c1e691ddc701f85b2b8c1fe0ccc497ce9284a0d4d33",
+    "evidence": {
+      "originalIntegrity": "sha256-A8B66E1CDA578EC856BFD0E87A20AFE7FF0B9B7421CFCC862A1806CC932950C0",
+      "upstreamFile": {
+        "entry": 828,
+        "file": 795768,
+        "group": 3668
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed",
+        "Inert comments removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-832-computer-monitor-with-blank-screen-796008",
+    "title": "Computer Monitor with Blank Screen",
+    "description": "A dark grey square computer monitor with a black screen.",
+    "keywords": [
+      "equipment",
+      "computer",
+      "screen",
+      "blank",
+      "monitor",
+      "with",
+      "lab apparatus",
+      "nih bioart"
+    ],
+    "category": "Lab apparatus",
+    "file": "nih-bioart-832-796008.svg",
+    "integrity": "sha256-C02A252FFD33AD677CC1A3C5A02EE9A437E4B23EA6DF7FEDF662AAE0F7025DA1",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/832",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/832/files/796008",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 832 updated 2026-09-11T23:19:54.012Z",
+      "upstreamPath": "bioart/832/files/796008"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (09/11/2026). Computer Monitor with Blank Screen. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/832. Public domain.",
+      "modified": true,
+      "modificationNotes": "Class styles expanded into presentation attributes; Non-rendering editor metadata removed; Inert comments removed."
+    },
+    "verified": true,
+    "fingerprint": "d7890862844099e577e74ddc6347b1f4fc31af5d01ad40ba002b4c859ea7defa",
+    "evidence": {
+      "originalIntegrity": "sha256-5647C2DA7BBC28FE023D2D816DFC12E8DDDE8BD193A8022BE95D622799D2EF65",
+      "upstreamFile": {
+        "entry": 832,
+        "file": 796008,
+        "group": 3716
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed",
+        "Inert comments removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-836-cryopreservation-iced-796248",
+    "title": "Cryopreservation Iced",
+    "description": "Vials in a cryostorage tray surround by ice.",
+    "keywords": [
+      "labware",
+      "cryopreservation",
+      "iced",
+      "techniques",
+      "procedures",
+      "nih bioart"
+    ],
+    "category": "Procedures",
+    "file": "nih-bioart-836-796248.svg",
+    "integrity": "sha256-9018CE32EF93E9BEFEBCEEB04F56256293BE639CF3AD74FF4E2FC046DB093C36",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/836",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/836/files/796248",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 836 updated 2026-09-11T23:19:18.319Z",
+      "upstreamPath": "bioart/836/files/796248"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (09/11/2026). Cryopreservation Iced. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/836. Public domain.",
+      "modified": true,
+      "modificationNotes": "Class styles expanded into presentation attributes; Non-rendering editor metadata removed; Numeric presentation syntax normalized; Inert comments removed."
+    },
+    "verified": true,
+    "fingerprint": "aab72081dab71abc8cc1f7c4078ecf6a5b672773da4be51f23320d8cc7c22a26",
+    "evidence": {
+      "originalIntegrity": "sha256-B9FB5480E6A1CC654A58C460B7A87E5D0F6AE7117F61CE61401764DDE74FC21A",
+      "upstreamFile": {
+        "entry": 836,
+        "file": 796248,
+        "group": 3764
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed",
+        "Numeric presentation syntax normalized",
+        "Inert comments removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-871-langerhans-cell-798223",
+    "title": "Langerhans Cell",
+    "description": "Softly rendered langerhans cell.",
+    "keywords": [
+      "cell",
+      "immunity",
+      "immune",
+      "cells",
+      "epidermis",
+      "tissue-resident macrophage of the skin",
+      "langerhans",
+      "cells and organelles",
+      "anatomy",
+      "nih bioart"
+    ],
+    "category": "Cells and organelles",
+    "file": "nih-bioart-871-798223.svg",
+    "integrity": "sha256-3C8156D316AC855AECD1839485EFCA63D84267776BE1F479D997E1DAA2626558",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/871",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/871/files/798223",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 871 updated 2026-09-11T23:13:55.571Z",
+      "upstreamPath": "bioart/871/files/798223"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (09/11/2026). Langerhans Cell. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/871. Public domain.",
+      "modified": true,
+      "modificationNotes": "Class styles expanded into presentation attributes; Non-rendering editor metadata removed; Inert comments removed."
+    },
+    "verified": true,
+    "fingerprint": "f7144e1416d52c4f95237fa61b8bb2204e51a3bbcc72b83d9a6438e9d9090408",
+    "evidence": {
+      "originalIntegrity": "sha256-DED01F089FCEA09423CE67810903C7F867C5D86F0A6D989AA310E831FA99958E",
+      "upstreamFile": {
+        "entry": 871,
+        "file": 798223,
+        "group": 4177
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed",
+        "Inert comments removed"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-92-cryo-puck-628541",
+    "title": "Cryo Puck",
+    "description": "Unlabelled Cryo Puck",
+    "keywords": [
+      "biology",
+      "science",
+      "equiptment",
+      "lab equipment",
+      "medicine",
+      "labelled",
+      "unlabelled",
+      "cryo",
+      "labwear",
+      "puck",
+      "equipment",
+      "lab apparatus",
+      "nih bioart"
+    ],
+    "category": "Lab apparatus",
+    "file": "nih-bioart-92-628541.svg",
+    "integrity": "sha256-B714F84DDBA84F11BC616A32E6A0C208C4D59C75A901C469F7A53D192C7374C2",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/92",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/92/files/628541",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 92 updated 2024-12-13T21:59:23.961Z",
+      "upstreamPath": "bioart/92/files/628541"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). Cryo Puck. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/92. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed; Numeric presentation syntax normalized."
+    },
+    "verified": true,
+    "fingerprint": "94a3ef568dfffa3c100879132aa32c12101b5a30340abcb057bad3016a8dc295",
+    "evidence": {
+      "originalIntegrity": "sha256-3110DA055BF493E1E87CAD434F81229FDEDBB006FC1F902398392A75624C8924",
+      "upstreamFile": {
+        "entry": 92,
+        "file": 628541,
+        "group": 402
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed",
+        "Numeric presentation syntax normalized"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
+  },
+  {
+    "id": "nih-bioart-93-cryo-puck-628546",
+    "title": "Cryo Puck",
+    "description": "Labelled Cryo Puck",
+    "keywords": [
+      "biology",
+      "science",
+      "lab equipment",
+      "medicine",
+      "labelled",
+      "unlabelled",
+      "cryo",
+      "puck",
+      "equipment",
+      "lab apparatus",
+      "nih bioart"
+    ],
+    "category": "Lab apparatus",
+    "file": "nih-bioart-93-628546.svg",
+    "integrity": "sha256-17C09E59BCBC54CD478A8E447DCB72734BCC40E5A663701DC3471E5E4543E785",
+    "source": {
+      "provider": "NIH BioArt Source",
+      "sourceUrl": "https://bioart.niaid.nih.gov/bioart/93",
+      "assetUrl": "https://bioart.niaid.nih.gov/api/bioarts/93/files/628546",
+      "retrievedAt": "2026-10-07",
+      "revision": "entry 93 updated 2024-12-13T21:56:00.409Z",
+      "upstreamPath": "bioart/93/files/628546"
+    },
+    "creator": {
+      "name": "Ryan Kissinger",
+      "url": null
+    },
+    "license": {
+      "id": "Public-Domain",
+      "name": "Public Domain (NIH BioArt Source)",
+      "url": "https://bioart.niaid.nih.gov/faqs#usage-restrictions-bioart",
+      "attributionRequired": false
+    },
+    "attribution": {
+      "text": "NIAID Visual & Medical Arts. (10/07/2024). Cryo Puck. NIAID NIH BioArt Source. bioart.niaid.nih.gov/bioart/93. Public domain.",
+      "modified": true,
+      "modificationNotes": "XML namespace prefixes normalized; Class styles expanded into presentation attributes; Non-rendering editor metadata removed; Numeric presentation syntax normalized."
+    },
+    "verified": true,
+    "fingerprint": "6c1e8b2dfb3fbcb8c9f1720d3c7534e5bd45ca5a3db6a450ec0c0cbc5ebc2fc4",
+    "evidence": {
+      "originalIntegrity": "sha256-E9C5321988F5613BBA1AA00329C42731A9FF7C4C175F37347A56421C358A1DD2",
+      "upstreamFile": {
+        "entry": 93,
+        "file": 628546,
+        "group": 403
+      },
+      "policy": "svg-v1-library-normalization-v1",
+      "changes": [
+        "XML namespace prefixes normalized",
+        "Class styles expanded into presentation attributes",
+        "Non-rendering editor metadata removed",
+        "Numeric presentation syntax normalized"
+      ],
+      "review": "per-entry license metadata cross-checked with the source catalogue and structural acceptance; scientific suitability must be checked by the figure author"
+    }
   }
 ]

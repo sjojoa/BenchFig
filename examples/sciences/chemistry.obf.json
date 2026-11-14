@@ -1,0 +1,315 @@
+{
+  "formatVersion": "4.0.0",
+  "metadata": {
+    "id": "science-example-chemistry",
+    "title": "Glassware for preparation and separation",
+    "createdAt": "2026-10-12T00:00:00Z",
+    "updatedAt": "2026-10-12T00:00:00Z",
+    "applicationVersion": "OpenBRender 0.1.0"
+  },
+  "document": {
+    "width": 1200,
+    "height": 800,
+    "unit": "px",
+    "background": "#ffffff",
+    "preset": "journal"
+  },
+  "objects": [
+    {
+      "id": "title",
+      "name": "Glassware for preparation and separation",
+      "x": 600,
+      "y": 70,
+      "width": 1100,
+      "height": 50,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Glassware for preparation and separation",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 30,
+      "fontWeight": "bold",
+      "textAlign": "center"
+    },
+    {
+      "id": "drawing-0",
+      "name": "Preparation vessel",
+      "x": 240,
+      "y": 330,
+      "width": 76.0098437076185,
+      "height": 97.52382533382652,
+      "scaleX": 2.8710932845543424,
+      "scaleY": 2.8710932845543424,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": null,
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "svg",
+      "assetId": "lab-equipment-beaker-8e7342695766-702ca002"
+    },
+    {
+      "id": "label-0",
+      "name": "Preparation vessel",
+      "x": 240,
+      "y": 550,
+      "width": 330,
+      "height": 90,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Preparation vessel",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 22,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    },
+    {
+      "id": "drawing-1",
+      "name": "Separation column",
+      "x": 600,
+      "y": 330,
+      "width": 27.66598640143954,
+      "height": 41.58638125554567,
+      "scaleX": 6.732973428955451,
+      "scaleY": 6.732973428955451,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": null,
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "svg",
+      "assetId": "lab-equipment-columnpacked-d3446893e301-702ca002"
+    },
+    {
+      "id": "label-1",
+      "name": "Separation column",
+      "x": 600,
+      "y": 550,
+      "width": 330,
+      "height": 90,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Separation column",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 22,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    },
+    {
+      "id": "drawing-2",
+      "name": "Liquid delivery",
+      "x": 960,
+      "y": 330,
+      "width": 309.9429039495646,
+      "height": 25.80875643998418,
+      "scaleX": 0.7743361662477485,
+      "scaleY": 0.7743361662477485,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": null,
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "svg",
+      "assetId": "lab-equipment-burette-98c61a6d0fb6-702ca002"
+    },
+    {
+      "id": "label-2",
+      "name": "Liquid delivery",
+      "x": 960,
+      "y": 550,
+      "width": 330,
+      "height": 90,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Liquid delivery",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 22,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    },
+    {
+      "id": "limitations",
+      "name": "Figure limitations",
+      "x": 600,
+      "y": 700,
+      "width": 1080,
+      "height": 60,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#475569",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Conceptual components; verify conventions and scientific suitability before publication.",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 18,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    }
+  ],
+  "assets": [
+    {
+      "id": "lab-equipment-beaker-8e7342695766-702ca002",
+      "title": "Beaker",
+      "description": "Beaker. Representative source pilot; scientific suitability remains unassessed.",
+      "keywords": [
+        "beaker",
+        "chemistry",
+        "glassware"
+      ],
+      "category": "Chemistry & materials / Glassware",
+      "creator": {
+        "name": "KYU",
+        "url": "https://github.com/KYU49"
+      },
+      "license": {
+        "id": "CC-BY-4.0",
+        "name": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attributionRequired": true
+      },
+      "attribution": {
+        "text": "Beaker by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+        "modified": true,
+        "modificationNotes": "Inert source metadata retained in provenance and removed from drawing XML; Non-rendering Inkscape workspace metadata removed; Non-rendering authoring defaults removed; Unused authoring namespace declarations removed; XML namespace prefixes normalized; Inline styles expanded into presentation attributes; Current color made explicit."
+      },
+      "licenseNotices": [],
+      "source": {
+        "provider": "SVG Collection of Lab Equipment",
+        "sourceUrl": "https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/Beaker.svg",
+        "assetUrl": "https://raw.githubusercontent.com/KYU49/SvgCollectionOfLabEquipment/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/Beaker.svg",
+        "retrievedAt": "2026-10-11",
+        "revision": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "upstreamPath": "svg/Beaker.svg"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" id=\"svg8\" version=\"1.1\" viewBox=\"0 0 22.761612 28.449018\" height=\"107.52383\" width=\"86.028137\">\n  <defs id=\"defs2\"/>\n  \n  \n  <g transform=\"translate(6.2475385,-346.66681)\" id=\"layer1\">\n    <path d=\"m -4.7596888,353.22073 c 0.889872,0.30338 1.976374,-0.0348 2.074096,0.72127 v 16.93027 c 0,0 1.776941,2.78835 8.773004,2.78835 6.9960628,0 8.5808678,-2.78835 8.5808678,-2.78835 v -17.59932 c 0.0088,-0.65783 0.264969,-1.73116 0.387544,-2.07175 l -17.9725328,0.14826 z\" id=\"path4111\" fill=\"#ffffff\" fill-rule=\"evenodd\" stroke=\"#000000\" stroke-width=\"0.264583\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-opacity=\"1\"/>\n    <path d=\"m 15.058866,351.14084 c 8e-6,1.66726 -4.198432,3.01883 -9.1365658,3.01883 -3.728182,0 -7.118724,-0.77039 -8.460711,-1.86538 -0.43553,-0.35537 -2.118572,1.04688 -2.243703,0.85917 -0.125132,-0.18771 1.967835,-3.0351 2.670908,-3.46632 1.521145,-0.93296 4.656316,-1.56512 8.033506,-1.56512 4.9381258,0 9.1365568,1.35158 9.1365658,3.01882 z\" id=\"path4113\" display=\"inline\" visibility=\"visible\" fill=\"#ffffff\" fill-rule=\"evenodd\" stroke=\"#000000\" stroke-width=\"0.264583\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-dashoffset=\"0\" stroke-opacity=\"1\"/>\n    <path id=\"path827\" d=\"m 9.4138832,364.50847 c -1.08278,0.15106 -2.264338,0.23454 -3.491583,0.23454\" display=\"inline\" visibility=\"visible\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000000\" stroke-width=\"0.264583\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-dashoffset=\"0\" stroke-opacity=\"1\"/>\n    <path d=\"m 9.4138832,359.2168 c -1.08278,0.15106 -2.264338,0.23454 -3.491583,0.23454\" id=\"path829\" display=\"inline\" visibility=\"visible\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000000\" stroke-width=\"0.264583\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-dashoffset=\"0\" stroke-opacity=\"1\"/>\n    <path id=\"path831\" d=\"m 9.4138832,369.80014 c -1.08278,0.15105 -2.264338,0.23466 -3.491583,0.23466\" display=\"inline\" visibility=\"visible\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000000\" stroke-width=\"0.264583\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-dashoffset=\"0\" stroke-opacity=\"1\"/>\n    <path d=\"m 7.7222662,367.32822 c -0.584143,0.0397 -1.186343,0.0606 -1.799966,0.0606\" id=\"path833\" display=\"inline\" visibility=\"visible\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000000\" stroke-width=\"0.264583\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-dashoffset=\"0\" stroke-opacity=\"1\"/>\n    <path id=\"path835\" d=\"m 7.7222662,362.03655 c -0.584143,0.0398 -1.186343,0.0606 -1.799966,0.0606\" display=\"inline\" visibility=\"visible\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000000\" stroke-width=\"0.264583\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-dashoffset=\"0\" stroke-opacity=\"1\"/>\n    <path id=\"path837\" d=\"m 5.8913432,370.0348 0.03096,-10.58346\" display=\"inline\" visibility=\"visible\" fill=\"none\" fill-rule=\"evenodd\" stroke=\"#000000\" stroke-width=\"0.264583\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-dashoffset=\"0\" stroke-opacity=\"1\"/>\n  </g>\n</svg>",
+      "verified": true
+    },
+    {
+      "id": "lab-equipment-columnpacked-d3446893e301-702ca002",
+      "title": "Packed chromatography column",
+      "description": "Packed chromatography column. Representative source pilot; scientific suitability remains unassessed.",
+      "keywords": [
+        "packed chromatography column",
+        "chemistry",
+        "analysis"
+      ],
+      "category": "Chemistry & materials / Separation & analysis",
+      "creator": {
+        "name": "KYU",
+        "url": "https://github.com/KYU49"
+      },
+      "license": {
+        "id": "CC-BY-4.0",
+        "name": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attributionRequired": true
+      },
+      "attribution": {
+        "text": "Packed chromatography column by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+        "modified": true,
+        "modificationNotes": "Inert source metadata retained in provenance and removed from drawing XML; Non-rendering Inkscape workspace metadata removed; Unused authoring namespace declarations removed; XML namespace prefixes normalized; Inline styles expanded into presentation attributes."
+      },
+      "licenseNotices": [],
+      "source": {
+        "provider": "SVG Collection of Lab Equipment",
+        "sourceUrl": "https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/ColumnPacked.svg",
+        "assetUrl": "https://raw.githubusercontent.com/KYU49/SvgCollectionOfLabEquipment/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/ColumnPacked.svg",
+        "retrievedAt": "2026-10-11",
+        "revision": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "upstreamPath": "svg/ColumnPacked.svg"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" id=\"svg8\" version=\"1.1\" viewBox=\"0 0 9.965656 13.650191\" height=\"51.591267\" width=\"37.665466\">\n  <defs id=\"defs2\">\n    \n  </defs>\n  \n  \n  <g transform=\"translate(-92.883398,-441.2546)\" id=\"layer1\">\n    <g transform=\"matrix(0.26458337,0,0,0.26458337,75.742048,206.1758)\" id=\"g4009\">\n      <g transform=\"translate(22,-22.177257)\" id=\"g4012\">\n        <path transform=\"matrix(0.26429489,0,0,0.26429489,45.333781,944.739)\" d=\"m 69.425164,41.313964 a 8.0812206,3.2829959 0 0 1 -3.170661,3.538975 8.0812206,3.2829959 0 0 1 -9.270396,0 8.0812206,3.2829959 0 0 1 -3.170662,-3.538975\" id=\"path4014\" fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"3.78365\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-dashoffset=\"0\" stroke-opacity=\"1\"/>\n        <path id=\"path4016\" d=\"m 63.755399,955.86 v -6.20599 H 59.483601 V 955.86\" fill=\"#ffffff\" fill-opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"bevel\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-opacity=\"1\"/>\n        <ellipse ry=\"3.2829959\" rx=\"8.0812206\" cy=\"42.163666\" cx=\"61.619305\" id=\"path4018\" transform=\"matrix(0.26429489,0,0,0.26429489,45.333781,938.51028)\" fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"3.78365\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-dashoffset=\"0\" stroke-opacity=\"1\"/>\n      </g>\n      <path id=\"path4020\" d=\"m 69.425164,41.313964 a 8.0812206,3.2829959 0 0 1 -3.170661,3.538975 8.0812206,3.2829959 0 0 1 -9.270396,0 8.0812206,3.2829959 0 0 1 -3.170662,-3.538975\" transform=\"matrix(1.4206777,0,0,1.4206777,-3.9231832,864.22299)\" fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.703889\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-dashoffset=\"0\" stroke-opacity=\"1\"/>\n      <path d=\"M 95.099476,924.00228 V 904.58447 H 72.137059 v 19.41781\" id=\"path4022\" fill=\"#ffffff\" fill-opacity=\"1\" stroke=\"#000000\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"bevel\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-opacity=\"1\"/>\n      <ellipse ry=\"3.2829959\" rx=\"8.0812206\" cy=\"42.163666\" cx=\"61.619305\" transform=\"matrix(1.4206777,0,0,1.4206777,-3.9231832,844.68301)\" id=\"path4024\" fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.703889\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-dashoffset=\"0\" stroke-opacity=\"1\"/>\n      <g transform=\"matrix(1.6497743,0,0,1.6497743,-18.039258,-590.00297)\" id=\"g4027\" stroke-width=\"0.606144\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\">\n        <path id=\"path4029\" d=\"m 69.425164,41.313964 a 8.0812206,3.2829959 0 0 1 -3.170661,3.538975 8.0812206,3.2829959 0 0 1 -9.270396,0 8.0812206,3.2829959 0 0 1 -3.170662,-3.538975\" transform=\"translate(0,865.3118)\" fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.606144\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-dashoffset=\"0\" stroke-opacity=\"1\"/>\n        <path id=\"path4031\" d=\"m 53.538,907.3898 v -4.59576 h 16.163 v 4.59576\" fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.606144\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-opacity=\"1\"/>\n        <ellipse ry=\"3.2829959\" rx=\"8.0812206\" cy=\"42.163666\" cx=\"61.619305\" transform=\"translate(0,860.63004)\" id=\"path4033\" fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.606144\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-dashoffset=\"0\" stroke-opacity=\"1\"/>\n      </g>\n    </g>\n  </g>\n</svg>",
+      "verified": true
+    },
+    {
+      "id": "lab-equipment-burette-98c61a6d0fb6-702ca002",
+      "title": "Burette",
+      "description": "Burette. Representative source pilot; scientific suitability remains unassessed.",
+      "keywords": [
+        "burette",
+        "chemistry",
+        "glassware"
+      ],
+      "category": "Chemistry & materials / Glassware",
+      "creator": {
+        "name": "KYU",
+        "url": "https://github.com/KYU49"
+      },
+      "license": {
+        "id": "CC-BY-4.0",
+        "name": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attributionRequired": true
+      },
+      "attribution": {
+        "text": "Burette by KYU (https://github.com/KYU49), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+        "modified": true,
+        "modificationNotes": "Inert source metadata retained in provenance and removed from drawing XML; Non-rendering Inkscape workspace metadata removed; Unused authoring namespace declarations removed; XML namespace prefixes normalized; Inline styles expanded into presentation attributes."
+      },
+      "licenseNotices": [],
+      "source": {
+        "provider": "SVG Collection of Lab Equipment",
+        "sourceUrl": "https://github.com/KYU49/SvgCollectionOfLabEquipment/blob/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/Burette.svg",
+        "assetUrl": "https://raw.githubusercontent.com/KYU49/SvgCollectionOfLabEquipment/702ca002ec2a7ba40c0369ef7b66075f262315b3/svg/Burette.svg",
+        "retrievedAt": "2026-10-11",
+        "revision": "702ca002ec2a7ba40c0369ef7b66075f262315b3",
+        "upstreamPath": "svg/Burette.svg"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" id=\"svg8\" version=\"1.1\" viewBox=\"0 0 84.651562 9.4744696\" height=\"35.809017\" width=\"319.9429\">\n  <defs id=\"defs2\"/>\n  \n  \n  <g transform=\"translate(33.466498,-350.3332)\" id=\"layer1\">\n    <path d=\"M 48.556188,352.62614 H -8.5938147 c 0,0 -1.5253523,0.0548 -2.1166673,0.52916 -0.591312,0.47434 -1.058333,0.52906 -1.058333,0.52906 l -11.246641,1.3e-4 -8.731251,0.52924 c 0,0 -0.264583,0.14723 -0.264583,0.52916 0,0.38194 0.264583,0.52917 0.264583,0.52917 l 8.731251,0.5291 11.246641,-1.3e-4 c 0,0 0.467021,0.0549 1.058333,0.52927 0.591315,0.47434 2.1166673,0.52917 2.1166673,0.52917 H 48.556188 Z\" id=\"path2982-1\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.264583px\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-opacity=\"1\"/>\n    <ellipse ry=\"2.1515195\" rx=\"0.88867116\" cy=\"354.73331\" cx=\"48.312019\" id=\"path3871\" fill=\"#ffffff\" fill-opacity=\"1\" fill-rule=\"nonzero\" stroke=\"#000000\" stroke-width=\"0.264583\"/>\n    <path d=\"m -15.811865,352.21457 v 5.11393 h 2.556965 v -1.52747 c 0,0 -0.328716,-0.40496 -0.328716,-1.05833 0,-0.65338 0.328716,-1.05834 0.328716,-1.05834 v -1.46979 c 0,0 -0.291161,-0.42616 -1.278483,-0.42616 -0.987321,0 -1.278482,0.42616 -1.278482,0.42616 z\" id=\"path3096\" fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.264583\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-opacity=\"1\"/>\n    <ellipse ry=\"0.43912324\" rx=\"1.3849851\" cy=\"-357.16248\" cx=\"14.543552\" id=\"path3708\" transform=\"scale(-1)\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.264583\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-dashoffset=\"0\" stroke-opacity=\"1\"/>\n    <ellipse ry=\"0.43912324\" rx=\"1.3849851\" cy=\"-357.5029\" cx=\"14.543552\" transform=\"scale(-1)\" id=\"path3830\" fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.264583\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-dashoffset=\"0\" stroke-opacity=\"1\"/>\n    <path id=\"path3845\" d=\"m -12.360944,358.10418 c -0.349771,-0.32396 -1.357628,-0.6145 -2.058292,-0.6145 -0.700664,0 -1.70852,0.29054 -2.058292,0.6145 -0.349771,0.32398 1.357628,0.23783 2.058292,0.23783 0.700664,0 2.408063,0.0861 2.058292,-0.23783 z\" fill=\"#ffffff\" stroke=\"#000000\" stroke-width=\"0.264583\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-opacity=\"1\"/>\n    <ellipse ry=\"2.1515195\" rx=\"0.88867116\" cy=\"354.73331\" cx=\"48.841187\" id=\"path3847\" fill=\"#ffffff\" fill-opacity=\"1\" fill-rule=\"nonzero\" stroke=\"#000000\" stroke-width=\"0.264583\"/>\n  </g>\n</svg>",
+      "verified": true
+    }
+  ],
+  "media": [],
+  "dataSources": [],
+  "datasets": [],
+  "settings": {
+    "grid": {
+      "enabled": false,
+      "size": 20,
+      "snap": false
+    },
+    "locale": "en"
+  }
+}

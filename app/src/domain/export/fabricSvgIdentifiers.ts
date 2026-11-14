@@ -1,10 +1,10 @@
-import { preflightXml } from "../assets/strictSvg";
+import { preflightXml, type SvgLimits } from "../assets/strictSvg";
 import { InputError } from "../security/input";
 
 // Fabric repeats imported object IDs and emits paint definitions per object.
 // Normalize only its export output. Private imports still reject duplicate IDs.
-export function normalizeFabricSvgIdentifiers(svg: string): string {
-  preflightXml(svg);
+export function normalizeFabricSvgIdentifiers(svg: string, limits?: Partial<SvgLimits>): string {
+  preflightXml(svg, limits);
   const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
   if (doc.querySelector("parsererror")) throw new InputError("invalid_svg", "The exported SVG is invalid.");
   const elements = Array.from(doc.querySelectorAll("*"));

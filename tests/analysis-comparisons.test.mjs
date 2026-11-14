@@ -9,6 +9,7 @@ import { buildPlotScene, sceneToSvg } from '../app/src/domain/plots/scene.ts';
 import { statisticsRows } from '../app/src/domain/stats/export.ts';
 import { analysisConfigSchema } from '../app/src/domain/stats/schema.ts';
 import { parseProject } from '../app/src/domain/project/schema.ts';
+import { INPUT_LIMITS } from '../app/src/domain/security/input.ts';
 const key = name => JSON.stringify([name,null]);
 const input = 'Group,Y,ID\nA,1,i1\nA,3,i2\nA,4,i3\nB,5,i1\nB,8,i2\nB,10,i4\nC,11,i1\nC,12,i2\nC,16,i3';
 function setup(text=input,test='welch') {const f=dataFixture(text), spec=defaultPlotSpec(f.dataset,'bar');spec.roles={x:'c0',y:'c1',id:'c2'};spec.analysis={...analysisConfig(test),comparisons:'selected',pairs:[[key('A'),key('B')]]};return {...f,spec};}
@@ -66,7 +67,7 @@ test('ANOVA group and alpha limits fail boundedly and keep the group picker avai
   const smaller=setup(input,'anova');smaller.spec.analysis.alpha=1e-50;assert.throws(()=>run(smaller),/alpha between/);
 });
 test('pair identity collection is bounded even when every measurement is excluded',()=>{
-  const f=setup('Group,Y,ID\n'+Array.from({length:51},(_,i)=>`G${i},,i${i}`).join('\n'),'paired-t');
+  const f=setup('Group,Y,ID\n'+Array.from({length:INPUT_LIMITS.plotGroups+1},(_,i)=>`G${i},,i${i}`).join('\n'),'paired-t');
   f.table.columns[1].type='number';f.table.columns[0].type='category';
   assert.throws(()=>prepareObservations(f.table,f.spec),error=>error.code==='plot_groups');
 });

@@ -1,7 +1,80 @@
-export type Locale = "en" | "fr";
+import { product } from "../product";
+import { i18n, translateText } from './runtime';
+import { translateDiagnostic } from './diagnostics';
+import type { Locale, ProjectLocale } from './registry';
+export type { Locale } from './registry';
 
 export const messages = {
   en: {
+    creditsExported: "Figure and complete credits exported. Keep credits with distributed PNGs and PDFs.",
+    exportCredits: "Export figure with credits…",
+    shareAlikeInsertion: "CC BY-SA 4.0 artwork requires attribution and share-alike review before publication. Save and export remain available; retain the credits package.",
+    shareAlikeReview: "Share-alike artwork requires publication license review. Local saving and export remain available.",
+    shareAlikeGuidance: "Retain credits, license links, notices and changes. Adapted material requires the same or compatible terms. Review whether a mixed figure is an adaptation or a collection; unrelated material is not automatically relicensed.",
+    noticeGuidance: "Retain the full copyright and permission notice with distributed figures, including raster and printed outputs.",
+    licenseUnknown: "License unknown: check the source's terms before publishing.",
+    noCreditRequired: "No credit required.",
+    creditLabel: "Credit",
+    placeDrawingLicensing: "Place a drawing to see its license and credit.",
+    changes: "Changes",
+    originalSource: "Original source",
+    sourceNotSupplied: "Source not supplied",
+    selfDeclared: "self-declared",
+    "allSciences": "All sciences",
+    "allDrawings": "All drawings",
+    "searchAllSciences": "Search all sciences",
+    "thisCategory": "This category",
+    "thisScience": "This science",
+    "queryScope": "Search scope",
+    "browseSciences": "Browse sciences",
+    "libraryBreadcrumb": "Library location",
+    "back": "Back",
+    "concepts": "concepts",
+    "drawings": "drawings",
+    "loadMore": "Load more",
+    "previousPage": "Previous drawings",
+    "showing": "Showing",
+    "sharedTools": "Shared tools",
+    "details": "Details",
+    "closeDetails": "Close details",
+    "creator": "Creator",
+    "obligations": "License obligations",
+    "noRequiredAttribution": "No required attribution",
+    "attributionRequired": "Attribution required",
+    "retainNotice": "Retain full permission and copyright notice",
+    "shareAlikeObligation": "Adaptations require share-alike terms and publication review",
+    "standard": "Standard / convention",
+    "notSpecified": "Not specified",
+    "scientificReview": "Scientific review",
+    "notAssessed": "Not assessed",
+    "curatorReviewed": "Curator reviewed",
+    "scientificSuitability": "Check scientific meaning, labels and suitability for your figure.",
+    "variant": "Variant",
+    "loadingDrawing": "Loading drawing…",
+    "credit": "credit",
+    "kind": "Kind",
+    "illustration": "Illustration",
+    "symbol": "Symbol",
+    "pattern-swatch": "Pattern swatch",
+    "diagram": "Diagram / template",
+    "flat": "Flat",
+    "shaded": "Shaded",
+    "outline": "Outline",
+    "wireframe": "Wireframe",
+    "silhouette": "Silhouette",
+    "shareAlike": "Share-alike",
+    "included": "Included",
+    "excluded": "Excluded",
+    "libraryLicenseNote": "Open-license scientific drawings. Keep required credits and permission notices with your publication.",
+    "insertFailed": "The drawing could not be added. Please retry.",
+    "favoriteFailed": "Favorites could not be saved in this browser.",
+    "cellTool": "Cell",
+    "membraneTool": "Membrane",
+    "dnaTool": "DNA",
+    "panelTool": "Panel",
+    "scaleBarTool": "Scale bar",
+    "filteredEmpty": "No drawings match this location and these filters.",
+    "clearLocation": "Search all sciences",
     data: "Data",
     assets: "Assets",
     searchAssets: "Search scientific assets",
@@ -36,7 +109,7 @@ export const messages = {
     saving: "Saving…",
     saveFailed: "Local save failed — download a project backup",
     legalNotice:
-      "OpenBRender helps track licensing metadata; it does not provide legal advice.",
+      `${product.displayName} helps track licensing metadata; it does not provide legal advice.`,
     library: "Library",
     libraryPanels: "Library panels",
     figures: "Figures",
@@ -53,6 +126,75 @@ export const messages = {
     cancel: "Cancel",
   },
   fr: {
+    creditsExported: "Figure et crédits complets exportés. Conservez les crédits avec les PNG et PDF distribués.",
+    exportCredits: "Exporter la figure avec les crédits…",
+    shareAlikeInsertion: "Les dessins CC BY-SA 4.0 nécessitent une attribution et une vérification du partage à l’identique avant publication. Vous pouvez enregistrer et exporter ; conservez le dossier de crédits.",
+    shareAlikeReview: "Les dessins à partage à l’identique nécessitent une vérification de licence avant publication. L’enregistrement et l’export restent disponibles.",
+    shareAlikeGuidance: "Conservez les crédits, liens de licence, notices et modifications. Les adaptations nécessitent des conditions identiques ou compatibles. Vérifiez si une figure mixte est une adaptation ou une collection ; les éléments indépendants ne changent pas automatiquement de licence.",
+    noticeGuidance: "Conservez la notice complète de copyright et d’autorisation avec les figures distribuées, y compris les images matricielles et les impressions.",
+    licenseUnknown: "Licence inconnue : vérifiez les conditions de la source avant publication.",
+    noCreditRequired: "Aucun crédit requis.",
+    creditLabel: "Crédit",
+    placeDrawingLicensing: "Ajoutez un dessin pour voir sa licence et ses crédits.",
+    changes: "Modifications",
+    originalSource: "Source originale",
+    sourceNotSupplied: "Source non renseignée",
+    selfDeclared: "autodéclarée",
+    "allSciences": "Toutes les sciences",
+    "allDrawings": "Tous les dessins",
+    "searchAllSciences": "Rechercher dans toutes les sciences",
+    "thisCategory": "Cette catégorie",
+    "thisScience": "Cette science",
+    "queryScope": "Portée de la recherche",
+    "browseSciences": "Parcourir les sciences",
+    "libraryBreadcrumb": "Emplacement dans la bibliothèque",
+    "back": "Retour",
+    "concepts": "concepts",
+    "drawings": "dessins",
+    "loadMore": "Afficher la suite",
+    "previousPage": "Dessins précédents",
+    "showing": "Affichage",
+    "sharedTools": "Outils partagés",
+    "details": "Détails",
+    "closeDetails": "Fermer les détails",
+    "creator": "Auteur",
+    "obligations": "Obligations de licence",
+    "noRequiredAttribution": "Aucune attribution requise",
+    "attributionRequired": "Attribution requise",
+    "retainNotice": "Conserver la notice complète de permission et de droits d’auteur",
+    "shareAlikeObligation": "Les adaptations nécessitent le partage dans les mêmes conditions et une vérification avant publication",
+    "standard": "Norme / convention",
+    "notSpecified": "Non précisée",
+    "scientificReview": "Vérification scientifique",
+    "notAssessed": "Non évalué",
+    "curatorReviewed": "Vérifié par un curateur",
+    "scientificSuitability": "Vérifiez le sens scientifique, les légendes et la pertinence pour votre figure.",
+    "variant": "Variante",
+    "loadingDrawing": "Chargement du dessin…",
+    "credit": "crédit",
+    "kind": "Type",
+    "illustration": "Illustration",
+    "symbol": "Symbole",
+    "pattern-swatch": "Échantillon de motif",
+    "diagram": "Diagramme / modèle",
+    "flat": "Plat",
+    "shaded": "Ombré",
+    "outline": "Contour",
+    "wireframe": "Fil de fer",
+    "silhouette": "Silhouette",
+    "shareAlike": "Partage dans les mêmes conditions",
+    "included": "Inclus",
+    "excluded": "Exclus",
+    "libraryLicenseNote": "Dessins scientifiques sous licences ouvertes. Conservez les crédits et notices requis avec votre publication.",
+    "insertFailed": "Le dessin n’a pas pu être ajouté. Réessayez.",
+    "favoriteFailed": "Les favoris n’ont pas pu être enregistrés dans ce navigateur.",
+    "cellTool": "Cellule",
+    "membraneTool": "Membrane",
+    "dnaTool": "ADN",
+    "panelTool": "Panneau",
+    "scaleBarTool": "Barre d’échelle",
+    "filteredEmpty": "Aucun dessin ne correspond à cet emplacement et à ces filtres.",
+    "clearLocation": "Rechercher dans toutes les sciences",
     data: "Données",
     assets: "Ressources",
     searchAssets: "Rechercher des ressources scientifiques",
@@ -87,7 +229,7 @@ export const messages = {
     saving: "Enregistrement…",
     saveFailed: "Échec de l’enregistrement local",
     legalNotice:
-      "OpenBRender aide à suivre les licences ; il ne fournit pas de conseil juridique.",
+      `${product.displayName} aide à suivre les licences ; il ne fournit pas de conseil juridique.`,
     library: "Bibliothèque",
     libraryPanels: "Panneaux de la bibliothèque",
     figures: "Figures",
@@ -107,9 +249,10 @@ export const messages = {
 
 export type MessageKey = keyof (typeof messages)["en"];
 export const t = (locale: Locale, key: MessageKey) =>
-  messages[locale][key] ?? messages.en[key];
+  translateText(messages.en[key], locale) === messages.en[key] && locale === 'fr'
+    ? messages.fr[key] : translateText(messages.en[key], locale);
 
-export const dataMessages: Record<Locale, Record<string, string>> = {
+export const dataMessages: Record<ProjectLocale, Record<string, string>> = {
   "en": {
     "data": "Data",
     "importData": "Import data",
@@ -510,6 +653,7 @@ Object.assign(dataMessages.en, {
   bracketsNeedCategories: 'Comparison brackets need distinct groups on X. Use a group plot or column means to annotate these results; the values remain in the statistics table.',
   bracketsSameX: 'Some comparisons share the same X position. Use grouped bars to give those groups separate bracket anchors.',
   bracketsCompact: 'Comparison annotations have been compacted to fit. All selected results remain in the statistics table. For larger labels, display fewer comparisons or enlarge the plot.',
+  legendHidden: 'The legend is hidden because it does not fit. Enlarge the plot to show it.',
   bracketsNotComputable: 'Some comparisons have no computable p-value, so no stars can be drawn for them. See the reason and matched-pair counts in the statistics table.',
   bracketsHiddenNs: 'All comparisons are non-significant and hidden by Hide ns. Turn it off to display their brackets.',
   bracketsNoComparisons: 'No pairwise comparisons are selected. Choose pairs, all pairs, or a control; for ANOVA enable a post-hoc test.',
@@ -520,7 +664,7 @@ Object.assign(dataMessages.en, {
   dataArrangement: 'Data arrangement', groupAndValue: 'Group and value columns', columnNamesX: 'Column names on X', groupReplicates: 'Replicate columns within groups',
   columnMeans: 'Plot column means', columnMeansReason: 'Use column headers as groups on X.', value: 'Value',
   columnMeansHint: 'Each selected column becomes a group on X. Values beneath its header are averaged. Starts with a mean bar chart; change the plot style below.',
-  columnSelectionHint: 'Numeric columns start selected (up to 50). Uncheck IDs or unwanted measurements. Larger tables require an explicit selection.',
+  columnSelectionHint: 'Numeric columns start selected. Uncheck IDs or unwanted measurements.',
   replicateHint: 'Values in the group column define X. Selected replicate columns are pooled within each group.',
   columnSummary: 'Column summaries', columnSummaryHint: 'n counts valid values in each group. Missing or invalid cells are excluded, never treated as zero. Groups with no valid values are omitted.',
   back: 'Back', reset: 'Reset', chooseData: 'Choose data', reviewData: 'Review data', designPlot: 'Design plot',
@@ -586,6 +730,7 @@ Object.assign(dataMessages.fr, {
   bracketsNeedCategories: 'Les accolades nécessitent des groupes distincts en X. Utilisez un graphique de groupes ou de moyennes par colonne ; les résultats restent dans le tableau statistique.',
   bracketsSameX: 'Certaines comparaisons partagent la même position X. Utilisez des barres groupées pour séparer leurs extrémités.',
   bracketsCompact: 'Les annotations ont été compactées. Tous les résultats sélectionnés restent dans le tableau statistique. Pour agrandir les libellés, affichez moins de comparaisons ou agrandissez le graphique.',
+  legendHidden: 'La légende est masquée, car elle ne tient pas. Agrandissez le graphique pour l’afficher.',
   bracketsNotComputable: 'Certaines comparaisons n’ont pas de valeur p calculable, donc pas d’étoiles. Consultez les motifs et les nombres de paires dans le tableau statistique.',
   bracketsHiddenNs: 'Toutes les comparaisons sont non significatives et masquées par Masquer ns. Désactivez cette option pour afficher les accolades.',
   bracketsNoComparisons: 'Aucune comparaison par paires n’est sélectionnée. Choisissez des paires, toutes les paires ou un témoin ; pour l’ANOVA, activez un test post-hoc.',
@@ -598,7 +743,7 @@ Object.assign(dataMessages.fr, {
   dataArrangement: 'Disposition des données', groupAndValue: 'Colonnes de groupes et de valeurs', columnNamesX: 'Noms de colonnes en X', groupReplicates: 'Répétitions par groupe',
   columnMeans: 'Tracer les moyennes des colonnes', columnMeansReason: 'Utiliser les en-têtes comme groupes en X.', value: 'Valeur',
   columnMeansHint: 'Chaque colonne choisie devient un groupe en X. Les valeurs sous son en-tête sont moyennées. Le graphique initial montre les moyennes en barres ; son style reste modifiable.',
-  columnSelectionHint: 'Les colonnes numériques sont présélectionnées (jusqu’à 50). Décochez les identifiants et les mesures inutiles. Au-delà, choisissez les colonnes explicitement.',
+  columnSelectionHint: 'Les colonnes numériques sont présélectionnées. Décochez les identifiants et les mesures inutiles.',
   replicateHint: 'La colonne de groupes définit X. Les colonnes de répétitions choisies sont réunies dans chaque groupe.',
   columnSummary: 'Résumé des colonnes', columnSummaryHint: 'n compte les valeurs valides de chaque groupe. Les cellules manquantes ou invalides sont exclues, jamais remplacées par zéro. Les groupes sans valeur valide sont omis.',
   back: 'Retour', reset: 'Réinitialiser', chooseData: 'Choisir les données', reviewData: 'Vérifier les données', designPlot: 'Créer le graphique',
@@ -654,7 +799,7 @@ Object.assign(dataMessages.fr, {
   'Choose at least one value column.': 'Choisissez au moins une colonne de valeurs.',
   'Cleveland plots require one or two value columns.': 'Le graphique Cleveland nécessite une ou deux colonnes de valeurs.',
   'Choose a numeric measure column.': 'Choisissez une colonne de mesures numériques.',
-  'The plot exceeds 50 groups.': 'Le graphique dépasse 50 groupes.',
+  'The plot exceeds 1,000 groups.': 'Le graphique dépasse 1 000 groupes.',
   'Choose a control from the current groups.': 'Choisissez un témoin parmi les groupes actuels.',
   'The planned comparison family exceeds 190 comparisons. Choose a control or fewer groups.': 'La famille dépasse 190 comparaisons. Choisissez un témoin ou moins de groupes.',
   'Row-order pairing is available only for wide data and must be chosen explicitly.': 'L’appariement par ordre des lignes nécessite des données larges et un choix explicite.',
@@ -692,8 +837,8 @@ Object.assign(dataMessages.fr, {
   'The plot took too long to prepare. Reduce the data.': 'La préparation prend trop de temps. Réduisez les données.',
   'The plot could not be prepared.': 'Le graphique n’a pas pu être préparé.',
   'The file exceeds the supported byte limit.': 'Le fichier dépasse la limite de taille.',
-  'The plot exceeds 20,000 marks. Reduce data or choose an aggregate.': 'Le graphique dépasse 20 000 points. Réduisez les données ou choisissez une agrégation.',
-  'Heatmap exceeds 50 column groups.': 'La carte thermique dépasse 50 groupes de colonnes.',
+  'The plot exceeds 100,000 marks. Reduce data or choose an aggregate.': 'Le graphique dépasse 100 000 points. Réduisez les données ou choisissez une agrégation.',
+  'Heatmap exceeds 1,000 column groups.': 'La carte thermique dépasse 1 000 groupes de colonnes.',
   'Heatmap exceeds the mark limit.': 'La carte thermique dépasse la limite de points.',
   'The figure exceeds its plot export budget. Reduce points, labels or plots before applying.': 'La figure dépasse ses limites d’exportation. Réduisez les points, libellés ou graphiques.',
   'A generated plot path exceeds the supported path limit.': 'Un tracé généré dépasse la limite prise en charge.',
@@ -762,6 +907,20 @@ const diagnosticTranslations: [RegExp, string][] = [
   [/Statistics recomputed from (.+) to (.+)\./, 'Statistiques recalculées de $1 vers $2.'],
 ];
 export function dataText(locale: Locale, key: string): string {
+  if (i18n.isInitialized) {
+    const english = dataMessages.en[key] ?? key;
+    if (i18n.exists(english, {lng: locale, ns: 'data'})) return translateText(english, locale, {}, 'data');
+    if (i18n.exists(english, {lng: locale, ns: 'common'})) return translateText(english, locale);
+    const png = /^PNG exported at (\d+)×$/.exec(english);
+    if (png) return translateText('PNG exported at {{scale}}×', locale, {scale: png[1]!});
+    const diagnostic = translateDiagnostic(english, locale);
+    if (diagnostic !== null) return diagnostic;
+    return english;
+  }
+  if (locale !== 'fr') {
+    const english = dataMessages.en[key] ?? key;
+    return translateText(english, locale, {}, 'data');
+  }
   const translated = dataMessages[locale][key] ?? dataMessages.en[key];
   if (translated) return translated;
   const known = Object.entries(dataMessages.en).find(([, value]) => value === key);

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="svg8" version="1.1" viewBox="0 0 8.7798603 15.438053" height="58.348541" width="33.18372">
+  <defs id="defs2">
+    
+  </defs>
+  
+  
+  <g transform="translate(-70.238901,-424.21565)" id="layer1">
+    <g transform="matrix(0.26458336,0,0,0.26458336,69.931779,178.08988)" id="g3042">
+      <path d="m 9.713963,940.08764 v 22.99992 c 0,0 4.36996,20 6,20 1.63004,0 6,-20 6,-20 v -22.99992" id="path2993" fill="#ffffff" stroke="#000000" stroke-width="1.00004" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" stroke-dasharray="none" stroke-opacity="1"/>
+      <ellipse ry="3.7249374" rx="10.480332" cy="53.717285" cx="52.275394" id="path2995" transform="matrix(0.61724788,0,0,0.66281999,-16.552933,903.98269)" fill="#ffffff" stroke="#000000" stroke-width="1.66046" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0" stroke-opacity="1"/>
+      <ellipse ry="3.7249374" rx="10.480332" cy="53.717285" cx="52.275394" transform="matrix(0.42936937,0,0,0.41431064,-6.73151,916.80727)" id="path2997" fill="none" stroke="#000000" stroke-width="2.37126" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0" stroke-opacity="1"/>
+      <path d="m 28.818003,939.40738 c 0.53234,3.0003 -6.6715,0.95101 -6.6715,0.95101 0,0 3.60602,0.94387 4.68088,-0.3049 1.04941,-1.21923 -3.28862,-1.84347 -3.28862,-1.84347 0,0 4.7469,-1.80291 5.27924,1.19739 z" id="path2999" fill="#ffffff" stroke="#000000" stroke-width="1px" stroke-linecap="butt" stroke-linejoin="miter" stroke-opacity="1"/>
+      <path id="path3005" d="m 6.660833,938.13564 c 4.8e-4,-0.67177 2.42498,-1.24828 3.7825,-1.68759 1.35752,-0.43929 3.23268,-0.71034 5.30373,-0.70895 4.14211,0.003 7.49921,1.0942 7.49831,2.43774 -9.2e-4,1.34352 -3.35949,2.43041 -7.50159,2.42763 -2.07105,-10e-4 -3.94585,-0.27495 -5.30277,-0.71608 -1.35693,-0.44115 -3.78063,-1.08099 -3.78018,-1.75275 z" fill="#ffffff" stroke="#000000" stroke-width="1.00011" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" stroke-dashoffset="0" stroke-opacity="1"/>
+    </g>
+  </g>
+</svg>

@@ -1,32 +1,48 @@
-OpenBRender 0.1.0 local release
+DrawPlotia 0.1.0 (formerly OpenBRender and OpenRender)
 
 This source distribution includes OpenBioFigure by Voldigoade and contributors,
 licensed under Apache-2.0. Upstream source:
 https://github.com/Voldigoade/openbiofigure
 Pinned commit: 8f72679efc26c821737cc3adb2ddca033150f06e
 
-OpenBRender (formerly OpenRender) changes include bounded project validation, an explicit SVG policy,
+DrawPlotia changes include bounded project validation, an explicit SVG policy,
 local import/export validation, untrusted provenance handling, a static browser
-entry point, hosting headers, and browser validation fixtures. Original file headers
-and license notices are retained. See docs/upstream-source.lock.json for the public upstream revision.
+entry point, hosting headers, and browser validation fixtures. Original file
+headers and license notices are retained. See docs/upstream-source.lock.json for
+the public upstream revision.
 
-Scientific artwork and fonts have separate licenses. 2,665 drawings are included
-in app/public-browser/artwork: 607 pinned Bioicons drawings (314 CC0 and 293
-CC BY 4.0), 1,352 Servier Medical Art drawings from the Bioicons vector edition
-(CC BY 3.0 Unported, credited to Servier Medical Art, https://smart.servier.com/)
-and 706 NIH BioArt Source drawings (https://bioart.niaid.nih.gov/): 701 public
-domain and 5 CC BY 4.0.
+Scientific artwork and fonts have separate licenses. The library lists 2,968
+drawings, stored in app/public-browser/artwork:
+- 607 Bioicons drawings (314 CC0 1.0 and 293 CC BY 4.0);
+- 1,352 Servier Medical Art drawings from the Bioicons vector edition
+  (CC BY 3.0 Unported, credited to Servier Medical Art, https://smart.servier.com/);
+- 673 NIH BioArt Source drawings (https://bioart.niaid.nih.gov/): 668 public
+  domain and 5 CC BY 4.0;
+- 83 Photonics Component Library drawings (CC BY 4.0);
+- 58 Electrical Symbol Library drawings (CC0 1.0);
+- 47 SVG Collection of Lab Equipment drawings (CC BY 4.0);
+- 46 Mapbox Maki map symbols (CC0 1.0);
+- 43 Meteocons static weather symbols (MIT, Copyright (c) 2020-present Bas Milius);
+- 29 SciSVG drawings (CC BY 4.0);
+- 10 FGDC geologic patterns (CC0 1.0);
+- 10 IAN / UMCES symbols (CC BY-SA 4.0);
+- 10 PhyloPic silhouettes (CC0 1.0).
 Creator, source, license, original and normalized integrity evidence are recorded
-in app/src/assets/packs/library-manifest.json. See docs/ARTWORK_LIBRARY.md.
+for each drawing in app/src/assets/packs/library-manifest.json. Per-item credits
+are in app/public-browser/licenses/third-party.txt, and license texts in
+app/public-browser/licenses/. See docs/ARTWORK_LIBRARY.md and
+docs/audit/artwork-inventory.json.
 Bundled Barlow, IBM Plex and STIX Two Text fonts retain their SIL OFL notices in
 app/public-browser/licenses.
 
-The app and audit harness include DOMPurify 3.4.14 under its retained dual
+The app and audit harness include DOMPurify 3.4.18 under its retained dual
 Apache-2.0 or MPL-2.0 license. See vendor/dompurify/LICENSE and UPSTREAM.json.
 
 Fabric 7.4.0 is vendored under MIT from the pinned official v740 browser
 distribution. See vendor/fabric/LICENSE and UPSTREAM.json. Other bundled
-dependency notices are included with the local distribution.
+dependency notices are in app/dist/licenses/third-party.txt. Notices for the
+bundled i18next, react-i18next, html-parse-stringify, use-sync-external-store
+and @babel/runtime packages (all MIT) are in THIRD_PARTY_NOTICES.txt.
 
 Native standard-shape geometry is adapted from Apache POI 5.4.1 (Apache-2.0),
 Copyright 2003-2025 The Apache Software Foundation. This product includes

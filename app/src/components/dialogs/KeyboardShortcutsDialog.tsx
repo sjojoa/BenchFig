@@ -1,32 +1,23 @@
+import { uiText, translateText } from "../../i18n/runtime";
 import { X } from "lucide-react";
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { IconButton } from "../ui/IconButton";
 import { useDialogBehavior } from "./useDialogBehavior";
+import { COMMANDS, isApplePlatform, shortcutKeys } from "../../editor/commands";
 
 interface KeyboardShortcutsDialogProps {
   onClose: () => void;
 }
 
-const shortcuts = [
-  ["New figure", "Ctrl N"],
-  ["Open project", "Ctrl O"],
-  ["Save project", "Ctrl S"],
-  ["Quick actions", "Ctrl K"],
-  ["Undo / redo", "Ctrl Z / Ctrl Y"],
-  ["Copy / paste", "Ctrl C / Ctrl V"],
-  ["Duplicate", "Ctrl D"],
-  ["Group / ungroup", "Ctrl G / Ctrl Shift G"],
-  ["Delete selection", "Delete"],
-  ["Nudge selection", "Arrow keys / Shift 10 px"],
-  ["Pan canvas", "Hold Space"],
-  ["Fit to screen", "0"],
-] as const;
+// Generated from the command registry, so every row is a binding the editor actually handles.
+const shortcutCommands = COMMANDS.filter((command) => command.shortcuts?.length);
 
 export function KeyboardShortcutsDialog({
   onClose,
 }: KeyboardShortcutsDialogProps) {
   const dialogRef = useRef<HTMLElement>(null);
   useDialogBehavior(dialogRef, onClose);
+  const apple = isApplePlatform();
   return (
     <div className="dialog-backdrop" role="presentation">
       <section
@@ -38,28 +29,31 @@ export function KeyboardShortcutsDialog({
       >
         <div className="dialog-header">
           <div>
-            <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+            <h2 id="shortcuts-title">{uiText("Keyboard shortcuts")}</h2>
           </div>
-          <IconButton label="Close dialog" onClick={onClose}>
+          <IconButton label={uiText("Close dialog")} onClick={onClose}>
             <X />
           </IconButton>
         </div>
         <dl className="shortcut-list">
-          {shortcuts.map(([label, keys]) => (
-            <div key={label}>
-              <dt>{label}</dt>
+          {shortcutCommands.map((command) => (
+            <div key={command.id} data-command={command.id}>
+              <dt>{translateText(command.label)}</dt>
               <dd>
-                {keys.split(" ").map((key) => (
-                  <kbd key={key}>{key}</kbd>
+                {command.shortcuts!.map((shortcut, index) => (
+                  <Fragment key={index}>
+                    {index > 0 && " / "}
+                    {shortcutKeys(shortcut, apple).map((key) => (
+                      <kbd key={key}>{key}</kbd>
+                    ))}
+                  </Fragment>
                 ))}
               </dd>
             </div>
           ))}
         </dl>
         <div className="dialog-actions">
-          <button className="button primary" type="button" onClick={onClose}>
-            Done
-          </button>
+          <button className="button primary" type="button" onClick={onClose}>{uiText("Done")}</button>
         </div>
       </section>
     </div>

@@ -1,0 +1,315 @@
+{
+  "formatVersion": "4.0.0",
+  "metadata": {
+    "id": "science-example-engineering",
+    "title": "Passive circuit components and measurement annotations",
+    "createdAt": "2026-10-12T00:00:00Z",
+    "updatedAt": "2026-10-12T00:00:00Z",
+    "applicationVersion": "OpenBRender 0.1.0"
+  },
+  "document": {
+    "width": 1200,
+    "height": 800,
+    "unit": "px",
+    "background": "#ffffff",
+    "preset": "journal"
+  },
+  "objects": [
+    {
+      "id": "title",
+      "name": "Passive circuit components and measurement annotations",
+      "x": 600,
+      "y": 70,
+      "width": 1100,
+      "height": 50,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Passive circuit components and measurement annotations",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 30,
+      "fontWeight": "bold",
+      "textAlign": "center"
+    },
+    {
+      "id": "drawing-0",
+      "name": "Resistor symbol (ANSI)",
+      "x": 240,
+      "y": 330,
+      "width": 5.314709999999996,
+      "height": 40.71952999999996,
+      "scaleX": 6.87630726582552,
+      "scaleY": 6.87630726582552,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": null,
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "svg",
+      "assetId": "electrical-analog-ansi-core-resistor-fff0dde37132-ed1c2a3a"
+    },
+    {
+      "id": "label-0",
+      "name": "Resistor symbol (ANSI)",
+      "x": 240,
+      "y": 550,
+      "width": 330,
+      "height": 90,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Resistor symbol (ANSI)",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 22,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    },
+    {
+      "id": "drawing-1",
+      "name": "Capacitor symbol (ANSI)",
+      "x": 600,
+      "y": 330,
+      "width": 10.195449949431804,
+      "height": 40.69997957746319,
+      "scaleX": 6.879610331673102,
+      "scaleY": 6.879610331673102,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": null,
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "svg",
+      "assetId": "electrical-analog-ansi-core-capacitor-869ebfde5406-ed1c2a3a"
+    },
+    {
+      "id": "label-1",
+      "name": "Capacitor symbol (ANSI)",
+      "x": 600,
+      "y": 550,
+      "width": 330,
+      "height": 90,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Capacitor symbol (ANSI)",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 22,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    },
+    {
+      "id": "drawing-2",
+      "name": "Voltage annotation (ANSI)",
+      "x": 960,
+      "y": 330,
+      "width": 10.7,
+      "height": 40.7,
+      "scaleX": 6.879606879606879,
+      "scaleY": 6.879606879606879,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": null,
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "svg",
+      "assetId": "electrical-analog-ansi-core-annotation-voltage-34c6a1f3bc11-ed1c2a3a"
+    },
+    {
+      "id": "label-2",
+      "name": "Voltage annotation (ANSI)",
+      "x": 960,
+      "y": 550,
+      "width": 330,
+      "height": 90,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Voltage annotation (ANSI)",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 22,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    },
+    {
+      "id": "limitations",
+      "name": "Figure limitations",
+      "x": 600,
+      "y": 700,
+      "width": 1080,
+      "height": 60,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#475569",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Conceptual components; verify conventions and scientific suitability before publication.",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 18,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    }
+  ],
+  "assets": [
+    {
+      "id": "electrical-analog-ansi-core-resistor-fff0dde37132-ed1c2a3a",
+      "title": "ANSI resistor",
+      "description": "ANSI resistor. Representative source pilot; scientific suitability remains unassessed.",
+      "keywords": [
+        "ansi resistor",
+        "engineering",
+        "passive"
+      ],
+      "category": "Engineering & electronics / Passive components",
+      "creator": {
+        "name": "Filip Dominec and contributors",
+        "url": "https://github.com/basverdoes"
+      },
+      "license": {
+        "id": "CC0-1.0",
+        "name": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attributionRequired": false
+      },
+      "attribution": {
+        "text": "ANSI resistor by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)",
+        "modified": true,
+        "modificationNotes": "Inert source metadata retained in provenance and removed from drawing XML; Non-rendering Inkscape workspace metadata removed; Unused authoring namespace declarations removed; XML namespace prefixes normalized; Inline styles expanded into presentation attributes."
+      },
+      "licenseNotices": [],
+      "source": {
+        "provider": "Electrical Symbol Library",
+        "sourceUrl": "https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/resistor.svg",
+        "assetUrl": "https://raw.githubusercontent.com/basverdoes/ElectricalSymbolLibrary/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/resistor.svg",
+        "retrievedAt": "2026-10-11",
+        "revision": "ed1c2a3a910969b6de2483249515cce10cfd0a07",
+        "upstreamPath": "src/symbols/analog-ansi/core/resistor.svg"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"6.2944603\" height=\"40.719528\" viewBox=\"0 0 6.2944603 40.719527\" version=\"1.1\" id=\"svg8\" xml:space=\"preserve\"><title id=\"title56\">Electric Components Library</title><defs id=\"defs2\"/><g id=\"layer1\" transform=\"translate(-86.852715,272.9332)\"><path id=\"path3425-6-5\" d=\"m 89.941538,-242.57356 c -0.72516,-0.40694 -1.4495,-0.81539 -2.17409,-1.22335 0.70401,-0.39923 1.52832,-0.85647 2.23234,-1.25688 0.78421,-0.44602 1.44814,-0.81219 2.23237,-1.25687 -0.76251,-0.43234 -1.46987,-0.82453 -2.23237,-1.25687 -0.72572,-0.41156 -1.50661,-0.84534 -2.23234,-1.2569 0.71106,-0.40318 1.52128,-0.85368 2.23234,-1.25689 0.77717,-0.44065 1.45518,-0.81615 2.23237,-1.25687 -0.72779,-0.41266 -1.50458,-0.84418 -2.23237,-1.25687 -0.76045,-0.43121 -1.47188,-0.8257 -2.23234,-1.25689 0.69935,-0.39655 1.53298,-0.86034 2.23234,-1.25687 0.78889,-0.44731 1.44346,-0.80957 2.23237,-1.25687 -0.71801,-0.40712 -1.51439,-0.84972 -2.23237,-1.25688 -0.77023,-0.43676 -1.4621,-0.82015 -2.23234,-1.25686 0.75466,-0.42798 1.47764,-0.82896 2.23234,-1.2569 0.73353,-0.41592 1.4988,-0.84096 2.23237,-1.25685 l -2.17413,-1.22338\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.85\" stroke-linecap=\"round\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-opacity=\"1\"/><path d=\"m 89.999998,-262.93386 v -9.64934\" id=\"path2873-9-5-7-9\" fill=\"none\" fill-opacity=\"1\" stroke=\"#000000\" stroke-width=\"0.7\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-opacity=\"1\"/><path d=\"m 89.999998,-232.56367 v -9.67013\" id=\"path13-2-7\" fill=\"none\" fill-opacity=\"1\" stroke=\"#000000\" stroke-width=\"0.7\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-opacity=\"1\"/></g></svg>",
+      "verified": true
+    },
+    {
+      "id": "electrical-analog-ansi-core-capacitor-869ebfde5406-ed1c2a3a",
+      "title": "ANSI capacitor",
+      "description": "ANSI capacitor. Representative source pilot; scientific suitability remains unassessed.",
+      "keywords": [
+        "ansi capacitor",
+        "engineering",
+        "passive"
+      ],
+      "category": "Engineering & electronics / Passive components",
+      "creator": {
+        "name": "Filip Dominec and contributors",
+        "url": "https://github.com/basverdoes"
+      },
+      "license": {
+        "id": "CC0-1.0",
+        "name": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attributionRequired": false
+      },
+      "attribution": {
+        "text": "ANSI capacitor by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)",
+        "modified": true,
+        "modificationNotes": "Inert source metadata retained in provenance and removed from drawing XML; Non-rendering Inkscape workspace metadata removed; Unused authoring namespace declarations removed; XML namespace prefixes normalized; Inline styles expanded into presentation attributes."
+      },
+      "licenseNotices": [],
+      "source": {
+        "provider": "Electrical Symbol Library",
+        "sourceUrl": "https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/capacitor.svg",
+        "assetUrl": "https://raw.githubusercontent.com/basverdoes/ElectricalSymbolLibrary/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/capacitor.svg",
+        "retrievedAt": "2026-10-11",
+        "revision": "ed1c2a3a910969b6de2483249515cce10cfd0a07",
+        "upstreamPath": "src/symbols/analog-ansi/core/capacitor.svg"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"9.6322918\" height=\"40.699982\" viewBox=\"0 0 9.6322919 40.69998\" version=\"1.1\" id=\"svg8\" xml:space=\"preserve\"><title id=\"title56\">Electric Components Library</title><defs id=\"defs2\"/><g id=\"layer1\" transform=\"translate(-85.183854,227.9332)\"><path d=\"M 89.999996,-209.21185 V -227.5832\" id=\"path3133-8-7-3-5\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.7\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-opacity=\"1\"/><path id=\"path3138-5-1-1-0\" d=\"m 89.999946,-187.58322 1e-4,-18.27863\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.7\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\" stroke-dasharray=\"none\" stroke-opacity=\"1\"/><path d=\"m 85.356596,-209.36109 c -0.099,0.003 -0.17609,0.0691 -0.17263,0.14724 -8e-5,0.003 -8e-5,0.005 0,0.008 v 0.69133 0.0111 0.003 c 0,0.0772 0.0827,0.13855 0.1805,0.13856 v 0 h 0.0113 9.25351 8.1e-4 c 0.099,-6.3e-4 0.17872,-0.0642 0.17889,-0.14229 v -0.71484 -0.008 c -0.008,-0.0752 -0.0835,-0.13426 -0.17889,-0.13487 h -9.27432 z\" id=\"path3142-7-1-9-3-0\" fill=\"#000000\" fill-opacity=\"1\" stroke=\"none\" stroke-width=\"0.563158\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" stroke-miterlimit=\"0\" stroke-dasharray=\"none\" stroke-dashoffset=\"0\" stroke-opacity=\"1\" paint-order=\"markers fill stroke\"/><path d=\"m 85.363766,-206.86109 c -0.099,0.003 -0.17609,0.0691 -0.17263,0.14724 -8e-5,0.003 -8e-5,0.005 0,0.008 v 0.69133 0.0111 0.003 c 0,0.0772 0.0827,0.13855 0.1805,0.13856 v 0 h 0.0113 9.25351 8.1e-4 c 0.099,-6.3e-4 0.17872,-0.0642 0.17889,-0.14229 v -0.71484 -0.008 c -0.008,-0.0752 -0.0835,-0.13426 -0.17889,-0.13487 h -9.27432 z\" id=\"path82-4-3-0\" fill=\"#000000\" fill-opacity=\"1\" stroke=\"none\" stroke-width=\"0.563158\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" stroke-miterlimit=\"0\" stroke-dasharray=\"none\" stroke-dashoffset=\"0\" stroke-opacity=\"1\" paint-order=\"markers fill stroke\"/></g></svg>",
+      "verified": true
+    },
+    {
+      "id": "electrical-analog-ansi-core-annotation-voltage-34c6a1f3bc11-ed1c2a3a",
+      "title": "ANSI Voltage annotation",
+      "description": "ANSI Voltage annotation. Conceptual reusable drawing; verify scientific meaning and suitability before publication.",
+      "keywords": [
+        "ansi voltage annotation",
+        "engineering",
+        "measurement"
+      ],
+      "category": "Engineering & electronics / Sources & measurement",
+      "creator": {
+        "name": "Filip Dominec and contributors",
+        "url": "https://github.com/basverdoes"
+      },
+      "license": {
+        "id": "CC0-1.0",
+        "name": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attributionRequired": false
+      },
+      "attribution": {
+        "text": "ANSI Voltage annotation by Filip Dominec and contributors (https://github.com/basverdoes), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Contributors: Filip Dominec (https://commons.wikimedia.org/wiki/User:FDominec) Omegatron (https://commons.wikimedia.org/wiki/User:Omegatron) WvBraun (https://commons.wikimedia.org/wiki/User:WvBraun) Zedh (https://commons.wikimedia.org/wiki/User:Zedh) Rainglasz (see: Wikimedia Commons) Guruleninn (see: Wikimedia Commons) WarX (https://commons.wikimedia.org/wiki/User:WarX) Spuzzdawg~commonswiki (see: Wikimedia Commons) Sunspeanzler (https://commons.wikimedia.org/wiki/User:Sunspeanzler) Tlapicka (see: Wikimedia Commons) Xorx (https://commons.wikimedia.org/wiki/User:Xorx) Pemu (https://commons.wikimedia.org/wiki/User:Pemu) mpan (<https://commons.wikimedia.org/wiki/User:Wikimpan>; <https://mpan.pl/>)",
+        "modified": true,
+        "modificationNotes": "Inert source metadata retained in provenance and removed from drawing XML; Non-rendering Inkscape workspace metadata removed; Unused authoring namespace declarations removed; XML namespace prefixes normalized; Inline styles expanded into presentation attributes."
+      },
+      "licenseNotices": [],
+      "source": {
+        "provider": "Electrical Symbol Library",
+        "sourceUrl": "https://github.com/basverdoes/ElectricalSymbolLibrary/blob/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/annotation-voltage.svg",
+        "assetUrl": "https://raw.githubusercontent.com/basverdoes/ElectricalSymbolLibrary/ed1c2a3a910969b6de2483249515cce10cfd0a07/src/symbols/analog-ansi/core/annotation-voltage.svg",
+        "retrievedAt": "2026-10-11",
+        "revision": "ed1c2a3a910969b6de2483249515cce10cfd0a07",
+        "upstreamPath": "src/symbols/analog-ansi/core/annotation-voltage.svg"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10.7\" height=\"40.700001\" viewBox=\"0 0 10.7 40.7\" version=\"1.1\" id=\"svg8\" xml:space=\"preserve\"><title id=\"title56\">Electric Components Library</title><defs id=\"defs2\"/><g id=\"layer1\" transform=\"translate(-19.65,272.93272)\"><path d=\"M 30,-272.58272 H 20\" id=\"path479\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.7\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" stroke-dasharray=\"none\" stroke-opacity=\"1\"/><path d=\"M 20,-232.58272 H 30\" id=\"path480\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.7\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" stroke-dasharray=\"none\" stroke-opacity=\"1\"/><path d=\"m 23.22321,-239.58272 h 3.55358\" id=\"path299\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.467707\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" stroke-dasharray=\"none\" stroke-opacity=\"1\"/><path d=\"m 23.02578,-265.58272 h 3.94844\" id=\"path300\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.467707\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" stroke-dasharray=\"none\" stroke-opacity=\"1\"/><path d=\"m 25,-267.55694 v 3.94845\" id=\"path301\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.467707\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" stroke-dasharray=\"none\" stroke-opacity=\"1\"/></g></svg>",
+      "verified": true
+    }
+  ],
+  "media": [],
+  "dataSources": [],
+  "datasets": [],
+  "settings": {
+    "grid": {
+      "enabled": false,
+      "size": 20,
+      "snap": false
+    },
+    "locale": "en"
+  }
+}

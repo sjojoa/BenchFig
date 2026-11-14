@@ -11,6 +11,7 @@ import {SHAPE_DEFINITIONS, shapePath} from '../app/src/domain/shapes/registry.ts
 import {inspectImage} from '../app/src/domain/media/images.ts';
 import {sanitizeSvg} from '../app/src/domain/assets/sanitize.ts';
 import {buildSvgExport} from '../app/src/domain/export/exporters.ts';
+import {legacyShape} from './legacy-shape.mjs';
 
 const base = (id, kind) => ({id, kind, name: kind, x: 100, y: 100, width: 100, height: 100,
   scaleX: 1, scaleY: 1, angle: 0, opacity: 1, visible: true, locked: false,
@@ -56,8 +57,9 @@ test('every native preset has bounded, sanitizable vector geometry', () => {
 });
 
 test('version 1 projects migrate; shapes, images and connector references round trip in the current format', () => {
-  const old = createProject(); delete old.media; delete old.dataSources; delete old.datasets; old.formatVersion = '1.0.0';
+  const current = createProject(), old = legacyShape(current, '1.0.0');
   assert.deepEqual(migrateProject(old).media, []);
+  assert.deepEqual(migrateProject(old), current);
   const project = createProject();
   project.media = [image];
   project.objects = [

@@ -1,18 +1,12 @@
-import pack from "../../assets/packs/library-manifest.json" with { type: "json" };
-import archived from "../../assets/packs/archived-approved.json" with { type: "json" };
+import approvedRecords from "../../assets/packs/runtime-approved.json" with { type: "json" };
 import type { ProjectAsset } from "./schema";
-import { svgFingerprint } from "./svgFingerprint";
+import { sha256, svgFingerprint } from "./svgFingerprint";
+import { provenanceBinding } from "./provenanceBinding";
 
-// The application-owned manifest binds accepted structure and pinned provenance.
-// A document's own reviewed flag is never an authority.
-// Retain byte/provenance binding for previously saved release artwork, including
-// drawings withdrawn from browsing after renderer/export screening.
-const approved = new Map([...archived, ...pack].map(record => [record.id, record]));
+// Generated from archived records followed by active records. Both integrity and
+// pinned provenance remain locally available, including for older projects.
+const approved = new Map(approvedRecords.map(record => [record[0], record]));
 export function matchesApprovedAsset(asset: ProjectAsset): boolean {
   const original = approved.get(asset.id);
-  return Boolean(original && svgFingerprint(asset.svg) === original.fingerprint &&
-    JSON.stringify(asset.source) === JSON.stringify(original.source) &&
-    JSON.stringify(asset.creator) === JSON.stringify(original.creator) &&
-    JSON.stringify(asset.license) === JSON.stringify(original.license) &&
-    asset.attribution.text === original.attribution.text);
+  return Boolean(original && sha256(svgFingerprint(asset.svg) + provenanceBinding(asset)) === original[1]);
 }

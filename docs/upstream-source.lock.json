@@ -1,5 +1,4957 @@
 {
   "repository": "https://github.com/Voldigoade/openbiofigure",
   "commit": "8f72679efc26c821737cc3adb2ddca033150f06e",
-  "tree": "27f0e3697291c92a3e5f2f9f75598c30a2c10668"
+  "tree": "27f0e3697291c92a3e5f2f9f75598c30a2c10668",
+  "acquisition": "GitHub connector; Git clone denied by network policy",
+  "imported": [
+    {
+      "path": ".editorconfig",
+      "sha": "1014ba78880c899e842b397cb89a878be4671f7d",
+      "size": 188
+    },
+    {
+      "path": ".gitattributes",
+      "sha": "d0496d8dae025ff7d4b12469ffea2b8a20fe72f2",
+      "size": 74
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "sha": "028975306003d3df6abb76c471740e657177fccd",
+      "size": 14
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "sha": "c149c185b99da1b38df984f28b30c5da5ebea1e1",
+      "size": 1222
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "sha": "1fa30c58e86f12d7bdb9fe7ec7798b8b4b232246",
+      "size": 1351
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "sha": "c04c044e2c9876a9a6dd135414ed871354dd61e5",
+      "size": 234
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "sha": "cf094497d3dfef665f9484666dcdcab8e7a3676e",
+      "size": 1011
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "sha": "2f1bb80a3cdf6dde7b20c322e0c1c0e7eeaa14d8",
+      "size": 717
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha": "e9bded731f86b2c445b7ae688c2f064afac2d2a9",
+      "size": 3833
+    },
+    {
+      "path": ".github/workflows/codeql.yml",
+      "sha": "fb1f03464054f4eb7932f67fdf59241ff038d3fe",
+      "size": 443
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "sha": "c1b66ff639b6181e8dbdda2b3354f2a90d255c4b",
+      "size": 955
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "sha": "e8f5b7b243e7f7f9ad8ebab52951186a566da747",
+      "size": 5483
+    },
+    {
+      "path": ".gitignore",
+      "sha": "e1dbc50049f5cce33aced7f534e14bf4f31832fd",
+      "size": 566
+    },
+    {
+      "path": ".prettierignore",
+      "sha": "716e6fcf163e6015b2226309db25286b4038031f",
+      "size": 125
+    },
+    {
+      "path": "app/index.html",
+      "sha": "5973d65ffd6c515a05d44ca65336d7352592ceea",
+      "size": 607
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha": "9a3b2e9790278974b9be8a9822232620181b8424",
+      "size": 4120
+    },
+    {
+      "path": "CITATION.cff",
+      "sha": "b07daa034b13ee809526b9cdbe059e65162cd868",
+      "size": 418
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "sha": "ab8a2db5aedaa626f2e8fa8c12e49e75f5d204e2",
+      "size": 1365
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha": "5057846c5a8653f7b037f9d97a7ae82fd28002fa",
+      "size": 4393
+    },
+    {
+      "path": "DESIGN.md",
+      "sha": "4e9b8fe79d4fc50ac54f0620f209b365f46c28cc",
+      "size": 6599
+    },
+    {
+      "path": "docs/.vitepress/config.ts",
+      "sha": "c58922a9b5f84604ba1e8c559fe1f1967f992214",
+      "size": 5030
+    },
+    {
+      "path": "docs/.vitepress/theme/custom.css",
+      "sha": "5c069ff95e786b736e1548ddffb0d2f2d6d71e29",
+      "size": 4998
+    },
+    {
+      "path": "docs/.vitepress/theme/index.ts",
+      "sha": "90cd7b912f482c385193be56425465cb76e0662b",
+      "size": 154
+    },
+    {
+      "path": "docs/application/desktop-offline.md",
+      "sha": "ce9d1a5e80fc4539c8babfc51b439de6cdef1a08",
+      "size": 1157
+    },
+    {
+      "path": "docs/application/keyboard-shortcuts.md",
+      "sha": "376069bb3bd5f201fde3288dab1e881c15ad9a5a",
+      "size": 1192
+    },
+    {
+      "path": "docs/application/settings.md",
+      "sha": "0f5b940661c016ba5b1ec4edcddd33e8d3a8226f",
+      "size": 865
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha": "949d35ab226321f985e79cec0b42b2314c30e898",
+      "size": 3786
+    },
+    {
+      "path": "docs/architecture/ADR-001-vector-engine.md",
+      "sha": "325ac00d337fd349c1aebb2b4b1a66cd7b96a78e",
+      "size": 3173
+    },
+    {
+      "path": "docs/architecture/ADR-002-project-format.md",
+      "sha": "ed2019bc64abf39f01fc9998ca6fbba138a8805e",
+      "size": 809
+    },
+    {
+      "path": "docs/architecture/ADR-003-asset-provenance.md",
+      "sha": "f1d6326c2f88d1c56832365c8847fabe3d55d243",
+      "size": 941
+    },
+    {
+      "path": "docs/architecture/ADR-004-desktop-runtime.md",
+      "sha": "ca0b9f21468677e8bc6dcc35bf36bde96518c4ba",
+      "size": 1993
+    },
+    {
+      "path": "docs/architecture/ADR-005-bioicons-catalog-ingestion.md",
+      "sha": "11e7688a167b089369ab4220dc215eca5d29dd2f",
+      "size": 1867
+    },
+    {
+      "path": "docs/architecture/ADR-006-bioicons-cc-by-4-expansion.md",
+      "sha": "5ab362201623ccefdf2aa02ba113dcd20bb2204a",
+      "size": 1791
+    },
+    {
+      "path": "docs/ASSET_LICENSING.md",
+      "sha": "11fdeedd0c2836e2fbeafc2a03bbf1ed00d7056f",
+      "size": 3217
+    },
+    {
+      "path": "docs/design-system.md",
+      "sha": "943f671d73c43b696745cc27203566110a138338",
+      "size": 760
+    },
+    {
+      "path": "docs/DESKTOP.md",
+      "sha": "823233c6a7a4a07a030fa356fcd9ad3721c9a6b9",
+      "size": 2322
+    },
+    {
+      "path": "docs/developers/asset-pipeline.md",
+      "sha": "336c31fb223082f0b9340a85ecb91b02eaf8517b",
+      "size": 829
+    },
+    {
+      "path": "docs/developers/asset-provider.md",
+      "sha": "26d5dca3c4580983e3cca8656f7fc867ba5622fa",
+      "size": 818
+    },
+    {
+      "path": "docs/developers/contributing.md",
+      "sha": "7cf8500c8770ade8e842cdb04156d4f905e51eae",
+      "size": 812
+    },
+    {
+      "path": "docs/developers/index.md",
+      "sha": "51b93e3b12b5e3df5171f1785c73553140f27a97",
+      "size": 905
+    },
+    {
+      "path": "docs/developers/release-process.md",
+      "sha": "29d39f671ab648188ec4f8a8d05f6bc6b9510e38",
+      "size": 726
+    },
+    {
+      "path": "docs/developers/testing.md",
+      "sha": "c31c05491b95f79ebbdb2df7bda3cf489e83b75f",
+      "size": 1134
+    },
+    {
+      "path": "docs/developers/verify-release.md",
+      "sha": "5de373f3dcaeaf5cb4d97a3e0d32c63668066606",
+      "size": 757
+    },
+    {
+      "path": "docs/getting-started/first-figure.md",
+      "sha": "cef93fb75a82ee743e4453220728a4092b92d3e8",
+      "size": 1613
+    },
+    {
+      "path": "docs/getting-started/installation.md",
+      "sha": "54e63b53f51bb44fcd01531d0d7bbcd0ce90dbc8",
+      "size": 1205
+    },
+    {
+      "path": "docs/getting-started/overview.md",
+      "sha": "e3643f3f8176007ca23e154f8939fe534d0db2c1",
+      "size": 1190
+    },
+    {
+      "path": "docs/guide/drawing.md",
+      "sha": "b6c45d8218a1aa66921e75574f6c752859f01a3f",
+      "size": 654
+    },
+    {
+      "path": "docs/guide/editor-basics.md",
+      "sha": "28d03f9489bc6347ca73b227ad8c8da61962737b",
+      "size": 1063
+    },
+    {
+      "path": "docs/guide/home-new-figure.md",
+      "sha": "d664dad094c62c11a1d7b480cee79f2b52f32341",
+      "size": 818
+    },
+    {
+      "path": "docs/guide/layers.md",
+      "sha": "9b03fea07d91305efaad4f348f19c285c8bfea86",
+      "size": 586
+    },
+    {
+      "path": "docs/guide/scientific-assets.md",
+      "sha": "27924da71fc9a7d2eed799f888080dbfb599c95a",
+      "size": 1250
+    },
+    {
+      "path": "docs/guide/scientific-tools.md",
+      "sha": "3532b58313255d2d7339f0e65784376b5b23bbe6",
+      "size": 701
+    },
+    {
+      "path": "docs/guide/templates.md",
+      "sha": "79683953810005b57a559bc7ef56369b0eb388d6",
+      "size": 827
+    },
+    {
+      "path": "docs/help/faq.md",
+      "sha": "6bc9b42b9080c02c211861e820f4dd9a5f3068e7",
+      "size": 849
+    },
+    {
+      "path": "docs/help/troubleshooting.md",
+      "sha": "0c153a3d021bdfde64a6d7ca8ea0befabbd0a360",
+      "size": 1229
+    },
+    {
+      "path": "docs/index.md",
+      "sha": "d52d11e01e976f3d59b2bb4365a6c05314c5dbbf",
+      "size": 1421
+    },
+    {
+      "path": "docs/interaction-guidelines.md",
+      "sha": "81d3ac877816147d305b05602f572048871c2869",
+      "size": 522
+    },
+    {
+      "path": "docs/PRODUCT_UX.md",
+      "sha": "62548e13666a44759749fea0a8c2621f59cb18dd",
+      "size": 3335
+    },
+    {
+      "path": "docs/PRODUCT.md",
+      "sha": "81e33da315a16283377ef60f06cc11dee4a71c5e",
+      "size": 2694
+    },
+    {
+      "path": "docs/PROJECT_FORMAT.md",
+      "sha": "e3bad8a69c3040ae8abeb05322b1b8603b15cf02",
+      "size": 2935
+    },
+    {
+      "path": "docs/projects/exporting.md",
+      "sha": "19c77beb71250b161a27259efe287b19abebdfef",
+      "size": 842
+    },
+    {
+      "path": "docs/projects/licensing-attribution.md",
+      "sha": "2e76909da4eef72f2893bfffaf00a20b48ccd5ba",
+      "size": 1055
+    },
+    {
+      "path": "docs/projects/publication-readiness.md",
+      "sha": "6e0e7e3153665cd5c82ab2da8d40088c56bd61f3",
+      "size": 868
+    },
+    {
+      "path": "docs/projects/saving.md",
+      "sha": "ee3e4054957e0693243b4efc4f943219a868748a",
+      "size": 635
+    },
+    {
+      "path": "docs/projects/units-dpi.md",
+      "sha": "9a1a0eec860bec490bbf1f82e49b0af05178af40",
+      "size": 664
+    },
+    {
+      "path": "docs/RELEASES.md",
+      "sha": "55458cc748fdbaea7c3a1d1bfd91e8ea5ac9bd53",
+      "size": 2882
+    },
+    {
+      "path": "docs/releases/v0.1.0.md",
+      "sha": "fcabd0944785dc85b4c9ce21041e9b56bffe2c47",
+      "size": 853
+    },
+    {
+      "path": "docs/releases/v0.2.0.md",
+      "sha": "0b30123f8076c3e6013437f3affd8608b6492931",
+      "size": 1742
+    },
+    {
+      "path": "docs/releases/v0.2.1.md",
+      "sha": "b581622dffc70b808a518f0eed8cc7db0ac57006",
+      "size": 1522
+    },
+    {
+      "path": "docs/releases/v0.3.0.md",
+      "sha": "25ef4401a1c73ed3354f04f6b4ac1937475078b8",
+      "size": 2015
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "sha": "7f4c3d637e6f43c181d174e2076dbb44926d24c5",
+      "size": 1828
+    },
+    {
+      "path": "docs/SECURITY_MODEL.md",
+      "sha": "314102d46b7a090aaaa7f10577d413024c44e70e",
+      "size": 2062
+    },
+    {
+      "path": "download/index.html",
+      "sha": "0702303b432f271c376f77414c21e3ecadca2cd0",
+      "size": 615
+    },
+    {
+      "path": "eslint.config.js",
+      "sha": "a24fe6b53d0061cec228130d9d6cf646ba66868d",
+      "size": 1549
+    },
+    {
+      "path": "index.html",
+      "sha": "ee3cce07b9f46034554ef6a9727269cee40d179b",
+      "size": 678
+    },
+    {
+      "path": "LICENSE",
+      "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "size": 11357
+    },
+    {
+      "path": "package.json",
+      "sha": "d4f1ecd786abddcaf5ed372492e48d685dbe211f",
+      "size": 3191
+    },
+    {
+      "path": "packages/assets/generated/bioicons-ingestion.json",
+      "sha": "0448065802aecc8953afff9d3442e4ecdec6f084",
+      "size": 218125
+    },
+    {
+      "path": "packages/assets/generated/REPORT.md",
+      "sha": "a902e2d9f5523d22f4585ed06e07c8dd0d441f46",
+      "size": 265
+    },
+    {
+      "path": "packages/assets/generated/search-index.json",
+      "sha": "cd2e6abad9946086d58404cde729e59d4133d444",
+      "size": 270719
+    },
+    {
+      "path": "packages/assets/providers/bioicons.json",
+      "sha": "0ec93e06463ef5d64d94232919bb0ef04750c8af",
+      "size": 1298
+    },
+    {
+      "path": "packages/assets/README.md",
+      "sha": "e5434ea0e9028194c91bb53a93c45d923cc6ac5a",
+      "size": 1396
+    },
+    {
+      "path": "packages/assets/THIRD_PARTY_ASSETS.md",
+      "sha": "438ccdd4274c4a132830e45f29e75102839b0860",
+      "size": 1604
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha": "0351ea531179cce9b4f17e4ef56edb01001d007a",
+      "size": 638
+    },
+    {
+      "path": "playwright.docs.config.ts",
+      "sha": "d4f9f2ab2ccd2cc40d012c80fbfc1d0d76a84780",
+      "size": 682
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha": "5ecc4d0281676c4e6dd0175cd0432d00e34c84f9",
+      "size": 287065
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "sha": "bef7428e2edda7f1575da763b08d9160b75c903b",
+      "size": 278
+    },
+    {
+      "path": "premium-ui.json",
+      "sha": "1ef4e0f4fdea9e2f56666f954ca426c956b69292",
+      "size": 439
+    },
+    {
+      "path": "public/icon.svg",
+      "sha": "9bd2dc39b966613ea27ec008da918ed8e4c9e4fe",
+      "size": 492
+    },
+    {
+      "path": "public/licenses/ibm-plex.txt",
+      "sha": "2ae8ef3cc4a742c2ac6046175e04704fc5e2b58e",
+      "size": 4429
+    },
+    {
+      "path": "public/licenses/stix-two-text.txt",
+      "sha": "cb7117c9fd82d74b08fb7a69b57f9b3bc06f9a83",
+      "size": 4510
+    },
+    {
+      "path": "public/manifest.webmanifest",
+      "sha": "69dd330ba68c5d5ce7a4dcfab0cb2dcd474f1c07",
+      "size": 426
+    },
+    {
+      "path": "public/sw.js",
+      "sha": "567d98ae491fe1ea3f089f70ea6325eb23233033",
+      "size": 2631
+    },
+    {
+      "path": "README.md",
+      "sha": "8451d098ff63ac1884153348f135fb4ede55b113",
+      "size": 3070
+    },
+    {
+      "path": "scripts/assets/build-catalog.ts",
+      "sha": "df3e803fcdf90c9f960f3607e3510d81fc9fc970",
+      "size": 1567
+    },
+    {
+      "path": "scripts/assets/ingest-bioicons.ts",
+      "sha": "d0fed5ab1e36a19168662d9906a1618822e7ed08",
+      "size": 10971
+    },
+    {
+      "path": "scripts/assets/validate-catalog.ts",
+      "sha": "d3eaf05f481343169c26839d1e9ca063e68d2e29",
+      "size": 6399
+    },
+    {
+      "path": "scripts/capture-docs-screenshots.mjs",
+      "sha": "abc9c29272c520931b601fc6fe8ace18a322d434",
+      "size": 1670
+    },
+    {
+      "path": "scripts/capture-editor-qa.mjs",
+      "sha": "55f3388f44ba30424813a8bfcbe12004290b949d",
+      "size": 1859
+    },
+    {
+      "path": "scripts/validate-docs.mjs",
+      "sha": "d5f21df746f37fbe82ab52625571ff3b213389cb",
+      "size": 2191
+    },
+    {
+      "path": "scripts/verify-privacy.mjs",
+      "sha": "d9143dfcb30b454c72168b44e0046c420425e772",
+      "size": 3804
+    },
+    {
+      "path": "scripts/verify-release-version.mjs",
+      "sha": "314469f6ea7a67a7b458f7438b04266c06bd3e2b",
+      "size": 1104
+    },
+    {
+      "path": "scripts/verify-source-tree.mjs",
+      "sha": "9ea1d695bdefb421d16958ea41b21ea912ebd2a5",
+      "size": 2944
+    },
+    {
+      "path": "SECURITY.md",
+      "sha": "064a22233c89635bcc516ac7ad67fd84d7d048af",
+      "size": 1690
+    },
+    {
+      "path": "src-tauri/build.rs",
+      "sha": "d860e1e6a7cac333c3cc0bc9cb67faf286b07d69",
+      "size": 39
+    },
+    {
+      "path": "src-tauri/capabilities/main.json",
+      "sha": "959530d48547c2508fd7c2aa7741c09dc97317ca",
+      "size": 384
+    },
+    {
+      "path": "src-tauri/Cargo.lock",
+      "sha": "a62a5aad62bbcf17779f3934ee2738fefefd553a",
+      "size": 122587
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "sha": "fb9aebce0064971e149fca96888e0d921d674408",
+      "size": 807
+    },
+    {
+      "path": "src-tauri/icons/android/mipmap-anydpi-v26/ic_launcher.xml",
+      "sha": "2ffbf24b68988bd935f5c695a59753fcb1a5de0e",
+      "size": 261
+    },
+    {
+      "path": "src-tauri/icons/android/values/ic_launcher_background.xml",
+      "sha": "ea9c223a6cbab0465000584a9d5dd052adffe3c2",
+      "size": 115
+    },
+    {
+      "path": "src-tauri/src/lib.rs",
+      "sha": "79157e8b2e6b0705b2134b6252f3fc1ee4dfb964",
+      "size": 358
+    },
+    {
+      "path": "src-tauri/src/main.rs",
+      "sha": "7ac10fe4779c735ee652a400496dc49b2166b6a4",
+      "size": 112
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "sha": "abd93f1cf420629e7bdb9eef0618c5b247d09518",
+      "size": 1469
+    },
+    {
+      "path": "src/App.tsx",
+      "sha": "0551b21a4e4a3da1ccf444282059e5283337d02d",
+      "size": 34735
+    },
+    {
+      "path": "src/app/ApplicationMenuBar.tsx",
+      "sha": "337c1735f663e81704ba7d76a190d84e1067f6ee",
+      "size": 6819
+    },
+    {
+      "path": "src/app/Brand.tsx",
+      "sha": "39609e22f2a5cf2a983d7d1ed88a3ece14add016",
+      "size": 450
+    },
+    {
+      "path": "src/app/EditorStatus.tsx",
+      "sha": "d294b276640ed750fce17589fcd64ab36a76aee4",
+      "size": 1956
+    },
+    {
+      "path": "src/app/EditorToolbar.tsx",
+      "sha": "a0f7f8163732a7ac9d5f5a341226207510b68d05",
+      "size": 8031
+    },
+    {
+      "path": "src/app/InspectorSidebar.tsx",
+      "sha": "8d159b24a929f1d28cb02ea87e4132264d2a61dd",
+      "size": 3001
+    },
+    {
+      "path": "src/app/SettingsScreen.tsx",
+      "sha": "495be09b5b7cce346b6bf3fa6e81dbb5e8485611",
+      "size": 18108
+    },
+    {
+      "path": "src/app/StartScreen.tsx",
+      "sha": "304b268909bec6cd715f3f30a1144c03093a5e22",
+      "size": 8332
+    },
+    {
+      "path": "src/app/types.ts",
+      "sha": "9b98f395e05531084d8742fed49dbd64d4e8e3d0",
+      "size": 218
+    },
+    {
+      "path": "src/app/WorkspaceCanvas.tsx",
+      "sha": "ece8e7f70aea48d208043c410a7dd11c8dd8f738",
+      "size": 3514
+    },
+    {
+      "path": "src/assets/catalog.ts",
+      "sha": "501c8164bc25bdb2883795640286b376583a4a6d",
+      "size": 936
+    },
+    {
+      "path": "src/assets/fonts/ibm-plex-mono-latin-500-normal.woff2",
+      "sha": "090f82f7ec7997047324e07650865305a099969a",
+      "size": 14888
+    },
+    {
+      "path": "src/assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
+      "sha": "f0ee65dd7f3ed64dc8d674e5c6007a0e7761bd57",
+      "size": 22588
+    },
+    {
+      "path": "src/assets/fonts/ibm-plex-sans-latin-500-normal.woff2",
+      "sha": "6d5527eef47ace16b08cf9932050b83858995e62",
+      "size": 24184
+    },
+    {
+      "path": "src/assets/fonts/ibm-plex-sans-latin-600-normal.woff2",
+      "sha": "08c0d5adcbdd87d740ed91568f9836134c84bdfb",
+      "size": 24252
+    },
+    {
+      "path": "src/assets/fonts/ibm-plex-sans-latin-ext-400-normal.woff2",
+      "sha": "ef4be2d9cf486b0e2402649e9ff5c8025d25b129",
+      "size": 15980
+    },
+    {
+      "path": "src/assets/fonts/ibm-plex-sans-latin-ext-500-normal.woff2",
+      "sha": "6b51734ca52aaf6f69284f0fbee036a63d0cbdeb",
+      "size": 16456
+    },
+    {
+      "path": "src/assets/fonts/ibm-plex-sans-latin-ext-600-normal.woff2",
+      "sha": "c19b3c63de8b7e8f4f7c31c2e8018608d276f991",
+      "size": 16448
+    },
+    {
+      "path": "src/assets/fonts/SOURCES.md",
+      "sha": "5ecf95094881274997d4b62a02982418a7ff2b39",
+      "size": 2149
+    },
+    {
+      "path": "src/assets/fonts/stix-two-text-greek-400-normal.woff2",
+      "sha": "961fab09fed8c4064b9535cb64c31ce6ecaf0281",
+      "size": 9532
+    },
+    {
+      "path": "src/assets/fonts/stix-two-text-greek-600-normal.woff2",
+      "sha": "4d1bc417002ba6e64c39518ef250eca21c82c94b",
+      "size": 9588
+    },
+    {
+      "path": "src/assets/fonts/stix-two-text-latin-400-normal.woff2",
+      "sha": "4a02afd86bc8ecd7393e7aa171c6c7ec44b903c7",
+      "size": 16776
+    },
+    {
+      "path": "src/assets/fonts/stix-two-text-latin-600-normal.woff2",
+      "sha": "820b5d634ebb30050526a1758be77051ec366165",
+      "size": 17148
+    },
+    {
+      "path": "src/assets/fonts/stix-two-text-latin-ext-400-normal.woff2",
+      "sha": "f0ff609f6438f72f5307548514b6ea58edf76e87",
+      "size": 31468
+    },
+    {
+      "path": "src/assets/fonts/stix-two-text-latin-ext-600-normal.woff2",
+      "sha": "ed0f999571e00ead44a643df1d6170aad8d9620a",
+      "size": 32712
+    },
+    {
+      "path": "src/assets/provider.ts",
+      "sha": "2b458d199380a9764356bf1026924db7ba57add2",
+      "size": 696
+    },
+    {
+      "path": "src/components/dialogs/ChartDialog.tsx",
+      "sha": "8ce3faf1d6490087a77797c1f47223bc3152da1a",
+      "size": 3585
+    },
+    {
+      "path": "src/components/dialogs/CommandPalette.tsx",
+      "sha": "0af8863f3b865a22ec86e3289e425944c2f58747",
+      "size": 4962
+    },
+    {
+      "path": "src/components/dialogs/KeyboardShortcutsDialog.tsx",
+      "sha": "e7557ff48abf030e123216d4c4ee11360b0209da",
+      "size": 1959
+    },
+    {
+      "path": "src/components/dialogs/NewDocumentDialog.tsx",
+      "sha": "74dfff68309f436f62b183064934e0efac688a1c",
+      "size": 7437
+    },
+    {
+      "path": "src/components/dialogs/SvgMetadataDialog.tsx",
+      "sha": "f37529630854d661713591a7a05372794a4f60a1",
+      "size": 6491
+    },
+    {
+      "path": "src/components/dialogs/useDialogBehavior.ts",
+      "sha": "46d00fb0daf2a2ee75aa6ad7bc5b031160fb74f3",
+      "size": 1500
+    },
+    {
+      "path": "src/components/ui/FormField.tsx",
+      "sha": "848e946e2b0992bb61684b7aaaa9e25c725b9db0",
+      "size": 245
+    },
+    {
+      "path": "src/components/ui/IconButton.tsx",
+      "sha": "345baa6bcde211f8946cb6c4a42577cea4db6b19",
+      "size": 581
+    },
+    {
+      "path": "src/components/ui/ToggleSwitch.tsx",
+      "sha": "a2663db8c0a459f98a260d473265e60b1ca0db47",
+      "size": 460
+    },
+    {
+      "path": "src/design-system.css",
+      "sha": "f84ba3412047d8e344e606061d3b73f2efb7ccb5",
+      "size": 9682
+    },
+    {
+      "path": "src/domain/assets/libraryState.ts",
+      "sha": "8e59d4ac6ab4bb2f2f92c2931eb55329dbe4f543",
+      "size": 1873
+    },
+    {
+      "path": "src/domain/assets/sanitize.ts",
+      "sha": "a1b6381b16ae8eed18b5cfb4436f65cfcc2b9813",
+      "size": 2944
+    },
+    {
+      "path": "src/domain/assets/schema.ts",
+      "sha": "390ce84d6ecac6a79f461a8cd30d92aac9f39362",
+      "size": 2503
+    },
+    {
+      "path": "src/domain/assets/search.ts",
+      "sha": "9165b1232c04a6ef93903ec7ce9067d7b82ac8c3",
+      "size": 4782
+    },
+    {
+      "path": "src/domain/assets/taxonomy.ts",
+      "sha": "254d420a5dc4bba62d7389b7afa53f2eaaef70c2",
+      "size": 2778
+    },
+    {
+      "path": "src/domain/charts/chart.ts",
+      "sha": "288c07e67c6b240bb1798f3feb58db6b598cb952",
+      "size": 5061
+    },
+    {
+      "path": "src/domain/export/exporters.ts",
+      "sha": "1c87c555738b4ac6eb240fabaa18a6768c7fc9fe",
+      "size": 1713
+    },
+    {
+      "path": "src/domain/licensing/attribution.ts",
+      "sha": "17c113803c1fe3a1e27f99786f950a3400fa54db",
+      "size": 4544
+    },
+    {
+      "path": "src/domain/preferences/preferences.ts",
+      "sha": "4a816c5da86e536e7c35315f5c23bc7057c3b4e0",
+      "size": 3914
+    },
+    {
+      "path": "src/domain/project/factory.ts",
+      "sha": "c3fe66e12eb2578584098962d45dd981a5bfd925",
+      "size": 1468
+    },
+    {
+      "path": "src/domain/project/history.ts",
+      "sha": "f8be0e2fa51e8e20fdef08743aa1a9fc2d5c99fb",
+      "size": 1368
+    },
+    {
+      "path": "src/domain/project/migrations.ts",
+      "sha": "76644828280dbf50e98ebb31d9fce36a2c15ab29",
+      "size": 1364
+    },
+    {
+      "path": "src/domain/project/schema.ts",
+      "sha": "f134620ceff10961a658e4eb2b31e9684181cdb0",
+      "size": 3000
+    },
+    {
+      "path": "src/domain/publication/preflight.ts",
+      "sha": "8bfbc7549c100922b29bd8f37f4bb4b9af86fe99",
+      "size": 4204
+    },
+    {
+      "path": "src/domain/scientific/elements.ts",
+      "sha": "2cc82ef31bac65dceafbad0467118106e1a67a91",
+      "size": 4146
+    },
+    {
+      "path": "src/domain/storage/projectStorage.ts",
+      "sha": "0a44b02959ee2f5c131ec4fb88ef0f9857a4f08d",
+      "size": 3609
+    },
+    {
+      "path": "src/domain/templates/templates.ts",
+      "sha": "2e7725344d9d78b1558409ab4cfe7abc3a24016e",
+      "size": 8741
+    },
+    {
+      "path": "src/editor/FabricEditor.ts",
+      "sha": "7292cd5396f658ce697d5eb3aa0e54dff863357b",
+      "size": 23380
+    },
+    {
+      "path": "src/features/assets/AssetsPanel.tsx",
+      "sha": "bd2fb04da621355b2fc99ed53d305cb2de466132",
+      "size": 14934
+    },
+    {
+      "path": "src/features/assets/filters.ts",
+      "sha": "1b4695f0d94d25601e4a1a182d49875e0521653f",
+      "size": 219
+    },
+    {
+      "path": "src/features/inspector/LayersPanel.tsx",
+      "sha": "b1ec4caf331580488a2d1c93fb9da605695ff3a7",
+      "size": 2601
+    },
+    {
+      "path": "src/features/inspector/PropertyInspector.tsx",
+      "sha": "fda1b87a678ee78780a40437512a5fdc8856bec6",
+      "size": 8057
+    },
+    {
+      "path": "src/features/licensing/LicensingPanel.tsx",
+      "sha": "a6ce7b52f9dcf7f16ec61f042ed51028488e24aa",
+      "size": 3971
+    },
+    {
+      "path": "src/i18n/messages.ts",
+      "sha": "4271e6368c018ddd592268d1d58efd1b510cadf8",
+      "size": 2781
+    },
+    {
+      "path": "src/main.tsx",
+      "sha": "254cefdc3322476872be63432c8ddd84265de05c",
+      "size": 1090
+    },
+    {
+      "path": "src/platform/desktopFiles.ts",
+      "sha": "231bb2a2144657d29b8972a4b77f5babaa0e3aef",
+      "size": 1523
+    },
+    {
+      "path": "src/product-surfaces.css",
+      "sha": "ef4d0c7a8f666b330036e241c886bb3be505e07b",
+      "size": 18025
+    },
+    {
+      "path": "src/registerServiceWorker.ts",
+      "sha": "585beac9a348fff071d63a157bb48e60b99808dc",
+      "size": 1604
+    },
+    {
+      "path": "src/site/DownloadPage.tsx",
+      "sha": "4bb72b9c6f1647f1901a4f1780584959bdb66622",
+      "size": 2086
+    },
+    {
+      "path": "src/site/ProductWebsite.tsx",
+      "sha": "736705f05ffab6ae09458406c206c979e0776b78",
+      "size": 4848
+    },
+    {
+      "path": "src/site/site.css",
+      "sha": "6f09f8da2e36697600f3c48d0498130d87143ce6",
+      "size": 9459
+    },
+    {
+      "path": "src/site/SiteHeader.tsx",
+      "sha": "8e735c77de27812053323cff38653c0fe1ae008a",
+      "size": 783
+    },
+    {
+      "path": "src/styles.css",
+      "sha": "a0f60a999ab7af686d2765d1a49858e9ca34c930",
+      "size": 48783
+    },
+    {
+      "path": "src/vite-env.d.ts",
+      "sha": "780ce935355c17abc94ca9bade3284f354ed98e0",
+      "size": 121
+    },
+    {
+      "path": "tests/assets.test.ts",
+      "sha": "6f84072ad7cb0f2aad680cdce3cabc21a23bd612",
+      "size": 6041
+    },
+    {
+      "path": "tests/desktop/smoke.spec.ts",
+      "sha": "ae3244ac421e6cb8f2f9de49496c759c66ddbdf9",
+      "size": 1566
+    },
+    {
+      "path": "tests/desktopConfig.test.ts",
+      "sha": "a8c1710688fe1c5cc93758cb7be487cdf2b53f08",
+      "size": 949
+    },
+    {
+      "path": "tests/docs-e2e/docs.spec.ts",
+      "sha": "c1b4e0143c1e5fa1d749fd89fd2593cd84e7d6be",
+      "size": 1965
+    },
+    {
+      "path": "tests/e2e/editor.spec.ts",
+      "sha": "dfb9e6e043a20e60e1337f691fe37eb4abe080bf",
+      "size": 23005
+    },
+    {
+      "path": "tests/e2e/site.spec.ts",
+      "sha": "4e99b089d1e374e40c0a135dc0e28de2d5537f99",
+      "size": 1984
+    },
+    {
+      "path": "tests/licensing.test.ts",
+      "sha": "5845915304980938c6c36e8e35009820644a87d0",
+      "size": 6556
+    },
+    {
+      "path": "tests/preferences.test.ts",
+      "sha": "0b34ec63e3f06aecebb436cd48fa67fba015ed84",
+      "size": 2474
+    },
+    {
+      "path": "tests/project.test.ts",
+      "sha": "ddd9dd02128d05c6fde7aea6c4931d771967a58b",
+      "size": 4148
+    },
+    {
+      "path": "tests/registerServiceWorker.test.ts",
+      "sha": "325a9111362fdeb8cd47df556a1ce8b265b622bd",
+      "size": 1628
+    },
+    {
+      "path": "tests/setup.ts",
+      "sha": "f149f27ae4bbd7cc4f6253570176a4fce144ef95",
+      "size": 43
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha": "daefb5409f0315d87a776237df01b5ed3e01ec70",
+      "size": 1523
+    },
+    {
+      "path": "tsconfig.app.json",
+      "sha": "cfceb37a950f3662a7f33099f6550ac2276a72b1",
+      "size": 807
+    },
+    {
+      "path": "tsconfig.json",
+      "sha": "1ffef600d959ec9e396d5a260bd3f5b927b2cef8",
+      "size": 119
+    },
+    {
+      "path": "tsconfig.node.json",
+      "sha": "241d83ccbf737f201ef4c31c3ab295d7c1e71ab1",
+      "size": 769
+    },
+    {
+      "path": "UX-CONTRACT.md",
+      "sha": "81144f517eed3cad0c6324a6bb41904c85c8312c",
+      "size": 5090
+    },
+    {
+      "path": "vite.config.ts",
+      "sha": "19abfd32c1d2b14eadb961bda658765a75a15c16",
+      "size": 2566
+    },
+    {
+      "path": "wdio.desktop.conf.ts",
+      "sha": "c7d88adbdc9dd165adb7bc3123412a6cb810f653",
+      "size": 1443
+    },
+    {
+      "path": "packages/assets/catalog.json",
+      "sha": "b37ad1606edf4a3d080cab3e5a1ca443b49f23d8",
+      "size": 1131096
+    }
+  ],
+  "omitted": [
+    {
+      "path": "docs/public/screenshots/editor.png",
+      "sha": "495fa8ff5c34c222411c9d774a4558d82032b5d1",
+      "size": 112155
+    },
+    {
+      "path": "docs/public/screenshots/home.png",
+      "sha": "223c5cacca24205dfda6fd9924e4c4282e50b2f1",
+      "size": 93420
+    },
+    {
+      "path": "docs/public/screenshots/new-figure.png",
+      "sha": "ff00d42bdc1f36d2668fb4ffa36c02fe74482cec",
+      "size": 108217
+    },
+    {
+      "path": "docs/public/screenshots/settings.png",
+      "sha": "b533d376fc999878652ae9e30cc84ffe5d4daaf5",
+      "size": 49333
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-alanine-0650bc83.svg",
+      "sha": "436f379555b9beb9566896db5b012c8f5798dedc",
+      "size": 46136
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-alanine-chem-60300255.svg",
+      "sha": "b516348acb12400d273dba4ad9f01abfcf805fc3",
+      "size": 6151
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-alanine-noh-3538ab13.svg",
+      "sha": "6a8fceaac326aa2c2b515b770295d0834c5f53e1",
+      "size": 24171
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-amino-acid-backbone-982148bc.svg",
+      "sha": "297c1707b7df8c904e4a195a019b0527e6335f4a",
+      "size": 34258
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-amino-acid-backbone-chem-4279a090.svg",
+      "sha": "4305b683cc5697eac2be5b070b1a657e36eda719",
+      "size": 6724
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-arginine-chem-8199c946.svg",
+      "sha": "6d15753aa21e81446e1508859916b21c5975e992",
+      "size": 12232
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-arginine-noh-016f2fc1.svg",
+      "sha": "5971a569a6b940da5668524f532cde7b5932ce38",
+      "size": 45702
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-asparagine-4688b0df.svg",
+      "sha": "d135ea5e52cb105048eeff5a96e2eac12fe6daae",
+      "size": 65105
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-asparagine-chem-1f6cfa49.svg",
+      "sha": "6df257fc3388523306c609bc8bfed0e6e26485ff",
+      "size": 9230
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-asparagine-noh-91156825.svg",
+      "sha": "4f16ae81a7e6b6dfac280892ce975e694297fd56",
+      "size": 35619
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-aspartic-acid-72a9b34b.svg",
+      "sha": "5cb316440b03b2428c9ce56b7c9b6df01b6eb9f2",
+      "size": 58678
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-aspartic-acid-chem-825bf810.svg",
+      "sha": "cfaff0d0fbc1914429ad7f0c03fdd692747927e8",
+      "size": 8598
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-aspartic-acid-noh-ae5ee5b5.svg",
+      "sha": "2459c4889488ef0ec907e68b144651444a474aad",
+      "size": 33435
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-cysteine-ac50ccba.svg",
+      "sha": "3dda7cbc3269222d597de8ee43d08fa653ed05bd",
+      "size": 52407
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-cysteine-chem-42a35130.svg",
+      "sha": "4d56b7995693451eb9e26ca63f4e75937863ff30",
+      "size": 7657
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-cysteine-noh-7c022cc0.svg",
+      "sha": "50a93f334df1687a9e4596922d8ea50b2a371a92",
+      "size": 26697
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-glutamic-acid-476ba024.svg",
+      "sha": "7ca1776934c555b3cee8b7602996f4dbfcb33582",
+      "size": 70074
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-glutamic-acid-chem-90451e77.svg",
+      "sha": "a146cb1ff27ddf6587041562c5db0a42d613b6de",
+      "size": 8670
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-glutamic-acid-noh-2b51ffd1.svg",
+      "sha": "70c7f21ee4ace2baed8e97586c661f70299e0131",
+      "size": 37565
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-glutamine-3b836747.svg",
+      "sha": "9282cb071b210aaabc2e000a9042bba662e73ba5",
+      "size": 76152
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-glutamine-chem-8f905e0e.svg",
+      "sha": "606b4f6284fdd488f85c07a319bf53a0d7d21c77",
+      "size": 9459
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-glutamine-noh-ed76fedf.svg",
+      "sha": "2ac0cca98e47e05f3f47a0e5e0c244ab151a3aa9",
+      "size": 39345
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-glycine-458ade34.svg",
+      "sha": "e7f2a974a09919b3bf10b5475fd1638bc3758510",
+      "size": 37848
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-glycine-chem-b379dcaf.svg",
+      "sha": "e1c87bd02a49c918e442ab2259b47a8302cb2647",
+      "size": 5965
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-glycine-noh-18cfb15e.svg",
+      "sha": "99332f4d196ea0b2670b6225ad2b128a12259b11",
+      "size": 20497
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-histidine-chem-25953df3.svg",
+      "sha": "19e3079eb97e97e6321062fa25287208d62e255e",
+      "size": 10578
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-histidine-fa3593c7.svg",
+      "sha": "7397f85a141f93bc2963b82e2a54222269353f2e",
+      "size": 77990
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-histidine-noh-b5abf37d.svg",
+      "sha": "313203fcd81429bd722732eaee4f784203a1f714",
+      "size": 41679
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-isoleucine-chem-a0d77460.svg",
+      "sha": "d682e08b1172e4c8493b8933fe7f1450b50dfc4a",
+      "size": 6899
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-isoleucine-noh-effeaaf0.svg",
+      "sha": "383978cdb16f579469a32926e7444c73fbbcbc13",
+      "size": 35329
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-leucin-noh-42ac2aca.svg",
+      "sha": "c91460e211034f68bd2ebf99eb353cca952da9d5",
+      "size": 35275
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-leucine-chem-1f90a560.svg",
+      "sha": "4f789e5d7eb1694b08f81991e688fa4919b92ba2",
+      "size": 6899
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-lysine-chem-25022ee8.svg",
+      "sha": "51e12afbe2704b8736774a01337ef11ca73bb97a",
+      "size": 8818
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-lysine-noh-fb3e966d.svg",
+      "sha": "664e272ec4ac00a5221b21eb5de0700f956a0a2c",
+      "size": 42529
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-methionine-15c8f19a.svg",
+      "sha": "6511cbf23ef3d3bd0ed3616dbd1ab6be4b7fa951",
+      "size": 74043
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-methionine-chem-a8447df5.svg",
+      "sha": "dd6d04d02a75fcfa77669f2a42e63c6f82a6d4b1",
+      "size": 7454
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-methionine-noh-fd080974.svg",
+      "sha": "408924c5647be3736f730e454672860a7ea8a9cf",
+      "size": 34057
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-phenylalanine-chem-c86c1509.svg",
+      "sha": "f1429026e14112767b848cc0198ef9a357142403",
+      "size": 6992
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-phenylalanine-noh-ea02bde8.svg",
+      "sha": "63c66b86f1dbbe079a809026b2acf2c63915df9a",
+      "size": 50547
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-proline-chem-bbaa60b3.svg",
+      "sha": "b07bea23fd49354a496864392c4c41f6b8b6c3aa",
+      "size": 6094
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-proline-d4a6ca0c.svg",
+      "sha": "44ea3c1cc192718a475d8b8997ba6d18599921b8",
+      "size": 64229
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-proline-noh-53ad6a71.svg",
+      "sha": "ea3a823dc0b6be30cd363c8bbc72568f8ca2cd16",
+      "size": 31082
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-pyrroleucine-chem-d6785905.svg",
+      "sha": "bf7073652ce1ee8d2b8a414832aaeb2e791e2fae",
+      "size": 12882
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-pyrrolysine-noh-22dfabb7.svg",
+      "sha": "82832cdf1c119e6cc8d355e2bf460f640e701618",
+      "size": 72627
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-selenocysteine-baba1036.svg",
+      "sha": "8303646fb8882b57545f621d7469b13ab282ebc8",
+      "size": 52315
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-selenocysteine-chem-6fa9eb66.svg",
+      "sha": "56dc35705f415c9c47929ba33639922496a28d9a",
+      "size": 7712
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-selenocysteine-noh-f6c4422c.svg",
+      "sha": "fe699af337d78f01f5d32f4f8ec5b3f7e8865b5a",
+      "size": 26507
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-serine-34eb0ae0.svg",
+      "sha": "c2633d7fd8fd907707c12abb06cc29b185006dc3",
+      "size": 53483
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-serine-chem-7a2f2591.svg",
+      "sha": "6ca3f2a90892ff9569a7cb524310a7b2ac26fd3c",
+      "size": 7528
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-serine-noh-5fdd822b.svg",
+      "sha": "aeead8cc1d36c1938c9678d6ba5ef9ca79f3492b",
+      "size": 27803
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-threonine-4f235acd.svg",
+      "sha": "e71941626d7959f2686615fdb042b08f0725bd29",
+      "size": 64589
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-threonine-chem-eb1c4da0.svg",
+      "sha": "b69c2bacca4ab7f1a5325421f4d9a57ced9872dc",
+      "size": 7719
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-threonine-noh-239ca636.svg",
+      "sha": "72e5683aaa4dfc8c3c72fd98f1ba35db25ead8a6",
+      "size": 31762
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-tryptophan-chem-0d444170.svg",
+      "sha": "ee34ba941b36d33f8008083360c71ea6466b1ac8",
+      "size": 10265
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-tryptophan-noh-d7f14af5.svg",
+      "sha": "7a22f443adea1ed24e1c645d247b3cc5f5fb3027",
+      "size": 59507
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-tyrosine-chem-67905c04.svg",
+      "sha": "d569b4e33b7452afa2b8b52042dee6a38124088d",
+      "size": 8333
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-tyrosine-noh-fa3c1b59.svg",
+      "sha": "fd9eaa6327a50ceabef05da91702278af127f2f2",
+      "size": 54321
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-valine-11ee98ac.svg",
+      "sha": "f8b19be1cc00285746983a6854161dabbe40888f",
+      "size": 71484
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-valine-chem-c0d57e20.svg",
+      "sha": "64edd750f0e17c779615fe87c05b62e8805696fb",
+      "size": 6560
+    },
+    {
+      "path": "packages/assets/svg/amino-acids-b-gideon-bergheim-valine-noh-26b5a21d.svg",
+      "sha": "9149f86996852fb7842530fa4bb30f01b822e166",
+      "size": 31551
+    },
+    {
+      "path": "packages/assets/svg/animals-ben-murrell-alpaca-f5b4b700.svg",
+      "sha": "5082db39db8588bc7ade686a44317f45921c6014",
+      "size": 9710
+    },
+    {
+      "path": "packages/assets/svg/animals-ben-murrell-macaque-5972434e.svg",
+      "sha": "ae3a33ea0b6b0ca906ea51402c1cf64c3274f55e",
+      "size": 6632
+    },
+    {
+      "path": "packages/assets/svg/animals-ben-murrell-mouse-02bea207.svg",
+      "sha": "d3d3884e612c80e20e7bb80e98ba0d255b85678e",
+      "size": 4324
+    },
+    {
+      "path": "packages/assets/svg/animals-bilyana-popova-drosophila-fruit-fly-9775b4d0.svg",
+      "sha": "44169086aef37d5e8b07c64229578cafe050587b",
+      "size": 11979
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-anemone-16-cell-stage-embryo-669e251d.svg",
+      "sha": "2600c12749f165cd9db2521963250a2982552ac4",
+      "size": 88398
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-anemone-4-cell-stage-embryo-206cd2c8.svg",
+      "sha": "2a5411bbb256a5d125ff4307deb6577d23e06ebc",
+      "size": 48684
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-anemone-egg-48ceac5c.svg",
+      "sha": "bcd6ede3ed2a44b1c5a63d56c56f24c845f174ec",
+      "size": 16672
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-catapillar-feeding-9464b001.svg",
+      "sha": "349060c584f95803061dd4b0c39545dea99c698f",
+      "size": 48125
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-controlled-two-spotted-cricket-cb612da6.svg",
+      "sha": "051bbbbb632e44df117a48c4885ae52f30470d32",
+      "size": 56708
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-aggressive-song-12f6dcb1.svg",
+      "sha": "7762b1a317919dbc6ffcc72ae0b4f0ee9223fcd1",
+      "size": 88858
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-courtship-song-cff973af.svg",
+      "sha": "e896a4ee901a3aab5d0bd2760a97185e174efcca",
+      "size": 94315
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-egg-0a781b5d.svg",
+      "sha": "abb004c6fa176538164b26bd7378554009d90f28",
+      "size": 8340
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-egg-injection-3991c57a.svg",
+      "sha": "c701bb338a497e5581d8712269f92fd0c84b95a4",
+      "size": 12417
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-egg-laying-a58f6d30.svg",
+      "sha": "e7d1f903aaf10f1bcdb55404a4690bfa8f5341e3",
+      "size": 95258
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-embryo-10days-aelafter-egg-laying-a6be8153.svg",
+      "sha": "224d22c4390ebfb7caec6d0282049af26405b9a2",
+      "size": 31541
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-embryo-10hours-after-egg-laying-ccd77159.svg",
+      "sha": "a256786948f8a600728cdbb2d4be7b76957cb35b",
+      "size": 59216
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-embryo-1days-after-egg-laying-21b9897d.svg",
+      "sha": "7fce6b8f30c905a97ad84c04fee65b3df39c7165",
+      "size": 30800
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-embryo-21hours-after-egg-laying-a45372f1.svg",
+      "sha": "38547ddc20bb1345f35b9d9831596da1e1ba580d",
+      "size": 13886
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-embryo-2days-after-egg-laying-97485015.svg",
+      "sha": "2ea9af3eee9ecfb4bf8f4011706bbd58c0294248",
+      "size": 56414
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-embryo-4days-after-egg-laying-40901f1b.svg",
+      "sha": "5c69c4d6e2b9177715e685e8a7409998313ff8ac",
+      "size": 54623
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-embryo-6days-after-egg-laying-9dc7d1e6.svg",
+      "sha": "6ec7b0c9361bf0ca51fd97f5dbf93696977f650e",
+      "size": 74614
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-embryo-8days-aelafter-egg-laying-a45a14c2.svg",
+      "sha": "ef3523b3d981f154bce2ae141ab1962c1144acf5",
+      "size": 85558
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-female-adult-black-body-e58e478c.svg",
+      "sha": "8a63803d538e76e5e4b9789d653c62b73cf87846",
+      "size": 43273
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-female-adult-black-body-from-above-618123f9.svg",
+      "sha": "0386931fd198a2c17ceb12bda8f1dc67b76a84b3",
+      "size": 62428
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-female-adult-brown-body-14ccf252.svg",
+      "sha": "831951f1882fa905bf55a97896f970588be76c61",
+      "size": 39154
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-female-adult-brown-body-black-eye-6d38e499.svg",
+      "sha": "61c02b3330f39f5eb2233d64d7228d19dbf6406c",
+      "size": 39457
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-female-adult-brown-body-from-above-944dfe99.svg",
+      "sha": "6ad6c1744f48ae2f24035733137f94746eeead49",
+      "size": 72893
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-female-sub-last-instar-nymph-1d346ffa.svg",
+      "sha": "d2e6906b0d9cf7dd4431b6c99c45ef2ddd34d21c",
+      "size": 57184
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-male-adult-8c89fc32.svg",
+      "sha": "b6bc8c332ebd81c793dd2f2a48aab544168c3a87",
+      "size": 50946
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-male-adult-black-ae428dd3.svg",
+      "sha": "eefd0cfcc6fbb9d1b545f736f9273fa925845ee3",
+      "size": 44336
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-male-adult-black-body-da340198.svg",
+      "sha": "ac6f6851099e1d8c3492ea535dce3fa4705981ba",
+      "size": 43807
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-male-adult-brown-body-black-eye-ec171094.svg",
+      "sha": "99325a895530b17483c07f9fc0ddecb430b7378b",
+      "size": 43465
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-male-adult-brown-body-ec16f668.svg",
+      "sha": "d0b4f7621db547059b9c1e88764f3bb6263c587e",
+      "size": 44203
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-male-sub-last-instar-nymph-90c3752f.svg",
+      "sha": "2f9c55a17d995879a7ef4a891aa5993ca1d4b999",
+      "size": 63325
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-mating-12ae4e71.svg",
+      "sha": "a84a858d4fd0947c5dffeec0c7b0591c976f1b83",
+      "size": 92646
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-cricket-youth-instar-nymph-bf9e296b.svg",
+      "sha": "0558f75d96d33907ea430b8a55f6e793f926a3f0",
+      "size": 31467
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-culex-pipiens-mosquito-0240c690.svg",
+      "sha": "c87a2118433a0d8d3a1da424deeab16adb40a0e0",
+      "size": 91165
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-european-honey-bee-adult-7a0bcd43.svg",
+      "sha": "44572539a98c1d0f9b7f59a792733c2baf5671bb",
+      "size": 39363
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-first-instar-larva-catapillar-e9465dc8.svg",
+      "sha": "d63108e44ee557f48b45a778528ab5d833862005",
+      "size": 6337
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-fly-egg-34f5f2e7.svg",
+      "sha": "14315ce402cbd57ed65aa7070e85e80a07384891",
+      "size": 17095
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-fly-larva-d95d46ab.svg",
+      "sha": "3e39a20a7e2adf36f25ba379c4c00a380fbf91b2",
+      "size": 38358
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-fly-position-effect-variegation-pev-red-white-mo-d385b24e.svg",
+      "sha": "fec22b7c0af7e9901ad8c1c37315b39c7e952c47",
+      "size": 35705
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-fly-pupa-268a4fd3.svg",
+      "sha": "59ce441f68a0d30fdbb77bdc4cfcf8bfae0c8340",
+      "size": 83278
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-hawk-moth-egg-2f792ee7.svg",
+      "sha": "6a2d9b2c5c02238ccb06d59e5b3c9a8f997adc9f",
+      "size": 20282
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-hawk-moth-final-instar-larvae-e492ff93.svg",
+      "sha": "b156745afe0b1cf9a3988593da1be8ff45efd8dd",
+      "size": 95900
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-hawk-moth-young-larvae-9d158d3f.svg",
+      "sha": "68062d670e7821d49d00b21bca9bfc6c204fa60f",
+      "size": 53841
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-honey-bee-adult-queen-35fa2fb8.svg",
+      "sha": "30a1ad03588dc3bd9982d235e8f45d5b73272c08",
+      "size": 50391
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-honey-bee-adult-worker-bb5ab901.svg",
+      "sha": "373d73dc89d2d47012b4447d1b2e2733ffcee874",
+      "size": 49956
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-honey-bee-copulation-c0b2d7d7.svg",
+      "sha": "fcedc2b4b420e1fdea94d03add3118ce3b18cdc5",
+      "size": 62298
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-honey-bee-eggs-a943c86b.svg",
+      "sha": "61df2242046700e06a725fc31f16df624a29c3cb",
+      "size": 3479
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-honey-bee-larva-a2133fb7.svg",
+      "sha": "2c9a74d5c0fa0ed0eff5707a127eb05b6508ed2c",
+      "size": 22986
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-honey-bee-old-hive-f215d7bb.svg",
+      "sha": "8f90787984234bc89c681daa1b80edbc28aa112d",
+      "size": 24642
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-honey-bee-pupa-c795cb99.svg",
+      "sha": "91cde4ca40aba0dc7368e49139bed0895840c025",
+      "size": 27626
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-honey-bee-relationship-between-the-sun-and-feedi-50d447a4.svg",
+      "sha": "c25a33c28b12146ad498f7ff06f22dce98ccb3d4",
+      "size": 14322
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-honey-bee-round-dance-6b47352f.svg",
+      "sha": "24557c36c97e6a7bd2187c372cdd7664aa69f643",
+      "size": 25596
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-honey-bee-sight-idea-620cfe50.svg",
+      "sha": "658aeab59e4ef96f9b59b68d4d03cf6ecf8aeff0",
+      "size": 28997
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-honey-bee-spawning-d6713b2a.svg",
+      "sha": "61f4eaee6b72836e52928e20a9654e7ed5d7d645",
+      "size": 32226
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-honey-bee-waggle-dance-0ec23b50.svg",
+      "sha": "1782fe3b1e3266fa92f21e06c209cc23b919d313",
+      "size": 37907
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-honey-bee-wax-production-2224cf58.svg",
+      "sha": "48f74d388ab02a0c0a9a91eeeb498f5285a59d41",
+      "size": 34935
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-honey-bee-with-radar-55731784.svg",
+      "sha": "a94def9d9e14e888f94df5ed8d29d1cf4d0aa986",
+      "size": 38063
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-honey-take-bee-pollen-abf28470.svg",
+      "sha": "4d6396789f5b230e7557be59e7a09792f3fed453",
+      "size": 42823
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-larva-death-9c8908ab.svg",
+      "sha": "ecd106f62b29ece56534b8e4d89b8505ae7b2fb0",
+      "size": 16838
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-larva-injection-0a521b22.svg",
+      "sha": "2519dd8083593f6fef7520ca35081a6c997d4678",
+      "size": 29250
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-marked-silkworm-2bac2b86.svg",
+      "sha": "71668fd43cd9d7b577e535e8aa5cc66c3c1596ca",
+      "size": 16415
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-markedsilkworm-14dd9e11.svg",
+      "sha": "6fd86203e1cb738d478866107ce91248f15b2269",
+      "size": 22252
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-moth-adult-death-f4fc7c85.svg",
+      "sha": "834d35baed1d2b87f2f53743dda179762fb983e4",
+      "size": 45877
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-moth-adult-female-icon-62d23f3b.svg",
+      "sha": "3f6445b09c8e360b512b85de2534b87b50219633",
+      "size": 58246
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-moth-adult-icon-d5dcb6ab.svg",
+      "sha": "ce0846a907df39df77f9de004002628f4fca0c5e",
+      "size": 53652
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-moth-adult-male-icon-a43b7da0.svg",
+      "sha": "9a24254778b5f91fb52c981448c90a40456c3b89",
+      "size": 44875
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-nematode-simplified-defdc0c8.svg",
+      "sha": "34d195415e6a726ab701152626f03e91593c3cb5",
+      "size": 1301
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-pink-eyed-white-adult-26a247ec.svg",
+      "sha": "13345470b4881d2a4a745291af2a292868faafe3",
+      "size": 57235
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-pupa-death-2bf6c814.svg",
+      "sha": "1524be0690ade404e6cde01dc33f0bbd0efebd13",
+      "size": 25023
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-pupa-icon-a2552201.svg",
+      "sha": "c2eedbc7dffc5077443c66856cf4e1a047557ce8",
+      "size": 24149
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-red-eyed-adult-87ea5a0b.svg",
+      "sha": "21be46b7184ca269539be905c44f62d8dbecc9b1",
+      "size": 57870
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-seed-beetle-egg-da9d5968.svg",
+      "sha": "ca8574cb9c2407f0bab3b8419892539a93855a92",
+      "size": 6068
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-seed-beetle-female-adult-aae044b2.svg",
+      "sha": "b91ccdf16f795465a291eca587178ffba511bb88",
+      "size": 77397
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-seed-beetle-larvae-bbff23cd.svg",
+      "sha": "87f66b01b9caef235d6c66c13bec25d83ef0709f",
+      "size": 24622
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-seed-beetle-pupa-5488609e.svg",
+      "sha": "3aca0c352cc921bf7f60f1afb13e871c2b58268c",
+      "size": 48269
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-silk-moth-cocoon-b4a4e724.svg",
+      "sha": "48d166a8eb65b89d6528dd838aaf761e290f4b15",
+      "size": 72957
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-silkworm-5f1a2cab.svg",
+      "sha": "644d66a82c8c863a7be796bb359757a601fce9ac",
+      "size": 14534
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-spawning-821ace82.svg",
+      "sha": "5bc1c154ef6bdc9a1d859460d6f2c11b199b8d43",
+      "size": 50918
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-vestigial-wings-2e9be584.svg",
+      "sha": "e6a1b2560b52968da4143903f8853bd355c9b6af",
+      "size": 25827
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-walking-stick-d0328243.svg",
+      "sha": "cc5e5df3e94c560c56cfbbbb2b3ad7bcca68c381",
+      "size": 80305
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-wild-type-adult-fb25f496.svg",
+      "sha": "bfe5c8b489b712d2d1a138b4546f247252dc9f54",
+      "size": 57011
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-wingless-db9d2cc8.svg",
+      "sha": "0d5132f717e3c1b229e7a6e5bad741af550c2123",
+      "size": 19978
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-xenopus-laevis-99944299.svg",
+      "sha": "36afd02ceff93197eba4a24ae59535caa0e6f82c",
+      "size": 19306
+    },
+    {
+      "path": "packages/assets/svg/animals-dbcls-zebrafish-simplified-ae82f6e6.svg",
+      "sha": "f7444344f26d927e936c69fcc6dcb68140e46751",
+      "size": 29933
+    },
+    {
+      "path": "packages/assets/svg/animals-ewa-oz-celegans-932db1c3.svg",
+      "sha": "0c22613a36be78d38de4b7d3bd9bf6e40f14d30e",
+      "size": 41434
+    },
+    {
+      "path": "packages/assets/svg/animals-ewa-oz-drosophila-ea9a2aab.svg",
+      "sha": "5e64ffca15c4c55eea0648ec73d849540a075b03",
+      "size": 22453
+    },
+    {
+      "path": "packages/assets/svg/animals-ewaoz-avocet-1c1fedfa.svg",
+      "sha": "fc5758bcbf90163fbc1e5d8695bd3c08f99d6e21",
+      "size": 15743
+    },
+    {
+      "path": "packages/assets/svg/animals-ewaoz-new-celegans-ecc3513c.svg",
+      "sha": "55ed0f29e05b1b2e985ee6bfb7a8a05a99c9c848",
+      "size": 41685
+    },
+    {
+      "path": "packages/assets/svg/animals-ewaoz-xenopus-new-885baba7.svg",
+      "sha": "6206942d67d87751add32a458d510b8d847e0814",
+      "size": 50041
+    },
+    {
+      "path": "packages/assets/svg/animals-ewaoz-yeast-new-4e69d641.svg",
+      "sha": "471baaa3a59f386bdfa446a8e30c485bdd61bbc0",
+      "size": 49449
+    },
+    {
+      "path": "packages/assets/svg/animals-james-lloyd-fruitfly-ca52274f.svg",
+      "sha": "5c0aa8f4b9eb0ca34b043849fffd79ac6d47515f",
+      "size": 55711
+    },
+    {
+      "path": "packages/assets/svg/animals-james-lloyd-smilingmousehead-45d54ed6.svg",
+      "sha": "5f18a7c8370eb0132c76988c691ac1fc0f86a585",
+      "size": 95883
+    },
+    {
+      "path": "packages/assets/svg/animals-margot-riggi-chlamydomonas-2997d933.svg",
+      "sha": "745b33892a5ab0eee0bb8cd62ae2baeaf3e1eba1",
+      "size": 4190
+    },
+    {
+      "path": "packages/assets/svg/bacterium.svg",
+      "sha": "8cdadcaf8b8ee65903d815fd3d6d1fe6ce16f158",
+      "size": 1293
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-dbcls-immunoglobulin-2-dc085a32.svg",
+      "sha": "4322dab18d401f545ce2f69b6143694685e17744",
+      "size": 4666
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-derek-croote-antibody-heavy-chain-vdj-recombination-a3577320.svg",
+      "sha": "420e7a5ad9689bf317a6f323aad749b2d52e0197",
+      "size": 13273
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-el-jayawant-b-cell-1-f0eb75be.svg",
+      "sha": "aed5f2c4f3cedf302579caee3c24b69e9b34cb14",
+      "size": 31509
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-el-jayawant-b-cell-2-6bb8d327.svg",
+      "sha": "bdc284df5e52c4231ac9069c0a46186b4561b481",
+      "size": 30761
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-el-jayawant-b-cell-3-1bc1684c.svg",
+      "sha": "914480935ce3f79f3376d1af1e291fd4a64c9fc2",
+      "size": 32590
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-el-jayawant-b-cell-4-d344dff8.svg",
+      "sha": "8bc52758f7a060fe5affdfb70ff3be15927ebcc7",
+      "size": 24721
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-el-jayawant-b-cell-5-71017ecc.svg",
+      "sha": "4f7a06c5d019b7297566cbd0ecef50059d371f82",
+      "size": 21516
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-el-jayawant-b-cell-cluster-78a93899.svg",
+      "sha": "1c78c1fc0cf40523e75b3ab70585d4e292fea509",
+      "size": 81317
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-el-jayawant-cancer-cell-5ad4d3c5.svg",
+      "sha": "ac547334e918b41f197e8135eeac951c5f4f6062",
+      "size": 28030
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-el-jayawant-plasma-cell-eb16eccc.svg",
+      "sha": "ba2866af0613076f70885f1d911c01deb0a5c73b",
+      "size": 54759
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-el-jayawant-plasmablast-04e8d9a0.svg",
+      "sha": "22372ba6204e0d022b976ebf12e2c13e9f6341aa",
+      "size": 48639
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-fang-fang-yang-drawio-a35d4cfa.svg",
+      "sha": "881f778da92745ff625b10e75160971cf5901f18",
+      "size": 20018
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-helicase-11-eosinophil-1e5fe094.svg",
+      "sha": "fc4fdc182b83113ec1c1b5589a4f19e0e344fae2",
+      "size": 11254
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-helicase-11-eosinophil-ok-c1aed541.svg",
+      "sha": "afb75028486389ed352d668812e1f2b6fbf0d601",
+      "size": 11253
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-helicase-11-immuneglobuline-igg-blue-a08130fd.svg",
+      "sha": "abba1307ed67fa72fc21a43dca39692f889361b3",
+      "size": 6988
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-helicase-11-immuneglobuline-igg-brown-3b83ea83.svg",
+      "sha": "4989ae8b59d31e638fc23dd2f44f54d5a196d41e",
+      "size": 6988
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-helicase-11-immuneglobuline-igg-gray-1d6a13a9.svg",
+      "sha": "60a6d71cffbfb9cb8a76fed839c1769255198812",
+      "size": 6988
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-helicase-11-immuneglobuline-igg-green-aa65aaf6.svg",
+      "sha": "6bce376c0cd2714ea8c79527e4dff67d163d215e",
+      "size": 6988
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-helicase-11-immuneglobuline-igg-orange-09bb8410.svg",
+      "sha": "da95c46c453e3efa5d6dc3fbd2117d974300d4c8",
+      "size": 6988
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-helicase-11-immuneglobuline-igg-pink-5897f270.svg",
+      "sha": "3313f7f735baf6a9955314ec8f48700ab73215c6",
+      "size": 6988
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-helicase-11-immuneglobuline-igg-violet-52901b55.svg",
+      "sha": "59a910316311c6a3903d1c3414377c8c42b21ee7",
+      "size": 6988
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-helicase-11-immuneglobuline-igg-yellow-0244f00d.svg",
+      "sha": "5c72623a5f27b6b87575fbfc5b08b566c12ba45c",
+      "size": 6988
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-helicase-11-mhc1-56d2ca25.svg",
+      "sha": "a6dceaf137edefdaea51eed56ee34070f0be19cf",
+      "size": 9970
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-helicase-11-mhc1-with-ligand-c6e064d9.svg",
+      "sha": "e3c4e58749262e955590cd55d1a88d5601d0df02",
+      "size": 10740
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-helicase-11-mhc2-5905b548.svg",
+      "sha": "446fde12a21ea86051be7adb97d68309aa37f3e5",
+      "size": 9425
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-helicase-11-mhc2-with-ligand-e10d41d7.svg",
+      "sha": "ccf6692e03876b486417d8abcd38256191966f28",
+      "size": 10876
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-helicase-11-neutrophil-bbdebb04.svg",
+      "sha": "09552ff272e04242fce7ef701c576da988878789",
+      "size": 4891
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-helicase-11-t-cell-receptor-ok-c5063a5a.svg",
+      "sha": "2c2f41f2c1a86bc612c24f2201c1bb161c0e0aa6",
+      "size": 15755
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-marcel-tisch-blood-sample-d574f69f.svg",
+      "sha": "c104469aa6cf76c278f690503f59f25e0b3b04c9",
+      "size": 4696
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-marcel-tisch-blood-sample-tube-9be63ae2.svg",
+      "sha": "4c3c4123afd08a162e14e09cb2298609fbdb322e",
+      "size": 4303
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-qara-nlrp3-complex-78f5532e.svg",
+      "sha": "df1980768a6f282df94083fed11bf40ae6191c26",
+      "size": 41359
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-sebastian-reinig-antibody-c1q-35ee8398.svg",
+      "sha": "02a3e58759f16f554a82db634c1498d5febcf42c",
+      "size": 6909
+    },
+    {
+      "path": "packages/assets/svg/blood-immunology-sebastian-reinig-mast-cell-1-f2191c5c.svg",
+      "sha": "3c3d1ca994c16a75c477435a2bad76393b26bbb5",
+      "size": 41660
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-b-gideon-bergheim-bacteria-colonies-1b4cb55f.svg",
+      "sha": "a1361a52bda1399ba172191690996b43dfaa0a1e",
+      "size": 42454
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-b-gideon-bergheim-bacteria-culture-loop-c1641787.svg",
+      "sha": "71590315524b3851dcdb39488f097b1e626e4355",
+      "size": 2095
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-b-gideon-bergheim-simple-e-coli-b8660121.svg",
+      "sha": "8a79e8160d4fe4cd115e4a3192872ea6a7e7a6f1",
+      "size": 32483
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-dbcls-neuron-6a7884a9.svg",
+      "sha": "1611870efad6965e8ca554135b100481b190018d",
+      "size": 4515
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-dbcls-oligodendrocyte-44641164.svg",
+      "sha": "95cecf067f76607c64bb30caac79dbca875c648d",
+      "size": 7154
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-helicase-11-50-falcon-01e4ad8c.svg",
+      "sha": "adc33ad0fffb89008510d3779d747f3921fbe0ee",
+      "size": 13845
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-helicase-11-falcon-50-media-da1a54b7.svg",
+      "sha": "d7b4bf61ad55847eb0843eb16f9dc984e03338ae",
+      "size": 13891
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-kehan-6-well-plate-5ceb0610.svg",
+      "sha": "e0e53881d9bfb5ca133447dc1b9c6c2af29afefd",
+      "size": 29648
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-96-well-plate-cells-25b1f9f5.svg",
+      "sha": "59177320eb672ea92377fc89e8727a5f3d2ac644",
+      "size": 52356
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-96-well-plate-e477b454.svg",
+      "sha": "609adf4e07fc21994adad91f0e093aea50f5c46d",
+      "size": 26968
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-capsula-16f4c583.svg",
+      "sha": "1eb693ad0a063e649b8a60df2ddcf7b03e3880c5",
+      "size": 3952
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-cc-dish-a6bcc601.svg",
+      "sha": "29f29daebfe28c3f999291a2861977566424d626",
+      "size": 1808
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-cc-dish-sideview-6d20fac5.svg",
+      "sha": "774a025063c3b93d02f58ebc9c421aad998ed150",
+      "size": 1433
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-cell-clumps-42d7a5e6.svg",
+      "sha": "a2e199c30d21a01ab179e3f2f65128d25694c1b9",
+      "size": 12821
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-cells-bilayer-bd7c247d.svg",
+      "sha": "81db20579fc5a764243e2bfbfb3b4f3a115dbe82",
+      "size": 16026
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-cells-feeder-coculture-d7b052ed.svg",
+      "sha": "3401267abaf053713a8b3ed55983d5432d4ecb28",
+      "size": 22566
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-cells-foci-32a44c0f.svg",
+      "sha": "10a6c69d3a1037a6e29f4754b3f4890494f30756",
+      "size": 20344
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-cells-matrix-419b121b.svg",
+      "sha": "33629326e67bce9feea5448894bf00c74336ba31",
+      "size": 9160
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-cells-side-view-bc4fc582.svg",
+      "sha": "451a830278fc90e1c16d70db17bad8df723e6bd4",
+      "size": 8500
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-disease-model-fd27cdcd.svg",
+      "sha": "8a310bf8dd778fabd8b61e4b62a056a8014fdd08",
+      "size": 22841
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-embedded-organoid-cdfb667b.svg",
+      "sha": "34521a4cde42968d10adacba015af2fd1d44fe77",
+      "size": 9857
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-emybroid-bodies-88376cad.svg",
+      "sha": "1a3da40ace0e0bcec318525cabd6736d36fec96a",
+      "size": 22636
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-gfp-patch-32e710e7.svg",
+      "sha": "f1c0cf8919422af80f23c0f68cc064f63c1d7944",
+      "size": 9543
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-gfp-positive-810dc32b.svg",
+      "sha": "3d573bfb4cd3a04d485c6fe931ca16b56981ed0c",
+      "size": 9293
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-hydrogel-d4004b73.svg",
+      "sha": "4591c63d61848a399f67c49ff530e79058b33f9b",
+      "size": 1573
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-microporous-scaffold-0126d1b4.svg",
+      "sha": "b7bdde96230240f75b1b1a176aef9fe9f96f4c51",
+      "size": 28121
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-organoid-6528a2e6.svg",
+      "sha": "887b6d3bd27d9bc9f0b19ab5938842c412d68f98",
+      "size": 9366
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-stem-cell-colony-5c1cd0db.svg",
+      "sha": "2a03341b2a7b9c451d9aea56d69b793f982a2c26",
+      "size": 9463
+    },
+    {
+      "path": "packages/assets/svg/cell-culture-marcel-tisch-toxicity-study-840876c3.svg",
+      "sha": "e1ba9a453fbeeed00b2b5530a6b1e675839cd5dd",
+      "size": 14114
+    },
+    {
+      "path": "packages/assets/svg/cell-lines-dbcls-cell-c2c12-64eb59db.svg",
+      "sha": "ae89717e65ff7fa22e6526d13ecf2576c36c094e",
+      "size": 72210
+    },
+    {
+      "path": "packages/assets/svg/cell-lines-pauline-franz-cryo-vial-dcc29264.svg",
+      "sha": "f7531a2c854f364f19838b836dce6777dfedabe5",
+      "size": 76361
+    },
+    {
+      "path": "packages/assets/svg/cell-membrane-cleber-gomes-phospholipid-a779173a.svg",
+      "sha": "04c9cd82b42103a76de49227ec1297d08b2687c7",
+      "size": 875
+    },
+    {
+      "path": "packages/assets/svg/cell-membrane-el-jayawant-barrel-stave-aa9b9097.svg",
+      "sha": "23a3bb8b6075a1d27017a5a132859fcca15d30aa",
+      "size": 13414
+    },
+    {
+      "path": "packages/assets/svg/cell-membrane-el-jayawant-toroidal-pore-03ef4237.svg",
+      "sha": "eb77efd34527b1864b90f38a78634740b06e507e",
+      "size": 40577
+    },
+    {
+      "path": "packages/assets/svg/cell-membrane-helicase-11-pink-transporter-2-22a720ab.svg",
+      "sha": "cf8370862ce0439ace0211b2256cda553505e336",
+      "size": 3924
+    },
+    {
+      "path": "packages/assets/svg/cell-membrane-helicase-11-pink-transporter-4592e9a1.svg",
+      "sha": "a10b96befbe46ce5bb8f37f01a12f7f8f3605ce1",
+      "size": 2374
+    },
+    {
+      "path": "packages/assets/svg/cell-types-almacell-ipscs-83db26d2.svg",
+      "sha": "7b8742c186c72e6ca920f2d8dcd8ab0e4fe6d5fb",
+      "size": 3016
+    },
+    {
+      "path": "packages/assets/svg/cell-types-almacell-neural-precursors-ea756e61.svg",
+      "sha": "f70ef6358246c7e3e68b3993c0ff96c3050961ca",
+      "size": 4701
+    },
+    {
+      "path": "packages/assets/svg/cell-types-almacell-neurons-a35c655e.svg",
+      "sha": "78c12fdba90e5babbb43607f6e90c4355b4f8f26",
+      "size": 8273
+    },
+    {
+      "path": "packages/assets/svg/cell-types-ase-cell-balance-0470f3a0.svg",
+      "sha": "c2e7fcb8b6d216a912be65c4e44d31d09611a7f5",
+      "size": 3002
+    },
+    {
+      "path": "packages/assets/svg/cell-types-ase-cell-imbalance-727b3592.svg",
+      "sha": "4e082a75830355775ffbe83943010f408313a3c7",
+      "size": 4466
+    },
+    {
+      "path": "packages/assets/svg/cell-types-daniel-marcos-smooth-muscle-cell-v1-8cf2a193.svg",
+      "sha": "f0b085c8c1276ac3d73dede60ad034405543e85f",
+      "size": 20357
+    },
+    {
+      "path": "packages/assets/svg/cell-types-daniel-marcos-smooth-muscle-cell-v2-8755c483.svg",
+      "sha": "c6e3d439554429242a0f93b93c1dfd6c73ac52c1",
+      "size": 8978
+    },
+    {
+      "path": "packages/assets/svg/cell-types-durvesh-burhade-niliksha-structure-of-plant-cell-529c953f.svg",
+      "sha": "36617ad5cee5062e85002eb57b7fd72fcc1b54e6",
+      "size": 51162
+    },
+    {
+      "path": "packages/assets/svg/cell-types-ewaoz-redbloodcell-a3b0c11b.svg",
+      "sha": "007142d3d67c8d4271a0d2b28ee20b8376fd113b",
+      "size": 3287
+    },
+    {
+      "path": "packages/assets/svg/cell-types-jhonnyxc-cell-group-7cfe8409.svg",
+      "sha": "063b5f2f1e70cd96f13dc98a619559c686212ef2",
+      "size": 8979
+    },
+    {
+      "path": "packages/assets/svg/cell-types-marnie-maddock-simple-cardiomyocyte-f026ee48.svg",
+      "sha": "f678f484fb935fd350a26a5c39fb17500222b85d",
+      "size": 2507
+    },
+    {
+      "path": "packages/assets/svg/cell-types-marnie-maddock-simple-cell1-f366e80a.svg",
+      "sha": "b5cb9d2852fba8c2c714c4d7e1d7bb93bba5a3ba",
+      "size": 1215
+    },
+    {
+      "path": "packages/assets/svg/cell-types-xi-chen-1cell-pn4-zygote-ba8417e1.svg",
+      "sha": "2429c37f52004085c9e17156965f09c62e497973",
+      "size": 5185
+    },
+    {
+      "path": "packages/assets/svg/cell-types-xi-chen-2c-embryo-fcf71e18.svg",
+      "sha": "002abe5700b43abb6ff5eb0b50b9958f1e4edb5a",
+      "size": 7966
+    },
+    {
+      "path": "packages/assets/svg/cell-types-xi-chen-4c-embryo-style1-fa746b37.svg",
+      "sha": "a6e3ef10e328fde2241db278215543c49472ec2b",
+      "size": 13590
+    },
+    {
+      "path": "packages/assets/svg/cell-types-xi-chen-4c-embryo-style2-959b0966.svg",
+      "sha": "550a1b7caf65cf3d7014a01276f310142f0602fa",
+      "size": 8992
+    },
+    {
+      "path": "packages/assets/svg/cell-types-xi-chen-8c-embryo-4412587d.svg",
+      "sha": "5e27db117078e603cb9e1a34c5871f7fb688924d",
+      "size": 24096
+    },
+    {
+      "path": "packages/assets/svg/cell-types-xi-chen-mii-oocyte-6fdbc4dc.svg",
+      "sha": "ce08763622e5a58c817cd46a7f34567892521b0c",
+      "size": 17703
+    },
+    {
+      "path": "packages/assets/svg/chemistry-dbcls-flask-2-6d261e37.svg",
+      "sha": "64857e276aa4320626285326702a6c583552ddb7",
+      "size": 2057
+    },
+    {
+      "path": "packages/assets/svg/chemistry-dbcls-flask-3-empty-074808c5.svg",
+      "sha": "00b1477bcec7a2e48dd8087bd6c38d2fcac325fe",
+      "size": 1754
+    },
+    {
+      "path": "packages/assets/svg/chemistry-dbcls-flask-b9cd42a4.svg",
+      "sha": "7b536797057df4dac1854b6036c7a82458f79795",
+      "size": 3065
+    },
+    {
+      "path": "packages/assets/svg/chemistry-dbcls-graded-measuring-cylinder-51352a3c.svg",
+      "sha": "d545e19f503404dabd1ef1402d59a1599389cfbe",
+      "size": 12989
+    },
+    {
+      "path": "packages/assets/svg/chemistry-dbcls-reagent-bottle-b0a44148.svg",
+      "sha": "809d10bfc3bfa64273a7dea27f5d9e73acb9b920",
+      "size": 3820
+    },
+    {
+      "path": "packages/assets/svg/chemistry-dbcls-reagent-bottle-brown-4091e54e.svg",
+      "sha": "e0e568f9074c2c21bc71e0e02a001fd9140b1ff4",
+      "size": 2591
+    },
+    {
+      "path": "packages/assets/svg/chemistry-margot-riggi-biocondensate-co-concentration-a361e916.svg",
+      "sha": "cbba58ad7e30a2b47d203107105378476033f187",
+      "size": 10408
+    },
+    {
+      "path": "packages/assets/svg/chemistry-margot-riggi-biocondensate-concentration-e2baa3a2.svg",
+      "sha": "144212daeda33401fe1676b5cfe8d8d8344f3c5c",
+      "size": 10545
+    },
+    {
+      "path": "packages/assets/svg/chemistry-margot-riggi-biocondensate-homogenous-7b974e05.svg",
+      "sha": "b818f3de97fa404927cfa4b8d9bac2c74fdea432",
+      "size": 6306
+    },
+    {
+      "path": "packages/assets/svg/chemistry-margot-riggi-biocondensate-sequestration-856d7d40.svg",
+      "sha": "8e2d2c712307dc957e2afd605643cd36ccf345d7",
+      "size": 8065
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-alloy-adb5fe85.svg",
+      "sha": "ebb2c9494cbb81dc4cfee4e7ea85719df65d422e",
+      "size": 19135
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-alloy-gas-26841f2e.svg",
+      "sha": "f83439880aaea2f0838f0b95f1cb8c42cae0cf20",
+      "size": 21248
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-bottle-brown-protected-2c4e5b61.svg",
+      "sha": "20a08818d6acbcdb8f3a4b3f1215de2c48255b8f",
+      "size": 6922
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-bottle-transparent-protected-2d-a2c85e2e.svg",
+      "sha": "ba323d633af586e480f2575a1803a67d0efcb8dd",
+      "size": 5063
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-bottles-translucent-2d-7203cbb7.svg",
+      "sha": "72004ffd02db67893a70f1968380cd36f1fd0821",
+      "size": 7587
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-brown-bottles-2d-527617b1.svg",
+      "sha": "8c583986c54cff2d092c239bffcd9c5cbdb3c723",
+      "size": 7318
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-emulsion-94c90588.svg",
+      "sha": "50066e798824eef303881e62057b100f81281abd",
+      "size": 46098
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-particles-bubble-cff919c0.svg",
+      "sha": "af122b3551af5265cc7233c87a062086dbbc82a5",
+      "size": 18250
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-particles-foam-0ce43f16.svg",
+      "sha": "f8ce014d4dd8ed3b4e9c5f3b636e4985dfeef891",
+      "size": 37840
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-particles-salt-solution-eb5d8e5e.svg",
+      "sha": "199f6f705712cead3fa6da31477d6ef7a3c13101",
+      "size": 42797
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-particles-smoke-5f269ae0.svg",
+      "sha": "11f80a6751f8464587ee2c21a116c20c47f88516",
+      "size": 6958
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-particles-solids-2a73a2a9.svg",
+      "sha": "0ca64abe4a9461c9ed690816117a270e65342bf3",
+      "size": 28691
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-particles-solution-1d58fef1.svg",
+      "sha": "76275582a1456c96591b2b60dc0d15d52c674685",
+      "size": 42395
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-particles-solution-gasbubbles-126e1924.svg",
+      "sha": "3eeded96896f9a3db56d2e609af40a4145c0c3c8",
+      "size": 42643
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-particles-suspension-714f8d5d.svg",
+      "sha": "7a5296ccfa359f13a220f805cd312a730b12ff68",
+      "size": 45986
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-round-bottomed-flask-1-1000ml-8b3da319.svg",
+      "sha": "7ff0e3bf1a9004e82c7957a5dd536c7c17ae7428",
+      "size": 1393
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-round-bottomed-flask-1-100ml-4854b4ee.svg",
+      "sha": "07b4c4a350341f01985e71629398221df2da4047",
+      "size": 1339
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-round-bottomed-flask-1-2000ml-abffbd2b.svg",
+      "sha": "cf7e120436adb3a5abc0863aff4f78be68f5d183",
+      "size": 1412
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-round-bottomed-flask-1-250ml-415b52e9.svg",
+      "sha": "dc4e1a1275ddf4bed5b394ce6a93b27697b2033f",
+      "size": 1390
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-round-bottomed-flask-1-500ml-290812bc.svg",
+      "sha": "5792ccacaf229e825080bf1797c1d2b211f4be07",
+      "size": 1316
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-round-bottomed-flask-1-50ml-6f7155bb.svg",
+      "sha": "ce8be2c59f671d9fee02f489a6fc0943dc4c97e6",
+      "size": 1337
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-round-bottomed-flask-2-1000ml-eb8fb7e6.svg",
+      "sha": "e936568bc5b27530a3f64f00204255e74c3d7c78",
+      "size": 2264
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-round-bottomed-flask-2-100ml-f3a71bb1.svg",
+      "sha": "1e6e4feca4f1ed3c528e95d514371960579a893e",
+      "size": 2142
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-round-bottomed-flask-2-250ml-43520330.svg",
+      "sha": "d80148de1d38b9b98730ea6d37f1cf09b27e918b",
+      "size": 2266
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-round-bottomed-flask-2-500ml-194eee90.svg",
+      "sha": "da6b1dbe84e2b10ada1fa98e5c664e9043e3a797",
+      "size": 2203
+    },
+    {
+      "path": "packages/assets/svg/chemistry-openclipart-u-tube-d0c954c2.svg",
+      "sha": "7b9b1e2b4e3e94e5ff5852e057766e7f2cec1ad3",
+      "size": 17969
+    },
+    {
+      "path": "packages/assets/svg/chemo-and-bioinformatics-chenxinli-network-3ea21a4c.svg",
+      "sha": "88b05c5baa42a9bc316e311d11b0be3335d9df94",
+      "size": 6163
+    },
+    {
+      "path": "packages/assets/svg/chemo-and-bioinformatics-galaxy-galaxy-1bfacbdb.svg",
+      "sha": "d5a8aa11a28f5bd301e9d04b27d52406af2b4c87",
+      "size": 7287
+    },
+    {
+      "path": "packages/assets/svg/chemo-and-bioinformatics-james-a-fellows-yates-metromap-style-pipeline-workflow-components-9de34661.svg",
+      "sha": "bd6bdcfb258210c6ab4195d4a6ecef718fb367b1",
+      "size": 45957
+    },
+    {
+      "path": "packages/assets/svg/chemo-and-bioinformatics-maxime-u-garcia-double-bam-3555596d.svg",
+      "sha": "b96594b7c95374081ca767f7f454e00cff4df564",
+      "size": 4043
+    },
+    {
+      "path": "packages/assets/svg/chemo-and-bioinformatics-maxime-u-garcia-double-fastq-55e2bc19.svg",
+      "sha": "36b19ce4d4dabd5f133d5bf7a2de9803d9cd5413",
+      "size": 4051
+    },
+    {
+      "path": "packages/assets/svg/chemo-and-bioinformatics-maxime-u-garcia-multiple-vcf-51d1006b.svg",
+      "sha": "601d54ca77137f06f3edbfa960be0506eecb786e",
+      "size": 5897
+    },
+    {
+      "path": "packages/assets/svg/chemo-and-bioinformatics-maxime-u-garcia-single-bam-a898abf3.svg",
+      "sha": "bd9837b96b8d82d7cfb68dea8411a81468338e3d",
+      "size": 2284
+    },
+    {
+      "path": "packages/assets/svg/chemo-and-bioinformatics-maxime-u-garcia-single-fastq-5b27aab2.svg",
+      "sha": "4c2fcc85143ce57b4fa26dbcf44953729b86690e",
+      "size": 2288
+    },
+    {
+      "path": "packages/assets/svg/chemo-and-bioinformatics-phil-ewels-nf-core-logo-darkbg-8cb32d78.svg",
+      "sha": "c221ff5a3bc853ede2b2fdd4c5d06438f7a3b435",
+      "size": 8152
+    },
+    {
+      "path": "packages/assets/svg/chemo-and-bioinformatics-phil-ewels-nf-core-logo-lightbg-e98630ed.svg",
+      "sha": "9191010180ece7f583b66b3c7595e38b3e3f5c30",
+      "size": 14668
+    },
+    {
+      "path": "packages/assets/svg/chemo-and-bioinformatics-phil-ewels-nf-core-logo-mono-white-3819acbd.svg",
+      "sha": "1fbbd6ecf342d907ec8b1ca2fb8c7e16d5a53982",
+      "size": 7542
+    },
+    {
+      "path": "packages/assets/svg/chemo-and-bioinformatics-phil-ewels-nf-core-logo-square-99ff4172.svg",
+      "sha": "aa46e8f57d0ce882bc5ae7037c4ba512a210ffb6",
+      "size": 8563
+    },
+    {
+      "path": "packages/assets/svg/chemo-and-bioinformatics-pubchem-pubchem-logo-c62d3fd6.svg",
+      "sha": "6880b06af8665ede4cd416c0e56492d327090d5d",
+      "size": 6260
+    },
+    {
+      "path": "packages/assets/svg/computer-hardware-dbcls-serverroom-f653bd9b.svg",
+      "sha": "4d578436dd2e845d91ac3f35b02e8e6245395409",
+      "size": 66557
+    },
+    {
+      "path": "packages/assets/svg/computer-hardware-el-jayawant-cytoflex-68f933f1.svg",
+      "sha": "96acb0e5b4e2e226d5b502fd19406fd6cec8b98e",
+      "size": 12216
+    },
+    {
+      "path": "packages/assets/svg/computer-hardware-simon-durr-gpu-3d-9b035b7a.svg",
+      "sha": "b54ca5d970f6357f3d8eda5c0deed53c506a3ec7",
+      "size": 66725
+    },
+    {
+      "path": "packages/assets/svg/computer-hardware-simon-durr-hdd-30db3f9b.svg",
+      "sha": "b10a49acd78c4b0993dc44f09dcbb009a13343be",
+      "size": 76936
+    },
+    {
+      "path": "packages/assets/svg/computer-hardware-simon-durr-laptop-a9d53655.svg",
+      "sha": "11cd5c10433913352cbc769cffd3abe77dbb4614",
+      "size": 2900
+    },
+    {
+      "path": "packages/assets/svg/computer-hardware-simon-durr-nvidia-gpu-34af9366.svg",
+      "sha": "94b203a3819570558a71df77f1643bd7aad8cc6a",
+      "size": 6683
+    },
+    {
+      "path": "packages/assets/svg/computer-hardware-simon-durr-screen-ab2903f0.svg",
+      "sha": "09121aacd48653ad838389ca9000dbf7e945c708",
+      "size": 3542
+    },
+    {
+      "path": "packages/assets/svg/computer-hardware-simon-durr-workstation-7aa53cc5.svg",
+      "sha": "a16edb70bfc5e13171be32cd8422f570ae6c40d2",
+      "size": 4073
+    },
+    {
+      "path": "packages/assets/svg/epigenetics-xi-chen-single-nucleosome-2b11c6d9.svg",
+      "sha": "d4f7b89f1acb70e691afd6f5b64d0faaeeedd8ba",
+      "size": 2480
+    },
+    {
+      "path": "packages/assets/svg/epigenetics-xi-chen-transcription-machinery-beb4b5b6.svg",
+      "sha": "dd165ab415ca00b43f434f56a09c57036b0beb5b",
+      "size": 33405
+    },
+    {
+      "path": "packages/assets/svg/extracellular-matrix-daniel-marcos-proteoglycan-v1-83429459.svg",
+      "sha": "c961f92f0dfe886d88907929ecc2eb8d430956af",
+      "size": 15951
+    },
+    {
+      "path": "packages/assets/svg/extracellular-matrix-daniel-marcos-proteoglycan-v2-550b8474.svg",
+      "sha": "83dc7ecd6eb5611495125deb34f50ee9749f9d21",
+      "size": 13398
+    },
+    {
+      "path": "packages/assets/svg/general-items-dbcls-cricket-curry-1171df8c.svg",
+      "sha": "c6f4fcacafd1977fa2fea80197891c1f273cb634",
+      "size": 38498
+    },
+    {
+      "path": "packages/assets/svg/general-items-dbcls-insect-cookie-ab9080ca.svg",
+      "sha": "c7ea21e2ce52ce955200e4e4cf3b5d60db588d16",
+      "size": 61615
+    },
+    {
+      "path": "packages/assets/svg/general-items-helicase-11-mortar-adjust-da6c6e1a.svg",
+      "sha": "6e448a8f97cc26707480e8d8446cad235537b9d2",
+      "size": 6406
+    },
+    {
+      "path": "packages/assets/svg/general-items-kehan-thermometer-48a4fe3a.svg",
+      "sha": "9d6a6efe79b97553089678974f2d996faa35bb9a",
+      "size": 1554
+    },
+    {
+      "path": "packages/assets/svg/general-items-marcel-tisch-magnifying-glass-f85b1651.svg",
+      "sha": "bdfb142e5b772d4ef5bdc12c48d4205d488ddcd8",
+      "size": 2759
+    },
+    {
+      "path": "packages/assets/svg/general-items-openclipart-calculator-3740f8c0.svg",
+      "sha": "73820aabe03139b46525e9d941e23f68b29850d5",
+      "size": 87981
+    },
+    {
+      "path": "packages/assets/svg/general-items-openclipart-document-d63ee348.svg",
+      "sha": "4c328788648c39e26f99b360605f8c71958ae8cc",
+      "size": 5372
+    },
+    {
+      "path": "packages/assets/svg/general-items-openclipart-image-3a55cf26.svg",
+      "sha": "e5ae64c2b0fc373e7a3d67bcd95cf6f5b2ade490",
+      "size": 8818
+    },
+    {
+      "path": "packages/assets/svg/general-items-openclipart-smartphone-f15b533a.svg",
+      "sha": "fd7301c7e52bb5ac540902cbf81e13dbda4a0629",
+      "size": 30906
+    },
+    {
+      "path": "packages/assets/svg/general-items-openclipart-terminal-dc931c5f.svg",
+      "sha": "bccdb65c2f9b32cf922a51be6020503d697ef2ab",
+      "size": 877
+    },
+    {
+      "path": "packages/assets/svg/general-items-pooja-western-blotting-477d66b7.svg",
+      "sha": "3f094fda3d0806fd3930e14eed69b4fcda873fdd",
+      "size": 10910
+    },
+    {
+      "path": "packages/assets/svg/general-items-pooja-western-two-a2917fb5.svg",
+      "sha": "955693a841d6f15148f3eef4c008ebbd5e09b443",
+      "size": 10103
+    },
+    {
+      "path": "packages/assets/svg/general-items-riccardo-iacovelli-nitrile-gloves-97f6874a.svg",
+      "sha": "f28e4442e2e5af3127baa8ce40054e3e65bdfeee",
+      "size": 13865
+    },
+    {
+      "path": "packages/assets/svg/genetics-ananthakrishna-tantry-m--early-somite-stage-zebrafish-embryo-7165b22a.svg",
+      "sha": "5dd36b8039783b30fdca57fa743d93a7fdc31b57",
+      "size": 6834
+    },
+    {
+      "path": "packages/assets/svg/genetics-chenxinli-chromatin-domain-4cff44bf.svg",
+      "sha": "e651e240fa7c7d789412e23b17309d22ee29e7ab",
+      "size": 4684
+    },
+    {
+      "path": "packages/assets/svg/genetics-chenxinli-promoter-enhancer-loop-8c457d6f.svg",
+      "sha": "98bfeeb5acb27e205c966bfb233afc4da62b88a4",
+      "size": 2972
+    },
+    {
+      "path": "packages/assets/svg/genetics-chenxinli-promoter-enhancer-loop-tf-9c25b4fc.svg",
+      "sha": "687349e5210837eb2c796565e3e07f82ec8306e4",
+      "size": 4445
+    },
+    {
+      "path": "packages/assets/svg/genetics-helicase-11-chromosome-3-973ba611.svg",
+      "sha": "3e162ea722ff07843c9f40bdb9c0fd1ce59887b9",
+      "size": 4474
+    },
+    {
+      "path": "packages/assets/svg/genetics-helicase-11-chromosome-9-cb7c5400.svg",
+      "sha": "d280453d3622af50a6f9eaa3de5217d1967948b5",
+      "size": 2828
+    },
+    {
+      "path": "packages/assets/svg/genetics-helicase-11-deletion-mutation-2dc32dc2.svg",
+      "sha": "cb4bef0490aada25f02f7cfc74bd153091ad5a47",
+      "size": 5875
+    },
+    {
+      "path": "packages/assets/svg/genetics-helicase-11-insertion-b00e87c4.svg",
+      "sha": "580f80b7949c4aa4f5ee81120d66fdf7abd48388",
+      "size": 6734
+    },
+    {
+      "path": "packages/assets/svg/genetics-helicase-11-inversion-e570bea1.svg",
+      "sha": "2691a2793d59082b505416f72ea476729cf5b4b8",
+      "size": 23782
+    },
+    {
+      "path": "packages/assets/svg/genetics-helicase-11-snp-21ca889c.svg",
+      "sha": "5a3979d77613dc8d440a1fe24c6a473c3b7c476d",
+      "size": 13978
+    },
+    {
+      "path": "packages/assets/svg/genetics-helicase-11-snp-deletion-01573b21.svg",
+      "sha": "52b32daa271171f586c3a07806bf9bf7b2074871",
+      "size": 5175
+    },
+    {
+      "path": "packages/assets/svg/genetics-helicase-11-str-3d1d99a5.svg",
+      "sha": "089c727487982f0970686ee57fb8e6fbd88b9fb4",
+      "size": 28682
+    },
+    {
+      "path": "packages/assets/svg/genetics-marcel-tisch-crispr-cas9-f328eaec.svg",
+      "sha": "f7fadf0ae6da370c298b03574d830b9eca8c186e",
+      "size": 7561
+    },
+    {
+      "path": "packages/assets/svg/genetics-marcel-tisch-crispr-plasmid-897ba7c4.svg",
+      "sha": "f600090084c3fa5469c905394b1b1d97d20fc4f9",
+      "size": 3390
+    },
+    {
+      "path": "packages/assets/svg/genetics-marcel-tisch-sequence-histogram-3a4b1a91.svg",
+      "sha": "65237167c73c0da5ba34f2f116c1b580934a8108",
+      "size": 1418
+    },
+    {
+      "path": "packages/assets/svg/genetics-ncbi-geo-logo-8ccf2c0a.svg",
+      "sha": "3ed69e7d4c839eb74d6fbc2afeba7bf30d5df019",
+      "size": 6505
+    },
+    {
+      "path": "packages/assets/svg/genetics-pacbio-img-sequencer-long-read01-fb7c9d35.svg",
+      "sha": "18d62acbfe45272426da716d64fe46c28d12e8a6",
+      "size": 1937
+    },
+    {
+      "path": "packages/assets/svg/genetics-pacbio-img-sequencer-long-read02-24b75b68.svg",
+      "sha": "f5d155f777fc17e79b0ed235140ef7f5c755b557",
+      "size": 5499
+    },
+    {
+      "path": "packages/assets/svg/genetics-pacbio-img-sequencer-long-read03-6fb90953.svg",
+      "sha": "2966b528c7c4aa9fb7117521fc10b054d578e309",
+      "size": 2443
+    },
+    {
+      "path": "packages/assets/svg/genetics-pacbio-img-sequencer-long-read05-dedf2b83.svg",
+      "sha": "9c80cb7f2ca2866ee0a702661b61c50f694f9d88",
+      "size": 7738
+    },
+    {
+      "path": "packages/assets/svg/genetics-pacbio-img-sequencer-shor-read06-6bda5907.svg",
+      "sha": "dab914516267e5d784e6713f84d1562d4a256512",
+      "size": 8005
+    },
+    {
+      "path": "packages/assets/svg/genetics-pacbio-img-sequencer-short-read01-2f833734.svg",
+      "sha": "2c3341588bc13f7492de6b8e2fcc7fabdd35ee09",
+      "size": 5965
+    },
+    {
+      "path": "packages/assets/svg/genetics-pacbio-img-sequencer-short-read03-eb492108.svg",
+      "sha": "9ec448b62ce8f8cae773e14c4072422a52c485d3",
+      "size": 1846
+    },
+    {
+      "path": "packages/assets/svg/genetics-pacbio-img-sequencers01-4b868f52.svg",
+      "sha": "968d9dc5ca395e24178d49af8b2b5c4c6b9fce80",
+      "size": 36065
+    },
+    {
+      "path": "packages/assets/svg/genetics-rahel-khdhr-damaged-dna-4b1e08a4.svg",
+      "sha": "d45f684d618400194ecb976e66d53919dd84910c",
+      "size": 3441
+    },
+    {
+      "path": "packages/assets/svg/genetics-umasstr-6-well-plate-cell-culture-4fc6e5ac.svg",
+      "sha": "c3aecece9585338e4c4eefc54492d1902c775fbe",
+      "size": 5143
+    },
+    {
+      "path": "packages/assets/svg/genetics-umasstr-aav-adenovirus-15799015.svg",
+      "sha": "5ada228fbf8ea6776b705727f5ffc23c445e604f",
+      "size": 7798
+    },
+    {
+      "path": "packages/assets/svg/genetics-umasstr-budding-yeast-a74b2a1e.svg",
+      "sha": "4acacac352e9c454b33c3d7eec1be482ee241e10",
+      "size": 1153
+    },
+    {
+      "path": "packages/assets/svg/genetics-umasstr-crispr-cas9-expression-vector-5463aaa7.svg",
+      "sha": "cf45315b42200c8157c7042235ef94673e2fb187",
+      "size": 28317
+    },
+    {
+      "path": "packages/assets/svg/genetics-umasstr-crispr-cas9-expression-vector-cloning-d8a0817e.svg",
+      "sha": "cc7e3ccd1d2cacf181b746eb459f5e83e153bf7e",
+      "size": 8468
+    },
+    {
+      "path": "packages/assets/svg/genetics-umasstr-illumina-sequencing-reads-a6e8d729.svg",
+      "sha": "85b42d17a6521b2fb7fb27890caafdde03abe649",
+      "size": 8838
+    },
+    {
+      "path": "packages/assets/svg/genetics-umasstr-plasmid-library-1d68f758.svg",
+      "sha": "34578060463cce04a400d2d3bdc8f7ae7d567d83",
+      "size": 87509
+    },
+    {
+      "path": "packages/assets/svg/genomics-bjoern-usadel-illumina-sequencing-colorcalling-efb11542.svg",
+      "sha": "cf05bab102bf4c91679f91607edcac9974fc2929",
+      "size": 30386
+    },
+    {
+      "path": "packages/assets/svg/genomics-chenxin-li-riparian-plots-7db18320.svg",
+      "sha": "ff5a9c7f20a3101e486028ffec0b83041ca1f43f",
+      "size": 22722
+    },
+    {
+      "path": "packages/assets/svg/genomics-chenxinli-biosynthetic-gene-cluster-bafcf458.svg",
+      "sha": "491d1556ef49c04dd7ac8581276b7fb1f35adca0",
+      "size": 4618
+    },
+    {
+      "path": "packages/assets/svg/genomics-chenxinli-tn5-chromatin-atac-f42b5a9e.svg",
+      "sha": "a5f79893a7f906d43a3b20189c4b3be02e15ec2f",
+      "size": 14255
+    },
+    {
+      "path": "packages/assets/svg/genomics-geert-van-geest-ont-sequencing-e4c58b9c.svg",
+      "sha": "e71adb12832c733434742cffe2ff02445a6ac748",
+      "size": 22467
+    },
+    {
+      "path": "packages/assets/svg/human-physiology-fabian-mikulasch-pyramidal-neuron-414cfb38.svg",
+      "sha": "f7bd0f698f19170365591716d6d76f5805354471",
+      "size": 28562
+    },
+    {
+      "path": "packages/assets/svg/human-physiology-jan-clusmann-fibrotic-liver-786c34d3.svg",
+      "sha": "b7e3cd24ef7d474e66f2ccf850e14a2bf14c8b4b",
+      "size": 42742
+    },
+    {
+      "path": "packages/assets/svg/human-physiology-jan-clusmann-healthy-liver-7d21c976.svg",
+      "sha": "b65d7980686f49834b3740d4909d6a31eef7ca19",
+      "size": 8037
+    },
+    {
+      "path": "packages/assets/svg/human-physiology-marcel-tisch-drugs-19c43d91.svg",
+      "sha": "00c2aad95e8322704344d99c1f7c9a78124e0b3d",
+      "size": 4834
+    },
+    {
+      "path": "packages/assets/svg/human-physiology-marcel-tisch-patient-490f7821.svg",
+      "sha": "9d10548cf9b203ed346803dedf21f7db1b3f6649",
+      "size": 6797
+    },
+    {
+      "path": "packages/assets/svg/human-physiology-marcel-tisch-patient-mutant-f93364da.svg",
+      "sha": "76e4815e5443a3378443c09259cd72cd0ae37c43",
+      "size": 61770
+    },
+    {
+      "path": "packages/assets/svg/human-physiology-marcel-tisch-pill-blue-163be33f.svg",
+      "sha": "044f7bc68e5d5f1d34106fef27c35473612fb498",
+      "size": 1479
+    },
+    {
+      "path": "packages/assets/svg/human-physiology-marcel-tisch-pill-green-ae898827.svg",
+      "sha": "0b230fee8dc93a5f463824a9aa80dff59068fe15",
+      "size": 1408
+    },
+    {
+      "path": "packages/assets/svg/human-physiology-marcel-tisch-pill-purple-451ae836.svg",
+      "sha": "5a81a100ae98e9e62f416c5d473ff07fc92a5903",
+      "size": 1416
+    },
+    {
+      "path": "packages/assets/svg/human-physiology-marcel-tisch-pill-red-5a6993d8.svg",
+      "sha": "088d9ff098c3dcc47c5dcee870b6f1798643f06a",
+      "size": 1419
+    },
+    {
+      "path": "packages/assets/svg/human-physiology-marcel-tisch-pill-yellow-ff0256a0.svg",
+      "sha": "ba913f6e760295b498a61f02f9ce034718143e08",
+      "size": 1390
+    },
+    {
+      "path": "packages/assets/svg/human-physiology-va-syringe-with-blood-6679f950.svg",
+      "sha": "8c44a25355e09b8f0040a610d2e9f8e005f2c91a",
+      "size": 14993
+    },
+    {
+      "path": "packages/assets/svg/imaging-b-gideon-bergheim-fluoresent-bead-blue-5aecd9c3.svg",
+      "sha": "4552929a6c5f5a939f481b7e6fca0b5b3a090eef",
+      "size": 1093
+    },
+    {
+      "path": "packages/assets/svg/imaging-b-gideon-bergheim-fluoresent-bead-green-455f3153.svg",
+      "sha": "01f2ce150ed0740c03c22e26cee55b6e0516b178",
+      "size": 1063
+    },
+    {
+      "path": "packages/assets/svg/imaging-b-gideon-bergheim-fluoresent-bead-orange-21d7207f.svg",
+      "sha": "9aa716ea8b735c687c0d827987f04dfdbafa05c4",
+      "size": 1096
+    },
+    {
+      "path": "packages/assets/svg/imaging-b-gideon-bergheim-fluoresent-bead-red-c69625b2.svg",
+      "sha": "26b9e1e097974db7a4e70655adc4797ee6f35b18",
+      "size": 1096
+    },
+    {
+      "path": "packages/assets/svg/imaging-b-gideon-bergheim-fluoresent-bead-yellow-ba371637.svg",
+      "sha": "38cd9b435fe7ace661789f8d3fb248547401d4ab",
+      "size": 1098
+    },
+    {
+      "path": "packages/assets/svg/imaging-margot-riggi-hydrophilic-droplet-hydrophilic-surface-f1004185.svg",
+      "sha": "1394cec9d27e5efa29c22bad8aeea0461f268c92",
+      "size": 2764
+    },
+    {
+      "path": "packages/assets/svg/imaging-margot-riggi-hydrophilic-droplet-hydrophobic-surface-9a912d58.svg",
+      "sha": "61e56b8cf6c742e27925a5777edae88b5aca5910",
+      "size": 2792
+    },
+    {
+      "path": "packages/assets/svg/imaging-margot-riggi-hydrophobic-droplet-hydrophilic-surface-6f25e5c1.svg",
+      "sha": "99f12726909fb93acea8cafaa61c75710c2eac8b",
+      "size": 2814
+    },
+    {
+      "path": "packages/assets/svg/imaging-margot-riggi-hydrophobic-droplet-hydrophobic-surface-13172dab.svg",
+      "sha": "2f153eb4c7a045f98899fcf215df5c650e815080",
+      "size": 2765
+    },
+    {
+      "path": "packages/assets/svg/imaging-margot-riggi-right-angle-imaging-526e8077.svg",
+      "sha": "b4432ce25b2976a83bb50dfc99fa7754eb5a28ff",
+      "size": 8001
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-ase-histone-complex-0089515b.svg",
+      "sha": "211a5b96444c7a00ab60db5b67aac7e88391e785",
+      "size": 8953
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-ase-histone-complex-acetylated-8472bf38.svg",
+      "sha": "35b70fa8a95c9ab24f77ff139a3bd4c83e015dd8",
+      "size": 13014
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-dbcls-alpha-helix-b0f36587.svg",
+      "sha": "a2dfa03d1b0985121b34e24a3896af96d10208ba",
+      "size": 1179
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-dbcls-protein-colored-1262951d.svg",
+      "sha": "92e64b664dbaeb954e8137f321155163d6ba8f9b",
+      "size": 47636
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-dbcls-protein-monochrome-8f89c96f.svg",
+      "sha": "ca01fa4b13bc55cb2a117d97c2c94b04f40436f2",
+      "size": 17098
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-hugo-wioland-f-actin-60484bf5.svg",
+      "sha": "96576e684fc18285d0f49905f8fbe0de9342e3ef",
+      "size": 48238
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-jaiganesh-endoplasmic-reticulum-a03b278f.svg",
+      "sha": "6ad4e3b67578b729eb28bd9cc5b202907c895c38",
+      "size": 4797
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-jaiganesh-mitochondria-2fb620b7.svg",
+      "sha": "c95208c90906eb049b083b63c2083e2d74652c41",
+      "size": 4587
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-jaiganesh-proteasome-6a087d9e.svg",
+      "sha": "0d1d22672df2ba4ccdaf487a1f281d26d46d78c4",
+      "size": 9416
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-jaiganesh-ribosome-700dc2e0.svg",
+      "sha": "5ac0cea6e2a1a562ba95d8a4ae2a2e0230e3ed65",
+      "size": 6380
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-margot-riggi-cd4-cb9a880e.svg",
+      "sha": "804763beb2e8b12bfa86683c66b9a85dccfac6cc",
+      "size": 516
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-margot-riggi-heterochromatin-protein-d8d07582.svg",
+      "sha": "1eecb7a9e19855fdf3c6d3edbfce969073cd010a",
+      "size": 3714
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-margot-riggi-linear-chromatin-948854b6.svg",
+      "sha": "ba287633193c96e0cf798a93944861e25b1e6909",
+      "size": 13672
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-margot-riggi-phase-seperated-chromatin-6e5da282.svg",
+      "sha": "70bde47261358d004a2d2b5d2199d6e1927652d8",
+      "size": 39511
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-margot-riggi-rubisco-3d6125d9.svg",
+      "sha": "51dcd9f72bee01ee8af7a502424013437cd6a707",
+      "size": 19485
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-margot-riggi-rubisco-activity-74cf4a57.svg",
+      "sha": "35450bdde7dc33e7a206731cc3866a29827ffbc4",
+      "size": 24569
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-margot-riggi-tcr-activation-122b3f3b.svg",
+      "sha": "761b13753320a29d314299385b6ff1ab7e18ec23",
+      "size": 8508
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-margot-riggi-tcr-cd3-70130a59.svg",
+      "sha": "d82a0a8099c1b7b41f3ab9f0cf0d503c83599afd",
+      "size": 1872
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-margot-riggi-transcription-factor-rna-a8c03d41.svg",
+      "sha": "54f9fca61389520c9cf4d05469ba6a71bd5b667d",
+      "size": 30552
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-mariana-ruizvillareal-average-prokaryote-cell-unlabled-8378225d.svg",
+      "sha": "9106f85bb53cb9cae7b762f5e58203d2c24c8996",
+      "size": 84800
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-marnie-maddock-simple-mitochondria-network-b4b720f1.svg",
+      "sha": "8a412e993fad88c6374af3e5d0ed98dad555f3e8",
+      "size": 18366
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-marnie-maddock-simple-mitochondria-network2-88fbfca0.svg",
+      "sha": "f229900dffb71308f315769e0ddb198fca710564",
+      "size": 26937
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-marnie-maddock-simple-mitochondria-punctate-3fe01637.svg",
+      "sha": "fcf8823ea847bd66cfdcdc1e0b3b6db40969efcf",
+      "size": 3750
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-marnie-maddock-simple-mitochondria-rod-4cc7a8fb.svg",
+      "sha": "89f87bb6e483c1407dc71e4799b98b77826f47bb",
+      "size": 8760
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-rahel-khdhr-bacterial-ribosomes-with-mrna-4f27499f.svg",
+      "sha": "8d377fc96c1391a3e135406be7b60cc910b7adda",
+      "size": 26658
+    },
+    {
+      "path": "packages/assets/svg/intracellular-components-simon-durr-zincfinger-4239a31e.svg",
+      "sha": "9bd8142b7b8c1a6b49ee8330df8b67c2d1d40326",
+      "size": 16794
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-autoclave-1ab84c6b.svg",
+      "sha": "bff42f91157f95bf60d74c0692d66acee40fb009",
+      "size": 12779
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-centrifuge-big-abac9359.svg",
+      "sha": "cab94ff0b592b2a39ba7e571c8c9960aff06e9fd",
+      "size": 35346
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-cleanbench-7db9f768.svg",
+      "sha": "c3c818ceb20c9a4fe6d887cecf22920e51a53fd4",
+      "size": 22506
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-confocal-scanning-laser-microscope-cslm-7d1132f4.svg",
+      "sha": "f720a93236c2ca94acb797f33b61f1950e7a8ff5",
+      "size": 58802
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-desktop-electron-microscope-c1440a3d.svg",
+      "sha": "2dd50b6881430b34252acb04a9723e1e307e22c8",
+      "size": 11264
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-dna-sequencer-7d7bfd2b.svg",
+      "sha": "b3d3fca9b8a3dc862b9dd93da74bc827888aafce",
+      "size": 55649
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-freezer-18bb6860.svg",
+      "sha": "3f88fab1d585aa44f3aa62b7a6e48747fdf71160",
+      "size": 25597
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-genome-sequencer-5-35f81f95.svg",
+      "sha": "32a872b4841e523dd51f09dc16a30c0f5192db4f",
+      "size": 12528
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-genome-sequencer-6-7d21c132.svg",
+      "sha": "41f088a430588e43add5915131d7d0d21eeba12b",
+      "size": 19255
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-genome-sequencer-7-ba28015d.svg",
+      "sha": "a1c30fdaef922f16f33864faf18e1175360c5c79",
+      "size": 17958
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-genome-sequencer-8-8cf77653.svg",
+      "sha": "c1dd9be52076da164890399c8aad42a362a55cb5",
+      "size": 59884
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-genomesequencer-1-98a33aa2.svg",
+      "sha": "8880251462be9de546bf73790f3072038535bacb",
+      "size": 37280
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-genomesequencer-2-2eb189d8.svg",
+      "sha": "ed6c9201c4019075b597f566f2716c7aa44170f6",
+      "size": 7674
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-genomesequencer-4-99a0f236.svg",
+      "sha": "fdcee08e800a45a9193e9723565b3b2564e140ee",
+      "size": 84568
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-genomesequencer9-2b866520.svg",
+      "sha": "05f5e84c9a304eaedd7e4c69f910165654441c2f",
+      "size": 66874
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-illumina-miseq-b2882cb7.svg",
+      "sha": "6692b012c81de35be3d066ae7ce5770bc3a0438c",
+      "size": 17420
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-low-speed-centrifuge-2edf5b0e.svg",
+      "sha": "2a652b9685413913634161519adc5820d310c62e",
+      "size": 11148
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-medical-ampoule-60c6600e.svg",
+      "sha": "872848693fe929377c9902306af4cddb7947eb4f",
+      "size": 32486
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-microscope-stereo-720bab91.svg",
+      "sha": "0bd3ee9d3bde905a8aa465bc3ca1a6b489358317",
+      "size": 34232
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-microtube-closed-d1c25498.svg",
+      "sha": "f8d133bf7c4774e441f757f8818a115df19c62d6",
+      "size": 11289
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-mortar-2-b72ba57a.svg",
+      "sha": "7c2f575b52d0900d2f7239778c4f45dafde840a8",
+      "size": 45530
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-nmr-spectrometer-86e76159.svg",
+      "sha": "063fb03292116a8be72808561142e40cc56d7345",
+      "size": 51255
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-ph-meter-2184553f.svg",
+      "sha": "470f0c7544e80d383b5a9cf7a80c5f9d63b61c9c",
+      "size": 15258
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-ring-tweezers-9b6c1897.svg",
+      "sha": "24532bd2c7cef025bb5329d55d59826a8f4a8b0a",
+      "size": 2581
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-scanning-electron-microscope-sem-25042b94.svg",
+      "sha": "f81a76c482792fb3819996dce6044b5ec4d57e21",
+      "size": 63213
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-shaker-47718c54.svg",
+      "sha": "7d9e4b54d9c78dea7674f9e5435514369fa3c645",
+      "size": 9697
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-thermalcycler-pcr-2-7b37cdee.svg",
+      "sha": "3f1a2fa9288a3ba1bf4a3e7eff8b88eda4185458",
+      "size": 10114
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-thermalcycler-pcr-81a1c94f.svg",
+      "sha": "b62e4963ca69eb991da2179d4b11817e3e0e42dc",
+      "size": 13095
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-transmission-electron-microscope-tem-ee9bdc37.svg",
+      "sha": "d8a0c2a10bd67e1840daad4554818f37d5148ca4",
+      "size": 34887
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-tweezers-no5-45-2aec12c1.svg",
+      "sha": "be84f991e88ca53161aa6ef07af821ae06add357",
+      "size": 9983
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-tweezers-no5-dcb622f1.svg",
+      "sha": "ab57e168c31ac1ffae8613a8af9fc9c623138a39",
+      "size": 4718
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dbcls-vaccine-bottle-443504af.svg",
+      "sha": "33c7008eb5011f506f600e05f60c4e1494b4c82e",
+      "size": 35608
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-derek-croote-flow-cytometer-cell-sorter-dda33448.svg",
+      "sha": "2104d3282f1e142c6048955302d449f03c95a74c",
+      "size": 3875
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-derek-croote-round-bottomed-flask-cartoon-e0d7d61e.svg",
+      "sha": "ef114ebd351dcb8a3669c33b83aaaee54f9be788",
+      "size": 12540
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-derek-croote-simple-syringe-cartoon-fbe59066.svg",
+      "sha": "df69e4144c0d418fbbbe627854ec4d90da95f6fe",
+      "size": 9172
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-dominykas-microfluidic-36b3048d.svg",
+      "sha": "72622709ac945b91ead7b55650a9f6babaf5f5aa",
+      "size": 21252
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-graham-delafield-chromatography-b40345c4.svg",
+      "sha": "da52d41bf900662dfedd9c5bb22530ff3fa61f4a",
+      "size": 15750
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-helicase-11-1-5-tube-fe720875.svg",
+      "sha": "05fc7eb74dfb042a1ba36c1041280f12f3dacea8",
+      "size": 4215
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-helicase-11-6-well-2-468258e2.svg",
+      "sha": "af2c3e606f17f4af5a8d1ed63992cfd39388d4a1",
+      "size": 11219
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-helicase-11-96-well-d3554fd9.svg",
+      "sha": "f71834fef215e8b35db1bda179e98a70d128db4a",
+      "size": 54004
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-helicase-11-blue-bottle-c01aafe3.svg",
+      "sha": "76e10c7811f7016e1cadb454d12004b7b999c8b7",
+      "size": 14097
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-helicase-11-bottle-d2af0d81.svg",
+      "sha": "f87962b8968655c24d6801af8d25457e5e5472ef",
+      "size": 7675
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-helicase-11-chemical-bottle-violet-b8339687.svg",
+      "sha": "522090d7933fdf6c8df35cef4cb297173141d1f1",
+      "size": 13988
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-helicase-11-falcon-15-empty-b30ad982.svg",
+      "sha": "f86c30718ae2a2c87c5a26dbc85b8f09278c276d",
+      "size": 10869
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-helicase-11-tube-blood-f0a4ceb1.svg",
+      "sha": "17604e9ef40a8b3978a728656a6907a5b37bcd61",
+      "size": 4797
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-helicase-11-yellow-bottle-5a19454e.svg",
+      "sha": "e23ae730e0a2e1c9d7da26acabeac5db40f38d30",
+      "size": 13468
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-kehan-erlenmeyer-filled-0d5df8b0.svg",
+      "sha": "c5bf2b76e18cbb888c742a43f0149944408fc36e",
+      "size": 7385
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-kehan-incubator-e4cc4f80.svg",
+      "sha": "6fcee0f64916d83ca3bc4646de674ab0c67a820d",
+      "size": 15081
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-kehan-ln2-tank-20ec4c40.svg",
+      "sha": "b3cdb04859e411e85fd92926e595f711c4161caf",
+      "size": 13095
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-kehan-qpcr-machine-c8499b6e.svg",
+      "sha": "4f49b4ad397c6a0808d85af42a17fa1b8f636026",
+      "size": 16240
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-kehan-sonicator-0ba5219a.svg",
+      "sha": "3e420f52b2ad19c1823dd68041b5a9d753720760",
+      "size": 42487
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-kehan-tecan-plate-reader-efe95d2b.svg",
+      "sha": "b8a133b89afe4d52b350d3ef1e28da3954d600d4",
+      "size": 11928
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-kehan-vortex-mixer-39aba8fb.svg",
+      "sha": "37636e66f188787f6a3d4000764061a5e2cd30ac",
+      "size": 16079
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-kehan-water-bath-13c3d5bf.svg",
+      "sha": "ff3402960d78ad426d703ef7aa835274cb363a47",
+      "size": 29874
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-luis-vollmers-bomb-caloriemeter-a015bfa7.svg",
+      "sha": "79422f6ef7b98630931417f147b4f4c79f95a93c",
+      "size": 23626
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-marcel-tisch-bioreactor-373d209a.svg",
+      "sha": "e808c4b15b1c463a74fe251bcf48b8776db4d1d4",
+      "size": 8281
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-marcel-tisch-micro-carrier-7fe0b7a2.svg",
+      "sha": "1c3f0f7540cd6b5b3c78efe440d9a280215165d3",
+      "size": 2172
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-marcel-tisch-microfluids-chip-55e57936.svg",
+      "sha": "8ff2838b011725dac2dfd16ebc7fdd9ff759d43c",
+      "size": 1883
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-marcel-tisch-recording-pipette-4cbc6c36.svg",
+      "sha": "2fda7331134d8b96a72222210bf67ccd8fe4f227",
+      "size": 1091
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-marcel-tisch-spinning-flask-9c63613d.svg",
+      "sha": "c27abb2f694f54847f07ef00715b87adc348b21b",
+      "size": 89440
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-marcel-tisch-t75-flask-5470eb19.svg",
+      "sha": "6dc8297b4897b7fb03637d9e4b6b45d458ed5b83",
+      "size": 4020
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-openclipart-clamp-2d-closed-049e910a.svg",
+      "sha": "c9fa84c978b50674b7fac1e948cdbbeef4cc4ef8",
+      "size": 1898
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-openclipart-clamp-2d-open-78a710e2.svg",
+      "sha": "135cb50584322371bb859eddedd407acb6e9f656",
+      "size": 1905
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-openclipart-clamp-2d-side-e1b7e2cc.svg",
+      "sha": "a0f2ae36b63431f531748147b7f9e1c157d6eb09",
+      "size": 2078
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-openclipart-dewar-big-5a78f8fa.svg",
+      "sha": "5a0e93f2a1e3c19b48f6d5db4fe531ab0cacbaba",
+      "size": 14031
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-openclipart-distillation-cbe8372d.svg",
+      "sha": "0a07f724733778aa0e77dfdb62cb32aa0142d256",
+      "size": 27646
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-openclipart-dropper-bottles-adcb03ec.svg",
+      "sha": "fd6762b31259ae936f25722d7120578395ad1136",
+      "size": 19103
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-openclipart-dropper-e3d18f7b.svg",
+      "sha": "6d081cbfd228d37e9304a29dc140cb2a7b3fe820",
+      "size": 3752
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-openclipart-dropper-glas-d326032b.svg",
+      "sha": "8b73a1c681672985f8d5d29c00ec3b1279a753d2",
+      "size": 2272
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-openclipart-dropper-plastic-1b01b834.svg",
+      "sha": "8b1d41abe65324b6feb8cf6fc3e1848cacd72261",
+      "size": 2831
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-openclipart-fractional-distillation-e6da0b5d.svg",
+      "sha": "026f8049015d740a427e831c2e47704941e807d6",
+      "size": 34522
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-openclipart-glass-rod-5e5ee77d.svg",
+      "sha": "2aa1de137754412ac76885d95536af474521c3f1",
+      "size": 644
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-openclipart-lab-tong-4e4c7801.svg",
+      "sha": "3d2369d6adcf501b28cbce2945cbb9b568d9ce0a",
+      "size": 3949
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-openclipart-laboratory-scissor-jack-55d82123.svg",
+      "sha": "416d304a2d944c5cedd3765c9a34dfe0cb3fa608",
+      "size": 2763
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-openclipart-laboratory-stands-caf61e6a.svg",
+      "sha": "e0c2204b761def9e27eb1b945c2cb77aefd4c63d",
+      "size": 59893
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-openclipart-spatula-side-1905be01.svg",
+      "sha": "3d34fe757c0f8da958a6f2788fe295c26b16f38c",
+      "size": 393
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-openclipart-spatula-top-02963116.svg",
+      "sha": "00bff6ffeaff1371e5e1f6258328df4e88b8233b",
+      "size": 480
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-openclipart-spoon-spatula-side-0dd30310.svg",
+      "sha": "646614b09d152f611b65fa58dbc301661d76a32d",
+      "size": 937
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-openclipart-spoon-spatula-top-38e01c85.svg",
+      "sha": "3075138b18a26b01f95a72e2873258867917d44f",
+      "size": 913
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-pooja-falcon-15-b2e2d64e.svg",
+      "sha": "e9c4ddae44cd441a13668341a6092b33764c1094",
+      "size": 11488
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-samuel-nestor-meckoni-weck-jar-with-media-df5ad25f.svg",
+      "sha": "1074eef7c16043c4021514105a935f07d308eee5",
+      "size": 3096
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-sasha-sundstrom-gas-chromatograph-gc-5720aabc.svg",
+      "sha": "7c023a323fb31b8f4f7e578331f5dd3b3795bbf5",
+      "size": 64701
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-sasha-sundstrom-mass-spectrometer-ms-94f5fe49.svg",
+      "sha": "2bf43ed7f20c58f75c86a269dacda6a4b65390b5",
+      "size": 88030
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-xavax-1000-ml-erlenmeyer-flask-97a2890a.svg",
+      "sha": "aaaee7d9ee5208cb8fc68a12cb9918ed5467e93c",
+      "size": 9050
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-xavax-beakers-027a3466.svg",
+      "sha": "efe20852d8428a698236ee78984732790dc9392a",
+      "size": 21165
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-xavax-fernbach-flask-870dd7ec.svg",
+      "sha": "c376c27f86873c40f526f51256ab2d93ae8a54c9",
+      "size": 3742
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-xavax-graduated-cylinder-low-form-250ml-0847bb9a.svg",
+      "sha": "975e6a7e1a05b37995969937ebe4d27ccb619b45",
+      "size": 14540
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-xavax-graduated-cylinder-tall-form-250ml-9521c21b.svg",
+      "sha": "0172537bcbf26d1a1822c29598a701875d63e909",
+      "size": 30684
+    },
+    {
+      "path": "packages/assets/svg/lab-apparatus-xi-chen-singlecell-droplet-overloading-5db7ef4b.svg",
+      "sha": "2106ffdb51f3f4d3dca49bd7a86487a0983091d7",
+      "size": 88189
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-fang-fangyang-intelligence-f2b5229a.svg",
+      "sha": "9bb9564167e1c265c93699ea53be08b9caf0f1db",
+      "size": 5762
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-francois-chollet-keras-7ba8e30b.svg",
+      "sha": "06624d4d9ee2503fa478d0d2972b64c447c80de4",
+      "size": 1469
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-google-colab-3defe38c.svg",
+      "sha": "9d9bf20318ff443ce96ed87781cae0a1d6b79a94",
+      "size": 1488
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-julia-julia-9cc1d982.svg",
+      "sha": "73d8f42f3b312973a9a369c0e4f712e9f92a5537",
+      "size": 3258
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-noelia-ferruz-attention-mechanism-6fe198cf.svg",
+      "sha": "7e6de0f7c951f0df22b0a33295112a775bf6af42",
+      "size": 13622
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-noelia-ferruz-convolutional-network-63d2dd7e.svg",
+      "sha": "08a5e0147da9a7739bacb395b9402989e57b802f",
+      "size": 5383
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-noelia-ferruz-hidden-markov-model-675ce5b7.svg",
+      "sha": "0585c1fac42178194b36a182a04366919c3ab96e",
+      "size": 11104
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-openclipart-ai-bulb-0a18e333.svg",
+      "sha": "3b4e9461af061884c3613a113c27735de9b7b9fd",
+      "size": 20129
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-openclipart-ai-cognition-e4e925e5.svg",
+      "sha": "4e6f96832e0b22382dcb879635b6718bd4e8ac69",
+      "size": 7466
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-openclipart-ai-head-86d2404a.svg",
+      "sha": "f86f331ebb1e1a030c3f52863f9e872ef8145583",
+      "size": 46611
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-python-python-logo-notext-5aa4f9c2.svg",
+      "sha": "a24e70db16c38d469091b20ab24b3c08500d3b58",
+      "size": 3636
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-rcoreteam-r-cfd69979.svg",
+      "sha": "097e83e4fe793800b824f5f38f0daa60e1bffbbd",
+      "size": 1994
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-rust-rust-92431d54.svg",
+      "sha": "77452eb7b234f39aeb766b2edb10935a05aac298",
+      "size": 7426
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-simon-durr-ai-63b57c4a.svg",
+      "sha": "665968b72bd34afefd36bf5f83b26ff8a01ea454",
+      "size": 22836
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-simon-durr-algorithm-f8967b02.svg",
+      "sha": "766809d954135740ce1f20dba87efe4a6d34e97c",
+      "size": 7448
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-simon-durr-autoencoder-9230c05f.svg",
+      "sha": "5583f81d417b9f264b1d8d9e9381b30946ed4693",
+      "size": 23633
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-simon-durr-automation-7a2e0ef7.svg",
+      "sha": "d73baeadac753787f5678fb865c1b9dacb3adf54",
+      "size": 2820
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-simon-durr-classification-45d76f1e.svg",
+      "sha": "13c2033611499c6e2441073944047158b7bd3e0a",
+      "size": 10385
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-simon-durr-datamining-de224bba.svg",
+      "sha": "cbd3d62b87cd076a1157f7c5580722a46b46b6c7",
+      "size": 12579
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-simon-durr-genetic-algorithm-fd69bacc.svg",
+      "sha": "ac7cceaf83b95d1e10b5f48e03d231cf6b6e8f1c",
+      "size": 12751
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-simon-durr-model-layers-c74c4eda.svg",
+      "sha": "cdd4eb8cd710e8868c3ae91f8fc73e09c2980aa6",
+      "size": 6882
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-simon-durr-neural-network-1-c01e3241.svg",
+      "sha": "b3adf6be2a7e8d4baea0fe515da6f0b0cdf9c4d2",
+      "size": 4113
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-simon-durr-pipeline-9d5e23a2.svg",
+      "sha": "1d19ff2ace03766d1daf723da8072d85a9a06b6d",
+      "size": 16116
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-simon-durr-relu-c6a071d5.svg",
+      "sha": "b31f5902f520138e0d767af0efdf6548f7e12d1f",
+      "size": 2230
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-simon-durr-sigmoid-783c59c1.svg",
+      "sha": "1bca5035ae8d84239d0805d1126acc9aec993917",
+      "size": 1175
+    },
+    {
+      "path": "packages/assets/svg/machine-learning-simon-durr-variational-autoencoder-7fa6afee.svg",
+      "sha": "29b45ced6bc1473674a6f0d3d1cc3495d40aec45",
+      "size": 41867
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-centrifuge-6de9e200.svg",
+      "sha": "703d98ada95798d10be8fb62547e89b2bde5e0fe",
+      "size": 8187
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-conidia-47dda6af.svg",
+      "sha": "2511d9a8c3be02893c9ea06e6dadf3cd769f2d8c",
+      "size": 8157
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-conidia-germlings-mycelium-three-a9bbbb37.svg",
+      "sha": "f3511ac63c7e9a5ec28bdb8e8a8f65d393acfeb8",
+      "size": 40949
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-conidia-germlings-myeclium-95c5e584.svg",
+      "sha": "4c0388dfa62b803e9020abc7b48abe961e2478b8",
+      "size": 43990
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-conidia-germlings-myeclium-colour-a2801ee3.svg",
+      "sha": "0f127d875caab3fa0ba911ac5aba417466b5c744",
+      "size": 44026
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-conidia-orange-43eae965.svg",
+      "sha": "9069a667458364410f95c779b974b9a2e689dd6f",
+      "size": 8168
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-conidia-red-bc9d5a74.svg",
+      "sha": "fc44436401c42720218736c41ca6f11dba029c40",
+      "size": 8168
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-conidia-yellow-08333f82.svg",
+      "sha": "a659b53f060eec7bc68b5dfae89205dbb04e9e87",
+      "size": 8168
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-eppendorf-dilutionseries-5258371e.svg",
+      "sha": "6c0c0d1f570e795ad9c0125c6b718403a99fa281",
+      "size": 9143
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-erlenmeyer-withcirclelabel-e01185c5.svg",
+      "sha": "b1e9a406297d1463a8699384239b1ef48c6a2fb6",
+      "size": 4222
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-erlenmeyer-withlabels-b97c8add.svg",
+      "sha": "f1528152e11dcab2e01a410c76a65d025bbf2b50",
+      "size": 18495
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-erlenmeyer-withrectanglelabel-54dd6953.svg",
+      "sha": "3f73c3099800e10a0203e0326500810e55b7b738",
+      "size": 15879
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-falcon-conidia-germlings-mycelia-5271b6d7.svg",
+      "sha": "737dacf3cbe1818bdb33596e158791038070cd59",
+      "size": 48689
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-falcon-label-0980d98a.svg",
+      "sha": "561d88e2c399286a5131d78addd85f314bb5985e",
+      "size": 8711
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-falcon-sorbitol-overlay-11c2b561.svg",
+      "sha": "bdeffd9fff96cb7b4ff10abc588309d52ce26d04",
+      "size": 12140
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-germlings-da9a0241.svg",
+      "sha": "f5696c2c6d8f6c25fa453fd995c92c744d70a0a9",
+      "size": 9330
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-germlings-orange-87b959b4.svg",
+      "sha": "1fd89571922063e87510a6b5a639d28bb5c50639",
+      "size": 8497
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-germlings-red-f12ef647.svg",
+      "sha": "bf4bac35eac100b1bd67e06240f15d0495d1f94c",
+      "size": 8497
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-germlings-yellow-ac132677.svg",
+      "sha": "4128466fb2b08098169821a364fc568e3ebda194",
+      "size": 8532
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-mycelium-5481b397.svg",
+      "sha": "31016c953e1b5849150998f84960ef8145daaf12",
+      "size": 22264
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-mycelium-orange-6c42875d.svg",
+      "sha": "91393dcffc3ea4cd14aac303b99ecced163edfe7",
+      "size": 22314
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-mycelium-red-7f28df90.svg",
+      "sha": "00ca7e7853065ca80dcaf4b9644fa362b892552b",
+      "size": 22279
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-mycelium-yellow-99f75fca.svg",
+      "sha": "d09d7ecd81a449a5b49a746ceb5179e96e0d9861",
+      "size": 22279
+    },
+    {
+      "path": "packages/assets/svg/microbiology-andi-wilson-pacbiosequencer-a1cd3252.svg",
+      "sha": "d4d7197ac229517c4be88e214d7399c9a1b77c7b",
+      "size": 6394
+    },
+    {
+      "path": "packages/assets/svg/microbiology-dbcls-electrophoresis-gel-7872db2b.svg",
+      "sha": "3c933fbb3c813c72cb55fa9478306f8fbde442ed",
+      "size": 8920
+    },
+    {
+      "path": "packages/assets/svg/microbiology-dbcls-fission-yeast-25829c63.svg",
+      "sha": "c2e58b9d2b105e844de98a81b335e8f5380187b3",
+      "size": 3954
+    },
+    {
+      "path": "packages/assets/svg/microbiology-divakar-badal-inverted-microscope-a9cad795.svg",
+      "sha": "9cbb809f79e25f12d5fe8522547efb62b64278c7",
+      "size": 53160
+    },
+    {
+      "path": "packages/assets/svg/microbiology-ewa-oz-yeast-b3bfd3f0.svg",
+      "sha": "aa46879a1cb2d5393f2df31748ed69dbbff12e95",
+      "size": 45174
+    },
+    {
+      "path": "packages/assets/svg/microbiology-james-lloyd-bacteria-swimming-99f20e3d.svg",
+      "sha": "487efb755b161dec36a0b23cadd641b79e2eaa40",
+      "size": 10152
+    },
+    {
+      "path": "packages/assets/svg/microbiology-openclipart-96-well-plate-2d-0c8720ea.svg",
+      "sha": "bdaf13af90d2022c9b627bff21f41e52efba8a32",
+      "size": 37965
+    },
+    {
+      "path": "packages/assets/svg/microbiology-openclipart-agarose-gel-c20cb714.svg",
+      "sha": "c7e9e9302da25315254c16e96b7d47df3dc79081",
+      "size": 3979
+    },
+    {
+      "path": "packages/assets/svg/microscope.svg",
+      "sha": "8b7c461d017e09295485c833bdfd2a0a25847a65",
+      "size": 42244
+    },
+    {
+      "path": "packages/assets/svg/mitochondrion.svg",
+      "sha": "d203b05a9e19a750e5ae08725401ebb1b3b7130e",
+      "size": 18242
+    },
+    {
+      "path": "packages/assets/svg/molecular-modelling-emmett-leddin-angle-e5a2e20e.svg",
+      "sha": "d05140fea747bf9f1bc07a219cb0446fb23990d6",
+      "size": 2037
+    },
+    {
+      "path": "packages/assets/svg/molecular-modelling-emmett-leddin-bond-61d8dbc6.svg",
+      "sha": "42ae73ca1cc8890f4a37a9c6bb9a1768a036da53",
+      "size": 1519
+    },
+    {
+      "path": "packages/assets/svg/molecular-modelling-emmett-leddin-coulomb-c550b7e9.svg",
+      "sha": "8f12f3d8a020e7d3957cc737b0787df4554eb6b8",
+      "size": 3559
+    },
+    {
+      "path": "packages/assets/svg/molecular-modelling-emmett-leddin-dihedral-9fe2c467.svg",
+      "sha": "cfa8cca7e6969982f2cecca9f9b963d65615a09c",
+      "size": 3112
+    },
+    {
+      "path": "packages/assets/svg/molecular-modelling-emmett-leddin-van-der-waals-9a372b07.svg",
+      "sha": "e60b8f3d72be35d271de46d0ab1b5b506f10e0f1",
+      "size": 2364
+    },
+    {
+      "path": "packages/assets/svg/molecular-modelling-gromacs-gromacs-5b66f7b3.svg",
+      "sha": "73a88730d8eb36834853ef4361f018918b411e99",
+      "size": 24007
+    },
+    {
+      "path": "packages/assets/svg/molecular-modelling-openclipart-database-colored-45653cba.svg",
+      "sha": "0d8038c16deaba2f658aacf87c0d5c1fc51d434d",
+      "size": 8705
+    },
+    {
+      "path": "packages/assets/svg/molecular-modelling-openclipart-database-eb79db74.svg",
+      "sha": "dc150123ffde46d33df52f3279cc97e5127dd280",
+      "size": 8045
+    },
+    {
+      "path": "packages/assets/svg/molecular-modelling-simon-durr-chemical-library-31d6adfa.svg",
+      "sha": "ac43bed02caa0bf054a64f1ceffc4421452ceba9",
+      "size": 41533
+    },
+    {
+      "path": "packages/assets/svg/molecular-modelling-simon-durr-coulomb-interaction-f83c14d1.svg",
+      "sha": "9a8bd8b8bc04d5df7f3f3f56537be2580e430cf9",
+      "size": 27844
+    },
+    {
+      "path": "packages/assets/svg/molecular-modelling-simon-durr-forcefield-f4fb131d.svg",
+      "sha": "f405e6991dc023e785605b927aa6992b2ba8acc3",
+      "size": 80933
+    },
+    {
+      "path": "packages/assets/svg/molecular-modelling-simon-durr-protein-backbone-schematic-e591e5bc.svg",
+      "sha": "15310f3def0936c48f7c9f016a1a1842695515e6",
+      "size": 19197
+    },
+    {
+      "path": "packages/assets/svg/molecular-modelling-simon-durr-qmmm-f44e57be.svg",
+      "sha": "feb274996e71a3b673b3ed7ebd53cda14436f3ff",
+      "size": 38166
+    },
+    {
+      "path": "packages/assets/svg/molecular-modelling-simon-durr-smiles-0937b8d9.svg",
+      "sha": "2b69414d8f4d9d6b82ba0f2a66e76e0b479b5330",
+      "size": 18506
+    },
+    {
+      "path": "packages/assets/svg/nanotechnology-glauco-nobrega-nanofluid-33e3be4c.svg",
+      "sha": "eaddcf19fb4440007c9ecce555e91943734045d1",
+      "size": 10445
+    },
+    {
+      "path": "packages/assets/svg/nanotechnology-rahel-khdhr-nanoparticle-601d23a7.svg",
+      "sha": "bff4859f58d2bc62a1f47b5e62896e958a2da72b",
+      "size": 2524
+    },
+    {
+      "path": "packages/assets/svg/nanotechnology-rahel-khdhr-sharp-nanoparticle-9dab5ed5.svg",
+      "sha": "7d6ef118fd4bca97dfa34c76e11b7fec7d704cee",
+      "size": 3198
+    },
+    {
+      "path": "packages/assets/svg/nanotechnology-rahel-khdhr-silver-nanoparticle-077c3f4b.svg",
+      "sha": "bf7066b9eda1362eabe5b0b1d86e4b24fd8f2a97",
+      "size": 2449
+    },
+    {
+      "path": "packages/assets/svg/neuroscience-eric-r-cole-rat-optogenetic-implant-e6e459d6.svg",
+      "sha": "1642f86fbbf83bf495270efe2ea91c8940f2d965",
+      "size": 22111
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-dbcls-a-dna-3a1844ca.svg",
+      "sha": "2fa96b0a5dc6ea6e4ae4f8939a8a972c2921bbd8",
+      "size": 15905
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-dbcls-b-dna-24c96c25.svg",
+      "sha": "15e424cf0254c944cbbdce810be77bc72bb9c954",
+      "size": 15829
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-dbcls-c-dna-77b3e2f8.svg",
+      "sha": "caa2def100b25e241c955a4f6ed406215ddbd5f1",
+      "size": 13367
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-dbcls-crispr-cas9-pink-0816f062.svg",
+      "sha": "842469258a4c2837a81a1c3b937593a5895bc6d2",
+      "size": 7509
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-dbcls-dna-colored-8ee4bb84.svg",
+      "sha": "e10cca10cf72d625589b36af87248ec29993c4f7",
+      "size": 21745
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-dbcls-dna-monochrome-58292347.svg",
+      "sha": "79cf96dcc3ffd00d51fa1a2a5762a08567d2bb5e",
+      "size": 12544
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-dbcls-histone-da784614.svg",
+      "sha": "fbad79f9374320419b33db3c74bac94ee88cba93",
+      "size": 37720
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-dbcls-mrna-vaccine-vector-f118cc6d.svg",
+      "sha": "93c524d745c845d231739295a472d85dc59c53bc",
+      "size": 55235
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-dbcls-plasmid-l-8b381189.svg",
+      "sha": "4078ec98599767a2c73d7bb0025b97f2aeec4e20",
+      "size": 29119
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-dbcls-plasmid-l-insert-dna-6a99ae3e.svg",
+      "sha": "b075578c1cbde99ed4f6d7aa77a97ee7a5019568",
+      "size": 29075
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-dbcls-plasmid-s-8dbcd121.svg",
+      "sha": "b3fd48942d31040726d78c9d93b2bc58b83263df",
+      "size": 41812
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-dbcls-plasmid-s-insert-dna-3af410c2.svg",
+      "sha": "3c4594347ad6e11db169170631511d4d2aae9d06",
+      "size": 41129
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-dbcls-rna-bulge-2e275dcf.svg",
+      "sha": "3e71892f548e63a06279c92ece31522223bb01d0",
+      "size": 1594
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-dbcls-rna-hairpin-loop-a340d96f.svg",
+      "sha": "309f2f52f0e36ebedb0d1f853eb3d104c87a9138",
+      "size": 1219
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-dbcls-rna-internal-loop-0549546e.svg",
+      "sha": "d83346a1e1f10c8ec20cef40e4d3bb81949749cb",
+      "size": 1628
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-dbcls-rnai-5ac02b3b.svg",
+      "sha": "c021f1b507e93a028a79f10e0bae22dbe6f9445a",
+      "size": 10811
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emilyadaniel-plasmid-3-a1473e33.svg",
+      "sha": "c2b1f68897dff391e7708cfebddd86d103805bbc",
+      "size": 1404
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emilyadaniel-plasmid-4-436a3cd8.svg",
+      "sha": "848e49daa9ae038c2415526589581688cf0181db",
+      "size": 1406
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-5-carboxylcytosine-af3c0ae1.svg",
+      "sha": "0772b8995f047f6732abd2609a9bcbd75f42d3a4",
+      "size": 2466
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-5-formylcytosine-e003be5e.svg",
+      "sha": "9f54bcdff47153b36eae59d75c11728efd5e2a68",
+      "size": 2182
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-5-hydroxymethylcytosine-9feaeb54.svg",
+      "sha": "3fcaf6c607583a71bd3b0b140264d28da15f1db7",
+      "size": 2238
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-5-methylcytosine-3cc2d35c.svg",
+      "sha": "85aa4ec33f2ca0142d86c9942dbf1aaa3dcbe54a",
+      "size": 1955
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-adenine-477782c7.svg",
+      "sha": "1bcedb416d21055ea3fbbe937b52291232ee981f",
+      "size": 2539
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-cytosine-191c717f.svg",
+      "sha": "00c8133e5ac4eeba2524ec6ce7c18595791d9d01",
+      "size": 1866
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-guanine-9f45dde0.svg",
+      "sha": "decee4c45f820757189fcf05cd75671b972dc4f7",
+      "size": 2504
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-nucleotide-a-0-43a03199.svg",
+      "sha": "b0b31b5bf9ae599da87fcf38ff4f16bbc05b1b93",
+      "size": 1190
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-nucleotide-a-ul-2cedcd58.svg",
+      "sha": "e9ad83a2a88cb1e27a0c83b23ddd0ac8b5b831f2",
+      "size": 577
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-nucleotide-c-0-6a4f5d77.svg",
+      "sha": "585c345c225f41888b501afbe0a493653e2ff30b",
+      "size": 2179
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-nucleotide-c-ul-714d8035.svg",
+      "sha": "e9927d936667b6442da39cae63bc51b157e11f3c",
+      "size": 1563
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-nucleotide-g-0-62f8a0cf.svg",
+      "sha": "92e78e3d998c996802d8261ef8099af8f5180e1f",
+      "size": 1146
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-nucleotide-g-ul-96481374.svg",
+      "sha": "8c6f17e0e81cdf60838e90576d79d46e41584361",
+      "size": 531
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-nucleotide-t-0-088e9d9c.svg",
+      "sha": "4846d6ab94359edf80a9cc206299d33b4003d4a0",
+      "size": 1151
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-nucleotide-t-ul-c64b8dbc.svg",
+      "sha": "6b5743225cc5c0acdb8f46099de26b469c3fa19c",
+      "size": 535
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-nucleotide-u-0-78a11fe9.svg",
+      "sha": "2e3ff7228f23848eec5f0633bd0a3272b3ff0971",
+      "size": 1154
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-nucleotide-u-ul-ec15e08c.svg",
+      "sha": "729a74dfb61acc893bf75680da72742580d6ce8f",
+      "size": 538
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-thymine-c80d4408.svg",
+      "sha": "bca1cc3728d01895377d29127edd48984fc47fac",
+      "size": 1777
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-emmett-leddin-uracil-4ff1a26c.svg",
+      "sha": "f0f667245fbf884d8181a40bb50c4ad12f1a3c84",
+      "size": 1733
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-james-lloyd-trna-secondary-structure-73dd782c.svg",
+      "sha": "6b7c3d3abf7c2f16c4a082c4cacf8def06895824",
+      "size": 23991
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-marnie-maddock-simple-dna-backbone-e2744f18.svg",
+      "sha": "8e3f51f2e03b6baa72840acff59895b87aa915cf",
+      "size": 6385
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-pauline-franz-chromatin-histones-9f80fbf6.svg",
+      "sha": "ae1d7cc489728f795548f62cce01919648fb15ea",
+      "size": 6154
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-samuel-nestor-meckoni-ssdna-single-stranded-134e0508.svg",
+      "sha": "25cedb455401a5772671c3b22c944b9d576c1d97",
+      "size": 11535
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-simon-durr-adp-82baef5b.svg",
+      "sha": "e3f7244697960d9d75a0ed9656fdb95aaee10ad2",
+      "size": 7166
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-simon-durr-amp-dc4fa1ed.svg",
+      "sha": "4a164fcb45e43164ec5b7adf85f88b2916fa1a62",
+      "size": 5254
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-simon-durr-atp-9abbb1c1.svg",
+      "sha": "7f30ff6e5f73dd6573e6e55603af8602979fc58d",
+      "size": 9069
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-simon-durr-camp-6c129272.svg",
+      "sha": "b2f7ad8db4ac655cdd432844fe2268385a79ceba",
+      "size": 5097
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-simon-durr-cgmp-86c2384e.svg",
+      "sha": "413afb4f6913bffa8ff6f9092b940920cfe66207",
+      "size": 6357
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-simon-durr-gdp-1ff65c74.svg",
+      "sha": "3abf7e9943e3079bf699329115d0653c8260097b",
+      "size": 8415
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-simon-durr-gmp-0f737eb9.svg",
+      "sha": "53304338f37859146249bf4153cc61ee89382a8f",
+      "size": 6509
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-simon-durr-gtp-5023ee42.svg",
+      "sha": "016c74573087e9e990ab09df42b8369c322df3da",
+      "size": 10318
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-simon-durr-inorganic-phosphate-534393d2.svg",
+      "sha": "c1d71028c1efda6d2c3594a062eece6a0ba016ae",
+      "size": 2095
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-simon-durr-plasmid-2-494d6d1e.svg",
+      "sha": "5b0253925de401f838e1756376f17b7d4b9ff077",
+      "size": 1015
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-simon-durr-restriction-enzyme-49b87875.svg",
+      "sha": "37b787f99d27e637d082f81f15b555d7465588fd",
+      "size": 11732
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-umasstr-cas9-expression-vector-361a1f4e.svg",
+      "sha": "61b9f9a7e1534b835ed96108c6604f6a38b3ed8a",
+      "size": 6842
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-umasstr-crispr-cas9-vector-d18646de.svg",
+      "sha": "24e0540ec5ca38fdc62f5782264e08e623dedee6",
+      "size": 27391
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-umasstr-lentivirus-library-07f32c6b.svg",
+      "sha": "10d2ac6afd2d8bd7590dc9ab93b15d765eefccdc",
+      "size": 19686
+    },
+    {
+      "path": "packages/assets/svg/nucleic-acids-umasstr-transposase-tn5-atac-chromatin-3cd17552.svg",
+      "sha": "77fb0a690ad52faef1b9bb76e70946c9e058a203",
+      "size": 12625
+    },
+    {
+      "path": "packages/assets/svg/oncology-helicase-11-apoptosis-2-f51e2d7f.svg",
+      "sha": "ca2efdcbc6e012c894d2e608574624a973e4d5f3",
+      "size": 5277
+    },
+    {
+      "path": "packages/assets/svg/oncology-helicase-11-apoptosis-8fd55358.svg",
+      "sha": "5833aec54df880f1f8b41d94e45f616f76efee7e",
+      "size": 9292
+    },
+    {
+      "path": "packages/assets/svg/oncology-helicase-11-electro1-c73c8839.svg",
+      "sha": "9a6dffd95532df84173cc914d41312c7d8a89c62",
+      "size": 13466
+    },
+    {
+      "path": "packages/assets/svg/oncology-helicase-11-enzyme-antibody-2a4e3a55.svg",
+      "sha": "2b2059c1caf827584f5ee351915f0e9baf551ffc",
+      "size": 3821
+    },
+    {
+      "path": "packages/assets/svg/oncology-helicase-11-facs-8184923a.svg",
+      "sha": "ab00f69e1c1f26b5ec5ae0d0f5adec20b93d36cb",
+      "size": 10810
+    },
+    {
+      "path": "packages/assets/svg/parasites-stefan-kusch-powdery-mildew-spore-with-appressorium-c933ff6d.svg",
+      "sha": "fb27baaf2c4fdf1b4869d0c916c41fd0e72ab62c",
+      "size": 59119
+    },
+    {
+      "path": "packages/assets/svg/people-other-b-gideon-bergheim-scientist-female-00349c8f.svg",
+      "sha": "cc01988ed000370c41536f78055fa7625a1fab07",
+      "size": 58964
+    },
+    {
+      "path": "packages/assets/svg/peptides-samuel-nestor-meckoni-c-terminal-signal-peptide-scheme-5db793aa.svg",
+      "sha": "40db1ea39fc2dd3ddcf328a84afe04b282c40858",
+      "size": 2016
+    },
+    {
+      "path": "packages/assets/svg/peptides-samuel-nestor-meckoni-internal-signal-peptide-scheme-20f60d65.svg",
+      "sha": "532bf4b49018586a1b5f42676ced66d8eb7de54f",
+      "size": 2010
+    },
+    {
+      "path": "packages/assets/svg/peptides-samuel-nestor-meckoni-n-terminal-signal-peptide-scheme-7dd25884.svg",
+      "sha": "8b1b74d25ac6f8f933eabd4fd82b4f13bbc4bf79",
+      "size": 2007
+    },
+    {
+      "path": "packages/assets/svg/phage.svg",
+      "sha": "20143eb26b7ad12af2247835e24468491692cd79",
+      "size": 24125
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-alexis-maizel-stages-of-lateral-root-development-eb39c964.svg",
+      "sha": "319feaddc1f92453e18feb6561fa29f148006252",
+      "size": 89958
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-ciera-martinez-tomato-auxin-developing-bb9a1e68.svg",
+      "sha": "13f50c1095b0442582c71b36a9ee4b4615040737",
+      "size": 25622
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-daniel-carvalho-soybean-cartoon-07a1dc28.svg",
+      "sha": "0bb6e8b250dd9dc8ca7f612b785c8da5176fc8fb",
+      "size": 71111
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-daniel-carvalho-soybean-cartoon-v2-5b6d5561.svg",
+      "sha": "06bfc589e132e2f9b6385184da9c2bd63b8a5e31",
+      "size": 72281
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-dbcls-arabidopsis-thaliana-eda8d843.svg",
+      "sha": "95219f6e8f9bc649cca3c34b40e94f7289a594ff",
+      "size": 65722
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-dbcls-cyanobacteria-c3e93edd.svg",
+      "sha": "25f549c8a8e5fc32617535847feba7becca8fdb3",
+      "size": 83718
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-dbcls-tobacco-285a28c4.svg",
+      "sha": "a1d49c55bdc5e1e37d9131ee5d0b9a485b094651",
+      "size": 29356
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-erin-sparks-rice-diagram-0d868afb.svg",
+      "sha": "01fe004b83e5fadf0bb9884d52e095f6f68ed207",
+      "size": 40376
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-frederic-bouche-arabidopsis-flower-2-3fa5c83e.svg",
+      "sha": "0249bbaaeca7daac9953372bdd28127baf0be9f3",
+      "size": 6562
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-frederic-bouche-arabidopsis-flower-7acea64b.svg",
+      "sha": "7d3451bca4da25ee1946c9c2b5f482db381b1da5",
+      "size": 42131
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-frederic-bouche-arabidopsis-inflorescence-981b36f1.svg",
+      "sha": "8abe5528cfa1a59344fe747c2a930fdc9359032e",
+      "size": 42522
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-frederic-bouche-arabidopsis-plant-000080db.svg",
+      "sha": "95909fe8e7c9c6fa9ca9ad78c1552de599a29ad7",
+      "size": 61612
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-frederic-bouche-arabidopsis-root-cross-section-89e5706c.svg",
+      "sha": "561010c6a0571db67d57dab61bbfbd2fb4558473",
+      "size": 16164
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-frederic-bouche-arabidopsis-whole-plant-hydroponics-versus-soil-45b7ade2.svg",
+      "sha": "f2024462779d793629b4bfa95b467613558bb548",
+      "size": 42300
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-ggplantmap-ggpm-ms-root-crosssection-a66cd4bc.svg",
+      "sha": "2fea93ab21a12338e1917f8441456142f2a1890c",
+      "size": 42942
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-gina-vong-dicot-apicalhook-77f9936e.svg",
+      "sha": "0aa619aa802985fd2fe284c0725400164af11fc5",
+      "size": 1363
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-gina-vong-dicotseedling-62e50978.svg",
+      "sha": "4000740ed99a38beab01b28ef607689f7a4c1e80",
+      "size": 2987
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-gina-vong-leaf-8931234a.svg",
+      "sha": "7706069d5ac4d51fbf551c4ffabe1a50720ae82e",
+      "size": 1372
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-gina-vong-lemna-09aabbc2.svg",
+      "sha": "a1d438971af7767b545cf61cbc0a27ebc67c75b9",
+      "size": 514
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-guillaume-lobet-maize-plant-10d3c645.svg",
+      "sha": "e13042c695fb0ac04ad241383a95f7535f035987",
+      "size": 17039
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-james-lloyd-arabidopsis-deeproots-76b462f3.svg",
+      "sha": "f36d067566ef9c2767241729bd0f123b7e1645d4",
+      "size": 51696
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-james-lloyd-arabidopsis-normalroots-0e24e2c0.svg",
+      "sha": "d34b266965ab1411cba2d5a8df3cfd2ffb41f5b5",
+      "size": 41175
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-james-lloyd-arabidopsis-shallowroots-f5dbc3ba.svg",
+      "sha": "f0bb6a53e222e8f3b0d0ac56230cdf43370f36ee",
+      "size": 52374
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-james-lloyd-arabidopsisseedlings-be3e367b.svg",
+      "sha": "dd94f9bc10e92d7e4a9e9faa7da0479fa3d73bd3",
+      "size": 8977
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-james-lloyd-arabidopsistopview-1060bb39.svg",
+      "sha": "2d09e93e920ab86bb53f782396890ff4609eb726",
+      "size": 49846
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-james-lloyd-moss-gametophore-ade70e62.svg",
+      "sha": "0f8f2625ac7ca13c4d7c9d069556325ac0f70f47",
+      "size": 19472
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-james-lloyd-moss-protonema-buds-b9a4179e.svg",
+      "sha": "0840f3db4965e4a90b1de173c9f409a3b5a59726",
+      "size": 73878
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-james-lloyd-moss-protonema-ff69dbcc.svg",
+      "sha": "d5d2e5d429817d87e1761efd77edc9c576b36e7f",
+      "size": 16965
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-james-lloyd-tomatofruit-3d216c96.svg",
+      "sha": "3aa079686edf71d24089263d654ba6c2642e2502",
+      "size": 39410
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-plant-illustrations-physcomitrella-patens-988e01fa.svg",
+      "sha": "aa3b485f5d53677411c66e86e3590b358d49de46",
+      "size": 22314
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-plant-illustrations-plant-axes-bc1d80fa.svg",
+      "sha": "b264ceb0f94d91cb950335294944045eff70bc8e",
+      "size": 30323
+    },
+    {
+      "path": "packages/assets/svg/plants-algae-samuel-nestor-meckoni-utricularia-trap-22f6f04d.svg",
+      "sha": "9fda894370717b1249cdfeeb370075874aa86168",
+      "size": 5796
+    },
+    {
+      "path": "packages/assets/svg/procedures-dbcls-light-dark-test-48c1f1a5.svg",
+      "sha": "708415927ab70eb3dbc1e6e7dcab242d7b71be1d",
+      "size": 47651
+    },
+    {
+      "path": "packages/assets/svg/procedures-dbcls-pheromone-fail-c721ecf7.svg",
+      "sha": "c255139751a3f796af513c698c9c2d28da33c1d1",
+      "size": 72873
+    },
+    {
+      "path": "packages/assets/svg/procedures-dbcls-pheromone-success-42723c94.svg",
+      "sha": "1b083f55b8d94700996cdf4c7946e0ac91b26ef0",
+      "size": 45998
+    },
+    {
+      "path": "packages/assets/svg/procedures-dbcls-porsolt-forced-swim-test-f7c5e3e9.svg",
+      "sha": "6c530221a6d7741a1088bac450e80fc248a8b520",
+      "size": 9105
+    },
+    {
+      "path": "packages/assets/svg/procedures-dbcls-protein-purification-colored-bf1302bf.svg",
+      "sha": "65a6f0695404420aafc1f28d9359c470f8b9bf3a",
+      "size": 33758
+    },
+    {
+      "path": "packages/assets/svg/procedures-dbcls-protein-purification-monochrome-1d232f82.svg",
+      "sha": "05bb5650a73d78c9c151cd13b1c96565fb696799",
+      "size": 31766
+    },
+    {
+      "path": "packages/assets/svg/procedures-dbcls-tail-suspension-test-1da3babf.svg",
+      "sha": "ba5c198efb8e7de9dcd3d9c7c626f4ad263bff28",
+      "size": 10916
+    },
+    {
+      "path": "packages/assets/svg/receptors-channels-helicase-11-simple-receptor-2-89f81ff3.svg",
+      "sha": "ce0ba81a9b92952bbe567e42c5e3f1a6018ae358",
+      "size": 1764
+    },
+    {
+      "path": "packages/assets/svg/receptors-channels-marcel-tisch-calcium-channel-852e8085.svg",
+      "sha": "7addf4d6e3f412ec84c5f4cd4b07cdccf5d9f73b",
+      "size": 36483
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-acute-2cf51876.svg",
+      "sha": "d1194faa2e63b9098a9db9592be272b59db2152a",
+      "size": 1404
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-acute-text-e876a2fc.svg",
+      "sha": "0e94be17ed787cb66a5f1673bdf8473e620712f8",
+      "size": 9713
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-biohazard-text-65016349.svg",
+      "sha": "7011452a9f95c53d2e57790bef6482617b259c1f",
+      "size": 16477
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-chronic-3c219b2e.svg",
+      "sha": "8304974c267e72b24956e3ea697afcd6b168c51e",
+      "size": 14706
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-chronic-text-fa42d07a.svg",
+      "sha": "a51bccded911a33ea800257e9c64195ca3fecd6f",
+      "size": 25320
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-corrosive-7384587d.svg",
+      "sha": "7b8f4a78ec5815d87739bbd51b979b329085f339",
+      "size": 13229
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-corrosive-text-1f59199d.svg",
+      "sha": "07700fdd455f2a8cb1b49990cce51ad98e19c629",
+      "size": 22465
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-cryogenic-text-ab5695a1.svg",
+      "sha": "d8854c60e0fe7a8e112508884282d0baf2c86d32",
+      "size": 28128
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-cytotoxic-waste-text-52bfa577.svg",
+      "sha": "dd49c4c3093584dd1db1c60aa6e1d5bd7aec0db2",
+      "size": 20097
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-dinosaur-text-f0752fc0.svg",
+      "sha": "60462596f0ada4c080d75fcd8d5ce216fcb3fdf9",
+      "size": 13461
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-ecotoxic-e57a712b.svg",
+      "sha": "3ae6e772faf9d935bfe8a0268799eb80816cc2fa",
+      "size": 5142
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-ecotoxic-text-61e00e03.svg",
+      "sha": "6a462e214b79f7eb8296134c0c600427705e6c09",
+      "size": 12693
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-electrical-text-8c581d61.svg",
+      "sha": "3678fbee7fc6fda38b1583dcd061fdaa7e495fa9",
+      "size": 24806
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-explosive-a755edec.svg",
+      "sha": "2c7f1ebe414aab590280920bbb06ac8066dd0745",
+      "size": 10321
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-explosive-text-31ff8e96.svg",
+      "sha": "648130fe970ef0de536606a9226368f14e47a7db",
+      "size": 18042
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-flammable-782f733e.svg",
+      "sha": "d102119bddb0679972db932402b2a833cf813bf4",
+      "size": 2265
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-flammable-text-2a4b0a6a.svg",
+      "sha": "7aa96cb5d8c73d9c48f51ddab701068af8607cd4",
+      "size": 8014
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-gas-673dfe63.svg",
+      "sha": "e5e670567f2761b8a28fa3ba76388ba125d95237",
+      "size": 1209
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-gas-text-b12b9e73.svg",
+      "sha": "a32f1ec28c416a5cdff624171aedc94ecb46b12d",
+      "size": 16087
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-harmful-0c610d54.svg",
+      "sha": "c288505fe2889aed0280f5eb0506e668f1519320",
+      "size": 802
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-hot-surface-text-36fcf21f.svg",
+      "sha": "e6140a5df3cb3e43f89aa5390a3e75d352778a6c",
+      "size": 5069
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-irritant-text-f078c431.svg",
+      "sha": "d19a7343362f30b87df8cf743fde497f693dd95e",
+      "size": 5531
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-laser-text-6b38df7c.svg",
+      "sha": "7bbad0fa6191cb0748c18b63068ab0917e1234a7",
+      "size": 22692
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-oxidiser-939cfb6d.svg",
+      "sha": "93f2881835bea49b6ff72dabaa18bf599a291614",
+      "size": 3064
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-oxidiser-text-d143596c.svg",
+      "sha": "c329f786eb5bd072d4152faf58c472d9e101237c",
+      "size": 10590
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-peroxide-text-2e0a63c5.svg",
+      "sha": "ce5919666c733a40c65bf97b88ef8f645585c298",
+      "size": 15194
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-radiation-text-004732bc.svg",
+      "sha": "4fee3f55a94fec550d7758178fb8f2ab8cd2283c",
+      "size": 9113
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-toxic-f50cacec.svg",
+      "sha": "d4731b35a5c497f624860f6db4f00b5f5565dc14",
+      "size": 12164
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-toxic-text-5a5d990c.svg",
+      "sha": "4ed785a3cb5a588d309872e8553aefbb8604101f",
+      "size": 20908
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-trip-text-7411b407.svg",
+      "sha": "19c11659763f091fc7d051464b99063d76ca5aaa",
+      "size": 10278
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-david-eccles-gringer-uv-text-18f013c2.svg",
+      "sha": "5a3f79f1c4c7d2b4e67ae508f8cfd0d0c87599f8",
+      "size": 21662
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-emmett-leddin-nfpa-diamond-71526860.svg",
+      "sha": "948b4c31a3975cb2a8c223a2b48d6cca7b39f4c9",
+      "size": 951
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-unece-acute-toxicity-79fd6682.svg",
+      "sha": "28645b5f69cddc5b2e536539263a2b5d577d1241",
+      "size": 5514
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-unece-corrosive-5ece2cf3.svg",
+      "sha": "9cef6ff0138c15ce40f78b998cc03592a75b2efc",
+      "size": 10388
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-unece-explosive-f121d676.svg",
+      "sha": "d3783953154cf4e19dd9786de43119633f75f43a",
+      "size": 9166
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-unece-flammable-e7346bd5.svg",
+      "sha": "842a53f55a92da918b5cabd71338f6048b6a61ae",
+      "size": 1452
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-unece-gas-under-pressure-4e7294ea.svg",
+      "sha": "8c6ef3b2e9c0c564ac3289e5389d56d08ce4ed59",
+      "size": 1463
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-unece-hazardous-environment-1341fc3c.svg",
+      "sha": "1d5321f15c92f2b5a60dbf570ddbf1986a6fdef3",
+      "size": 1680
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-unece-health-hazard-fc73038a.svg",
+      "sha": "2c2aeef71c5fe0cfce16e35331adb843f3477710",
+      "size": 1216
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-unece-oxidizing-6abb8108.svg",
+      "sha": "98abb897af127c65a2a71352c317af1357a434c5",
+      "size": 2019
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-unece-serious-health-hazard-ee1dd22d.svg",
+      "sha": "95d2715534e1a953c142e8a4d7fc171b34108b13",
+      "size": 14314
+    },
+    {
+      "path": "packages/assets/svg/safety-symbols-unece-unknown-danger-7f2c1e0a.svg",
+      "sha": "cb0b7a6535ef5cd49de262128fb340db85244f82",
+      "size": 1263
+    },
+    {
+      "path": "packages/assets/svg/scientific-graphs-chenxinli-dimensionality-reduction-3f279346.svg",
+      "sha": "62380b66a236580ce06f227aee024b653140a932",
+      "size": 56767
+    },
+    {
+      "path": "packages/assets/svg/scientific-graphs-chenxinli-heatmap-8955dc42.svg",
+      "sha": "d7ef95556d476b9a46b2bf1d7fa0d3b26440125f",
+      "size": 5511
+    },
+    {
+      "path": "packages/assets/svg/scientific-graphs-chenxinli-heatmap-symmetrical-8d71ab61.svg",
+      "sha": "21865ead26f5754ed342e0d29fa3631725e22355",
+      "size": 5723
+    },
+    {
+      "path": "packages/assets/svg/scientific-graphs-ken-dill-smooth-folding-funnel-420ddb31.svg",
+      "sha": "0b00280cbbe59f06309c15e3f2bb17a545d3ddc1",
+      "size": 85020
+    },
+    {
+      "path": "packages/assets/svg/scientific-graphs-marcel-tisch-action-potentials-bd05b9c0.svg",
+      "sha": "b8e2b55c29f0b95a3bcae6df6b2d0a34253ad2e7",
+      "size": 1568
+    },
+    {
+      "path": "packages/assets/svg/scientific-graphs-marcel-tisch-patch-clamp-recording-ebf8c1f0.svg",
+      "sha": "a2be73e82beed5f2978a4f12abd2962e77686491",
+      "size": 2541
+    },
+    {
+      "path": "packages/assets/svg/scientific-graphs-marcel-tisch-qpcr-plot-93c8b67d.svg",
+      "sha": "6018e58713e0db8482dfc18c6c5f31028a88ebbe",
+      "size": 2168
+    },
+    {
+      "path": "packages/assets/svg/scientific-graphs-marius-mathies-outlier-fd36aa4f.svg",
+      "sha": "5e99bdd878709ca4a94fbf0e52258a737504d8dc",
+      "size": 2040
+    },
+    {
+      "path": "packages/assets/svg/tissues-emilyadaniel-mousekidney-cystic-sagittal-8c6217bc.svg",
+      "sha": "b8dd5170328ee22452ff0f9ad45f727c04973303",
+      "size": 17591
+    },
+    {
+      "path": "packages/assets/svg/tissues-emilyadaniel-nephron-2d-9563623b.svg",
+      "sha": "7956c8c3f9bc24bf1d36deaf709e3a9cd91f720b",
+      "size": 16649
+    },
+    {
+      "path": "packages/assets/svg/tissues-mariana-ruizvillareal-human-heart-1ad05405.svg",
+      "sha": "0eb521019d4a42bfe88cdc5b62dc702b3e1af866",
+      "size": 85200
+    },
+    {
+      "path": "packages/assets/svg/viruses-kehan-virus-titer-plaque-assay-bce6f6ca.svg",
+      "sha": "6d88fc949d4fd9ff4f6213a0ac35c8c61141e869",
+      "size": 27967
+    },
+    {
+      "path": "packages/assets/svg/viruses-marcel-tisch-virus-sketch-7fe8c393.svg",
+      "sha": "b26052d10d0f46f9c645e460b56413087fa61f64",
+      "size": 2856
+    },
+    {
+      "path": "src-tauri/icons/128x128.png",
+      "sha": "861259895228c53dcf4ae9d524d225b486996fa1",
+      "size": 2502
+    },
+    {
+      "path": "src-tauri/icons/128x128@2x.png",
+      "sha": "a1fcaf427590cb8f2ef3e1fd55fd50e6d9f24218",
+      "size": 5159
+    },
+    {
+      "path": "src-tauri/icons/32x32.png",
+      "sha": "994947602b77943055a29930a2b020629231bb2b",
+      "size": 778
+    },
+    {
+      "path": "src-tauri/icons/64x64.png",
+      "sha": "e1585c95d7d264c32a336c262eb54dd0fd44cb31",
+      "size": 1453
+    },
+    {
+      "path": "src-tauri/icons/Square107x107Logo.png",
+      "sha": "0f49db5dd2c8cd76ec1d181c9e4c6442a00e187e",
+      "size": 2327
+    },
+    {
+      "path": "src-tauri/icons/Square142x142Logo.png",
+      "sha": "6086c8f8bbdad35cb8859f476852bc6239d015fe",
+      "size": 3011
+    },
+    {
+      "path": "src-tauri/icons/Square150x150Logo.png",
+      "sha": "a1a86ca64fc961ca61ed9dbd10e95fd22ac722a4",
+      "size": 3196
+    },
+    {
+      "path": "src-tauri/icons/Square284x284Logo.png",
+      "sha": "575ee04d6e7a920780dad92fff8e67c2ae224785",
+      "size": 5914
+    },
+    {
+      "path": "src-tauri/icons/Square30x30Logo.png",
+      "sha": "02b9e7f7256a03a16dc20f868818fc92fb6b4454",
+      "size": 780
+    },
+    {
+      "path": "src-tauri/icons/Square310x310Logo.png",
+      "sha": "16776a953faab98a0db22ffece60c68f71087694",
+      "size": 6203
+    },
+    {
+      "path": "src-tauri/icons/Square44x44Logo.png",
+      "sha": "9af4145e99de8ec1207f2d0be19fba389dbdf2cb",
+      "size": 1048
+    },
+    {
+      "path": "src-tauri/icons/Square71x71Logo.png",
+      "sha": "b8953a7a19b8352446da4c2f5d45d0fdb20bf46a",
+      "size": 1652
+    },
+    {
+      "path": "src-tauri/icons/Square89x89Logo.png",
+      "sha": "c2b3474d005734f0e26a0e87b668c0e2be1bec8a",
+      "size": 1989
+    },
+    {
+      "path": "src-tauri/icons/StoreLogo.png",
+      "sha": "6304e63f9415914b63ed68bc87f52871c62dacdc",
+      "size": 1156
+    },
+    {
+      "path": "src-tauri/icons/android/mipmap-hdpi/ic_launcher.png",
+      "sha": "e778f898805ca3829b1c7c2a5a17887ca3eba0d2",
+      "size": 2063
+    },
+    {
+      "path": "src-tauri/icons/android/mipmap-hdpi/ic_launcher_foreground.png",
+      "sha": "d65254be72af92b5f313f97a479dec131122520d",
+      "size": 3435
+    },
+    {
+      "path": "src-tauri/icons/android/mipmap-hdpi/ic_launcher_round.png",
+      "sha": "3ad354bd6b3da0e15b5ce61e907a4593b0269d92",
+      "size": 1853
+    },
+    {
+      "path": "src-tauri/icons/android/mipmap-mdpi/ic_launcher.png",
+      "sha": "398eb060e15c52a79b79a0cd3915472165d6dbc0",
+      "size": 1963
+    },
+    {
+      "path": "src-tauri/icons/android/mipmap-mdpi/ic_launcher_foreground.png",
+      "sha": "57ce99d2ab9acc78b8f3a540d74b7ef32b4e9525",
+      "size": 2392
+    },
+    {
+      "path": "src-tauri/icons/android/mipmap-mdpi/ic_launcher_round.png",
+      "sha": "b9b9a9b84218a496c0131ba7d2885b2f544afa69",
+      "size": 1797
+    },
+    {
+      "path": "src-tauri/icons/android/mipmap-xhdpi/ic_launcher.png",
+      "sha": "2898649c8abf087ed0ecbdd3c7d9be7aaaa09654",
+      "size": 4534
+    },
+    {
+      "path": "src-tauri/icons/android/mipmap-xhdpi/ic_launcher_foreground.png",
+      "sha": "f41ede3bdfa3f0681c9d574bbedbab1f51282f6c",
+      "size": 4522
+    },
+    {
+      "path": "src-tauri/icons/android/mipmap-xhdpi/ic_launcher_round.png",
+      "sha": "fbcff1b08731ef7499d887626c26358331afdcf8",
+      "size": 4215
+    },
+    {
+      "path": "src-tauri/icons/android/mipmap-xxhdpi/ic_launcher.png",
+      "sha": "14bb8e833a2f845a3802448849b74e1e89be525b",
+      "size": 7453
+    },
+    {
+      "path": "src-tauri/icons/android/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "sha": "23c465f47e7244d2c4a08dfa3f6ad8ef856105f6",
+      "size": 6567
+    },
+    {
+      "path": "src-tauri/icons/android/mipmap-xxhdpi/ic_launcher_round.png",
+      "sha": "436fafc14e689adbf6cdbf5f66e61a90f1f103eb",
+      "size": 6661
+    },
+    {
+      "path": "src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher.png",
+      "sha": "61ce4b53efe82747e87d5a3e9acbb912832d5059",
+      "size": 10101
+    },
+    {
+      "path": "src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "sha": "b6f5cec296651aa9d6712ac53ac35916d7bd2656",
+      "size": 9201
+    },
+    {
+      "path": "src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher_round.png",
+      "sha": "f31b078f8bc1438f1a51b05638e08b7887d0949c",
+      "size": 8760
+    },
+    {
+      "path": "src-tauri/icons/icon.icns",
+      "sha": "9851952e682e9263fbb0be1bb905135d73fce695",
+      "size": 65606
+    },
+    {
+      "path": "src-tauri/icons/icon.ico",
+      "sha": "3c4c7193aa8046156a403fbbb50526141fda2fb8",
+      "size": 11419
+    },
+    {
+      "path": "src-tauri/icons/icon.png",
+      "sha": "4730c55809e101a5016bdbe660728a75020b03af",
+      "size": 11090
+    },
+    {
+      "path": "src-tauri/icons/ios/AppIcon-20x20@1x.png",
+      "sha": "5703cb624fa6c57fa9b7a6f38046e34af17851d6",
+      "size": 527
+    },
+    {
+      "path": "src-tauri/icons/ios/AppIcon-20x20@2x-1.png",
+      "sha": "81941ff0544709cd1ce9b115c1067819c21fd87e",
+      "size": 952
+    },
+    {
+      "path": "src-tauri/icons/ios/AppIcon-20x20@2x.png",
+      "sha": "81941ff0544709cd1ce9b115c1067819c21fd87e",
+      "size": 952
+    },
+    {
+      "path": "src-tauri/icons/ios/AppIcon-20x20@3x.png",
+      "sha": "683ebefd06284187356a0597f46a89754a141542",
+      "size": 1309
+    },
+    {
+      "path": "src-tauri/icons/ios/AppIcon-29x29@1x.png",
+      "sha": "01b86b1027ef54bd160c52a979b830d887547b20",
+      "size": 702
+    },
+    {
+      "path": "src-tauri/icons/ios/AppIcon-29x29@2x-1.png",
+      "sha": "3933b7da9e0acdeb2bc7e0a763c3fc3e21796bbd",
+      "size": 1354
+    },
+    {
+      "path": "src-tauri/icons/ios/AppIcon-29x29@2x.png",
+      "sha": "3933b7da9e0acdeb2bc7e0a763c3fc3e21796bbd",
+      "size": 1354
+    },
+    {
+      "path": "src-tauri/icons/ios/AppIcon-29x29@3x.png",
+      "sha": "dcff5be738ce58b3bc79fe534643d8a8092db55d",
+      "size": 1828
+    },
+    {
+      "path": "src-tauri/icons/ios/AppIcon-40x40@1x.png",
+      "sha": "81941ff0544709cd1ce9b115c1067819c21fd87e",
+      "size": 952
+    },
+    {
+      "path": "src-tauri/icons/ios/AppIcon-40x40@2x-1.png",
+      "sha": "2c010eb3fd8f5a3bb2d4a218448d427e0d3cba93",
+      "size": 1651
+    },
+    {
+      "path": "src-tauri/icons/ios/AppIcon-40x40@2x.png",
+      "sha": "2c010eb3fd8f5a3bb2d4a218448d427e0d3cba93",
+      "size": 1651
+    },
+    {
+      "path": "src-tauri/icons/ios/AppIcon-40x40@3x.png",
+      "sha": "7f38b73f66d5aa475260f50d84c2809fdf854e6b",
+      "size": 2532
+    },
+    {
+      "path": "src-tauri/icons/ios/AppIcon-512@2x.png",
+      "sha": "08bcbad63fe91aadc2d560ef596530e7b6df3323",
+      "size": 24138
+    },
+    {
+      "path": "src-tauri/icons/ios/AppIcon-60x60@2x.png",
+      "sha": "7f38b73f66d5aa475260f50d84c2809fdf854e6b",
+      "size": 2532
+    },
+    {
+      "path": "src-tauri/icons/ios/AppIcon-60x60@3x.png",
+      "sha": "5798f86bdda3de81b96e90233e3ec58762221e3e",
+      "size": 3562
+    },
+    {
+      "path": "src-tauri/icons/ios/AppIcon-76x76@1x.png",
+      "sha": "3450dcfeba6fe8fee3909acd101172e25d83329b",
+      "size": 1635
+    },
+    {
+      "path": "src-tauri/icons/ios/AppIcon-76x76@2x.png",
+      "sha": "70ac487b75c104252ad8883aa7d04d52b59fb4b9",
+      "size": 3073
+    },
+    {
+      "path": "src-tauri/icons/ios/AppIcon-83.5x83.5@2x.png",
+      "sha": "9ca44a8478eda022abf68899b08b88be9015e6e3",
+      "size": 3287
+    }
+  ],
+  "baseline": "Original hashes retained; app files will be adapted in place.",
+  "unavailable": []
 }

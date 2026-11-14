@@ -18,6 +18,14 @@ const saved = async () => { await page.locator('.app-shell:not([inert])').waitFo
 const download = async (id, filename) => { const [file] = await Promise.all([page.waitForEvent('download'), page.getByTestId(id).click()]); const path=directory+'/'+filename; await file.saveAs(path); return readFile(path); };
 const portable = async () => JSON.parse(await download('save-project','current.obf.json'));
 const open = async project => { await page.locator('input[type=file][accept*=".obf"]').setInputFiles({name:'acceptance.obf.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(project))});await page.getByText('Project opened',{exact:true}).waitFor();await saved(); };
+// The interface language is chosen in the language picker (a figure's own locale does not change the
+// interface); the page reloads in that language and restores the open figure.
+const language = async (name, lang) => {
+  const picker = page.locator('.application-menu-bar .language-picker');
+  await picker.locator('summary').click(); await picker.getByRole('link', { name, exact: true }).click();
+  await page.waitForFunction(value => document.documentElement.lang === value, lang);
+  await page.getByTestId('workspace').waitFor(); await page.locator('.app-shell:not([inert])').waitFor();
+};
 const selectPlot = async () => { await page.getByRole('tab',{name:/^Layers/}).click(); await page.locator('.layer-main').first().click(); await page.getByRole('tab',{name:'Style',exact:true}).click(); };
 const sizes = svg => page.evaluate(value => {
   const parsed = new DOMParser().parseFromString(value,'image/svg+xml').documentElement, element=document.importNode(parsed,true);
@@ -49,8 +57,11 @@ try {
     await dialog.locator('[data-cell="0,0"]').focus();await page.keyboard.press('ArrowRight');await page.waitForFunction(()=>document.activeElement.dataset.cell==='0,1');await page.keyboard.press('ArrowDown');await page.waitForFunction(()=>document.activeElement.dataset.cell==='1,1');await page.keyboard.press('Escape');assert.equal(await page.getByRole('dialog').count(),0);assert.equal(await page.getByRole('button',{name:'Import data',exact:true}).evaluate(element=>element===document.activeElement),true);
   });
   await check('French import and plot controls, errors and result headers are localized', async () => {
-    const french={...fixture.project,settings:{...fixture.project.settings,locale:'fr'},objects:[plotObject(spec)]};await open(french);await page.getByTestId('insert-plot').click();const dialog=page.getByRole('dialog');await dialog.getByRole('heading',{name:d('fr','createPlot'),exact:true}).waitFor();await dialog.getByLabel(d('fr','test'),{exact:true}).selectOption('kruskal-wallis');await dialog.getByRole('alert').filter({hasText:d('fr','For two groups, select a two-group test explicitly.')}).waitFor();await dialog.getByRole('button',{name:d('fr','close'),exact:true}).click();
+    const french={...fixture.project,settings:{...fixture.project.settings,locale:'fr'},objects:[plotObject(spec)]};await open(french);await language('Français','fr');
+    try {
+    await page.getByTestId('insert-plot').click();const dialog=page.getByRole('dialog');await dialog.getByRole('heading',{name:d('fr','createPlot'),exact:true}).waitFor();await dialog.getByLabel(d('fr','test'),{exact:true}).selectOption('kruskal-wallis');await dialog.getByRole('alert').filter({hasText:d('fr','For two groups, select a two-group test explicitly.')}).waitFor();await dialog.getByRole('button',{name:d('fr','close'),exact:true}).click();
     await page.getByRole('tab',{name:d('fr','data'),exact:true}).click();await page.getByRole('button',{name:d('fr','importData'),exact:true}).click();await page.getByRole('dialog').getByLabel(d('fr','pasteData'),{exact:true}).fill('Groupe\tValeur\nA\t1\nB\t2');await page.getByRole('grid',{name:d('fr','tablePreview'),exact:true}).waitFor();assert.doesNotMatch(await page.getByRole('dialog').innerText(),/\uFFFD/);await page.keyboard.press('Escape');
+    } finally { await page.keyboard.press('Escape'); await language('English', 'en'); }
   });
   await check('local file worker decodes UTF-16, requires explicit legacy encoding, and preserves original text under safe names', async () => {
     await open({...fixture.project,datasets:[],dataSources:[],objects:[]});await page.getByRole('tab',{name:'Data',exact:true}).click();await page.getByRole('button',{name:'Import data',exact:true}).click();
@@ -62,7 +73,7 @@ try {
   await check('a plot edit over the shared figure budget leaves the last valid figure unchanged', async () => {
     const dense=dataFixture('Group,Y,X\n'+Array.from({length:500},(_,index)=>`${index%2?'B':'A'},${index%100},${index}`).join('\n'));
     const scatter=fixtureSpec(dense.dataset,'scatter');scatter.roles={x:'c2',y:'c1'};scatter.error='none';const bar=fixtureSpec(dense.dataset,'bar');bar.roles={x:'c0',y:'c1'};bar.error='none';
-    await open({...dense.project,objects:[plotObject(scatter,'scatter-one'),plotObject(scatter,'scatter-two'),plotObject(bar,'budget-bar')]});await selectPlot();const before=await portable();await page.getByRole('button',{name:'Edit plot',exact:true}).click();const dialog=page.getByRole('dialog');await dialog.getByLabel(d('en','showPoints'),{exact:true}).check();await dialog.getByRole('button',{name:'Apply',exact:true}).click();await dialog.getByRole('alert').filter({hasText:'plot export budget'}).waitFor();await dialog.getByRole('button',{name:'Cancel',exact:true}).click();await saved();assert.deepEqual((await portable()).objects,before.objects);
+    await open({...dense.project,objects:[plotObject(scatter,'scatter-one'),plotObject(scatter,'scatter-two'),plotObject(bar,'budget-bar')]});await selectPlot();const before=await portable();await page.getByRole('complementary',{name:'Figure inspector'}).getByRole('button',{name:'Edit plot',exact:true}).click();const dialog=page.getByRole('dialog');await dialog.getByLabel(d('en','showPoints'),{exact:true}).check();await dialog.getByRole('button',{name:'Apply',exact:true}).click();await dialog.getByRole('alert').filter({hasText:'plot export budget'}).waitFor();await dialog.getByRole('button',{name:'Cancel',exact:true}).click();await saved();assert.deepEqual((await portable()).objects,before.objects);
   });
   await check('duplicate portable mappings and oversized live previews are rejected without changing the figure', async () => {
     const before = await portable(), invalid = { ...fixture.project, objects: [plotObject(spec)] };

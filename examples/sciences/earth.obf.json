@@ -1,0 +1,321 @@
+{
+  "formatVersion": "4.0.0",
+  "metadata": {
+    "id": "science-example-earth",
+    "title": "Map legend and observation cues",
+    "createdAt": "2026-10-12T00:00:00Z",
+    "updatedAt": "2026-10-12T00:00:00Z",
+    "applicationVersion": "OpenBRender 0.1.0"
+  },
+  "document": {
+    "width": 1200,
+    "height": 800,
+    "unit": "px",
+    "background": "#ffffff",
+    "preset": "journal"
+  },
+  "objects": [
+    {
+      "id": "title",
+      "name": "Map legend and observation cues",
+      "x": 600,
+      "y": 70,
+      "width": 1100,
+      "height": 50,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Map legend and observation cues",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 30,
+      "fontWeight": "bold",
+      "textAlign": "center"
+    },
+    {
+      "id": "drawing-0",
+      "name": "Grain-texture swatch",
+      "x": 240,
+      "y": 330,
+      "width": 58.6,
+      "height": 58.6,
+      "scaleX": 4.09556313993174,
+      "scaleY": 4.09556313993174,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": null,
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "svg",
+      "assetId": "geology-fgdc-101-k-c610878fd5a0-7fdb820b"
+    },
+    {
+      "id": "label-0",
+      "name": "Grain-texture swatch",
+      "x": 240,
+      "y": 550,
+      "width": 330,
+      "height": 90,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Grain-texture swatch",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 22,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    },
+    {
+      "id": "drawing-1",
+      "name": "Bridge map symbol",
+      "x": 600,
+      "y": 330,
+      "width": 16,
+      "height": 8.999572310527121,
+      "scaleX": 15,
+      "scaleY": 15,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": null,
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "svg",
+      "assetId": "maki-bridge-dc1c671d1c66-28e2a360"
+    },
+    {
+      "id": "label-1",
+      "name": "Bridge map symbol",
+      "x": 600,
+      "y": 550,
+      "width": 330,
+      "height": 90,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Bridge map symbol",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 22,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    },
+    {
+      "id": "drawing-2",
+      "name": "Rain weather symbol",
+      "x": 960,
+      "y": 330,
+      "width": 80.99843563439512,
+      "height": 66.50001951197561,
+      "scaleX": 2.963020188232951,
+      "scaleY": 2.963020188232951,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": null,
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "svg",
+      "assetId": "weather-rain-flat-a4a2f1ab2926-0-1-0"
+    },
+    {
+      "id": "label-2",
+      "name": "Rain weather symbol",
+      "x": 960,
+      "y": 550,
+      "width": 330,
+      "height": 90,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Rain weather symbol",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 22,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    },
+    {
+      "id": "limitations",
+      "name": "Figure limitations",
+      "x": 600,
+      "y": 700,
+      "width": 1080,
+      "height": 60,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#475569",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Conceptual components; verify conventions and scientific suitability before publication.",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 18,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    }
+  ],
+  "assets": [
+    {
+      "id": "geology-fgdc-101-k-c610878fd5a0-7fdb820b",
+      "title": "Sparse rounded-grain texture (FGDC 101-K)",
+      "description": "Lithology legend swatch: sparse rounded-grain texture, source pattern-chart code 101-K. For map, section or column legends; it is not a procedural fill or an automatic rock-type interpretation.",
+      "keywords": [
+        "sparse rounded-grain texture (fgdc 101-k)",
+        "earth",
+        "patterns"
+      ],
+      "category": "Geology & Earth science / Geological patterns",
+      "creator": {
+        "name": "Daven Quinn; underlying FGDC federal symbology",
+        "url": "https://github.com/davenquinn"
+      },
+      "license": {
+        "id": "CC0-1.0",
+        "name": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attributionRequired": false
+      },
+      "attribution": {
+        "text": "Sparse rounded-grain texture (FGDC 101-K) by Daven Quinn; underlying FGDC federal symbology (https://github.com/davenquinn), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).",
+        "modified": true,
+        "modificationNotes": "Zero-length round-cap geological dots converted to equivalent circles for Fabric; Inline styles expanded into presentation attributes; Non-rendering authoring geometry attributes removed."
+      },
+      "licenseNotices": [],
+      "source": {
+        "provider": "FGDC geologic patterns",
+        "sourceUrl": "https://github.com/davenquinn/geologic-patterns/blob/7fdb820b024395f140bd6edb60c99f6001458364/assets/svg/101-K.svg",
+        "assetUrl": "https://raw.githubusercontent.com/davenquinn/geologic-patterns/7fdb820b024395f140bd6edb60c99f6001458364/assets/svg/101-K.svg",
+        "retrievedAt": "2026-10-11",
+        "revision": "7fdb820b024395f140bd6edb60c99f6001458364",
+        "upstreamPath": "assets/svg/101-K.svg"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\" xml:space=\"preserve\" width=\"57.6\" height=\"57.6\" viewBox=\"0 -57.6 57.6 57.6\">\n\t<g>\n\t\t<rect x=\"0\" y=\"-57.6\" width=\"57.6\" height=\"57.6\" fill=\"none\"/>\n\t\t<ellipse cx=\"55.759\" cy=\"-6.927\" rx=\"0.789\" ry=\"0.751\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M55.758-6.927\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<ellipse cx=\"34.175\" cy=\"-48.779\" rx=\"1.052\" ry=\"0.714\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M34.175-48.779\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<ellipse cx=\"22.008\" cy=\"-15.097\" rx=\"1.052\" ry=\"0.714\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M22.008-15.097\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<ellipse cx=\"20.425\" cy=\"-38.342\" rx=\"1.052\" ry=\"0.714\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M20.425-38.342\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<ellipse cx=\"36.675\" cy=\"-34.847\" rx=\"1.052\" ry=\"0.714\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M36.675-34.847\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<ellipse cx=\"6.873\" cy=\"-42.967\" rx=\"1.052\" ry=\"0.714\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M6.873-42.967\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<ellipse cx=\"10.735\" cy=\"-21.651\" rx=\"1.052\" ry=\"0.826\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M10.735-21.651\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<ellipse cx=\"14.995\" cy=\"-47.381\" rx=\"0.577\" ry=\"0.793\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M14.995-47.381\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\n\t\t\t<ellipse transform=\"matrix(0.0318 -0.9995 0.9995 0.0318 48.357 1.7816)\" cx=\"25.098\" cy=\"-24.07\" rx=\"0.511\" ry=\"0.702\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\n\t\t\t<ellipse transform=\"matrix(0.0318 -0.9995 0.9995 0.0318 53.4456 41.2057)\" cx=\"47.992\" cy=\"-6.984\" rx=\"0.511\" ry=\"0.702\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\n\t\t\t<ellipse transform=\"matrix(0.0318 -0.9995 0.9995 0.0318 64.0426 34.5578)\" cx=\"49.859\" cy=\"-15.778\" rx=\"0.511\" ry=\"0.702\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<ellipse cx=\"32.107\" cy=\"-14.689\" rx=\"0.826\" ry=\"0.939\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M32.107-14.689\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<ellipse cx=\"13.747\" cy=\"-11.889\" rx=\"0.71\" ry=\"0.744\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M13.747-11.889\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<ellipse cx=\"10.818\" cy=\"-1.547\" rx=\"1.153\" ry=\"0.756\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M10.818-1.547\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\n\t\t\t<ellipse transform=\"matrix(0.2548 -0.967 0.967 0.2548 85.1997 2.3603)\" cx=\"44.131\" cy=\"-54.1\" rx=\"0.826\" ry=\"1.127\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\n\t\t\t<ellipse transform=\"matrix(0.9979 -0.0644 0.0644 0.9979 2.3592 3.1117)\" cx=\"49.436\" cy=\"-35.031\" rx=\"0.992\" ry=\"0.727\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\n\t\t\t<ellipse transform=\"matrix(0.1873 -0.9823 0.9823 0.1873 76.7089 -19.4942)\" cx=\"26.573\" cy=\"-56.108\" rx=\"0.992\" ry=\"0.727\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M29.508-39.217c-0.544,0.302-1.165,0.224-1.386-0.175    c-0.222-0.399,0.04-0.967,0.584-1.27c0.544-0.302,0.929,0.051,1.151,0.45C30.079-39.813,30.053-39.519,29.508-39.217z\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<ellipse cx=\"5.842\" cy=\"-51.082\" rx=\"0.821\" ry=\"0.698\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<ellipse cx=\"56.104\" cy=\"-49.967\" rx=\"0.821\" ry=\"0.698\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<ellipse cx=\"49.175\" cy=\"-46.79\" rx=\"0.821\" ry=\"0.698\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M12.358-33.631c0.418-0.043,0.589-0.502,0.567-0.711    c-0.022-0.209-0.256-0.401-0.674-0.358c-0.418,0.043-0.74,0.247-0.719,0.456C11.554-34.034,11.94-33.588,12.358-33.631z\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\n\t\t\t<ellipse transform=\"matrix(0.1609 -0.987 0.987 0.1609 68.9734 -15.7984)\" cx=\"25.195\" cy=\"-48.464\" rx=\"0.904\" ry=\"0.452\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<circle cx=\"49.05\" cy=\"-54.55\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"46.675\" cy=\"-52.384\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"52.425\" cy=\"-55.925\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"56.3\" cy=\"-55.425\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"52.425\" cy=\"-51.175\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"45.05\" cy=\"-47.8\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"45.55\" cy=\"-42.175\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"54.113\" cy=\"-44.613\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"49.008\" cy=\"-41.134\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"54.925\" cy=\"-35.3\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"54.925\" cy=\"-31.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"49.592\" cy=\"-30.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"51.05\" cy=\"-24.3\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"52.425\" cy=\"-19.55\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"55.925\" cy=\"-14.509\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"44.925\" cy=\"-14.55\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"48.05\" cy=\"-11.175\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"44.508\" cy=\"-8.717\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"42.508\" cy=\"-5.3\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"31.925\" cy=\"-8.3\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"36.592\" cy=\"-1.634\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"23.092\" cy=\"-2.134\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"20.842\" cy=\"-6.05\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"21.508\" cy=\"-9.717\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"27.592\" cy=\"-9.634\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"26.592\" cy=\"-6.134\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"29.508\" cy=\"-5.717\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"31.508\" cy=\"-1.8\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"18.008\" cy=\"-13.55\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"14.675\" cy=\"-6.134\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"14.175\" cy=\"-2.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"9.592\" cy=\"-4.134\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"11.092\" cy=\"-8.634\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"3.009\" cy=\"-1.717\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"6.175\" cy=\"-4.3\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"2.592\" cy=\"-8.05\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"5.925\" cy=\"-0.8\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"13.092\" cy=\"-18.634\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"7.092\" cy=\"-21.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"2.509\" cy=\"-20.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"0.425\" cy=\"-11.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"12.009\" cy=\"-15.8\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"7.842\" cy=\"-16.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"3.592\" cy=\"-15.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"17.592\" cy=\"-18.3\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"27.092\" cy=\"-14.3\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"45.758\" cy=\"-2.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"51.592\" cy=\"-4.717\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"56.842\" cy=\"-1.3\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"57.092\" cy=\"-4.634\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"52.008\" cy=\"-0.967\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"52.925\" cy=\"-11.05\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"40.8\" cy=\"-10.675\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"35.925\" cy=\"-11.3\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"34.05\" cy=\"-17.175\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"37.675\" cy=\"-15.05\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"33.05\" cy=\"-21.425\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"30.05\" cy=\"-19.8\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"25.592\" cy=\"-19.05\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"19.925\" cy=\"-21.8\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"15.05\" cy=\"-24.55\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"1.55\" cy=\"-39.55\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"44.508\" cy=\"-36.634\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"45.675\" cy=\"-30.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"41.592\" cy=\"-47.384\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"38.05\" cy=\"-45.675\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle stroke-miterlimit=\"1.41\" cx=\"7.618\" cy=\"-46.3\" r=\"0.5\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<line x1=\"7.509\" y1=\"-46.3\" x2=\"7.618\" y2=\"-46.3\" fill=\"none\" stroke=\"#000000\" stroke-linecap=\"round\" stroke-miterlimit=\"1.41\"/>\n\n\t\t\t<circle stroke-miterlimit=\"1.41\" cx=\"36.618\" cy=\"-24.134\" r=\"0.5\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<line x1=\"36.508\" y1=\"-24.134\" x2=\"36.618\" y2=\"-24.134\" fill=\"none\" stroke=\"#000000\" stroke-linecap=\"round\" stroke-miterlimit=\"1.41\"/>\n\n\t\t\t<circle stroke-miterlimit=\"1.41\" cx=\"46.618\" cy=\"-25.134\" r=\"0.5\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<line x1=\"46.508\" y1=\"-25.134\" x2=\"46.618\" y2=\"-25.134\" fill=\"none\" stroke=\"#000000\" stroke-linecap=\"round\" stroke-miterlimit=\"1.41\"/>\n\t\t<ellipse cx=\"56.425\" cy=\"-21.814\" rx=\"0.902\" ry=\"0.639\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<ellipse cx=\"42.092\" cy=\"-18.356\" rx=\"0.902\" ry=\"0.639\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M37.675-4.8c0.498,0,0.651-0.286,0.651-0.639    c0-0.353-0.154-0.639-0.651-0.639c-0.498,0-0.902,0.286-0.902,0.639C36.774-5.086,37.177-4.8,37.675-4.8z\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M5.631-9.782c0.492-0.075,0.848-0.419,0.794-0.768    c-0.054-0.349-0.496-0.57-0.988-0.495c-0.492,0.075-0.607,0.438-0.554,0.787C4.937-9.909,5.139-9.707,5.631-9.782z\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M1.131-32.324c0.492-0.076,0.848-0.419,0.794-0.768    c-0.053-0.349-0.496-0.57-0.988-0.495C0.445-33.511,0.33-33.148,0.384-32.8C0.437-32.451,0.639-32.249,1.131-32.324z\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M54.228-40.256c0.488,0.098,0.94-0.103,1.01-0.448    c0.069-0.346-0.27-0.706-0.758-0.804c-0.488-0.098-0.721,0.203-0.79,0.549C53.62-40.613,53.74-40.354,54.228-40.256z\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M41.756-41.449c0.492-0.076,0.848-0.419,0.794-0.768    c-0.054-0.349-0.496-0.57-0.988-0.495c-0.492,0.076-0.607,0.438-0.554,0.787C41.062-41.576,41.264-41.374,41.756-41.449z\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\t\t<path d=\"M25.131-30.324c0.492-0.075,0.848-0.419,0.794-0.768    c-0.053-0.349-0.496-0.57-0.988-0.495c-0.492,0.075-0.607,0.438-0.554,0.787C24.437-30.451,24.639-30.249,25.131-30.324z\" fill=\"none\" stroke=\"#000000\" stroke-width=\"0.4\"/>\n\n\t\t\t<circle cx=\"40.175\" cy=\"-52.05\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"36.675\" cy=\"-52.55\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"30.592\" cy=\"-53.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"23.342\" cy=\"-52.55\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"19.008\" cy=\"-55.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"17.175\" cy=\"-52.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"13.342\" cy=\"-52.717\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"9.592\" cy=\"-48.634\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"2.675\" cy=\"-48.717\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"2.092\" cy=\"-53.634\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"3.092\" cy=\"-44.717\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"12.009\" cy=\"-43.3\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"8.092\" cy=\"-35.134\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"3.092\" cy=\"-36.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"15.509\" cy=\"-42.634\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"17.092\" cy=\"-36.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"19.092\" cy=\"-31.134\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"16.092\" cy=\"-32.134\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"22.258\" cy=\"-33.967\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"12.592\" cy=\"-37.634\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"10.592\" cy=\"-31.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"11.592\" cy=\"-26.05\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"4.592\" cy=\"-25.05\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"17.592\" cy=\"-27.467\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"5.092\" cy=\"-31.634\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"7.175\" cy=\"-28.717\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"0.425\" cy=\"-29.05\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"8.509\" cy=\"-55.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"20.008\" cy=\"-49.05\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"29.842\" cy=\"-49.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"31.508\" cy=\"-44.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"35.008\" cy=\"-40.134\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"32.592\" cy=\"-37.134\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"39.008\" cy=\"-37.634\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"42.508\" cy=\"-33.717\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"27.258\" cy=\"-44.05\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"25.092\" cy=\"-37.134\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"28.508\" cy=\"-33.634\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"33.008\" cy=\"-31.05\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"23.008\" cy=\"-28.634\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"22.092\" cy=\"-26.134\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"28.592\" cy=\"-27.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"31.092\" cy=\"-26.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"36.508\" cy=\"-28.134\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"40.008\" cy=\"-25.134\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"42.508\" cy=\"-22.3\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"46.675\" cy=\"-20.175\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"38.092\" cy=\"-20.3\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"43.175\" cy=\"-26.05\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"56.175\" cy=\"-25.55\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"39.425\" cy=\"-31.217\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t\t<circle cx=\"22.592\" cy=\"-42.8\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"20.092\" cy=\"-44.717\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\n\t\t\t<circle cx=\"33.508\" cy=\"-56.717\" r=\"0.4\" fill=\"#000000\" stroke=\"none\" fill-opacity=\"1\"/>\n\t</g>\n</svg>",
+      "verified": true
+    },
+    {
+      "id": "maki-bridge-dc1c671d1c66-28e2a360",
+      "title": "bridge map symbol",
+      "description": "bridge map symbol. Conceptual reusable drawing; verify scientific meaning and suitability before publication.",
+      "keywords": [
+        "bridge map symbol",
+        "earth",
+        "maps"
+      ],
+      "category": "Geology & Earth science / Geography & maps",
+      "creator": {
+        "name": "Mapbox Maki contributors",
+        "url": "https://github.com/mapbox/maki"
+      },
+      "license": {
+        "id": "CC0-1.0",
+        "name": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attributionRequired": false
+      },
+      "attribution": {
+        "text": "bridge map symbol by Mapbox Maki contributors (https://github.com/mapbox/maki), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).",
+        "modified": false,
+        "modificationNotes": null
+      },
+      "licenseNotices": [],
+      "source": {
+        "provider": "Mapbox Maki",
+        "sourceUrl": "https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/bridge.svg",
+        "assetUrl": "https://raw.githubusercontent.com/mapbox/maki/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/bridge.svg",
+        "retrievedAt": "2026-10-11",
+        "revision": "28e2a3602e4bde033a1dd388e86e9c117b425e34",
+        "upstreamPath": "icons/bridge.svg"
+      },
+      "svg": "<svg height=\"15\" viewBox=\"0 0 15 15\" width=\"15\" xmlns=\"http://www.w3.org/2000/svg\" id=\"bridge\">\n  <path d=\"m0 6.84201v4.15799h2v-1c.036-1.08899.911-1.96399 2-1.99999 1.089.036 1.964.911 2 1.99999v1h3v-1c.036-1.08899.911-1.96399 2-1.99999 1.089.036 1.964.911 2 1.99999v1h2v-4.15799c-4.4-5.76-11.929-4.442-15 0zm9.5-3.108c.514.121 1.016.289 1.5.5v2.766h-1.5zm-.5-.1v3.366h-1.5v-3.494c.503 0 1.005.043 1.5.128zm-5.5.843c.48-.248.982-.451 1.5-.606v3.129h-1.5zm2 2.523v-3.27c.493-.115.995-.187 1.5-.215v3.485zm-2.5-2.256v2.256h-2.5c.676-.906 1.532-1.672 2.5-2.256zm8.5 2.256v-2.5l-.053-.053c1.202.603 2.247 1.477 3.053 2.553z\"/>\n</svg>",
+      "verified": true
+    },
+    {
+      "id": "weather-rain-flat-a4a2f1ab2926-0-1-0",
+      "title": "Rain (weather symbol)",
+      "description": "Meteocons static weather/measurement symbol. Conceptual icon; not a meteorological chart or quantitative measurement.",
+      "keywords": [
+        "rain (weather symbol)",
+        "earth",
+        "weather"
+      ],
+      "category": "Geology & Earth science / Atmosphere & weather",
+      "creator": {
+        "name": "Bas Milius",
+        "url": "https://bas.dev/"
+      },
+      "license": {
+        "id": "MIT",
+        "name": "MIT",
+        "url": "https://opensource.org/license/mit",
+        "attributionRequired": false
+      },
+      "attribution": {
+        "text": "Rain (weather symbol) by Bas Milius (https://bas.dev/), MIT (https://opensource.org/license/mit).",
+        "modified": true,
+        "modificationNotes": "Local identifiers renamed without changing references."
+      },
+      "licenseNotices": [
+        {
+          "id": "weather-MIT",
+          "text": "MIT License\n\nCopyright (c) 2020-present Bas Milius\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+          "sha256": "2c7646145091766e97569d338a2266684c2c9e5fa7093764ef2d2dd620825c08"
+        }
+      ],
+      "source": {
+        "provider": "Meteocons static weather symbols",
+        "sourceUrl": "https://www.npmjs.com/package/@meteocons/svg-static/v/0.1.0",
+        "assetUrl": "https://registry.npmjs.org/@meteocons/svg-static/-/svg-static-0.1.0.tgz",
+        "retrievedAt": "2026-10-11",
+        "revision": "npm-0.1.0",
+        "upstreamPath": "package/flat/rain.svg"
+      },
+      "svg": "<svg viewBox=\"0 0 128 128\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<g id=\"rain\" clip-path=\"url(#clip0_2045_39587)\">\n<g id=\"Sky\">\n<g id=\"Clouds\">\n<g id=\"Cloud\">\n<path id=\"Cloud_2\" d=\"M90.3886 63.0856C92.6838 53.8819 87.7408 44.1357 79.0085 40.4822C70.2653 36.8242 59.8277 40.1375 54.8372 48.2115C50.5363 45.625 44.9752 45.7781 40.8239 48.5991C36.6832 51.4128 34.4996 56.5143 35.3499 61.4539C28.3926 62.7685 23.3934 69.3393 24.0614 76.4076C24.7297 83.4776 30.8718 89.0018 37.9534 89C55.6066 89 73.306 89 90.9767 89C98.0446 89 104 83.1189 104 76.0281C104 68.7015 97.6775 62.7674 90.3886 63.0856Z\" fill=\"#E6EFFC\"/>\n</g>\n</g>\n</g>\n<g id=\"Precipitation\">\n<g id=\"Raindrops\">\n<path id=\"library_id_0\" d=\"M52 83V95\" stroke=\"#0A5AD4\" stroke-width=\"4\" stroke-linecap=\"round\" transform=\"translate(0, 8)\"/>\n<path id=\"library_id_1\" d=\"M64 83V95\" stroke=\"#0A5AD4\" stroke-width=\"4\" stroke-linecap=\"round\" transform=\"translate(0, 0)\"/>\n<path id=\"library_id_2\" d=\"M76 83V95\" stroke=\"#0A5AD4\" stroke-width=\"4\" stroke-linecap=\"round\" transform=\"translate(0, 8)\"/>\n</g>\n</g>\n</g>\n<defs>\n<clipPath id=\"clip0_2045_39587\">\n<rect width=\"128\" height=\"128\" fill=\"white\"/>\n</clipPath>\n</defs>\n</svg>",
+      "verified": true
+    }
+  ],
+  "media": [],
+  "dataSources": [],
+  "datasets": [],
+  "settings": {
+    "grid": {
+      "enabled": false,
+      "size": 20,
+      "snap": false
+    },
+    "locale": "en"
+  }
+}

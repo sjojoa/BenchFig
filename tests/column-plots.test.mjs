@@ -8,6 +8,7 @@ import { prepareObservations } from '../app/src/domain/analysis/observations.ts'
 import { buildPlotScene, sceneToSvg } from '../app/src/domain/plots/scene.ts';
 import { parseProject } from '../app/src/domain/project/schema.ts';
 import { readPortableProject } from '../app/src/domain/project/portable.ts';
+import { INPUT_LIMITS } from '../app/src/domain/security/input.ts';
 
 const data = () => dataFixture('ID,Control,Treatment,Unused\na,NA,0,900\nb,2,6,901\nc,4,12,902');
 test('saved wide Cleveland plots retain their row-label mapping in the editor', () => {
@@ -26,10 +27,16 @@ test('column arrangement selects numeric columns explicitly, clears stale roles 
   const replicates = arrangePlot(rows, fixture.dataset, 'replicates'); assert.equal(dataArrangement(replicates), 'replicates'); assert.deepEqual(replicates.roles, { x: 'c0', replicates: ['c1', 'c2', 'c3'] });
   replicates.roles.replicates = []; assert.equal(dataArrangement(replicates), 'replicates');
 });
-test('more than 50 numeric columns requires an explicit selection without silent truncation', () => {
-  const fixture = dataFixture(Array.from({ length: 51 }, (_, i) => 'M' + i).join(',') + '\n' + Array(51).fill('1').join(','));
-  const spec = arrangePlot(defaultPlotSpec(fixture.dataset), fixture.dataset, 'columns');
-  assert.deepEqual(spec.roles.values, []); assert.match(buildPlotScene(fixture.source, fixture.dataset, spec, 520, 380).error, /at least one value column/);
+test('every numeric column up to the 500-column import maximum becomes a column mean, never silently truncated', () => {
+  for (const count of [51, INPUT_LIMITS.datasetColumns]) {
+    const fixture = dataFixture(Array.from({ length: count }, (_, i) => 'M' + i).join(',') + '\n' + Array(count).fill('1').join(','));
+    const spec = arrangePlot(defaultPlotSpec(fixture.dataset), fixture.dataset, 'columns'); spec.appearance.legend = false;
+    assert.deepEqual(spec.roles.values, Array.from({ length: count }, (_, i) => 'c' + i));
+    const scene = buildPlotScene(fixture.source, fixture.dataset, spec, 520, 380); assert.equal(scene.error, null); assert.equal(scene.observations.groups.length, count);
+  }
+  // Above the group cap (only reachable in memory, beyond the import column limit) the selection is left to the user.
+  const fixture = data(), columns = Array.from({ length: INPUT_LIMITS.plotGroups + 1 }, (_, i) => ({ key: 'c' + i, name: 'M' + i, type: 'number', unit: null, levels: null }));
+  assert.deepEqual(arrangePlot(defaultPlotSpec(fixture.dataset), { ...fixture.dataset, columns }, 'columns').roles.values, []);
 });
 test('column means use each column independently, retain zero and follow selected order despite leading missing values', () => {
   const fixture = data(), spec = arrangePlot(defaultPlotSpec(fixture.dataset), fixture.dataset, 'columns');

@@ -1,4 +1,5 @@
-import { identityTransform, plotTransform, type LinearTransform } from '../domain/plots/transform';
+import { identityTransform, plotTransform } from '../domain/plots/transform';
+import { walkSemantic, type SemanticVisit } from '../domain/project/semantic';
 import { z } from 'zod';
 import { dataSourceSchema, datasetSchema, datasetReadSchema, datasetColumnSchema } from '../domain/data/schema';
 import { previewImport, readDataset } from '../domain/data/dataset';
@@ -24,17 +25,20 @@ scope.onmessage = event => {
     if (request.kind === 'prepare-project') {
       preflightValue(request.project); const project = openBioFigureProjectSchema.parse(request.project); verifyDataSourceHashes(project.dataSources);
       const plots: { id: string; scene: ReturnType<typeof buildPlotScene> }[] = [], totals = { elements: 0, commands: 0, text: 0, bytes: 0 };
-      const visit = (objects: ProjectObject[], parent: LinearTransform = identityTransform) => objects.forEach(object => {
-        const {matrix, scaleX: sx, scaleY: sy} = plotTransform(parent, object);
+      // Plots inside component definitions and repeat sources are prepared at the size they are drawn
+      // (every ancestor scale composed), and charged once per copy, before anything is materialised.
+      const visit = (object: ProjectObject, context: SemanticVisit) => {
+        const {scaleX: sx, scaleY: sy} = plotTransform(context.parent, object);
         if (sx > INPUT_LIMITS.scale || sy > INPUT_LIMITS.scale || object.width * sx > INPUT_LIMITS.coordinate || object.height * sy > INPUT_LIMITS.coordinate) throw new InputError('transform_limit', 'Project transforms exceed the supported geometry budget.');
-        if (object.kind === 'group') visit(object.children, matrix);
         if (object.kind !== 'plot') return;
         const dataset = project.datasets.find(dataset => dataset.id === object.plot.datasetId), source = project.dataSources.find(source => source.id === dataset?.sourceId), widths = new Map(request.measurements?.filter(value => value.id === object.id).map(value => [JSON.stringify([value.text, value.size]), value.width]));
         const scene = buildPlotScene(source, dataset, object.plot, object.width * sx, object.height * sy, (text, size) => widths.get(JSON.stringify([text, size])) ?? text.length * size * .6);
-        for (const key of ['elements','commands','text','bytes'] as const) totals[key] += scene.budget[key];
+        for (const key of ['elements','commands','text','bytes'] as const) totals[key] += scene.budget[key] * context.multiplicity;
         if (totals.elements > INPUT_LIMITS.plotElements || totals.commands > INPUT_LIMITS.plotPathCommands || totals.text > INPUT_LIMITS.plotText || totals.bytes > INPUT_LIMITS.plotBytes) throw new InputError('plot_budget', 'The figure exceeds its plot export budget. Reduce points, labels or plots before applying.');
         scene.observations = null; plots.push({ id: object.id, scene });
-      }); visit(project.objects); scope.postMessage({ok:true,value:{project,plots}});
+      };
+      walkSemantic(project.objects, { components: project.components, visit }, identityTransform);
+      scope.postMessage({ok:true,value:{project,plots}});
     } else if (request.kind === 'file') { scope.postMessage({ok:true,value:decodeDataFile(request.bytes,request.fallback)});
     } else if (request.kind === 'import') {
       const preview = previewImport(request.text, request.read, request.columns);

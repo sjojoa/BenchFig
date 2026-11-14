@@ -1,0 +1,315 @@
+{
+  "formatVersion": "4.0.0",
+  "metadata": {
+    "id": "science-example-computing",
+    "title": "Conceptual machine-learning workflow components",
+    "createdAt": "2026-10-12T00:00:00Z",
+    "updatedAt": "2026-10-12T00:00:00Z",
+    "applicationVersion": "OpenBRender 0.1.0"
+  },
+  "document": {
+    "width": 1200,
+    "height": 800,
+    "unit": "px",
+    "background": "#ffffff",
+    "preset": "journal"
+  },
+  "objects": [
+    {
+      "id": "title",
+      "name": "Conceptual machine-learning workflow components",
+      "x": 600,
+      "y": 70,
+      "width": 1100,
+      "height": 50,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Conceptual machine-learning workflow components",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 30,
+      "fontWeight": "bold",
+      "textAlign": "center"
+    },
+    {
+      "id": "drawing-0",
+      "name": "Data layers",
+      "x": 240,
+      "y": 330,
+      "width": 264,
+      "height": 260,
+      "scaleX": 0.9090909090909091,
+      "scaleY": 0.9090909090909091,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": null,
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "svg",
+      "assetId": "scisvg-layers-4b10dd793193-b8a2b60a"
+    },
+    {
+      "id": "label-0",
+      "name": "Data layers",
+      "x": 240,
+      "y": 550,
+      "width": 330,
+      "height": 90,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Data layers",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 22,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    },
+    {
+      "id": "drawing-1",
+      "name": "Network architecture",
+      "x": 600,
+      "y": 330,
+      "width": 348,
+      "height": 356,
+      "scaleX": 0.6896551724137931,
+      "scaleY": 0.6896551724137931,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": null,
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "svg",
+      "assetId": "scisvg-neural-network-862026b05b1c-b8a2b60a"
+    },
+    {
+      "id": "label-1",
+      "name": "Network architecture",
+      "x": 600,
+      "y": 550,
+      "width": 330,
+      "height": 90,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Network architecture",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 22,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    },
+    {
+      "id": "drawing-2",
+      "name": "Processing workflow",
+      "x": 960,
+      "y": 330,
+      "width": 452,
+      "height": 100,
+      "scaleX": 0.5309734513274337,
+      "scaleY": 0.5309734513274337,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": null,
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "svg",
+      "assetId": "scisvg-workflow-pipeline-9540abdad522-b8a2b60a"
+    },
+    {
+      "id": "label-2",
+      "name": "Processing workflow",
+      "x": 960,
+      "y": 550,
+      "width": 330,
+      "height": 90,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#163747",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Processing workflow",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 22,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    },
+    {
+      "id": "limitations",
+      "name": "Figure limitations",
+      "x": 600,
+      "y": 700,
+      "width": 1080,
+      "height": 60,
+      "scaleX": 1,
+      "scaleY": 1,
+      "angle": 0,
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "fill": "#475569",
+      "stroke": null,
+      "strokeWidth": 0,
+      "kind": "text",
+      "text": "Conceptual components; verify conventions and scientific suitability before publication.",
+      "fontFamily": "IBM Plex Sans",
+      "fontSize": 18,
+      "fontWeight": "normal",
+      "textAlign": "center"
+    }
+  ],
+  "assets": [
+    {
+      "id": "scisvg-layers-4b10dd793193-b8a2b60a",
+      "title": "Layers",
+      "description": "Layers. Conceptual illustration; labels and proportions require author review. Statistical illustrations do not calculate data: use Create plot for analysis.",
+      "keywords": [
+        "layers",
+        "computing",
+        "data"
+      ],
+      "category": "Computer science / Data systems",
+      "creator": {
+        "name": "Saveena Solanki",
+        "url": "https://github.com/SaveenaSolanki"
+      },
+      "license": {
+        "id": "CC-BY-4.0",
+        "name": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attributionRequired": true
+      },
+      "attribution": {
+        "text": "Layers by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+        "modified": true,
+        "modificationNotes": "Non-rendering local accessibility association removed; original labels retained in pinned source and drawing title/description; Unreferenced title/description IDs removed to avoid DOM named-property collisions; Inert comments removed."
+      },
+      "licenseNotices": [],
+      "source": {
+        "provider": "SciSVG",
+        "sourceUrl": "https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/general-science/layers.svg",
+        "assetUrl": "https://raw.githubusercontent.com/SaveenaSolanki/SciSVG/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/general-science/layers.svg",
+        "retrievedAt": "2026-10-11",
+        "revision": "b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b",
+        "upstreamPath": "assets/general-science/layers.svg"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <title>Layers</title>\n  <desc>\n    Stacked layers, useful for workflows, sections and grouping.\n  </desc>\n\n  <g id=\"layers\" stroke-width=\"4\">\n    <rect width=\"156\" height=\"92\" x=\"178\" y=\"126\" fill=\"#dbe6f8\" stroke=\"#3157a4\" rx=\"12\"/>\n    <rect width=\"208\" height=\"92\" x=\"152\" y=\"208\" fill=\"#e5f1ee\" stroke=\"#2a7b70\" rx=\"12\"/>\n    <rect width=\"260\" height=\"92\" x=\"126\" y=\"290\" fill=\"#f7ece0\" stroke=\"#b26b36\" rx=\"12\"/>\n  </g>\n</svg>",
+      "verified": true
+    },
+    {
+      "id": "scisvg-neural-network-862026b05b1c-b8a2b60a",
+      "title": "Neural network",
+      "description": "Neural network. Conceptual illustration; labels and proportions require author review. Statistical illustrations do not calculate data: use Create plot for analysis.",
+      "keywords": [
+        "neural network",
+        "computing",
+        "neural-networks"
+      ],
+      "category": "Computer science / Neural networks",
+      "creator": {
+        "name": "Saveena Solanki",
+        "url": "https://github.com/SaveenaSolanki"
+      },
+      "license": {
+        "id": "CC-BY-4.0",
+        "name": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attributionRequired": true
+      },
+      "attribution": {
+        "text": "Neural network by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+        "modified": true,
+        "modificationNotes": "Non-rendering local accessibility association removed; original labels retained in pinned source and drawing title/description; Unreferenced title/description IDs removed to avoid DOM named-property collisions; Inert comments removed."
+      },
+      "licenseNotices": [],
+      "source": {
+        "provider": "SciSVG",
+        "sourceUrl": "https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/bioinformatics/machine-learning/neural-network.svg",
+        "assetUrl": "https://raw.githubusercontent.com/SaveenaSolanki/SciSVG/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/bioinformatics/machine-learning/neural-network.svg",
+        "retrievedAt": "2026-10-11",
+        "revision": "b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b",
+        "upstreamPath": "assets/bioinformatics/machine-learning/neural-network.svg"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <title>Neural Network</title>\n  <desc>\n    Feedforward neural network with input, hidden and output layers.\n  </desc>\n\n  <line x1=\"96\" x2=\"200\" y1=\"125\" y2=\"105\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"125\" y2=\"185\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"125\" y2=\"265\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"125\" y2=\"345\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"125\" y2=\"425\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"208\" y2=\"105\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"208\" y2=\"185\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"208\" y2=\"265\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"208\" y2=\"345\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"208\" y2=\"425\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"291\" y2=\"105\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"291\" y2=\"185\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"291\" y2=\"265\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"291\" y2=\"345\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"291\" y2=\"425\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"374\" y2=\"105\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"374\" y2=\"185\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"374\" y2=\"265\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"374\" y2=\"345\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"96\" x2=\"200\" y1=\"374\" y2=\"425\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"105\" y2=\"105\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"105\" y2=\"185\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"105\" y2=\"265\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"105\" y2=\"345\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"105\" y2=\"425\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"185\" y2=\"105\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"185\" y2=\"185\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"185\" y2=\"265\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"185\" y2=\"345\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"185\" y2=\"425\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"265\" y2=\"105\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"265\" y2=\"185\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"265\" y2=\"265\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"265\" y2=\"345\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"265\" y2=\"425\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"345\" y2=\"105\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"345\" y2=\"185\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"345\" y2=\"265\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"345\" y2=\"345\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"345\" y2=\"425\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"425\" y2=\"105\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"425\" y2=\"185\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"425\" y2=\"265\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"425\" y2=\"345\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"200\" x2=\"304\" y1=\"425\" y2=\"425\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"304\" x2=\"408\" y1=\"105\" y2=\"196\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"304\" x2=\"408\" y1=\"105\" y2=\"334\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"304\" x2=\"408\" y1=\"185\" y2=\"196\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"304\" x2=\"408\" y1=\"185\" y2=\"334\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"304\" x2=\"408\" y1=\"265\" y2=\"196\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"304\" x2=\"408\" y1=\"265\" y2=\"334\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"304\" x2=\"408\" y1=\"345\" y2=\"196\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"304\" x2=\"408\" y1=\"345\" y2=\"334\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"304\" x2=\"408\" y1=\"425\" y2=\"196\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <line x1=\"304\" x2=\"408\" y1=\"425\" y2=\"334\" stroke=\"#cdd6e4\" stroke-width=\"2.5\"/>\n  <circle cx=\"96\" cy=\"125\" r=\"16\" fill=\"#dbe6f8\" stroke=\"#3157a4\" stroke-width=\"4\"/>\n  <circle cx=\"96\" cy=\"208\" r=\"16\" fill=\"#dbe6f8\" stroke=\"#3157a4\" stroke-width=\"4\"/>\n  <circle cx=\"96\" cy=\"291\" r=\"16\" fill=\"#dbe6f8\" stroke=\"#3157a4\" stroke-width=\"4\"/>\n  <circle cx=\"96\" cy=\"374\" r=\"16\" fill=\"#dbe6f8\" stroke=\"#3157a4\" stroke-width=\"4\"/>\n  <circle cx=\"200\" cy=\"105\" r=\"16\" fill=\"#e5f1ee\" stroke=\"#2a7b70\" stroke-width=\"4\"/>\n  <circle cx=\"200\" cy=\"185\" r=\"16\" fill=\"#e5f1ee\" stroke=\"#2a7b70\" stroke-width=\"4\"/>\n  <circle cx=\"200\" cy=\"265\" r=\"16\" fill=\"#e5f1ee\" stroke=\"#2a7b70\" stroke-width=\"4\"/>\n  <circle cx=\"200\" cy=\"345\" r=\"16\" fill=\"#e5f1ee\" stroke=\"#2a7b70\" stroke-width=\"4\"/>\n  <circle cx=\"200\" cy=\"425\" r=\"16\" fill=\"#e5f1ee\" stroke=\"#2a7b70\" stroke-width=\"4\"/>\n  <circle cx=\"304\" cy=\"105\" r=\"16\" fill=\"#e5f1ee\" stroke=\"#2a7b70\" stroke-width=\"4\"/>\n  <circle cx=\"304\" cy=\"185\" r=\"16\" fill=\"#e5f1ee\" stroke=\"#2a7b70\" stroke-width=\"4\"/>\n  <circle cx=\"304\" cy=\"265\" r=\"16\" fill=\"#e5f1ee\" stroke=\"#2a7b70\" stroke-width=\"4\"/>\n  <circle cx=\"304\" cy=\"345\" r=\"16\" fill=\"#e5f1ee\" stroke=\"#2a7b70\" stroke-width=\"4\"/>\n  <circle cx=\"304\" cy=\"425\" r=\"16\" fill=\"#e5f1ee\" stroke=\"#2a7b70\" stroke-width=\"4\"/>\n  <circle cx=\"408\" cy=\"196\" r=\"16\" fill=\"#f7ece0\" stroke=\"#b26b36\" stroke-width=\"4\"/>\n  <circle cx=\"408\" cy=\"334\" r=\"16\" fill=\"#f7ece0\" stroke=\"#b26b36\" stroke-width=\"4\"/>\n</svg>",
+      "verified": true
+    },
+    {
+      "id": "scisvg-workflow-pipeline-9540abdad522-b8a2b60a",
+      "title": "Workflow pipeline",
+      "description": "Workflow pipeline. Conceptual illustration; labels and proportions require author review. Statistical illustrations do not calculate data: use Create plot for analysis.",
+      "keywords": [
+        "workflow pipeline",
+        "computing",
+        "algorithms"
+      ],
+      "category": "Computer science / Algorithms & pipelines",
+      "creator": {
+        "name": "Saveena Solanki",
+        "url": "https://github.com/SaveenaSolanki"
+      },
+      "license": {
+        "id": "CC-BY-4.0",
+        "name": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attributionRequired": true
+      },
+      "attribution": {
+        "text": "Workflow pipeline by Saveena Solanki (https://github.com/SaveenaSolanki), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+        "modified": true,
+        "modificationNotes": "Non-rendering local accessibility association removed; original labels retained in pinned source and drawing title/description; Unreferenced title/description IDs removed to avoid DOM named-property collisions; Inert comments removed."
+      },
+      "licenseNotices": [],
+      "source": {
+        "provider": "SciSVG",
+        "sourceUrl": "https://github.com/SaveenaSolanki/SciSVG/blob/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/bioinformatics/workflows/workflow-pipeline.svg",
+        "assetUrl": "https://raw.githubusercontent.com/SaveenaSolanki/SciSVG/b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b/assets/bioinformatics/workflows/workflow-pipeline.svg",
+        "retrievedAt": "2026-10-11",
+        "revision": "b8a2b60a3a5b2d9b717b1065fbcb8de9f1faf72b",
+        "upstreamPath": "assets/bioinformatics/workflows/workflow-pipeline.svg"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\">\n  <title>Workflow Pipeline</title>\n  <desc>\n    Bioinformatics workflow pipeline with file input, filtering, DNA analysis and quality control steps.\n  </desc>\n\n  <g id=\"steps\" fill=\"#fff\" stroke=\"#172033\" stroke-width=\"4\">\n    <rect width=\"100\" height=\"96\" x=\"20\" y=\"208\" rx=\"14\"/>\n    <rect width=\"100\" height=\"96\" x=\"136\" y=\"208\" rx=\"14\"/>\n    <rect width=\"100\" height=\"96\" x=\"252\" y=\"208\" rx=\"14\"/>\n    <rect width=\"100\" height=\"96\" x=\"368\" y=\"208\" rx=\"14\"/>\n  </g>\n  <g id=\"flow-arrows\" fill=\"#8a94a6\" stroke=\"none\">\n    <line x1=\"120\" x2=\"132\" y1=\"256\" y2=\"256\" stroke=\"#8a94a6\" stroke-width=\"4\"/>\n    <polygon points=\"132,247 144,256 132,265\"/>\n    <line x1=\"236\" x2=\"248\" y1=\"256\" y2=\"256\" stroke=\"#8a94a6\" stroke-width=\"4\"/>\n    <polygon points=\"248,247 260,256 248,265\"/>\n    <line x1=\"352\" x2=\"364\" y1=\"256\" y2=\"256\" stroke=\"#8a94a6\" stroke-width=\"4\"/>\n    <polygon points=\"364,247 376,256 364,265\"/>\n  </g>\n  <g id=\"step-file\" fill=\"none\" stroke=\"#3157a4\" stroke-linejoin=\"round\" stroke-width=\"4\">\n    <path d=\"M56 238h20l8 8v36H56Z\"/>\n    <line x1=\"60\" x2=\"80\" y1=\"252\" y2=\"252\" stroke-width=\"3\"/>\n    <line x1=\"60\" x2=\"80\" y1=\"262\" y2=\"262\" stroke-width=\"3\"/>\n    <line x1=\"60\" x2=\"74\" y1=\"272\" y2=\"272\" stroke-width=\"3\"/>\n  </g>\n  <g id=\"step-filter\" fill=\"#e5f1ee\" stroke=\"#2a7b70\" stroke-linejoin=\"round\" stroke-width=\"4\">\n    <path d=\"M52 232h36l-18 20v24h-8v-24Z\"/>\n    <line x1=\"70\" x2=\"70\" y1=\"276\" y2=\"288\"/>\n  </g>\n  <g id=\"step-dna\" fill=\"none\" stroke=\"#b26b36\" stroke-linecap=\"round\" stroke-width=\"3.5\">\n    <path d=\"M62 240c10 10 0 22 10 32\"/>\n    <path d=\"M78 240c-10 10 0 22-10 32\"/>\n    <line x1=\"66\" x2=\"74\" y1=\"250\" y2=\"250\" stroke-width=\"3\"/>\n    <line x1=\"64\" x2=\"76\" y1=\"258\" y2=\"258\" stroke-width=\"3\"/>\n    <line x1=\"66\" x2=\"74\" y1=\"266\" y2=\"266\" stroke-width=\"3\"/>\n  </g>\n  <g id=\"step-qc\" fill=\"#e5f1ee\" stroke=\"#2a7b70\" stroke-width=\"4\">\n    <circle cx=\"418\" cy=\"256\" r=\"20\"/>\n  </g>\n  <g id=\"step-qc-check\" fill=\"none\" stroke=\"#2a7b70\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4.5\">\n    <path d=\"m408 256 8 10 14-20\"/>\n  </g>\n</svg>",
+      "verified": true
+    }
+  ],
+  "media": [],
+  "dataSources": [],
+  "datasets": [],
+  "settings": {
+    "grid": {
+      "enabled": false,
+      "size": 20,
+      "snap": false
+    },
+    "locale": "en"
+  }
+}

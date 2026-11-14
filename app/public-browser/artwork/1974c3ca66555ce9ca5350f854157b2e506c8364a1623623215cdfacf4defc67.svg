@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="svg8" version="1.1" viewBox="0 0 20.282935 31.530703" height="119.17116" width="76.659912">
+  <defs id="defs2"/>
+  
+  
+  <g transform="translate(-1.7196675,-269.80884)" id="layer1">
+    <g id="g4934" transform="matrix(0.26458333,0,0,0.26458333,22.95282,36.658768)">
+      <path d="m -48.703344,949.29736 c 0,0 1.780911,3.06955 3.827268,5.07486 v 33.97837 l 5.909494,5.95531 v -39.93368 c 2.046357,-2.00531 3.827268,-5.07486 3.827268,-5.07486" id="path5770" fill="#ffffff" fill-rule="evenodd" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" stroke-miterlimit="4" stroke-dasharray="none" stroke-opacity="1"/>
+      <path d="m -14.900436,942.09204 a 27.020893,8.9376802 0 0 1 -13.510447,7.74026 27.020893,8.9376802 0 0 1 -27.020894,0 27.020893,8.9376802 0 0 1 -13.510446,-7.74026" id="ellipse4101" display="inline" visibility="visible" fill="#ffffff" fill-rule="evenodd" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0" stroke-opacity="1"/>
+      <ellipse ry="10.859139" rx="32.829956" cy="897.55627" cx="-41.921329" id="path4087" display="inline" visibility="visible" fill="none" fill-rule="evenodd" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0" stroke-opacity="1"/>
+      <ellipse id="ellipse4089" cx="-41.921329" cy="939.55627" rx="28.018631" ry="9.2677011" display="inline" visibility="visible" fill="none" fill-rule="evenodd" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0" stroke-opacity="1"/>
+      <path id="ellipse4091" d="m -9.0913732,897.55627 c 1.04e-5,3.8796 -6.2573458,7.4645 -16.4149788,9.4043 -10.157629,1.9398 -22.672338,1.93979 -32.829956,-10e-6 -10.157624,-1.9398 -16.414978,-5.52469 -16.414978,-9.40429 l 4.811326,42 c 2e-6,-5.11841 12.54437,-9.2677 28.018631,-9.2677 15.474261,0 28.018628,4.14929 28.01863,9.2677 z" display="inline" visibility="visible" fill="none" fill-rule="evenodd" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0" stroke-opacity="1"/>
+      <ellipse ry="6.5568128" rx="19.822922" cy="939.55627" cx="-41.921329" id="ellipse4097" display="inline" visibility="visible" fill="none" fill-rule="evenodd" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0" stroke-opacity="1"/>
+      <ellipse id="ellipse4099" cx="-41.921329" cy="939.55627" rx="11.627213" ry="3.8459246" display="inline" visibility="visible" fill="none" fill-rule="evenodd" stroke="#000000" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0" stroke-opacity="1"/>
+      <ellipse transform="matrix(-0.65153476,-0.75861878,-0.75861878,0.65153476,0,0)" id="ellipse4089-8" cx="-724.88831" cy="677.82562" rx="4.2193532" ry="1.3956321" display="inline" visibility="visible" fill="#ffffff" fill-rule="evenodd" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="4" stroke-dasharray="none" stroke-dashoffset="0" stroke-opacity="1"/>
+    </g>
+  </g>
+</svg>

@@ -1,3 +1,4 @@
+import { translateText } from "../../i18n/runtime";
 import type { ReactNode } from "react";
 
 export function FormField({
@@ -9,7 +10,7 @@ export function FormField({
 }) {
   return (
     <label className="field">
-      <span>{label}</span>
+      <span>{translateText(label)}</span>
       {children}
     </label>
   );

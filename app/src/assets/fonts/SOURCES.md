@@ -1,6 +1,6 @@
 # Bundled font sources
 
-The WOFF2 files in this directory were extracted without modification from the corresponding `@fontsource` 5.3.0 packages. Font family licences were verified against the official [IBM Plex](https://github.com/IBM/plex/blob/master/LICENSE.txt), [STIX Fonts](https://github.com/stipub/stixfonts/blob/master/OFL.txt) and [Barlow](https://github.com/jpt/barlow/blob/main/OFL.txt) repositories. Redistributed notices ship under `public-browser/licenses/` (Barlow: `public-browser/licenses/barlow.txt`).
+The WOFF2 files in this directory were extracted without modification from the corresponding `@fontsource` 5.3.0 packages. Font family licences were verified against the official [IBM Plex](https://github.com/IBM/plex/blob/master/LICENSE.txt), [STIX Fonts](https://github.com/stipub/stixfonts/blob/master/OFL.txt) and [Barlow](https://github.com/jpt/barlow/blob/main/OFL.txt) repositories. Redistributed notices ship under `public/licenses/` (Barlow: `public-browser/licenses/barlow.txt`).
 
 | File                                               | SHA-256                                                            |
 | -------------------------------------------------- | ------------------------------------------------------------------ |

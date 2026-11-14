@@ -3,7 +3,8 @@ import { dataSourceSchema, type DataSource } from '../data/schema';
 import { verifyDataSourceHashes } from '../data/source';
 import type { OpenBioFigureProject } from '../project/schema';
 import { INPUT_LIMITS, InputError } from '../security/input';
-import { figureRecordKey, figureSummaryKey, summarizeFigure } from './figureLibrary';
+import { figureRecordKey, figureSummaryKey, figureThumbnailKey, summarizeFigure } from './figureLibrary';
+import { FOLDERS_KEY, folderOf, forgetFigure, parseFolders } from './figureFolders';
 
 export const DATA_SOURCE_PREFIX = 'openrender:data-source:v1:';
 export const dataSourceKey = (id: string) => DATA_SOURCE_PREFIX + id;
@@ -71,9 +72,15 @@ export async function persistSourceReferences(store: IDBObjectStore, oldState: u
     if (!source || source.id !== id) throw new InputError('missing_data_source', 'A referenced dataset source is missing.');
     const next = sourceRecord({ version: 1, source, references }); store.put(next, dataSourceKey(id));
   }
+  // A deleted figure takes its thumbnail and its folder filing with it, in the same transaction.
+  const deleted = writes.filter(write => !write.change.project).map(write => write.id);
+  let folders = deleted.length ? parseFolders(await get(FOLDERS_KEY)) : null;
+  const filed = folders ? deleted.filter(id => folderOf(folders!, id) !== null) : [];
+  for (const id of filed) folders = forgetFigure(folders!, id);
   if (packed) store.put(nextState, 'openrender:documents:v2');
   for (const write of writes) {
     if (write.change.project) { store.put(write.record, figureRecordKey(write.id)); store.put(summarizeFigure(write.change.project, write.change.savedAt!), figureSummaryKey(write.id)); }
-    else { store.delete(figureRecordKey(write.id)); store.delete(figureSummaryKey(write.id)); }
+    else { store.delete(figureRecordKey(write.id)); store.delete(figureSummaryKey(write.id)); store.delete(figureThumbnailKey(write.id)); }
   }
+  if (filed.length) store.put(folders, FOLDERS_KEY);
 }

@@ -7,7 +7,7 @@ export function SiteHeader({ base = "." }: { base?: "." | ".." }) {
       <a
         className="site-brand-link"
         href={`${base}/`}
-        aria-label="OpenBRender home"
+        aria-label="DrawPlotia home"
       >
         <Brand compact />
       </a>
@@ -15,7 +15,7 @@ export function SiteHeader({ base = "." }: { base?: "." | ".." }) {
         <a href={`${base}/#features`}>Features</a>
         <a href={`${base}/docs/`}>Docs</a>
         <a href={`${base}/download/`}>Download</a>
-        <a href="https://github.com/Voldigoade/openbiofigure">
+        <a href="https://github.com/GPTchatly/DrawPlotia">
           <Github aria-hidden="true" /> GitHub
         </a>
       </nav>

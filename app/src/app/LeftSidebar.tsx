@@ -1,10 +1,12 @@
-import { FolderClock, Shapes, Table2 } from "lucide-react";
+import { FolderClock, Palette, Shapes, Table2 } from "lucide-react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { t, type Locale } from "../i18n/messages";
+import { uiText } from "../i18n/runtime";
 
-export type LeftTab = "assets" | "figures" | "data";
+export type LeftTab = "assets" | "figures" | "data" | "styles";
 
-const tabs: readonly LeftTab[] = ["assets", "figures", "data"];
+const tabs: readonly LeftTab[] = ["assets", "figures", "data", "styles"];
+const tabLabel = (locale: Locale, tab: LeftTab) => tab === "styles" ? uiText("Styles") : t(locale, tab);
 export const leftTabId = (tab: LeftTab) => `left-tab-${tab}`;
 const leftPanelId = (tab: LeftTab) => `left-panel-${tab}`;
 
@@ -17,6 +19,7 @@ interface LeftSidebarProps {
   assets: ReactNode;
   figures: ReactNode;
   data: ReactNode;
+  styles: ReactNode;
 }
 
 /** The editor's left column: Assets and Figures as WAI-ARIA tabs. Both panels stay mounted. */
@@ -28,6 +31,7 @@ export function LeftSidebar({
   assets,
   figures,
   data,
+  styles,
 }: LeftSidebarProps) {
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -59,8 +63,8 @@ export function LeftSidebar({
             onClick={() => onTabChange(value)}
             onKeyDown={onKeyDown}
           >
-            {value === "assets" ? <Shapes /> : value === 'data' ? <Table2 /> : <FolderClock />}
-            {t(locale, value)}
+            {value === "assets" ? <Shapes /> : value === 'data' ? <Table2 /> : value === "styles" ? <Palette /> : <FolderClock />}
+            <span className="tab-label" title={tabLabel(locale, value)}>{tabLabel(locale, value)}</span>
             {value === "figures" && figureCount !== null && (
               <span>{figureCount}</span>
             )}
@@ -77,7 +81,7 @@ export function LeftSidebar({
           tabIndex={0}
           hidden={tab !== value}
         >
-          {value === "assets" ? assets : value === 'data' ? data : figures}
+          {value === "assets" ? assets : value === 'data' ? data : value === "styles" ? styles : figures}
         </div>
       ))}
     </aside>

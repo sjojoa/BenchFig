@@ -1,3 +1,4 @@
+import { product } from "../../product";
 import { z } from "zod";
 import { sanitizeSvg } from "./sanitize";
 import { projectAssetSchema, type ProjectAsset } from "./schema";
@@ -232,7 +233,7 @@ export function bakeArtworkPaint(svg: string, fill: string | null, stroke: strin
 }
 
 export function createArtworkVariant(asset: ProjectAsset, svg: string): ProjectAsset {
-  const note = "Artwork parts edited in OpenBRender.";
+  const note = `Artwork parts edited in ${product.displayName}.`;
   const notes = asset.attribution.modificationNotes;
   return projectAssetSchema.parse({...asset, id: `edited-${crypto.randomUUID()}`,
     svg: sanitizeSvg(svg).svg, verified: false,

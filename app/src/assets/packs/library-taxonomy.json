@@ -1,0 +1,606 @@
+{
+  "schemaVersion": 1,
+  "sciences": [
+    {
+      "id": "biology",
+      "labels": {
+        "en": "Biology",
+        "fr": "Biologie"
+      },
+      "discipline": true,
+      "minimumConcepts": 15,
+      "minimumSubcategories": 3,
+      "subcategories": [
+        {
+          "id": "cells",
+          "labels": {
+            "en": "Cells & organelles",
+            "fr": "Cellules et organites"
+          }
+        },
+        {
+          "id": "genetics",
+          "labels": {
+            "en": "DNA, RNA & genetics",
+            "fr": "ADN, ARN et génétique"
+          }
+        },
+        {
+          "id": "proteins",
+          "labels": {
+            "en": "Proteins & molecular biology",
+            "fr": "Protéines et biologie moléculaire"
+          }
+        },
+        {
+          "id": "microbiology",
+          "labels": {
+            "en": "Microbiology & viruses",
+            "fr": "Microbiologie et virus"
+          }
+        },
+        {
+          "id": "plants",
+          "labels": {
+            "en": "Plants",
+            "fr": "Plantes"
+          }
+        },
+        {
+          "id": "organisms",
+          "labels": {
+            "en": "Organisms",
+            "fr": "Organismes"
+          }
+        },
+        {
+          "id": "processes",
+          "labels": {
+            "en": "Cellular processes",
+            "fr": "Processus cellulaires"
+          }
+        },
+        {
+          "id": "laboratory",
+          "labels": {
+            "en": "Biology laboratory",
+            "fr": "Laboratoire de biologie"
+          }
+        },
+        {
+          "id": "imaging",
+          "labels": {
+            "en": "Microscopy & imaging",
+            "fr": "Microscopie et imagerie"
+          }
+        }
+      ]
+    },
+    {
+      "id": "medicine",
+      "labels": {
+        "en": "Medicine & health",
+        "fr": "Médecine et santé"
+      },
+      "discipline": true,
+      "minimumConcepts": 15,
+      "minimumSubcategories": 3,
+      "subcategories": [
+        {
+          "id": "anatomy",
+          "labels": {
+            "en": "Anatomy & organs",
+            "fr": "Anatomie et organes"
+          }
+        },
+        {
+          "id": "tissues",
+          "labels": {
+            "en": "Tissues",
+            "fr": "Tissus"
+          }
+        },
+        {
+          "id": "immunology",
+          "labels": {
+            "en": "Immunology",
+            "fr": "Immunologie"
+          }
+        },
+        {
+          "id": "neuroscience",
+          "labels": {
+            "en": "Neuroscience",
+            "fr": "Neurosciences"
+          }
+        },
+        {
+          "id": "pathology",
+          "labels": {
+            "en": "Pathology",
+            "fr": "Pathologie"
+          }
+        },
+        {
+          "id": "procedures",
+          "labels": {
+            "en": "Clinical procedures",
+            "fr": "Procédures cliniques"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chemistry",
+      "labels": {
+        "en": "Chemistry & materials",
+        "fr": "Chimie et matériaux"
+      },
+      "discipline": true,
+      "minimumConcepts": 15,
+      "minimumSubcategories": 3,
+      "subcategories": [
+        {
+          "id": "glassware",
+          "labels": {
+            "en": "Glassware",
+            "fr": "Verrerie"
+          }
+        },
+        {
+          "id": "apparatus",
+          "labels": {
+            "en": "Laboratory apparatus",
+            "fr": "Appareils de laboratoire"
+          }
+        },
+        {
+          "id": "molecules",
+          "labels": {
+            "en": "Molecules",
+            "fr": "Molécules"
+          }
+        },
+        {
+          "id": "reactions",
+          "labels": {
+            "en": "Reactions",
+            "fr": "Réactions"
+          }
+        },
+        {
+          "id": "analysis",
+          "labels": {
+            "en": "Separation & analysis",
+            "fr": "Séparation et analyse"
+          }
+        },
+        {
+          "id": "materials",
+          "labels": {
+            "en": "Materials & nanotechnology",
+            "fr": "Matériaux et nanotechnologies"
+          }
+        }
+      ]
+    },
+    {
+      "id": "physics",
+      "labels": {
+        "en": "Physics & optics",
+        "fr": "Physique et optique"
+      },
+      "discipline": true,
+      "minimumConcepts": 15,
+      "minimumSubcategories": 3,
+      "subcategories": [
+        {
+          "id": "lenses",
+          "labels": {
+            "en": "Lenses & mirrors",
+            "fr": "Lentilles et miroirs"
+          }
+        },
+        {
+          "id": "sources",
+          "labels": {
+            "en": "Lasers & light sources",
+            "fr": "Lasers et sources lumineuses"
+          }
+        },
+        {
+          "id": "detectors",
+          "labels": {
+            "en": "Detectors",
+            "fr": "Détecteurs"
+          }
+        },
+        {
+          "id": "fibers",
+          "labels": {
+            "en": "Optical fibers",
+            "fr": "Fibres optiques"
+          }
+        },
+        {
+          "id": "mechanics",
+          "labels": {
+            "en": "Mechanics",
+            "fr": "Mécanique"
+          }
+        },
+        {
+          "id": "waves",
+          "labels": {
+            "en": "Waves",
+            "fr": "Ondes"
+          }
+        },
+        {
+          "id": "apparatus",
+          "labels": {
+            "en": "Experimental apparatus",
+            "fr": "Appareils expérimentaux"
+          }
+        }
+      ]
+    },
+    {
+      "id": "earth",
+      "labels": {
+        "en": "Geology & Earth science",
+        "fr": "Géologie et sciences de la Terre"
+      },
+      "discipline": true,
+      "minimumConcepts": 15,
+      "minimumSubcategories": 3,
+      "subcategories": [
+        {
+          "id": "rocks",
+          "labels": {
+            "en": "Rocks & minerals",
+            "fr": "Roches et minéraux"
+          }
+        },
+        {
+          "id": "strata",
+          "labels": {
+            "en": "Strata & structures",
+            "fr": "Strates et structures"
+          }
+        },
+        {
+          "id": "patterns",
+          "labels": {
+            "en": "Geological patterns",
+            "fr": "Motifs géologiques"
+          }
+        },
+        {
+          "id": "hydrology",
+          "labels": {
+            "en": "Hydrology",
+            "fr": "Hydrologie"
+          }
+        },
+        {
+          "id": "weather",
+          "labels": {
+            "en": "Atmosphere & weather",
+            "fr": "Atmosphère et météo"
+          }
+        },
+        {
+          "id": "maps",
+          "labels": {
+            "en": "Geography & maps",
+            "fr": "Géographie et cartes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ecology",
+      "labels": {
+        "en": "Ecology & environment",
+        "fr": "Écologie et environnement"
+      },
+      "discipline": true,
+      "minimumConcepts": 15,
+      "minimumSubcategories": 3,
+      "subcategories": [
+        {
+          "id": "ecosystems",
+          "labels": {
+            "en": "Ecosystems",
+            "fr": "Écosystèmes"
+          }
+        },
+        {
+          "id": "terrestrial",
+          "labels": {
+            "en": "Terrestrial organisms",
+            "fr": "Organismes terrestres"
+          }
+        },
+        {
+          "id": "aquatic",
+          "labels": {
+            "en": "Aquatic organisms",
+            "fr": "Organismes aquatiques"
+          }
+        },
+        {
+          "id": "agriculture",
+          "labels": {
+            "en": "Agriculture",
+            "fr": "Agriculture"
+          }
+        },
+        {
+          "id": "cycles",
+          "labels": {
+            "en": "Nutrient cycles",
+            "fr": "Cycles des nutriments"
+          }
+        },
+        {
+          "id": "climate",
+          "labels": {
+            "en": "Climate",
+            "fr": "Climat"
+          }
+        },
+        {
+          "id": "pollution",
+          "labels": {
+            "en": "Pollution & infrastructure",
+            "fr": "Pollution et infrastructures"
+          }
+        }
+      ]
+    },
+    {
+      "id": "astronomy",
+      "labels": {
+        "en": "Astronomy & space",
+        "fr": "Astronomie et espace"
+      },
+      "discipline": true,
+      "minimumConcepts": 15,
+      "minimumSubcategories": 3,
+      "subcategories": [
+        {
+          "id": "solar-system",
+          "labels": {
+            "en": "Solar system",
+            "fr": "Système solaire"
+          }
+        },
+        {
+          "id": "stars",
+          "labels": {
+            "en": "Stars & galaxies",
+            "fr": "Étoiles et galaxies"
+          }
+        },
+        {
+          "id": "instruments",
+          "labels": {
+            "en": "Telescopes & instruments",
+            "fr": "Télescopes et instruments"
+          }
+        },
+        {
+          "id": "spacecraft",
+          "labels": {
+            "en": "Spacecraft",
+            "fr": "Véhicules spatiaux"
+          }
+        },
+        {
+          "id": "orbits",
+          "labels": {
+            "en": "Orbital diagrams",
+            "fr": "Diagrammes orbitaux"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mathematics",
+      "labels": {
+        "en": "Mathematics & statistics",
+        "fr": "Mathématiques et statistiques"
+      },
+      "discipline": true,
+      "minimumConcepts": 15,
+      "minimumSubcategories": 3,
+      "subcategories": [
+        {
+          "id": "geometry",
+          "labels": {
+            "en": "Geometry",
+            "fr": "Géométrie"
+          }
+        },
+        {
+          "id": "logic",
+          "labels": {
+            "en": "Sets & logic",
+            "fr": "Ensembles et logique"
+          }
+        },
+        {
+          "id": "networks",
+          "labels": {
+            "en": "Graphs & networks",
+            "fr": "Graphes et réseaux"
+          }
+        },
+        {
+          "id": "coordinates",
+          "labels": {
+            "en": "Coordinate systems",
+            "fr": "Systèmes de coordonnées"
+          }
+        },
+        {
+          "id": "probability",
+          "labels": {
+            "en": "Probability",
+            "fr": "Probabilités"
+          }
+        },
+        {
+          "id": "statistics",
+          "labels": {
+            "en": "Statistical diagram components",
+            "fr": "Éléments de diagrammes statistiques"
+          }
+        }
+      ]
+    },
+    {
+      "id": "computing",
+      "labels": {
+        "en": "Computer science",
+        "fr": "Informatique"
+      },
+      "discipline": true,
+      "minimumConcepts": 15,
+      "minimumSubcategories": 3,
+      "subcategories": [
+        {
+          "id": "neural-networks",
+          "labels": {
+            "en": "Neural networks",
+            "fr": "Réseaux de neurones"
+          }
+        },
+        {
+          "id": "algorithms",
+          "labels": {
+            "en": "Algorithms & pipelines",
+            "fr": "Algorithmes et pipelines"
+          }
+        },
+        {
+          "id": "hardware",
+          "labels": {
+            "en": "Computing hardware",
+            "fr": "Matériel informatique"
+          }
+        },
+        {
+          "id": "data",
+          "labels": {
+            "en": "Data systems",
+            "fr": "Systèmes de données"
+          }
+        },
+        {
+          "id": "networks",
+          "labels": {
+            "en": "Network components",
+            "fr": "Composants réseau"
+          }
+        }
+      ]
+    },
+    {
+      "id": "engineering",
+      "labels": {
+        "en": "Engineering & electronics",
+        "fr": "Ingénierie et électronique"
+      },
+      "discipline": true,
+      "minimumConcepts": 15,
+      "minimumSubcategories": 3,
+      "subcategories": [
+        {
+          "id": "passive",
+          "labels": {
+            "en": "Passive components",
+            "fr": "Composants passifs"
+          }
+        },
+        {
+          "id": "semiconductors",
+          "labels": {
+            "en": "Semiconductors",
+            "fr": "Semi-conducteurs"
+          }
+        },
+        {
+          "id": "measurement",
+          "labels": {
+            "en": "Sources & measurement",
+            "fr": "Sources et mesure"
+          }
+        },
+        {
+          "id": "logic",
+          "labels": {
+            "en": "Logic",
+            "fr": "Logique"
+          }
+        },
+        {
+          "id": "control",
+          "labels": {
+            "en": "Control systems",
+            "fr": "Systèmes de commande"
+          }
+        },
+        {
+          "id": "energy",
+          "labels": {
+            "en": "Energy systems",
+            "fr": "Systèmes énergétiques"
+          }
+        },
+        {
+          "id": "mechanical",
+          "labels": {
+            "en": "Mechanical components",
+            "fr": "Composants mécaniques"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shared",
+      "labels": {
+        "en": "Shared tools",
+        "fr": "Outils partagés"
+      },
+      "discipline": false,
+      "minimumConcepts": 15,
+      "minimumSubcategories": 3,
+      "subcategories": [
+        {
+          "id": "laboratory",
+          "labels": {
+            "en": "Lab equipment",
+            "fr": "Équipement de laboratoire"
+          }
+        },
+        {
+          "id": "general",
+          "labels": {
+            "en": "General illustration tools",
+            "fr": "Outils d’illustration généraux"
+          }
+        },
+        {
+          "id": "safety",
+          "labels": {
+            "en": "Safety symbols",
+            "fr": "Symboles de sécurité"
+          }
+        }
+      ]
+    }
+  ]
+}

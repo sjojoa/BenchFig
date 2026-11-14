@@ -109,3 +109,4 @@ test('an edited copy preserves attribution and original asset through strict por
   assert.match(reopened.assets[1].attribution.modificationNotes, /Artwork parts edited/);
   assert.equal(find(reopened.assets[1].svg, 'icon-body').fill, 'red');
 });
+

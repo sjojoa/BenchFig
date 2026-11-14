@@ -1,3 +1,6 @@
+import { uiText } from "../../i18n/runtime";
+import { LanguagePicker } from '../../i18n/LanguageProvider';
+import { product } from "../../product";
 import { X } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
 import type { PendingSvg } from "../../app/types";
@@ -78,6 +81,7 @@ export function SvgMetadataDialog({
       },
       svg: pending.svg,
       verified: false,
+      licenseNotices: [],
     });
   };
 
@@ -93,21 +97,17 @@ export function SvgMetadataDialog({
         noValidate
       >
         <div className="dialog-header">
+          <LanguagePicker />
           <div>
-            <h2 id="svg-metadata-title">Provenance metadata</h2>
+            <h2 id="svg-metadata-title">{uiText("Provenance metadata")}</h2>
           </div>
-          <IconButton label="Close dialog" onClick={onClose}>
+          <IconButton label={uiText("Close dialog")} onClick={onClose}>
             <X />
           </IconButton>
         </div>
-        <p className="dialog-copy">
-          License fields may be left unknown. OpenBRender will flag the asset
-          as not publication-ready; it never guesses a license.
-        </p>
+        <p className="dialog-copy">{uiText('License fields may be left unknown. {{product}} flags the asset as not publication-ready and never guesses a license.', {product: product.displayName})}</p>
         {pending.changed && (
-          <p className="notice info">
-            SVG serialization was normalized and inert comments were removed before import.
-          </p>
+          <p className="notice info">{uiText("SVG serialization was normalized and inert comments were removed before import.")}</p>
         )}
         {validationError && (
           <p className="notice warning" role="alert">
@@ -115,47 +115,47 @@ export function SvgMetadataDialog({
           </p>
         )}
         <div className="dialog-fields two-columns">
-          <FormField label="Asset title">
+          <FormField label={uiText("Asset title")}>
             <input
               value={title}
               onChange={(event) => setTitle(event.currentTarget.value)}
               aria-invalid={!title.trim()}
             />
           </FormField>
-          <FormField label="Creator">
+          <FormField label={uiText("Creator")}>
             <input
               value={creator}
               onChange={(event) => setCreator(event.currentTarget.value)}
-              placeholder="Unknown if not supplied"
+              placeholder={uiText("Unknown if not supplied")}
             />
           </FormField>
-          <FormField label="Original source URL">
+          <FormField label={uiText("Original source URL")}>
             <input
               type="url"
               value={sourceUrl}
               onChange={(event) => setSourceUrl(event.currentTarget.value)}
-              placeholder="https://…"
+              placeholder={uiText("https://…")}
             />
           </FormField>
-          <FormField label="License identifier">
+          <FormField label={uiText("License identifier")}>
             <input
               value={licenseId}
               onChange={(event) => setLicenseId(event.currentTarget.value)}
-              placeholder="e.g. CC-BY-4.0"
+              placeholder={uiText("e.g. CC-BY-4.0")}
             />
           </FormField>
-          <FormField label="License name">
+          <FormField label={uiText("License name")}>
             <input
               value={licenseName}
               onChange={(event) => setLicenseName(event.currentTarget.value)}
             />
           </FormField>
-          <FormField label="License URL">
+          <FormField label={uiText("License URL")}>
             <input
               type="url"
               value={licenseUrl}
               onChange={(event) => setLicenseUrl(event.currentTarget.value)}
-              placeholder="https://…"
+              placeholder={uiText("https://…")}
             />
           </FormField>
         </div>
@@ -166,25 +166,19 @@ export function SvgMetadataDialog({
             onChange={(event) =>
               setAttributionRequired(event.currentTarget.checked)
             }
-          />{" "}
-          Attribution is required
-        </label>
-        <FormField label="Attribution text">
+          />{" "}{uiText("Attribution is required")}</label>
+        <FormField label={uiText("Attribution text")}>
           <textarea
             className="resize-none"
             rows={3}
             value={attribution}
             onChange={(event) => setAttribution(event.currentTarget.value)}
-            placeholder="Exact credit text, if known"
+            placeholder={uiText("Exact credit text, if known")}
           />
         </FormField>
         <div className="dialog-actions">
-          <button type="button" className="button" onClick={onClose}>
-            Cancel
-          </button>
-          <button type="submit" className="button primary">
-            Import SVG
-          </button>
+          <button type="button" className="button" onClick={onClose}>{uiText("Cancel")}</button>
+          <button type="submit" className="button primary">{uiText("Import SVG")}</button>
         </div>
       </form>
     </div>

@@ -1,8 +1,10 @@
+import { uiText } from "../i18n/runtime";
+import { product } from "../product";
 interface BrandProps {
   compact?: boolean;
 }
 
-/** A drawing sheet with its title block: the OpenBRender mark. */
+/** A drawing sheet with its title block: the DrawPlotia mark. */
 export function BrandGlyph() {
   return (
     <svg
@@ -23,12 +25,12 @@ export function BrandGlyph() {
 
 export function Brand({ compact = false }: BrandProps) {
   return (
-    <div className={`brand-mark${compact ? " is-compact" : ""}`}>
+    <div className={`brand-mark${compact ? " is-compact" : ""}`} aria-label={product.displayName}>
       <BrandGlyph />
       <strong>
-        Open<span>B</span>Render
+        {product.displayName}
       </strong>
-      {!compact && <span className="version">Rev 0.1.0</span>}
+      {!compact && <span className="version">{uiText("Rev")}{product.version}</span>}
     </div>
   );
 }

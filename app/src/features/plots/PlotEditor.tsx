@@ -1,3 +1,5 @@
+import { uiText } from "../../i18n/runtime";
+import { product } from "../../product";
 import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 import { ChartNoAxesCombined, Check } from 'lucide-react';
 import type { OpenBioFigureProject, ProjectObject } from '../../domain/project/schema';
@@ -86,7 +88,7 @@ export function PlotEditor({ project, locale, target, spec, setSpec, onClose, on
         <StatisticsControls key={mappingKey} spec={spec} dataset={dataset} groups={currentGroups} locale={locale} update={analysis => update({ analysis, result: null })} />
         <h3 className="plot-subheading">{d(locale, 'appearance')}</h3>{(['title', 'xLabel', 'yLabel', 'fontFamily'] as const).map(key => <label key={key}>{d(locale, key)}<input value={spec.appearance[key]} maxLength={key === 'fontFamily' ? 128 : 1000} onChange={event => appearance({ [key]: event.target.value })} /></label>)}
         <label>{d(locale, 'fontSize')}<input type="number" min={6} max={60} value={spec.appearance.fontSize} onChange={event => appearance({ fontSize: event.target.valueAsNumber })} /></label>
-        <label>{d(locale, 'palette')}<select aria-label={d(locale, 'palette')} value={JSON.stringify(spec.appearance.palette) === JSON.stringify(CHART_PALETTE) ? 'chart' : 'okabe'} onChange={event => appearance({ palette: event.target.value === 'chart' ? CHART_PALETTE : OKABE_ITO })}><option value="okabe">Okabe–Ito</option><option value="chart">OpenRender</option></select></label>
+        <label>{d(locale, 'palette')}<select aria-label={d(locale, 'palette')} value={JSON.stringify(spec.appearance.palette) === JSON.stringify(CHART_PALETTE) ? 'chart' : 'okabe'} onChange={event => appearance({ palette: event.target.value === 'chart' ? CHART_PALETTE : OKABE_ITO })}><option value="okabe">{uiText("Okabe–Ito")}</option><option value="chart">{product.displayName}</option></select></label>
         <fieldset><legend>{d(locale, 'groupColors')}</legend>{preview.value?.groups.map(group => <label key={group.key}>{group.label}<input type="color" value={spec.appearance.groupColors.find(color => color.level === group.key)?.color ?? spec.appearance.palette[group.paletteIndex % spec.appearance.palette.length]!} onChange={event => appearance({ groupColors: [...spec.appearance.groupColors.filter(color => color.level !== group.key), { level: group.key, color: event.target.value }] })} /></label>)}</fieldset>
         {(['legend', 'showN'] as const).map(key => <label key={key}><input type="checkbox" checked={spec.appearance[key]} onChange={event => appearance({ [key]: event.target.checked })} />{d(locale, key)}</label>)}
         <label><input type="checkbox" checked={spec.appearance.points.show} onChange={event => appearance({ points: { ...spec.appearance.points, show: event.target.checked } })} />{d(locale, 'showPoints')}</label>

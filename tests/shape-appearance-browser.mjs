@@ -27,6 +27,11 @@ try {
   await page.goto('http://127.0.0.1:4173');
   await page.getByRole('button',{name:'New figure',exact:true}).click();
   await page.getByRole('button',{name:'Create figure',exact:true}).click();
+  // A file opened while the new figure's switch is still running is ignored by design (one switch at a
+  // time): wait until the new figure is shown, usable and saved.
+  await page.getByTestId('workspace').waitFor();
+  await page.locator('.app-shell:not([inert])').waitFor();
+  await page.getByText('Saved locally',{exact:true}).waitFor();
   const project = createProject('custom',{width:1610,height:1680});
   project.metadata.title='Shape appearance review';
   for (const [index,shape] of SHAPE_DEFINITIONS.entries()) {

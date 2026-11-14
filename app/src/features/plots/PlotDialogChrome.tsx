@@ -1,6 +1,8 @@
+import { product } from "../../product";
 import { ArrowLeft, ArrowRight, Check, RotateCcw, X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { dataText as d, type Locale } from '../../i18n/messages';
+import { LanguagePicker } from '../../i18n/LanguageProvider';
 import './plot-workflow.css';
 
 export type PlotStep = 'source' | 'import' | 'design';
@@ -16,7 +18,8 @@ export function PlotDialogHeader({ locale, title, onClose, busy, step, canReview
   const current = steps.findIndex(item => item.id === step);
   return <>
     <header className="plot-dialog-header">
-      <div><span className="plot-eyebrow">OpenBRender / {d(locale, 'dataVisualization')}</span><h2 id="plot-dialog-title">{title}</h2></div>
+      <div><span className="plot-eyebrow">{product.displayName} / {d(locale, 'dataVisualization')}</span><h2 id="plot-dialog-title">{title}</h2></div>
+      <LanguagePicker />
       <button type="button" className="plot-icon-button" aria-label={d(locale, 'close')} title={d(locale, 'close')} disabled={busy} onClick={onClose}><X aria-hidden="true" /></button>
     </header>
     {step && <nav className="plot-steps" aria-label={d(locale, 'plotSteps')}><ol>{steps.map((item, index) => <li key={item.id} data-current={item.id === step} data-complete={index < current}>

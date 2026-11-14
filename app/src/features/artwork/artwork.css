@@ -1,4 +1,16 @@
 .dialog-backdrop.artwork-backdrop { z-index: 150; padding: 24px; }
+.path-points-canvas { width: 100%; aspect-ratio: 1; border: var(--rule-hair); background: var(--color-surface); touch-action: none; }
+/* Square at the panel's width, whatever size the editor's icon rules give other SVG elements. */
+.artwork-editor .artwork-points svg.path-points-canvas { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; }
+.path-points-canvas:focus-visible { outline: 2px solid var(--color-guide); }
+.path-points-line { fill: none; stroke: var(--color-text); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.path-points-anchor { fill: var(--color-surface); stroke: var(--color-guide); stroke-width: 1; vector-effect: non-scaling-stroke; cursor: move; }
+.path-points-anchor.is-smooth { rx: 50%; }
+.path-points-anchor.is-selected { fill: var(--color-guide); }
+.path-points-handle { fill: var(--color-surface); stroke: var(--color-guide); stroke-width: 1; vector-effect: non-scaling-stroke; cursor: crosshair; }
+.path-points-handle-line { stroke: var(--color-guide); stroke-width: 1; vector-effect: non-scaling-stroke; pointer-events: none; }
+.path-points-marquee { fill: var(--color-guide-soft); stroke: var(--color-guide); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.path-points-actions { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
 .artwork-editor { width: min(1400px, 100%); height: min(900px, calc(100dvh - 48px)); display: flex; flex-direction: column; background: var(--color-surface-raised); border: var(--rule-medium); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-overlay); }
 .artwork-header { display: flex; align-items: center; gap: 16px; padding: 12px 16px 12px 18px; border-bottom: var(--rule-medium); }
 .artwork-heading { display: flex; gap: 12px; align-items: center; flex-shrink: 0; }

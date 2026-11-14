@@ -1,5 +1,5 @@
 NIH BioArt Source terms and conditions (https://bioart.niaid.nih.gov/terms), retrieved 2026-10-07
-Applies to NIH BioArt Source drawings in the OpenBRender library. Each drawing records the license stated on its entry: Public Domain, or CC BY 4.0 with required attribution.
+Applies to NIH BioArt Source drawings in the DrawPlotia library. Each drawing records the license stated on its entry: Public Domain, or CC BY 4.0 with required attribution.
 Recommended credit: "Illustration from NIAID NIH BioArt Source (bioart.niaid.nih.gov/bioart/###)". The citation for each drawing is in its attribution record.
 
 By accessing and using the NIH BioArt Source, you agree to comply with and be bound by the following terms and conditions. If you do not agree with any part of these terms, you are prohibited from using this site.

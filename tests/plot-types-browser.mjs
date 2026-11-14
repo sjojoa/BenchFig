@@ -50,7 +50,7 @@ try {
     await page.screenshot({ path: directory + '/dot-column.png' }); await button('Apply').click(); await saved();
     committed = await portable(); assert.equal(committed.objects[0].plot.type, 'dot-column');
     await page.reload(); await saved(); assert.deepEqual((await portable()).objects, committed.objects);
-    await page.getByRole('tab', { name: /^Layers/ }).click(); await page.locator('.layer-main').first().click(); await page.getByRole('tab', { name: 'Style', exact: true }).click(); await page.getByRole('button', { name: 'Edit plot', exact: true }).click(); await ready();
+    await page.getByRole('tab', { name: /^Layers/ }).click(); await page.locator('.layer-main').first().click(); await page.getByRole('tab', { name: 'Style', exact: true }).click(); await page.getByRole('complementary', { name: 'Figure inspector' }).getByRole('button', { name: 'Edit plot', exact: true }).click(); await ready();
     assert.equal(await field('Plot type').inputValue(), 'dot-column'); assert.equal(await dialog.locator('.plot-preview circle').count(), 8);
   });
   await check('Grouped bar uses distinct row factors, clusters four series means under two X labels and keeps series colors consistent', async () => {
@@ -64,7 +64,7 @@ try {
     await button('Apply').click(); await saved(); const grouped = await portable(); assert.equal(grouped.objects[0].plot.type, 'grouped-bar'); assert.deepEqual(grouped.objects[0].plot.roles, { x: 'c0', series: 'c1', y: 'c2' });
     await page.getByTestId('undo').click(); await saved(); assert.equal((await portable()).objects[0].plot.type, 'dot-column'); await page.getByTestId('redo').click(); await saved(); await page.reload(); await saved(); assert.deepEqual((await portable()).objects, grouped.objects);
     committed = grouped;
-    await page.getByRole('tab', { name: /^Layers/ }).click(); await page.locator('.layer-main').first().click(); await page.getByRole('tab', { name: 'Style', exact: true }).click(); await page.getByRole('button', { name: 'Edit plot', exact: true }).click(); await ready();
+    await page.getByRole('tab', { name: /^Layers/ }).click(); await page.locator('.layer-main').first().click(); await page.getByRole('tab', { name: 'Style', exact: true }).click(); await page.getByRole('complementary', { name: 'Figure inspector' }).getByRole('button', { name: 'Edit plot', exact: true }).click(); await ready();
   });
   await check('Column-header mode is ordinary bars; Grouped bar requires an explicit separate series mapping', async () => {
     await field('Data arrangement').selectOption('columns'); await ready(); assert.equal(await field('Plot type').inputValue(), 'bar');

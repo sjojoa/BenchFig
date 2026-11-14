@@ -61,7 +61,7 @@ export function prepareObservations(table: TypedTable, spec: PlotSpec): Prepared
       // Validate pairing identities before filtering missing/invalid measures. An
       // excluded duplicate must never turn ambiguous subjects into valid pairs.
       if (spec.analysis && isPairedTest(spec.analysis.test)) {
-        if (!pairingRows.has(key) && pairingRows.size >= INPUT_LIMITS.plotGroups) throw new InputError('plot_groups', 'The plot exceeds 50 groups.');
+        if (!pairingRows.has(key) && pairingRows.size >= INPUT_LIMITS.plotGroups) throw new InputError('plot_groups', 'The plot exceeds 1,000 groups.');
         const rows = pairingRows.get(key) ?? [], id = optional(spec.roles.id, row.cells);
         rows.push({ row: row.row, id: id === null ? null : String(id) }); pairingRows.set(key, rows);
       }
@@ -81,7 +81,7 @@ export function prepareObservations(table: TypedTable, spec: PlotSpec): Prepared
       if (spec.type === 'manhattan' && (chromosome === null || !String(chromosome).trim() || typeof position !== 'number' || position < 0)) { exclude('invalid_position', row.row); continue; }
       let group = byKey.get(key);
       if (!group) {
-        if (groups.length >= INPUT_LIMITS.plotGroups) throw new InputError('plot_groups', 'The plot exceeds 50 groups.');
+        if (groups.length >= INPUT_LIMITS.plotGroups) throw new InputError('plot_groups', 'The plot exceeds 1,000 groups.');
         group = { key, level, series: groupingSeries === null ? null : String(groupingSeries), label: shortLabel(level) + (groupingSeries === null || continuous ? '' : ' · ' + shortLabel(String(groupingSeries))), observations: [], ...(pairingRows.has(key) ? { pairingRows: pairingRows.get(key)! } : {}) };
         groups.push(group); byKey.set(key, group);
       }
