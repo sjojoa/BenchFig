@@ -6,7 +6,7 @@ import translations from '../app/seo/locales.json' with { type: 'json' };
 import product from '../product.json' with { type: 'json' };
 
 test('all requested languages have complete translated head content and correct canonical URLs', () => {
-  assert.deepEqual(seoLocales.sort(), ['de', 'en', 'es', 'fi', 'fr', 'it', 'pl', 'pt', 'ru']);
+  assert.deepEqual(seoLocales.sort(), ['en'] /* English-only instance */);
   for (const locale of seoLocales) {
     assert.deepEqual(Object.keys(translations[locale]).sort(), Object.keys(translations.en).sort());
     for (const kind of ['app', 'help']) {
@@ -39,14 +39,14 @@ test('discovery lists only published pages and supports an explicit legacy-host 
     assert.equal(robots(origin), `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
     assert.equal(pageMetadata('en', { origin }).url, origin + '/');
   }
-  assert.equal(publishedPages.length, 18);
+  assert.equal(publishedPages.length, 2);
   for(const page of publishedPages) {
     const once=injectMetadata('<html><head></head><body></body></html>',page.locale,page);
     const document=new JSDOM(injectMetadata(once,page.locale,page)).window.document;
     assert.equal(document.querySelectorAll('link[rel=canonical]').length,1);
     assert.equal(document.querySelectorAll('meta[property="og:url"]').length,1);
     const alternates=[...document.querySelectorAll('link[hreflang]')];
-    assert.equal(alternates.length,10);
+    assert.equal(alternates.length,2);
     for(const alternate of alternates)assert.equal(alternate.href,product.siteOrigin+publicPath(alternate.hreflang==='x-default'?'en':alternate.hreflang,page.kind));
   }
 });

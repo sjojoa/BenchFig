@@ -1,0 +1,122 @@
+# Project plan: open scientific figure studio (English-only)
+
+Work through the issues top to bottom, one GitHub issue or PR each.
+
+**Status 2026-11-17 12:20:**
+- Done: #1–#3.
+- Partly done:
+  - #4: the CI files are written but haven't run, because there's no GitHub remote yet.
+  - #5: English-only is done; rebranding still needs a name from you.
+- Not started: #6–#10.
+- Node is at `~/.local/node-v24.22.3-darwin-arm64/bin`. Put it on PATH or use nvm with `.nvmrc`. Security findings are in [SECURITY_REVIEW.md](SECURITY_REVIEW.md).
+
+## Decision
+
+**Fork DrawPlotia and build on what it already has.** That's React + Fabric + Vite + TypeScript, local-only, with a strict CSP. It ships:
+- the canvas editor, connectors, and cell/membrane/DNA tools
+- 2,968 licensed drawings, including 607 Bioicons + 1,352 Servier
+- 15 plot types: area, bar, box, cleveland, dot-bar, dot-column, grouped-bar, grouped-dot-bar, heatmap, line, manhattan, range, scatter, stacked-bar, violin
+- statistics with Holm/Bonferroni adjustment
+- SVG/PNG/PDF export
+
+The other repos are reference material. We copy ideas or code from them only when an issue below needs it, and install nothing from them.
+
+---
+
+## Milestone 0: Safe setup
+
+- [x] **#1 Create the repo and pin the upstreams** `[setup]`
+  - `git init`. Add DrawPlotia as the `upstream` remote, pinned at `ebc22fd`. Keep its `LICENSE` and `NOTICE`.
+  - `THIRD_PARTY.md` lists each source with URL, commit and license:
+    - DrawPlotia `ebc22fd`
+    - polish-sci-figures `8750662`
+    - pubfig `4eec116`
+    - nature-figure-studio `d4fc98e`
+    - Bioicons
+  - *Done when:* the repo exists and every source is pinned.
+
+- [x] **#2 Install Node 24 without touching CCP4** `[setup]`
+  - Use nvm and add `.nvmrc`. The current PATH `node` is CCP4's v16.
+  - *Done when:* `node -v` in the project prints v24.11 or newer.
+
+- [x] **#3 Install safely and rebuild from source** `[security]`
+  - `npm ci --ignore-scripts` (root and `app/`), then `npm audit`.
+  - Delete the shipped `app/dist` and run `npm run build`, then `npm test`.
+  - *Done when:* there are 0 audit findings, tests pass, and our own build runs at `http://127.0.0.1:4173`.
+
+- [~] **#4 Minimal CI** `[security]`
+  - One GitHub Action running `npm ci --ignore-scripts`, `npm audit --audit-level=high`, `npm test` and `npm run build`. Add Dependabot for npm.
+  - *Done when:* CI is green on main.
+
+## Milestone 1: English-only, our name
+
+- [~] **#5 Remove the other languages and the marketing site** `[i18n][cleanup]`
+  - Delete the 8 non-English folders in `app/src/i18n/resources/` and reduce `locales.json` to `en`.
+  - Remove the locale routes in `scripts/serve-local.mjs` and `app/vercel.json`.
+  - Remove `app/seo`, `scripts/seo.mjs`, `scripts/i18n-pages.mjs`, the sitemap/robots files, and the gptchatly origins and `fr` text in `product.json`.
+  - Set our app name and icon, and keep the upstream credit in NOTICE.
+  - *Done when:* there's no language switcher, `/fr` returns 404, the build doesn't mention gptchatly.com, and tests pass.
+
+## Milestone 2: Icons
+
+- [ ] **#6 Import the missing Bioicons** `[library]`
+  - Diff Bioicons (about 2,830 SVGs) against `app/src/assets/packs/library-manifest.json`.
+  - Import the missing CC0 and CC-BY icons through the existing `scripts/normalize-library-svg.mjs` pipeline. Skip CC-BY-SA and unknown licenses.
+  - *Done when:* the new icons are searchable and appear in "Export with credits".
+
+## Milestone 3: Plots
+
+- [ ] **#7 Volcano plots: check, then add if missing** `[plots]`
+  - **Check:** look for a volcano plot type in `app/src/domain/plots/spec.ts` and try one in the app with a DESeq2-style CSV (gene, log2FC, p-value).
+    - Pre-check on 2026-11-17: no `volcano` plot type exists. The only "volcano" match is a geology drawing in the artwork library. `manhattan` and `scatter` exist.
+  - **If missing, add it the cheap way:** add a `volcano` spec entry that reuses the existing scatter and manhattan rendering in `scene.ts`:
+    - x = log2FC, y = −log10(p) computed from the p or adjusted-p column
+    - dashed threshold lines for |log2FC| and p, both user-adjustable
+    - up, down and not-significant colors
+    - optional labels for the top N genes
+  - The input contract follows polish-sci-figures' volcano template, and the defaults follow pubfig's `volcano` example.
+  - **Tests:** the −log10 transform and the threshold classification (including p = 0 and missing values), plus one example project in `examples/`.
+  - *Done when:* a DESeq2 results CSV produces an editable, data-linked volcano plot with correct up and down counts.
+  - **Files to touch** (follow how `manhattan` does it):
+    - `app/src/domain/plots/spec.ts`: add to `PLOT_TYPES`, the zod union and default options
+    - `app/src/domain/analysis/observations.ts`: role mapping, the p → −log10 transform, exclusions
+    - `app/src/domain/plots/scene.ts`: points, threshold lines, up/down/ns colors, labels
+    - `app/src/domain/plots/mapping.ts`: `supportsColumnGroups`
+    - `app/src/features/plots/PlotEditor.tsx`: options UI
+    - `app/src/i18n/messages.ts`: type label
+    - `tests/data-helpers.mjs` and `tests/plots.test.mjs`
+  - **Workaround until then:** add a −log10(p) column to the CSV and use the `scatter` type. You get no threshold lines or up/down colors.
+
+- [ ] **#8 Journal presets** `[styles]`
+  - Presets for Nature, Science and Cell (column widths, fonts, line weights, DPI) in the existing Styles tab and publication check. Values come from pubfig's themes and nature-figure-studio's `figure-standards.md`.
+  - *Done when:* choosing a preset sizes the canvas and the export check flags violations.
+
+## Milestone 4: Claude assistance
+
+- [ ] **#9 Our `figure-studio` Claude Code skill** `[ai]`
+  - Lives in `.claude/skills/figure-studio/` and is written in English from scratch. It:
+    - reads a CSV and suggests a plot and test
+    - writes or edits `.obf.json` projects
+    - places library icons by name
+    - applies a journal preset
+  - It validates output with DrawPlotia's existing zod project schema through a small script. No new schema.
+  - *Done when:* "3-panel figure from data.csv with a pathway schematic" produces a project that opens cleanly.
+
+## Milestone 5: Hand-off to the lab
+
+- [ ] **#10 Launcher, guide and first release** `[release][docs]`
+  - A `start.command` that checks Node and opens the browser.
+  - A README covering backups (IndexedDB data is per-browser, so save `.obf.json` files) and credit and license rules for publishing.
+  - Tag v0.1.0 with audit clean.
+  - *Done when:* a new lab member can start the app, make a figure and export it from the README alone.
+
+---
+
+## Not doing until someone asks
+- **Other new plot types** (raincloud, survival, forest, UpSet…): port each one natively like #7 when a figure needs it.
+- **pubfig Python renderer:** a second runtime, a local endpoint and an SVG `<use>` workaround, with output that isn't linked to the data. For one-offs, run pubfig in a notebook and import the SVG.
+- **Image tools from polish-sci-figures** (calibrated scale bars, duplicate-image check, insets): DrawPlotia already has a scale-bar tool. Port the others on request.
+- **Lab SVG library feature:** use DrawPlotia's existing SVG import and "Your Library" first.
+- **BioRender-style starter templates:** make them as ordinary `.obf.json` files once real figures exist, so no code is needed.
+- **CI check for Chinese text, pip-audit, adapting the polish-sci-figures skills:** only if we later port code or add Python.
+- **Never:** Figma bridge, auto-updaters, the OpenAI panel, Electron, CDN scripts, Origin automation.

@@ -65,6 +65,7 @@ export function LanguagePicker() {
   const [failed, setFailed] = useState(false);
   const request = useRef(0);
   const selected = locales.find(item => item.code === locale)!;
+  if (locales.length < 2) return null; // English-only instance: nothing to pick
   return <nav className="language-picker" aria-label={translateText('Language')} aria-busy={pending !== null}>
     <details>
       <summary aria-label={`${translateText('Language')}: ${selected.name}`} title={selected.name}>

@@ -14,18 +14,9 @@ import {dataText} from '../app/src/i18n/messages.ts';
 import {assetTitle,assetVariantTitle,artworkName} from '../app/src/i18n/assetNames.ts';
 
 test('all published language resources have complete keys, variables, plurals and taxonomy overlays',async()=>{
- assert.equal((await checkTranslations()).languages,9);
+ assert.equal((await checkTranslations()).languages,1); // English-only instance
  for(const locale of locales){assert.equal(localeFromPath(locale.path),locale.code);assert.equal(localePath(locale.code),locale.path);}
  for(const path of ['/xx/','/EN/','/fr/help.html','/fr/elsewhere','//ru/'])assert.equal(localeFromPath(path),null);
-});
-test('Russian and Polish counts follow their plural rules',async()=>{
- const i18n=createInstance(),resources={};
- for(const locale of ['ru','pl'])resources[locale]={common:JSON.parse(await readFile(`app/src/i18n/resources/${locale}/common.json`,'utf8'))};
- await i18n.init({resources,lng:'ru',fallbackLng:false,defaultNS:'common'});
- for(const locale of ['ru','pl'])for(const base of ['objectCount','projectCount','conceptCount','drawingCount'])for(const count of [0,1,2,5,11,21,22,25]){
-  const category=new Intl.PluralRules(locale).select(count),expected=resources[locale].common[base+'_'+category].replace('{{count}}',count);
-  assert.equal(i18n.t(base,{lng:locale,count}),expected);
- }
 });
 test('translated science/subcategory queries match original asset IDs',()=>{
  const asset=seedCatalog.find(item=>getAssetClassification(item.id)?.primaryPlacement.scienceId==='biology');
@@ -39,13 +30,10 @@ test('translated science/subcategory queries match original asset IDs',()=>{
 });
 test('known recovery notices and diagnostic parameters retain their meaning',async()=>{
  const resources={};
- for(const locale of ['en','ru'])resources[locale]={common:JSON.parse(await readFile(`app/src/i18n/resources/${locale}/common.json`,'utf8')),data:JSON.parse(await readFile(`app/src/i18n/resources/${locale}/data.json`,'utf8'))};
+ for(const locale of ['en'])resources[locale]={common:JSON.parse(await readFile(`app/src/i18n/resources/${locale}/common.json`,'utf8')),data:JSON.parse(await readFile(`app/src/i18n/resources/${locale}/data.json`,'utf8'))};
  await i18n.init({resources,lng:'en',fallbackLng:false,defaultNS:'common',keySeparator:false,nsSeparator:false,interpolation:{escapeValue:false}});
  const notice='This saved figure is missing or damaged and could not be opened.';
  assert.equal(dataText('en',notice),notice);
- assert.equal(dataText('ru',notice),resources.ru.common[notice]);
- assert.match(dataText('ru','Malformed quotes at row 12, column 3.'),/12.*3/);
- assert.match(dataText('ru','PNG exported at 2×'),/2×/);
 });
 
 test('every built-in image and variant has a translated display name without changing its source metadata',async()=>{

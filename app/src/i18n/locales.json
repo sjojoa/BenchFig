@@ -1,11 +1,3 @@
 [
-  {"code":"en","name":"English","path":"/","intl":"en-US"},
-  {"code":"fr","name":"Français","path":"/fr/","intl":"fr-FR"},
-  {"code":"es","name":"Español","path":"/es/","intl":"es"},
-  {"code":"pt","name":"Português","path":"/pt/","intl":"pt-BR"},
-  {"code":"de","name":"Deutsch","path":"/de/","intl":"de-DE"},
-  {"code":"it","name":"Italiano","path":"/it/","intl":"it-IT"},
-  {"code":"fi","name":"Suomi","path":"/fi/","intl":"fi-FI"},
-  {"code":"pl","name":"Polski","path":"/pl/","intl":"pl-PL"},
-  {"code":"ru","name":"Русский","path":"/ru/","intl":"ru-RU"}
+  {"code":"en","name":"English","path":"/","intl":"en-US"}
 ]
