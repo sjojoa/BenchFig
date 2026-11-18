@@ -611,7 +611,7 @@ try {
     await row('Library A').waitFor({ state: 'detached' });
     assert.equal(await stored(idA), false);
     assert.deepEqual(await listedTitles(), [titleB]);
-    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
+    await page.getByRole('button', { name: 'BenchFig Home', exact: true }).click();
     await page.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
     assert.doesNotMatch(await page.locator('.recent-list').innerText(), /Library A/);
     await page.locator('.continue-card').click();
@@ -960,7 +960,7 @@ try {
       return opened.metadata.id;
     };
     // From Home, Continue opens the recovered revision and saves it as its own figure.
-    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
+    await page.getByRole('button', { name: 'BenchFig Home', exact: true }).click();
     await page.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
     await seed();
     await page.reload();
@@ -992,7 +992,7 @@ try {
     await until(async () => (await record(fork))?.project.objects.length === newer.objects.length + 1, 'the edit was not saved');
     await unchanged();
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
-    await settled(() => page.getByRole('button', { name: 'Back to DrawPlotia', exact: true }).click());
+    await settled(() => page.getByRole('button', { name: 'Back to BenchFig', exact: true }).click());
     assert.equal(await titleBox().inputValue(), 'Resume figure');
     assert.equal(packedId((await state()).current), fork);
     assert.equal(await page.locator('.save-status.status-error').count(), 0, 'the save status shows an error');
@@ -1027,7 +1027,7 @@ try {
       const now = await entries();
       for (const [key, value] of xEntries) assert.deepEqual(now.get(key), value, key);
     };
-    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
+    await page.getByRole('button', { name: 'BenchFig Home', exact: true }).click();
     await page.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
     // The Recent item is older than X's newer save, so the startup sync keeps that save.
     await writeStore([[STATE, { ...readable, current: { body: { damaged: true }, mediaIds: [] }, previous: old,
@@ -1079,7 +1079,7 @@ try {
       const now = await entries();
       for (const [key, value] of xEntries) assert.deepEqual(now.get(key), value, key);
     };
-    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
+    await page.getByRole('button', { name: 'BenchFig Home', exact: true }).click();
     await page.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
     await writeStore([[STATE, { ...readable, current: null, previous: { body, mediaIds: readable.current.mediaIds, dataSourceIds: readable.current.dataSourceIds }, recent: [] }], ...xEntries]);
     await page.reload();
@@ -1199,7 +1199,7 @@ try {
     await until(async () => (await record(id))?.project.objects.some(object => object.kind === 'image'), 'the image was not saved');
     await quiet();
     await showFigures();
-    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
+    await page.getByRole('button', { name: 'BenchFig Home', exact: true }).click();
     await page.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
     const before = await entries(), opened = await lastSave();
     await page.evaluate(other => {
@@ -1378,7 +1378,7 @@ try {
     await quiet();
     const id = packedId((await state()).current), file = (await record(id)).project;
     await showFigures();
-    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
+    await page.getByRole('button', { name: 'BenchFig Home', exact: true }).click();
     await page.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
     const before = await entries();
     await page.evaluate(() => {
@@ -1408,7 +1408,7 @@ try {
   await check('AC-5 a file opened from Home keeps Home inert and busy while it is looked up and ignores Settings, New and Open', async () => {
     await quiet();
     const id = packedId((await state()).current), file = (await record(id)).project;
-    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
+    await page.getByRole('button', { name: 'BenchFig Home', exact: true }).click();
     await page.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
     const before = await entries();
     const newDialog = page.getByRole('dialog', { name: 'Create a new figure' });
@@ -1446,7 +1446,7 @@ try {
   await check('AC-5 a file opened from Settings keeps Settings inert and busy while it is looked up and ignores Clear recent and Back', async () => {
     await quiet();
     const id = packedId((await state()).current), file = (await record(id)).project;
-    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
+    await page.getByRole('button', { name: 'BenchFig Home', exact: true }).click();
     await page.locator('.start-screen').getByRole('button', { name: 'Settings', exact: true }).click();
     await page.getByRole('navigation', { name: 'Settings sections' }).getByRole('button', { name: 'Files', exact: true }).click();
     const clear = page.getByRole('button', { name: 'Clear recent list', exact: true });
@@ -1458,7 +1458,7 @@ try {
       await page.locator('input[type=file][accept*=".obf"]').setInputFiles({ name: 'settings-lookup.obf.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)) });
       await page.waitForFunction(() => window.__lateEdit.holding);
       const surface = await busySurface('.settings-screen', 'Clear recent list');
-      await pressDuringSwitch('.settings-screen', ['Clear recent list', 'Back to DrawPlotia']);
+      await pressDuringSwitch('.settings-screen', ['Clear recent list', 'Back to BenchFig']);
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       assert.deepEqual({
         ...surface,
@@ -1775,7 +1775,7 @@ try {
       // heading before the app starts, so the app must have replaced that shell first.
       await tab.locator('[data-startup-shell]').waitFor({ state: 'detached' });
       await tab.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
-      assert.equal(await tab.getByText('Opening DrawPlotia…').count(), 0);
+      assert.equal(await tab.getByText('Opening BenchFig…').count(), 0);
       assert.equal(await tab.locator('.continue-card').count(), 0);
       await tab.getByText('No recent projects yet', { exact: true }).waitFor();
       // New figure opens the editor; its own save fails, so the New dialog stays open with the notice.

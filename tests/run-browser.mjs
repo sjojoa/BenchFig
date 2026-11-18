@@ -44,7 +44,7 @@ try{
   await check('first run, settings, fonts and local library',async()=>{
     await page.getByRole('heading',{name:'Create an editable scientific figure'}).waitFor();
     await page.getByRole('button',{name:'Settings',exact:true}).click();
-    await page.getByRole('button',{name:/Back to DrawPlotia/}).click();
+    await page.getByRole('button',{name:/Back to BenchFig/}).click();
     await page.getByRole('button',{name:'New figure',exact:true}).click();
     await page.getByRole('button',{name:'Create figure',exact:true}).click();await saved();
     // The whole library opens as closed category shelves; no drawing tile renders until one is opened.
@@ -56,7 +56,7 @@ try{
     assert.equal(await page.evaluate(()=>document.fonts.check('16px "IBM Plex Sans"')),true);
   });
   await check('one click on a New figure template or format opens it',async()=>{
-    await page.getByRole('button',{name:'DrawPlotia Home',exact:true}).click();
+    await page.getByRole('button',{name:'BenchFig Home',exact:true}).click();
     await page.getByRole('button',{name:'New figure',exact:true}).click();
     await page.getByRole('dialog').getByRole('tab',{name:/^Use a template/}).click();
     // The old figure already says Saved locally: wait for the dialog to close and the target to be saved.
@@ -64,7 +64,7 @@ try{
     await page.getByRole('dialog').waitFor({state:'detached'});await page.locator('.app-shell:not([inert])').waitFor();await saved();
     assert.equal(await page.getByRole('dialog').count(),0);
     assert.equal((await projectFile()).document.preset,'template:pathway-mechanism');
-    await page.getByRole('button',{name:'DrawPlotia Home',exact:true}).click();
+    await page.getByRole('button',{name:'BenchFig Home',exact:true}).click();
     await page.getByRole('button',{name:'New figure',exact:true}).click();
     await page.getByRole('dialog').getByRole('button',{name:/^Journal figure/}).click();
     await page.getByRole('dialog').waitFor({state:'detached'});await page.locator('.app-shell:not([inert])').waitFor();await saved();
@@ -277,7 +277,7 @@ try{
   });
   await check('leaving the editor flushes a pending edit before autosave delay',async()=>{
     await page.getByRole('textbox',{name:'Figure title'}).fill('Immediate home transition');
-    await page.getByRole('button',{name:'DrawPlotia Home',exact:true}).click();
+    await page.getByRole('button',{name:'BenchFig Home',exact:true}).click();
     await page.getByRole('heading',{name:'Create an editable scientific figure'}).waitFor();
     await page.locator('.continue-card').filter({hasText:'Immediate home transition'}).click();
     await page.getByTestId('workspace').waitFor();await saved();
@@ -333,7 +333,7 @@ try{
       await page.getByRole('textbox',{name:'Search scientific assets'}).fill(art.title);
       const request=page.waitForRequest(r=>r.url()===url&&r.resourceType()==='fetch');
       await page.locator('[data-asset-id="'+art.id+'"] .asset-add').click();await request;
-      await page.getByRole('button',{name:'DrawPlotia Home',exact:true}).click();
+      await page.getByRole('button',{name:'BenchFig Home',exact:true}).click();
       await page.getByRole('button',{name:'New figure',exact:true}).click();
       await page.getByRole('button',{name:'Create figure',exact:true}).click();await saved();
       const response=page.waitForResponse(r=>r.url()===url&&r.request().resourceType()==='fetch');

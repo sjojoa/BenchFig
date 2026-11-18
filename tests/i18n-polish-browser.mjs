@@ -19,7 +19,7 @@ try{
   page.on('pageerror',error=>errors.push(error.message));
   page.on('request',request=>{const url=new URL(request.url());requests.push(url.pathname);if(url.origin!==base&&!['data:','blob:'].includes(url.protocol))external.push(request.url());});
   await page.goto(base+path);await page.locator('.brand-mark').waitFor();
-  assert.equal(await page.getByRole('link',{name:common['Source code'],exact:true}).getAttribute('href'),'https://github.com/GPTchatly/DrawPlotia');
+  assert.equal(await page.getByRole('link',{name:common['Source code'],exact:true}).getAttribute('href'),'https://github.com/sjojoa/BenchFig');
   assert(!requests.some(path=>/\/assets\/assets-.*\.json$/.test(path)),'Home must not load image names');
   const picker=page.locator('.start-header .language-picker');
   assert.equal(await picker.locator('summary').innerText(),'');

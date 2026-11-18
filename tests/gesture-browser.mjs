@@ -211,7 +211,7 @@ try {
     await page.getByRole('textbox', { name: 'Figure title' }).fill('Gesture home');
     await settled(page);
     await startTyping(page, await addText(page));
-    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
+    await page.getByRole('button', { name: 'BenchFig Home', exact: true }).click();
     await page.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
     await page.locator('.continue-card').filter({ hasText: 'Gesture home' }).click();
     await page.getByTestId('workspace').waitFor(); await settled(page);
@@ -260,7 +260,7 @@ try {
         return put.apply(this, args);
       };
     });
-    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
+    await page.getByRole('button', { name: 'BenchFig Home', exact: true }).click();
     await page.locator('.status-error').waitFor();
     assert.equal(await page.getByRole('heading', { name: 'Create an editable scientific figure' }).count(), 0);
     await page.getByTestId('workspace').waitFor();

@@ -16,4 +16,6 @@ jobs:
       # shortcut: app audit is advisory because of the build-only picomatch ReDoS (GHSA-fc5q-39xc-vjpf); make it blocking once Vite ships a fix.
       - run: npm --prefix app audit --audit-level=high || true
       - run: npm test
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144 # library.test.mjs loads the full artwork catalog; the default heap OOMs on 7 GB runners
       - run: npm run build

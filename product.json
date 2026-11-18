@@ -1,12 +1,12 @@
 {
-  "displayName": "DrawPlotia",
+  "displayName": "BenchFig",
   "version": "0.1.0",
   "description": {
     "en": "Local scientific figure editor",
     "fr": "Éditeur local de figures scientifiques"
   },
-  "generator": "DrawPlotia 0.1.0 (OpenBioFigure 0.3.0 adaptation)",
+  "generator": "BenchFig 0.1.0 (DrawPlotia 0.1.0 / OpenBioFigure 0.3.0 adaptation)",
   "siteOrigin": "https://drawplotia.gptchatly.com",
   "legacySiteOrigin": "https://openbrender.gptchatly.com",
-  "namingDecision": "User selected DrawPlotia after preliminary collision screening; trademark registration clearance is not established."
+  "namingDecision": "Renamed to BenchFig for the lab instance; name not trademark-screened. Upstream DrawPlotia credited in NOTICE."
 }

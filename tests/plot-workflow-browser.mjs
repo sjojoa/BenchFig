@@ -184,7 +184,7 @@ try {
     await page.locator('.app-shell:not([inert])').waitFor();
     // Its own new figure with a genuinely computed two-group comparison, so nothing earlier checks did to
     // the open figure (undo, re-entered data, the French file) decides what this check starts from.
-    await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).click();
+    await page.getByRole('button', { name: 'BenchFig Home', exact: true }).click();
     await page.getByRole('button', { name: 'New figure', exact: true }).click(); await page.getByRole('button', { name: 'Create figure', exact: true }).click();
     await page.getByRole('dialog').waitFor({ state: 'detached' }); await page.getByTestId('workspace').waitFor(); await saved();
     await page.getByTestId('insert-plot').click(); await button('Reset').click(); await enter(data, 'Palette measurements');

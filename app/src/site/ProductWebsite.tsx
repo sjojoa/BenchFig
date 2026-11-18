@@ -37,7 +37,7 @@ export function ProductWebsite() {
           <p className="eyebrow">Open-source scientific figure editor</p>
           <h1>Make scientific figures clear, editable, and attributable.</h1>
           <p className="site-lead">
-            DrawPlotia helps researchers, students, and educators compose
+            BenchFig helps researchers, students, and educators compose
             publication-ready vector figures with an open scientific asset
             library and built-in provenance tracking.
           </p>
@@ -62,7 +62,7 @@ export function ProductWebsite() {
         </div>
         <div
           className="product-frame"
-          aria-label="DrawPlotia editor overview"
+          aria-label="BenchFig editor overview"
         >
           <div className="product-frame-bar">
             <span />
@@ -122,7 +122,7 @@ export function ProductWebsite() {
             <Check /> Required attribution generated
           </p>
           <small>
-            DrawPlotia tracks metadata; it does not provide legal advice.
+            BenchFig tracks metadata; it does not provide legal advice.
           </small>
         </div>
       </section>
@@ -135,26 +135,26 @@ export function ProductWebsite() {
           </a>
           <a
             className="button quiet large"
-            href="https://github.com/GPTchatly/DrawPlotia"
+            href="https://github.com/sjojoa/BenchFig"
           >
             <Github /> View source
           </a>
         </div>
       </section>
       <footer>
-        <strong>DrawPlotia</strong>
+        <strong>BenchFig</strong>
         <nav>
           <a href="./docs/">Docs</a>
-          <a href="https://github.com/GPTchatly/DrawPlotia/releases">
+          <a href="https://github.com/sjojoa/BenchFig/releases">
             Releases
           </a>
-          <a href="https://github.com/GPTchatly/DrawPlotia/security/policy">
+          <a href="https://github.com/sjojoa/BenchFig/security/policy">
             Security
           </a>
-          <a href="https://github.com/GPTchatly/DrawPlotia/blob/main/CONTRIBUTING.md">
+          <a href="https://github.com/sjojoa/BenchFig/blob/main/CONTRIBUTING.md">
             Contributing
           </a>
-          <a href="https://github.com/GPTchatly/DrawPlotia/blob/main/LICENSE">
+          <a href="https://github.com/sjojoa/BenchFig/blob/main/LICENSE">
             License
           </a>
         </nav>

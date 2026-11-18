@@ -1,7 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>DrawPlotia</title>
-  <rect width="64" height="64" rx="4" fill="#f3f5f5"/>
-  <rect x="9" y="9" width="46" height="46" fill="#ffffff" stroke="#18233a" stroke-width="3.6"/>
-  <path d="M31.5 55V38.5H55M31.5 46.8H55M43.2 38.5V55" fill="none" stroke="#18233a" stroke-width="2.6"/>
-  <path d="M17.5 18.5h16" fill="none" stroke="#2b87cc" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <title>BenchFig</title>
+  <rect width="120" height="120" rx="26" fill="#0F3D4C"/>
+  <path d="M54.4 93.9A20 20 0 1 1 52 74" fill="none" stroke="#5FD3C6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M52 74A20 20 0 0 1 54.4 93.9" fill="none" stroke="#5FD3C6" stroke-opacity=".45" stroke-width="2.5" stroke-dasharray="3 4" stroke-linecap="round"/>
+  <circle cx="32" cy="89" r="7.5" fill="#5FD3C6" fill-opacity=".55"/>
+  <circle cx="44" cy="80" r="2.2" fill="#F4F7F6" fill-opacity=".7"/>
+  <circle cx="40" cy="98" r="2.2" fill="#F4F7F6" fill-opacity=".7"/>
+  <g transform="translate(52 74) rotate(35) scale(.7)">
+    <polygon points="-1.2,0 1.2,0 5,-30 -5,-30" fill="#B9E6E0" stroke="#F4F7F6" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="-1.2,0 1.2,0 2.6,-12 -2.6,-12" fill="#5FD3C6"/>
+    <polygon points="-3.5,-30 3.5,-30 5,-48 -5,-48" fill="#F4F7F6"/>
+    <rect x="-8" y="-55" width="16" height="7" rx="2" fill="#F4B860"/>
+    <path d="M-9-55V-90Q-9-94-5-94H5Q9-94 9-90V-84Q21-82 21-73Q14-76 9-74V-55Z" fill="#F4F7F6"/>
+    <rect x="-5" y="-87" width="8" height="9" rx="1.5" fill="#0F3D4C"/>
+    <rect x="-2.5" y="-102" width="5" height="9" fill="#F4F7F6"/>
+    <rect x="-7" y="-111" width="14" height="9" rx="3" fill="#F4B860"/>
+  </g>
 </svg>

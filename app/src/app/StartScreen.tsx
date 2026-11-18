@@ -55,7 +55,7 @@ export function StartScreen({
           <LanguagePicker />
           <a
             className="button quiet"
-            href="https://github.com/GPTchatly/DrawPlotia"
+            href="https://github.com/sjojoa/BenchFig"
             target="_blank"
             rel="noreferrer"
           >

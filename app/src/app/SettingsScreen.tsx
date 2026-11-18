@@ -478,25 +478,25 @@ export function SettingsScreen({
                 >{uiText("Documentation")}<ExternalLink />
                 </a>
                 <a
-                  href="https://github.com/GPTchatly/DrawPlotia"
+                  href="https://github.com/sjojoa/BenchFig"
                   target="_blank"
                   rel="noreferrer"
                 >{uiText("Source code")}<ExternalLink />
                 </a>
                 <a
-                  href="https://github.com/GPTchatly/DrawPlotia/releases"
+                  href="https://github.com/sjojoa/BenchFig/releases"
                   target="_blank"
                   rel="noreferrer"
                 >{uiText("Releases")}<ExternalLink />
                 </a>
                 <a
-                  href="https://github.com/GPTchatly/DrawPlotia/issues/new/choose"
+                  href="https://github.com/sjojoa/BenchFig/issues/new/choose"
                   target="_blank"
                   rel="noreferrer"
                 >{uiText("Report an issue")}<ExternalLink />
                 </a>
                 <a
-                  href="https://github.com/GPTchatly/DrawPlotia/security/policy"
+                  href="https://github.com/sjojoa/BenchFig/security/policy"
                   target="_blank"
                   rel="noreferrer"
                 >{uiText("Security policy")}<ExternalLink />

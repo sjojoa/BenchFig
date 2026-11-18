@@ -4,21 +4,18 @@ interface BrandProps {
   compact?: boolean;
 }
 
-/** A drawing sheet with its title block: the DrawPlotia mark. */
+/** The BenchFig mark: a pipette tip finishing a cell outline (simplified app icon). */
 export function BrandGlyph() {
   return (
-    <svg
-      className="brand-glyph"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="square"
-      aria-hidden="true"
-    >
-      <rect x="2.8" y="2.8" width="18.4" height="18.4" />
-      <path d="M11.5 21.2v-6.4h9.7M11.5 18h9.7M16.4 14.8v6.4" />
-      <path d="M6.2 6.2h6.4" strokeWidth="1.2" />
+    <svg className="brand-glyph" viewBox="0 0 120 120" aria-hidden="true">
+      <rect width="120" height="120" rx="26" fill="#0F3D4C" />
+      <path d="M54.4 93.9A20 20 0 1 1 52 74" fill="none" stroke="#5FD3C6" strokeWidth="8" strokeLinecap="round" />
+      <circle cx="32" cy="89" r="8" fill="#5FD3C6" fillOpacity=".6" />
+      <g transform="translate(52 74) rotate(35) scale(.7)">
+        <polygon points="-2,0 2,0 6,-48 -6,-48" fill="#F4F7F6" />
+        <rect x="-10" y="-94" width="20" height="40" rx="4" fill="#F4F7F6" />
+        <rect x="-8" y="-111" width="16" height="12" rx="3" fill="#F4B860" />
+      </g>
     </svg>
   );
 }

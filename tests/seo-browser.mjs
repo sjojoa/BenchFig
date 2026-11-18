@@ -45,13 +45,13 @@ try {
   }
   await page.goto(base);
   await page.getByRole('heading', { name: 'Create an editable scientific figure' }).waitFor();
-  assert.equal(await page.locator('.brand-mark').getAttribute('aria-label'), 'DrawPlotia');
+  assert.equal(await page.locator('.brand-mark').getAttribute('aria-label'), 'BenchFig');
   assert.deepEqual(images, []);
   await page.screenshot({ path: directory + '/home.png', fullPage: true });
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByRole('button', { name: 'About', exact: true }).click();
-  await page.getByRole('heading', { name: 'DrawPlotia 0.1.0', exact: true }).waitFor();
-  await page.getByRole('button', { name: 'Back to DrawPlotia', exact: true }).click();
+  await page.getByRole('heading', { name: 'BenchFig 0.1.0', exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Back to BenchFig', exact: true }).click();
   await page.getByRole('button', { name: 'New figure', exact: true }).click();
   await page.getByRole('button', { name: 'Create figure', exact: true }).click();
   await page.getByText('Saved locally', { exact: true }).waitFor();
@@ -61,11 +61,11 @@ try {
   assert(file.suggestedFilename().endsWith('.obf.json'));
   await file.saveAs(directory + '/new-project.obf.json');
   const project = JSON.parse(await readFile(directory + '/new-project.obf.json'));
-  assert.equal(project.metadata.applicationVersion, 'DrawPlotia 0.1.0');
+  assert.equal(project.metadata.applicationVersion, 'BenchFig 0.1.0');
   assert.equal(project.formatVersion, '6.0.0');
   assert.deepEqual(images, []);
   await page.reload();
-  await page.getByRole('button', { name: 'DrawPlotia Home', exact: true }).waitFor();
+  await page.getByRole('button', { name: 'BenchFig Home', exact: true }).waitFor();
   assert.deepEqual(errors, []);
   const buildIdentifier = createHash('sha256').update(await readFile('app/dist/index.html')).digest('hex');
   await writeFile(directory + '/report.json', JSON.stringify({ engine, buildIdentifier, origin, rawHtmlSeo: true, robotsAndSitemap: true, missingRoutes404: true, brandingAndPortableProject: true, reload: true, imagesBeforeOpeningSection: images.length, errors }, null, 2) + '\n');

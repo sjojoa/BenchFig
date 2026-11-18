@@ -19,7 +19,7 @@ export async function clearDesktopOfflineState(
 }
 
 function reportOfflineSetupFailure(error: unknown): void {
-  console.warn("DrawPlotia offline setup could not be completed.", error);
+  console.warn("BenchFig offline setup could not be completed.", error);
 }
 
 export function resolveServiceWorkerUrl(

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "application": "DrawPlotia",
+  "application": "BenchFig",
   "formerNames": ["OpenBRender", "OpenRender"],
   "version": "0.1.0",
   "snapshot": "2026-11-14",

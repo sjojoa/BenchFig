@@ -8,4 +8,4 @@
 | [chenyuanfan0307/nature-figure-studio](https://github.com/chenyuanfan0307/nature-figure-studio) | `d4fc98e311db428b2787d30c897d0a0dac0150b1` | MIT | Reference only |
 | [duerrsimon/bioicons](https://github.com/duerrsimon/bioicons) | pin when imported (#6) | Per icon | Icon import |
 
-Local changes to DrawPlotia: English-only. `locales.json` lists only `en`, the 8 other resource folders are deleted, and the locale tests are updated.
+Local changes to DrawPlotia: renamed BenchFig with a new icon; English-only. `locales.json` lists only `en`, the 8 other resource folders are deleted, and the locale tests are updated.
