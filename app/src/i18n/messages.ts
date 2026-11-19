@@ -378,6 +378,9 @@ export const dataMessages: Record<ProjectLocale, Record<string, string>> = {
     "rawP": "Raw p",
     "logP": "−log10 p",
     "genomeLines": "Genome-wide and suggestive thresholds",
+    "fcThreshold": "|log2 fold change| threshold",
+    "pThreshold": "p-value threshold",
+    "labelTop": "Label top significant points",
     "valuesExample": "Group\\tValue\\nA\\t1\\nA\\t2\\nB\\t3\\nB\\t4",
     "tablePreview": "Data preview",
     "excluded": "Excluded cells",
@@ -432,7 +435,8 @@ export const dataMessages: Record<ProjectLocale, Record<string, string>> = {
     "dot-column": "Dot plot with bar/column",
     "grouped-dot-bar": "Grouped dot plot",
     "cleveland": "Cleveland dot / dumbbell",
-    "manhattan": "Manhattan"
+    "manhattan": "Manhattan",
+    "volcano": "Volcano"
   },
   "fr": {
     "data": "Données",
@@ -559,6 +563,9 @@ export const dataMessages: Record<ProjectLocale, Record<string, string>> = {
     "rawP": "Valeur p brute",
     "logP": "−log10 p",
     "genomeLines": "Seuils génomiques et suggestifs",
+    "fcThreshold": "Seuil |log2 fold change|",
+    "pThreshold": "Seuil de p",
+    "labelTop": "Étiqueter les points les plus significatifs",
     "valuesExample": "Groupe\\tValeur\\nA\\t1\\nA\\t2\\nB\\t3\\nB\\t4",
     "tablePreview": "Aperçu des données",
     "excluded": "Cellules exclues",
@@ -613,7 +620,8 @@ export const dataMessages: Record<ProjectLocale, Record<string, string>> = {
     "dot-column": "Points avec barre / colonne",
     "grouped-dot-bar": "Points groupés",
     "cleveland": "Points Cleveland / haltères",
-    "manhattan": "Manhattan"
+    "manhattan": "Manhattan",
+    "volcano": "Volcano"
   }
 };
 Object.assign(dataMessages.en, {

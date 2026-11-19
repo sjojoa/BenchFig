@@ -35,15 +35,17 @@ export function prepareObservations(table: TypedTable, spec: PlotSpec): Prepared
   const xType = xIndex < 0 ? 'category' : table.columns[xIndex]!.type;
   if (xType === 'text') throw new InputError('plot_mapping', 'Free text cannot be used as a group. Override its column type to category explicitly.');
   if (['scatter', 'manhattan'].includes(spec.type) && spec.type === 'scatter' && xType !== 'number') throw new InputError('plot_mapping', 'Scatter X must be numeric.');
-  const valueKeys = seriesColumns ? spec.roles.values : spec.layout === 'wide' ? spec.roles.replicates?.length ? spec.roles.replicates : spec.roles.values : spec.type === 'cleveland' && spec.roles.values?.length ? spec.roles.values : [spec.roles.y];
-  if (spec.type !== 'manhattan' && spec.type !== 'range' && !valueKeys?.length) throw new InputError('plot_mapping', 'Choose at least one value column.');
+  if (spec.type === 'volcano' && (xType !== 'number' || !spec.roles.p)) throw new InputError('plot_mapping', 'Volcano plots need a numeric log2 fold change (X) and a p-value column.');
+  // Volcano Y is always −log10(p); a stale Y mapping must not add a measure.
+  const valueKeys = spec.type === 'volcano' ? [] : seriesColumns ? spec.roles.values : spec.layout === 'wide' ? spec.roles.replicates?.length ? spec.roles.replicates : spec.roles.values : spec.type === 'cleveland' && spec.roles.values?.length ? spec.roles.values : [spec.roles.y];
+  if (!['manhattan', 'volcano', 'range'].includes(spec.type) && !valueKeys?.length) throw new InputError('plot_mapping', 'Choose at least one value column.');
   const yIndices = (valueKeys ?? []).filter((key): key is string => !!key).map(key => index(key, true));
   if (new Set(yIndices).size !== yIndices.length) throw new InputError('plot_mapping', 'Each measure column can be mapped only once.');
   if (seriesColumns && new Set(yIndices.map(position => table.columns[position]!.name)).size !== yIndices.length) throw new InputError('plot_mapping', 'Series column names must be unique.');
   // Bound derived allocations before expanding wide columns into observations.
   if (table.rows.length * Math.max(1, yIndices.length) > INPUT_LIMITS.datasetCells) throw new InputError('plot_observations', 'The mapped table exceeds the supported observation limit.');
   if (spec.type === 'cleveland' && (yIndices.length < 1 || yIndices.length > 2)) throw new InputError('plot_mapping', 'Cleveland plots require one or two value columns.');
-  if (!yIndices.length && !['range', 'manhattan'].includes(spec.type)) throw new InputError('plot_mapping', 'Choose a numeric measure column.');
+  if (!yIndices.length && !['range', 'manhattan', 'volcano'].includes(spec.type)) throw new InputError('plot_mapping', 'Choose a numeric measure column.');
   // Validate optional roles even when the table is empty.
   for (const key of [spec.roles.series, spec.roles.id, spec.roles.label, spec.roles.chromosome]) if (key) index(key);
   for (const key of [spec.roles.low, spec.roles.high, spec.roles.position, spec.roles.p]) if (key) index(key, true);
@@ -55,7 +57,7 @@ export function prepareObservations(table: TypedTable, spec: PlotSpec): Prepared
     const indices = yIndices.length ? yIndices : [-1];
     for (const yIndex of indices) {
       const series = seriesColumns ? table.columns[yIndex]!.name : rowSeries;
-      const continuous = spec.type === 'scatter' || ['line', 'area'].includes(spec.type) && (xType === 'number' || xType === 'date');
+      const continuous = spec.type === 'scatter' || spec.type === 'volcano' || ['line', 'area'].includes(spec.type) && (xType === 'number' || xType === 'date');
       const level = continuous ? String(series ?? 'Data') : xIndex < 0 ? table.columns[yIndex]!.name : String(x);
       const groupingSeries = spec.type === 'heatmap' ? null : series, key = JSON.stringify([level, groupingSeries]);
       // Validate pairing identities before filtering missing/invalid measures. An
@@ -67,7 +69,7 @@ export function prepareObservations(table: TypedTable, spec: PlotSpec): Prepared
       }
       const low = optional(spec.roles.low, row.cells, true), high = optional(spec.roles.high, row.cells, true), p = optional(spec.roles.p, row.cells, true);
       let y = yIndex < 0 ? spec.type === 'range' && typeof low === 'number' && typeof high === 'number' ? (low + high) / 2 : p : value(row.cells, yIndex);
-      if (spec.type === 'manhattan') {
+      if (spec.type === 'manhattan' || spec.type === 'volcano') {
         if (typeof p !== 'number') { exclude('missing_p', row.row); continue; }
         if (spec.options.pMode === 'raw') {
           if (p < 0 || p > 1) { exclude('p_out_of_domain', row.row); continue; }
@@ -88,6 +90,12 @@ export function prepareObservations(table: TypedTable, spec: PlotSpec): Prepared
       const id = optional(spec.roles.id, row.cells), label = optional(spec.roles.label, row.cells);
       group.observations.push({ row: row.row, x: x ?? level, y, series: series === null ? null : String(series), id: id === null ? null : String(id), low: typeof low === 'number' ? low : null, high: typeof high === 'number' ? high : null, label: label === null ? null : String(label), chromosome: chromosome === null ? null : String(chromosome), position: typeof position === 'number' ? position : null, p: typeof p === 'number' ? p : null, measure: yIndex < 0 ? null : table.columns[yIndex]!.key });
     }
+  }
+  // A volcano p=0 sits at the top of the observed range instead of the fixed 300 cap, which would flatten every other point.
+  if (spec.type === 'volcano') {
+    const observations = groups.flatMap(group => group.observations), finite = observations.filter(observation => observation.p !== 0).map(observation => observation.y);
+    const top = finite.length ? finite.reduce((a, b) => Math.max(a, b), -Infinity) : 1;
+    for (const observation of observations) if (observation.p === 0 && spec.options.pMode === 'raw') observation.y = top;
   }
   // Header groups follow the explicit column selection, even when a column starts with missing cells.
   const levels = xIndex >= 0 ? table.columns[xIndex]!.levels : yIndices.map(position => table.columns[position]!.name);

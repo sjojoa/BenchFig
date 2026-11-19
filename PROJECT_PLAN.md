@@ -66,7 +66,7 @@ The other repos are reference material. We copy ideas or code from them only whe
 
 ## Milestone 3: Plots
 
-- [ ] **#7 Volcano plots: check, then add if missing** `[plots]`
+- [x] **#7 Volcano plots: check, then add if missing** `[plots]`
   - **Check:** look for a volcano plot type in `app/src/domain/plots/spec.ts` and try one in the app with a DESeq2-style CSV (gene, log2FC, p-value).
     - Pre-check on 2026-11-17: no `volcano` plot type exists. The only "volcano" match is a geology drawing in the artwork library. `manhattan` and `scatter` exist.
   - **If missing, add it the cheap way:** add a `volcano` spec entry that reuses the existing scatter and manhattan rendering in `scene.ts`:

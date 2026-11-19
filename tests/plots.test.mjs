@@ -53,6 +53,18 @@ test('Manhattan p=0 cap and invalid raw p are explicit and thresholds fit the do
   const data = dataFixture('Chr,Position,P\nX,1,0\n1,2,2\n2,3,0.2'), spec = fixtureSpec(data.dataset,'manhattan'); spec.roles = {chromosome:'c0',position:'c1',p:'c2'};
   const scene = buildPlotScene(data.source,data.dataset,spec,520,380); assert.equal(scene.error,null); assert.equal(scene.observations.groups.flatMap(group => group.observations).length,2); assert.ok(scene.notices.some(value => value.includes('p_zero_capped'))); assert.ok(scene.notices.some(value => value.includes('p_out_of_domain')));
 });
+test('volcano classifies up/down at inclusive thresholds, ignores a stale Y mapping and keeps p=0 on scale', () => {
+  const data = dataFixture('Gene,Ratio,log2FC,P\nup1,9,2,0.001\nup2,9,1,0.05\ndown1,9,-3,0\nns1,9,0.5,0.0001\nns2,9,-2,0.2\nmiss,9,1.5,NA\nbad,9,2,1.5'), spec = fixtureSpec(data.dataset, 'volcano');
+  spec.roles = { x: 'c2', y: 'c1', p: 'c3', label: 'c0' }; spec.options.labelTop = 2;
+  const scene = buildPlotScene(data.source, data.dataset, spec, 520, 380); assert.equal(scene.error, null);
+  const observations = scene.observations.groups.flatMap(group => group.observations), y = gene => observations.find(value => value.label === gene).y;
+  assert.equal(observations.length, 5); assert.ok(Math.abs(y('up1') - 3) < 1e-12); assert.ok(Math.abs(y('down1') - 4) < 1e-12, 'p=0 sits at the top observed -log10(p)');
+  for (const reason of ['missing_p', 'p_out_of_domain', 'p_zero_capped']) assert.ok(scene.notices.some(value => value.includes(reason)), reason);
+  const texts = scene.primitives.filter(value => value.kind === 'text').map(value => value.text);
+  assert.ok(texts.includes('Up 2 · Down 1')); assert.ok(texts.includes('down1') && texts.includes('up1') && !texts.includes('up2'));
+  for (const label of ['Up', 'Down', 'Not significant']) assert.ok(texts.includes(label), label);
+  spec.roles = { x: 'c0', p: 'c3' }; assert.match(buildPlotScene(data.source, data.dataset, spec, 520, 380).error, /Volcano/);
+});
 test('line duplicates require an explicit aggregate and missing Y splits paths', () => {
   const data = dataFixture('X,Y\n1,1\n2,2\n3,NA\n4,4\n5,5\n5,7'), spec = fixtureSpec(data.dataset,'line'); spec.roles = {x:'c0',y:'c1'}; spec.error='none'; spec.aggregate='none';
   assert.match(buildPlotScene(data.source,data.dataset,spec,520,380).error,/Duplicate X/); spec.aggregate='mean'; const scene=buildPlotScene(data.source,data.dataset,spec,520,380); assert.equal(scene.error,null); assert.equal(scene.primitives.filter(value=>value.kind==='path').length,2); assert.equal(scene.observations.combinedRows,1);

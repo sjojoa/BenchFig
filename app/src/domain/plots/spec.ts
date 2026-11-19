@@ -4,7 +4,7 @@ import { analysisConfigSchema, analysisResultSchema } from '../stats/schema';
 import type { Dataset } from '../data/schema';
 import { INPUT_LIMITS } from '../security/input';
 
-export const PLOT_TYPES = ['bar', 'grouped-bar', 'stacked-bar', 'line', 'area', 'range', 'scatter', 'heatmap', 'box', 'violin', 'dot-bar', 'dot-column', 'grouped-dot-bar', 'cleveland', 'manhattan'] as const;
+export const PLOT_TYPES = ['bar', 'grouped-bar', 'stacked-bar', 'line', 'area', 'range', 'scatter', 'heatmap', 'box', 'violin', 'dot-bar', 'dot-column', 'grouped-dot-bar', 'cleveland', 'manhattan', 'volcano'] as const;
 const column = z.string().regex(/^c(0|[1-9]\d*)$/).max(16), text = z.string().max(1000);
 const mappedColumns = (maximum: number) => z.array(column).max(maximum).refine(keys => new Set(keys).size === keys.length, 'Mapped columns must be unique.');
 const paint = z.string().max(128).refine(isSafePaint);
@@ -27,6 +27,7 @@ export const plotSpecSchema = z.discriminatedUnion('type', [
   shared.extend({ type: z.literal('violin'), options: z.object({ normalize: z.enum(['width', 'area']), trim: z.boolean() }).strict() }),
   shared.extend({ type: z.literal('dot-bar'), options: empty }), shared.extend({ type: z.literal('dot-column'), options: empty }), shared.extend({ type: z.literal('grouped-dot-bar'), options: empty }),
   shared.extend({ type: z.literal('cleveland'), options: empty }), shared.extend({ type: z.literal('manhattan'), options: z.object({ pMode: z.enum(['raw', 'log10']), genomeLines: z.boolean() }).strict() }),
+  shared.extend({ type: z.literal('volcano'), options: z.object({ pMode: z.enum(['raw', 'log10']), fcThreshold: z.number().finite().min(0).max(100), pThreshold: z.number().finite().gt(0).max(1), labelTop: z.number().int().min(0).max(50) }).strict() }),
 ]);
 export type PlotSpec = z.infer<typeof plotSpecSchema>;
 export type PlotType = PlotSpec['type'];
@@ -38,6 +39,7 @@ export function optionsForType(type: PlotType): PlotSpec['options'] {
   if (type === 'heatmap') return { diverging: false };
   if (type === 'range') return { midpoint: true };
   if (type === 'manhattan') return { pMode: 'raw', genomeLines: true };
+  if (type === 'volcano') return { pMode: 'raw', fcThreshold: 1, pThreshold: 0.05, labelTop: 10 };
   return {};
 }
 export function defaultPlotSpec(dataset: Dataset, type: PlotType = 'bar'): PlotSpec {

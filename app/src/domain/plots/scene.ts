@@ -94,6 +94,7 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
   const line = (x1: number, y1: number, x2: number, y2: number, stroke = '#263238') => primitives.push({ kind: 'line', x1: rounded(x1), y1: rounded(y1), x2: rounded(x2), y2: rounded(y2), stroke });
   const rect = (x: number, y: number, w: number, h: number, fill: string, stroke?: string) => primitives.push({ kind: 'rect', x: rounded(x), y: rounded(y), width: rounded(Math.max(0.001, w)), height: rounded(Math.max(0.001, h)), fill, stroke });
   const path = (d: string, fill: string, stroke?: string, opacity?: number) => primitives.push({ kind: 'path', d, fill, stroke, opacity });
+  const volcanoColors: Record<string, string> = { Up: '#D55E00', Down: '#0072B2', 'Not significant': '#9AA5AB' };
   const color = (level: string, index: number) => spec.appearance.groupColors.find(item => item.level === level)?.color ?? spec.appearance.palette[index % spec.appearance.palette.length]!;
   let prepared: PreparedObservations | null = null, table: TypedTable, result: AnalysisResult | null;
   try {
@@ -147,6 +148,7 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
   boundsIntervals.forEach(([low, high]) => { minimum = Math.min(minimum, low); maximum = Math.max(maximum, high); });
   all.forEach(value => { if (value.low !== null) minimum = Math.min(minimum, value.low); if (value.high !== null) maximum = Math.max(maximum, value.high); });
   if (spec.type === 'manhattan' && spec.options.genomeLines) maximum = Math.max(maximum, -Math.log10(5e-8));
+  if (spec.type === 'volcano') { minimum = Math.min(0, minimum); maximum = Math.max(maximum, -Math.log10(spec.options.pThreshold)); }
   if (['bar', 'grouped-bar', 'dot-column', 'stacked-bar', 'area'].includes(spec.type) || ['dot-bar', 'grouped-dot-bar'].includes(spec.type) && minimum >= 0) { minimum = Math.min(0, minimum); maximum = Math.max(0, maximum); }
   if (spec.type === 'stacked-bar') {
     const totals = new Map<string, { positive: number; negative: number }>();
@@ -187,7 +189,7 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
   if (brackets.length > 10) notices.push('More than 10 brackets are shown. Hide ns or choose comparisons against a control to simplify the plot.');
   const legendEntries: { label: string; display: string; x: number; row: number; index: number }[] = [];
   if (spec.appearance.legend) {
-    const labels = [...new Set(groups.map(group => group.series ?? group.level))]; let offset = left, row = 0;
+    const labels = spec.type === 'volcano' ? Object.keys(volcanoColors) : [...new Set(groups.map(group => group.series ?? group.level))]; let offset = left, row = 0;
     labels.forEach((label, index) => { const display = shortLabel(label, Math.max(8, Math.min(30, Math.floor((right - left - 25) / (font * .6))))), length = Math.min(right - left, measureText(display, font, spec.appearance.fontFamily) + 25); if (offset > left && offset + length > right) { row++; offset = left; } legendEntries.push({ label, display, x: offset, row, index }); offset += length; });
   }
   let legendHeight = legendEntries.length ? (legendEntries.at(-1)!.row + 1) * (font + 8) : 0;
@@ -240,7 +242,7 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
       }
     });
     line(left, top, left, bottom); line(left, bottom, right, bottom);
-    if (['line', 'area', 'scatter', 'manhattan'].includes(spec.type)) {
+    if (['line', 'area', 'scatter', 'manhattan', 'volcano'].includes(spec.type)) {
       const series = new Map<string, Observation[]>(); all.forEach(observation => { const key = spec.type === 'manhattan' ? observation.chromosome! : observation.series ?? 'Data'; const list = series.get(key) ?? []; list.push(observation); series.set(key, list); });
       const categories = lineCategories;
       let xValues = all.map(observation => Number(observation.x));
@@ -253,6 +255,7 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
         for (const [chromosome, observations] of ordered) { chromosomeOffsets.set(chromosome, offset); series.set(chromosome, observations); offset += observations.reduce((max, observation) => Math.max(max, observation.position!), 0) + 1; }
         xValues = all.map(observation => chromosomeOffsets.get(observation.chromosome!)! + observation.position!);
       }
+      if (spec.type === 'volcano') xValues.push(-spec.options.fcThreshold, spec.options.fcThreshold);
       const xmin = numeric ? xValues.reduce((a, b) => Math.min(a, b), Infinity) : 0, xmax = numeric ? xValues.reduce((a, b) => Math.max(a, b), -Infinity) : Math.max(1, categories.length - 1), sx = linearScale(xmin, xmax === xmin ? xmin + 1 : xmax, left, right);
       const categoryIndex = new Map(categories.map((category, index) => [category, index]));
       const x = (observation: Observation) => sx(spec.type === 'manhattan' ? chromosomeOffsets.get(observation.chromosome!)! + observation.position! : numeric ? Number(observation.x) : (categoryIndex.get(String(observation.x)) ?? 0));
@@ -260,7 +263,17 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
       let seriesIndex = 0;
       for (const [name, observations] of series) {
         const seriesGroup = groups.find(group => (group.series ?? group.level) === name); const fill = color(seriesGroup?.key ?? name, seriesIndex++);
-        if (spec.type === 'scatter' || spec.type === 'manhattan') points(observations, observation => ({ x: x(observation), y: y(observation.y) }), fill);
+        if (spec.type === 'volcano') {
+          const { fcThreshold, pThreshold, labelTop } = spec.options, yThreshold = -Math.log10(pThreshold);
+          const classed = { Up: [] as Observation[], Down: [] as Observation[], 'Not significant': [] as Observation[] };
+          for (const observation of observations) { const fc = Number(observation.x), significant = observation.y >= yThreshold; classed[significant && fc > 0 && fc >= fcThreshold ? 'Up' : significant && fc < 0 && fc <= -fcThreshold ? 'Down' : 'Not significant'].push(observation); }
+          for (const [name, list] of Object.entries(classed)) if (list.length) points(list, observation => ({ x: x(observation), y: y(observation.y) }), volcanoColors[name]!);
+          line(left, y(yThreshold), right, y(yThreshold), '#8A969C');
+          if (fcThreshold > 0) for (const fc of [-fcThreshold, fcThreshold]) line(sx(fc), top, sx(fc), bottom, '#8A969C');
+          const labelled = [...classed.Up, ...classed.Down].filter(observation => observation.label).sort((a, b) => b.y - a.y || Math.abs(Number(b.x)) - Math.abs(Number(a.x)) || a.row - b.row).slice(0, labelTop);
+          for (const observation of labelled) text(x(observation), y(observation.y) - spec.appearance.points.size - 3, shortLabel(observation.label!, 16), font, 'middle');
+          text(right, top + font, `Up ${classed.Up.length} · Down ${classed.Down.length}`, font, 'end');
+        } else if (spec.type === 'scatter' || spec.type === 'manhattan') points(observations, observation => ({ x: x(observation), y: y(observation.y) }), fill);
         else {
           const grouped = new Map<string | number, Observation[]>(); observations.forEach(observation => { const list = grouped.get(observation.x) ?? []; list.push(observation); grouped.set(observation.x, list); });
           const ordered = [...grouped].map(([, list]) => { if (list.length > 1) { if (spec.aggregate === 'none') throw new InputError('plot_mapping', 'Duplicate X values require an explicit aggregate.'); prepared.combinedRows += list.length - 1; } return { ...list[0]!, y: aggregate(list.map(item => item.y), spec) }; }).sort((a, b) => x(a) - x(b));
@@ -332,7 +345,7 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
     if (spec.appearance.xLabel) text((left + right) / 2, height - legendHeight - 8, shortLabel(spec.appearance.xLabel, 80), font, 'middle');
     if (spec.appearance.yLabel) text(font + 2, (top + bottom) / 2, shortLabel(spec.appearance.yLabel, 80), font, 'middle', -90);
     if (spec.appearance.legend) {
-      legendEntries.forEach(entry => { const cy = height - legendHeight + entry.row * (font + 8); rect(entry.x, cy, 8, 8, color(groups.find(group => (group.series ?? group.level) === entry.label)?.key ?? entry.label, entry.index)); text(entry.x + 12, cy + font - 1, entry.display, font); });
+      legendEntries.forEach(entry => { const cy = height - legendHeight + entry.row * (font + 8); rect(entry.x, cy, 8, 8, spec.type === 'volcano' ? volcanoColors[entry.label]! : color(groups.find(group => (group.series ?? group.level) === entry.label)?.key ?? entry.label, entry.index)); text(entry.x + 12, cy + font - 1, entry.display, font); });
     }
   }
   if (prepared.combinedRows) notices.push(`${prepared.combinedRows} duplicate observations combined using ${spec.aggregate}.`);

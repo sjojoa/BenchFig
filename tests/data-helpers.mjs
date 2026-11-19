@@ -18,6 +18,7 @@ export function fixtureSpec(dataset, type) {
   if (type === 'range') { spec.roles.low = 'c4'; spec.roles.high = 'c5'; }
   if (type === 'cleveland') spec.roles.values = ['c2', 'c3'];
   if (type === 'manhattan') { spec.roles.chromosome = 'c8'; spec.roles.position = 'c9'; spec.roles.p = 'c10'; }
+  if (type === 'volcano') spec.roles = { x: 'c7', p: 'c10', label: 'c6' };
   return spec;
 }
 /**
