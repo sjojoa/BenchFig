@@ -90,13 +90,13 @@ The other repos are reference material. We copy ideas or code from them only whe
     - `tests/data-helpers.mjs` and `tests/plots.test.mjs`
   - **Workaround until then:** add a −log10(p) column to the CSV and use the `scatter` type. You get no threshold lines or up/down colors.
 
-- [ ] **#8 Journal presets** `[styles]`
+- [x] **#8 Journal presets** `[styles]` — Nature and Cell column sizes in New figure, and a "Check against" journal choice in Export. Science left out: its own guides disagree and its site blocks automated reading.
   - Presets for Nature, Science and Cell (column widths, fonts, line weights, DPI) in the existing Styles tab and publication check. Values come from pubfig's themes and nature-figure-studio's `figure-standards.md`.
   - *Done when:* choosing a preset sizes the canvas and the export check flags violations.
 
 ## Milestone 4: Claude assistance
 
-- [ ] **#9 Our `figure-studio` Claude Code skill** `[ai]`
+- [x] **#9 Our `figure-studio` Claude Code skill** `[ai]` — `.claude/skills/figure-studio/SKILL.md` and `scripts/figure.mjs` (search / build / validate). Example: `examples/figure-recipe.json`.
   - Lives in `.claude/skills/figure-studio/` and is written in English from scratch. It:
     - reads a CSV and suggests a plot and test
     - writes or edits `.obf.json` projects
@@ -107,7 +107,7 @@ The other repos are reference material. We copy ideas or code from them only whe
 
 ## Milestone 5: Hand-off to the lab
 
-- [ ] **#10 Launcher, guide and first release** `[release][docs]`
+- [~] **#10 Launcher, guide and first release** `[release][docs]`
   - A `start.command` that checks Node and opens the browser.
   - A README covering backups (IndexedDB data is per-browser, so save `.obf.json` files) and credit and license rules for publishing.
   - Tag v0.1.0 with audit clean.

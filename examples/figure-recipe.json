@@ -1,0 +1,109 @@
+{
+ "title": "Example: three-panel figure (synthetic data)",
+ "size": "double-column",
+ "items": [
+  {
+   "type": "text",
+   "text": "a",
+   "x": 14,
+   "y": 16,
+   "fontSize": 11,
+   "bold": true
+  },
+  {
+   "type": "element",
+   "kind": "cell",
+   "x": 118,
+   "y": 250,
+   "width": 200
+  },
+  {
+   "type": "art",
+   "search": "receptor",
+   "x": 118,
+   "y": 118,
+   "width": 70
+  },
+  {
+   "type": "art",
+   "search": "mitochondrion",
+   "x": 150,
+   "y": 280,
+   "width": 60
+  },
+  {
+   "type": "text",
+   "text": "Ligand binding",
+   "x": 118,
+   "y": 60,
+   "fontSize": 10
+  },
+  {
+   "type": "text",
+   "text": "b",
+   "x": 244,
+   "y": 16,
+   "fontSize": 11,
+   "bold": true
+  },
+  {
+   "type": "plot",
+   "plot": "volcano",
+   "csv": "volcano-deseq2.csv",
+   "roles": {
+    "x": "log2FoldChange",
+    "p": "padj",
+    "label": "gene"
+   },
+   "options": {
+    "labelTop": 5
+   },
+   "title": "",
+   "xLabel": "log2 fold change",
+   "yLabel": "-log10 adjusted p",
+   "x": 352,
+   "y": 232,
+   "width": 220,
+   "height": 420,
+   "appearance": {
+    "fontSize": 9
+   }
+  },
+  {
+   "type": "text",
+   "text": "c",
+   "x": 474,
+   "y": 16,
+   "fontSize": 11,
+   "bold": true
+  },
+  {
+   "type": "plot",
+   "plot": "box",
+   "csv": "expression-sample.csv",
+   "roles": {
+    "x": "group",
+    "y": "expression"
+   },
+   "title": "",
+   "xLabel": "",
+   "yLabel": "Relative expression",
+   "x": 580,
+   "y": 232,
+   "width": 200,
+   "height": 420,
+   "appearance": {
+    "fontSize": 9,
+    "points": {
+     "show": true,
+     "jitter": 0.3,
+     "size": 2.5,
+     "opacity": 0.8
+    }
+   },
+   "analysis": {
+    "test": "welch"
+   }
+  }
+ ]
+}

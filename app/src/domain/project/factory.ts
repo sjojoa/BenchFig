@@ -9,11 +9,18 @@ export const DOCUMENT_PRESETS = {
   journal: { label: "Journal figure", width: 1200, height: 800 },
 } as const;
 
-/** Journal column widths in millimetres; pages are created at the nearest whole CSS pixel (96 per inch). */
+/**
+ * Journal column widths in millimetres; pages are created at the nearest whole CSS pixel (96 per inch).
+ * Nature: 89 / 120–136 / 183 mm, page depth 247 mm (nature.com final-submission guide, checked 2026-11-18).
+ * Cell Press: 85 / 114 / 174 mm (cell.com figure guidelines). Science is omitted: its own guides disagree.
+ */
 export const PHYSICAL_PRESETS = {
-  "single-column": { label: "Single column (89 mm)", widthMm: 89, heightMm: 89 },
-  "one-and-half-column": { label: "1.5 column (120 mm)", widthMm: 120, heightMm: 90 },
-  "double-column": { label: "Double column (183 mm)", widthMm: 183, heightMm: 120 },
+  "single-column": { label: "Nature single column (89 mm)", widthMm: 89, heightMm: 89 },
+  "one-and-half-column": { label: "Nature 1.5 column (120 mm)", widthMm: 120, heightMm: 90 },
+  "double-column": { label: "Nature double column (183 mm)", widthMm: 183, heightMm: 120 },
+  "cell-single-column": { label: "Cell single column (85 mm)", widthMm: 85, heightMm: 85 },
+  "cell-one-and-half-column": { label: "Cell 1.5 column (114 mm)", widthMm: 114, heightMm: 85 },
+  "cell-full-width": { label: "Cell full width (174 mm)", widthMm: 174, heightMm: 120 },
 } as const;
 export type PhysicalPreset = keyof typeof PHYSICAL_PRESETS;
 export const millimetresToPixels = (mm: number) => Math.round(mm * 96 / 25.4);

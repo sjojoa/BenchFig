@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createProject, millimetresToPixels, PHYSICAL_PRESETS } from '../app/src/domain/project/factory.ts';
 import { crc32, dotsPerMetre, exportFileName, formatMm, pixelsAtDpi, rasterSize, regionProject, setPngResolution, withPhysicalSize } from '../app/src/domain/export/physical.ts';
-import { preflight } from '../app/src/domain/export/preflight.ts';
+import { JOURNAL_CHECKS, preflight } from '../app/src/domain/export/preflight.ts';
 import { InputError } from '../app/src/domain/security/input.ts';
 
 const base = { scaleX: 1, scaleY: 1, angle: 0, opacity: 1, visible: true, locked: false, fill: null, stroke: null, strokeWidth: 0 };
@@ -137,4 +137,7 @@ test('preflight measures printed text and image resolution through every ancesto
   assert.equal(byId['off:off-page'], 0);
   assert.equal(byId['doubled:off-page'], 0);
   assert.deepEqual(preflight(project, { regionId: 'doubled' }).map(item => item.objectId), ['at-150']);
+  // Nature allows 5 pt text, so the 5 pt label passes there but 4.5 pt still fails.
+  const nature = preflight(project, JOURNAL_CHECKS.nature).filter(item => item.kind === 'small-text').map(item => item.objectId);
+  assert.deepEqual(nature, ['nested-small']);
 });

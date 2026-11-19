@@ -10,6 +10,14 @@ export interface PreflightFinding {
 
 export interface PreflightOptions { minFontPt?: number; minImageDpi?: number; regionId?: string | null }
 
+/** Minimum printed text size and photo resolution per journal (see PHYSICAL_PRESETS for sources). */
+export const JOURNAL_CHECKS = {
+  general: { label: "General (6 pt text, 300 dpi images)", minFontPt: 6, minImageDpi: 300 },
+  nature: { label: "Nature (5 pt text, 300 dpi images)", minFontPt: 5, minImageDpi: 300 },
+  cell: { label: "Cell Press (6 pt text, 300 dpi images)", minFontPt: 6, minImageDpi: 300 },
+} as const;
+export type JournalCheck = keyof typeof JOURNAL_CHECKS;
+
 /** A 2D affine transform [a, b, c, d, e, f] mapping local to document coordinates. */
 type Affine = readonly [number, number, number, number, number, number];
 const IDENTITY: Affine = [1, 0, 0, 1, 0, 0];

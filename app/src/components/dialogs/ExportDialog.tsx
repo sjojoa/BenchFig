@@ -1,9 +1,9 @@
 import { X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
-import { uiText } from "../../i18n/runtime";
+import { translateText, uiText } from "../../i18n/runtime";
 import type { ExportSettings, OpenBioFigureProject } from "../../domain/project/schema";
 import { exportFileName, formatMm, pixelsAtDpi, type ExportRegion } from "../../domain/export/physical";
-import { preflight } from "../../domain/export/preflight";
+import { JOURNAL_CHECKS, preflight, type JournalCheck } from "../../domain/export/preflight";
 import { INPUT_LIMITS } from "../../domain/security/input";
 import { safeFileStem } from "../../domain/export/exporters";
 import { IconButton } from "../ui/IconButton";
@@ -36,8 +36,10 @@ export function ExportDialog({ project, regionOf, readOnly, onClose, onExport, o
     try { return settings.scope === "figure" ? [regionOf(null)] : settings.regions.map(id => regionOf(id)); }
     catch { return []; }
   }, [settings.scope, settings.regions, regionOf]);
-  const findings = useMemo(() => settings.scope === "figure" ? preflight(project)
-    : settings.regions.flatMap(id => preflight(project, { regionId: id })), [project, settings.scope, settings.regions]);
+  const [journal, setJournal] = useState<JournalCheck>("general");
+  const findings = useMemo(() => { const { minFontPt, minImageDpi } = JOURNAL_CHECKS[journal];
+    return settings.scope === "figure" ? preflight(project, { minFontPt, minImageDpi })
+      : settings.regions.flatMap(id => preflight(project, { regionId: id, minFontPt, minImageDpi })); }, [project, settings.scope, settings.regions, journal]);
   const stem = safeFileStem(project.metadata.title);
   const tooLarge = (region: ExportRegion, row: Row) => row.format === "png" &&
     (pixelsAtDpi(region.width, row.dpi) > INPUT_LIMITS.pngSide || pixelsAtDpi(region.height, row.dpi) > INPUT_LIMITS.pngSide ||
@@ -112,6 +114,9 @@ export function ExportDialog({ project, regionOf, readOnly, onClose, onExport, o
         <section className="export-preflight" aria-labelledby="export-preflight-title">
           <h3 id="export-preflight-title">{uiText("Publication check")}</h3>
           <p>{uiText("Advisory only; it does not replace the license and credits check, and export always proceeds.")}</p>
+          <label>{uiText("Check against")} <select value={journal} onChange={event => setJournal(event.currentTarget.value as JournalCheck)}>
+            {(Object.entries(JOURNAL_CHECKS) as [JournalCheck, (typeof JOURNAL_CHECKS)[JournalCheck]][]).map(([id, item]) => <option key={id} value={id}>{translateText(item.label)}</option>)}
+          </select></label>
           {findings.length ? (
             <ul>
               {findings.map((finding, index) => (

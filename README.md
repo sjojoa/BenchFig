@@ -1,24 +1,48 @@
-# DrawPlotia 0.1.0
+# BenchFig
 
-<a href="https://drawplotia.gptchatly.com/">Free DrawPlotia app</a>
+BenchFig is the lab's local, English-only scientific figure editor: drawings,
+connectors, cell and membrane tools, 3,000 licensed scientific illustrations,
+and editable data plots (including volcano plots) with statistics. It is a fork
+of [DrawPlotia](https://github.com/GPTchatly/DrawPlotia) (Apache-2.0); see
+[NOTICE](NOTICE) and [THIRD_PARTY.md](THIRD_PARTY.md).
 
-DrawPlotia (formerly OpenBRender) is an open-source scientific figure editor
-adapted from OpenBioFigure. Create, reopen, edit and export figures without
-accounts, subscriptions, uploads or a watermark. This dated snapshot includes the
-browser application's source, locked dependencies, tests, licensed artwork, and a
-ready-to-run production build.
+## Quick start (macOS)
 
-<p align="center">
-  <img src="./OpenBRender_intro.gif" alt="Scientific figure editor demonstration" width="800" />
-</p>
+1. Install Node.js 24 or newer once (from nodejs.org, Homebrew or nvm).
+2. Double-click **start.command** in this folder. It finds a suitable Node,
+   starts BenchFig and opens http://127.0.0.1:4173 in your browser.
+3. Keep the Terminal window open while you work; close it (or press Ctrl+C) to stop.
 
-## Run
+The first time, macOS may refuse to open the file: right-click
+**start.command** → Open → Open. From a terminal, `npm start` does the same.
 
-Install Node.js 24.11 or newer, extract this entire directory, and double-click
-**DrawPlotia.cmd** on Windows (the older **OpenBRender.cmd** still works), or run
-`npm start` from this directory. Open **http://127.0.0.1:4173** in Chrome or Edge
-and keep the server running. Running the supplied build needs no dependency
-installation or internet access.
+## Keep your work safe
+
+- Figures are saved **only in this browser**, at this exact address. Another
+  browser, a private window or clearing site data will not show them.
+- Use **File → Save project file** to download an `.obf.json` backup of anything
+  important, and keep it with your data. Reopen it with **File → Open project…**.
+- After pulling new code, run `npm run build` before starting. If an old
+  version still shows, reload the page twice (it caches itself for offline use).
+
+## Credits before you publish
+
+Many drawings are CC BY and need attribution. Before submitting a figure,
+open the **License** tab, fix anything marked "Review licensing", and use
+**Export figure with credits** so the credits file travels with your SVG/PNG/PDF.
+CC BY-SA drawings carry share-alike obligations. Imported SVGs without a known
+license are flagged as not publication-ready.
+
+## Importing icons from Bioicons and elsewhere
+
+Use **Import local SVG** in the Assets panel. Files are cleaned up and checked
+before import; fill in the creator, source and license in the dialog so credits
+stay complete. Very large drawings (over ~500 KB) use a lot of a figure's
+vector budget; about eight of them fill one figure.
+
+---
+
+The rest of this file is the upstream DrawPlotia documentation.
 
 Figures stay in the browser's local storage (IndexedDB) and are never uploaded.
 Use the same address and port each time, because browser documents belong to
