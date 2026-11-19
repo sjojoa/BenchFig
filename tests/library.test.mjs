@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import manifest from '../app/src/assets/packs/library-manifest.json' with {type:'json'};
 import {sha256,svgFingerprint} from '../app/src/domain/assets/svgFingerprint.ts';
-import {sanitizeSvg} from '../app/src/domain/assets/sanitize.ts';
+import {sanitizeImportedSvg,sanitizeSvg} from '../app/src/domain/assets/sanitize.ts';
 import {assetMetadataSchema} from '../app/src/domain/assets/schema.ts';
 import {normalizeLibrarySvg} from '../scripts/normalize-library-svg.mjs';
 import {adaptCuratedDrawing} from '../scripts/curated-library-adaptations.mjs';
@@ -88,6 +88,18 @@ test('legacy browsing sorts drawings by title without a provider preference',()=
   for(const {assets} of shelves){
     const titles=assets.map(x=>x.title);assert.deepEqual(titles,[...titles].sort(byName));
   }
+});
+test('user SVG imports get the library cleanup but stay strictly validated',()=>{
+  // Shapes seen in raw Bioicons files the strict grammar rejects: data-name, class styles, ".5" opacity, an id with a space.
+  const raw='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><defs><style>.a{fill:#c00}</style></defs><g id="Layer 1" data-name="Layer 1"><path class="a" opacity=".5" d="M0 0h10v10z"/></g></svg>';
+  assert.throws(()=>sanitizeSvg(raw));
+  const result=sanitizeImportedSvg(raw); assert.equal(result.changed,true);
+  const path=new DOMParser().parseFromString(result.svg,'image/svg+xml').querySelector('path');
+  assert.equal(path.getAttribute('fill'),'#c00'); assert.equal(path.getAttribute('opacity'),'0.5'); assert.doesNotMatch(result.svg,/data-name|class=|<style|Layer 1/);
+  for(const active of ['<script>alert(1)</script>','<image href="https://example.org/x.png"/>','<path d="M0 0" onclick="x()"/>'])
+    assert.throws(()=>sanitizeImportedSvg('<svg xmlns="http://www.w3.org/2000/svg">'+active+'</svg>'),active);
+  const clean='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 4"><path d="M0 0h4v4z" fill="#000"/></svg>';
+  assert.equal(new DOMParser().parseFromString(sanitizeImportedSvg(clean).svg,'image/svg+xml').querySelector('path').getAttribute('fill'),'#000');
 });
 test('maintainer normalization preserves CSS cascade, gradient stops and local references',()=>{
   const raw='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><style>.a{fill:red}.a,.b{fill:blue;stroke:#fff}</style><linearGradient id="0色"><stop offset="0" stop-color="#fff"/></linearGradient><radialGradient id="paint" xlink:href="#0色"/></defs><path class="a" data-name="editor" style="fill:url(#paint);opacity:.5" d="M0 0L10 10"/></svg>';

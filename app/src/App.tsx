@@ -33,7 +33,7 @@ import {
 } from "./components/dialogs/CommandPalette";
 import { KeyboardShortcutsDialog } from "./components/dialogs/KeyboardShortcutsDialog";
 import { SvgMetadataDialog } from "./components/dialogs/SvgMetadataDialog";
-import { sanitizeSvg } from "./domain/assets/sanitize";
+import { sanitizeImportedSvg, sanitizeSvg } from "./domain/assets/sanitize";
 import { prepareImageFile } from "./domain/media/images";
 import { preparePdfPrint, openPdfPrintDialog } from "./domain/export/printPdf";
 import { buildCreditsPackage } from "./domain/export/creditsPackage";
@@ -849,7 +849,7 @@ export function App() {
     if (!file) return;
     try {
       assertFileSize(file.size, INPUT_LIMITS.svgBytes);
-      const result = sanitizeSvg(await file.text());
+      const result = sanitizeImportedSvg(await file.text());
       setPendingSvg({
         fileName: file.name,
         svg: result.svg,
@@ -1031,7 +1031,7 @@ export function App() {
     ]);
     if (!file) return;
     try {
-      const result = sanitizeSvg(file.contents);
+      const result = sanitizeImportedSvg(file.contents);
       setPendingSvg({
         fileName: file.fileName,
         svg: result.svg,

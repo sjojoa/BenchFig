@@ -59,10 +59,13 @@ The other repos are reference material. We copy ideas or code from them only whe
 
 ## Milestone 2: Icons
 
-- [ ] **#6 Import the missing Bioicons** `[library]`
-  - Diff Bioicons (about 2,830 SVGs) against `app/src/assets/packs/library-manifest.json`.
-  - Import the missing CC0 and CC-BY icons through the existing `scripts/normalize-library-svg.mjs` pipeline. Skip CC-BY-SA and unknown licenses.
-  - *Done when:* the new icons are searchable and appear in "Export with credits".
+- [x] **#6 Bioicons: make them importable on demand** `[library]`
+  - **Finding (2026-11-18):** Bioicons is identical to the revision DrawPlotia bundled (`d29e766`). The 871 icons not in the library were excluded on purpose by DrawPlotia's screening.
+  - **Sample of 10 excluded CC0/CC-BY icons:** all render correctly once cleaned, but they're large (160 KB–1.4 MB, against an 11 KB library median).
+  - **Decision:** no library import. Instead, *Import local SVG* now runs the library cleanup (`sanitizeImportedSvg`) before the strict safety check.
+    - Before: 9 of the 10 raw files were rejected.
+    - After: all 10 import.
+  - **Known limit:** roughly 8 of these heavy drawings fill one figure's vector budget ("Expanded artwork exceeds the project vector budget").
 
 ## Milestone 3: Plots
 

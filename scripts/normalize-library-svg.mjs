@@ -1,4 +1,4 @@
-// Maintainer ingestion only. Private imports retain the stricter runtime grammar.
+// Library ingestion and user SVG imports (sanitizeImportedSvg). The runtime grammar stays strict: every output is re-validated.
 // Never render original XML. These conversions are followed by strictSvg validation.
 const SVG_NS = 'http://www.w3.org/2000/svg', XLINK_NS = 'http://www.w3.org/1999/xlink', XML_NS = 'http://www.w3.org/XML/1998/namespace';
 function unprefixedSvg(source) {
