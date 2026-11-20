@@ -2,12 +2,11 @@
 
 Work through the issues top to bottom, one GitHub issue or PR each.
 
-**Status 2026-11-17 12:20:**
-- Done: #1–#3.
-- Partly done:
-  - #4: the CI files are written but haven't run, because there's no GitHub remote yet.
-  - #5: English-only is done; rebranding still needs a name from you.
-- Not started: #6–#10.
+**Status 2026-11-19:**
+- Done: #1–#9. CI is green on main.
+- Partly done: #10. The launcher and README are done; the v0.1.0 tag is not.
+  - The plan says to tag with a clean audit, and one build-only advisory is open (picomatch, GHSA-fc5q-39xc-vjpf).
+  - Still to do: someone in the lab makes a figure from the README alone.
 - Node is at `~/.local/node-v24.22.3-darwin-arm64/bin`. Put it on PATH or use nvm with `.nvmrc`. Security findings are in [SECURITY_REVIEW.md](SECURITY_REVIEW.md).
 
 ## Decision
@@ -44,13 +43,13 @@ The other repos are reference material. We copy ideas or code from them only whe
   - Delete the shipped `app/dist` and run `npm run build`, then `npm test`.
   - *Done when:* there are 0 audit findings, tests pass, and our own build runs at `http://127.0.0.1:4173`.
 
-- [~] **#4 Minimal CI** `[security]`
+- [x] **#4 Minimal CI** `[security]` — runs on every push. The app audit step is advisory until the picomatch fix lands.
   - One GitHub Action running `npm ci --ignore-scripts`, `npm audit --audit-level=high`, `npm test` and `npm run build`. Add Dependabot for npm.
   - *Done when:* CI is green on main.
 
 ## Milestone 1: English-only, our name
 
-- [~] **#5 Remove the other languages and the marketing site** `[i18n][cleanup]`
+- [x] **#5 Remove the other languages and the marketing site** `[i18n][cleanup]` — English-only; renamed BenchFig with logo B.
   - Delete the 8 non-English folders in `app/src/i18n/resources/` and reduce `locales.json` to `en`.
   - Remove the locale routes in `scripts/serve-local.mjs` and `app/vercel.json`.
   - Remove `app/seo`, `scripts/seo.mjs`, `scripts/i18n-pages.mjs`, the sitemap/robots files, and the gptchatly origins and `fr` text in `product.json`.
@@ -107,7 +106,7 @@ The other repos are reference material. We copy ideas or code from them only whe
 
 ## Milestone 5: Hand-off to the lab
 
-- [~] **#10 Launcher, guide and first release** `[release][docs]`
+- [~] **#10 Launcher, guide and first release** `[release][docs]` — `start.command` and the README are done. Not yet tagged.
   - A `start.command` that checks Node and opens the browser.
   - A README covering backups (IndexedDB data is per-browser, so save `.obf.json` files) and credit and license rules for publishing.
   - Tag v0.1.0 with audit clean.
