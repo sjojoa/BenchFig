@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { INPUT_LIMITS } from '../security/input';
 
 export const analysisConfigSchema = z.object({
-  test: z.enum(['welch', 'student', 'paired-t', 'mann-whitney', 'wilcoxon', 'kruskal-wallis', 'pairwise-welch', 'anova']),
+  test: z.enum(['welch', 'student', 'paired-t', 'mann-whitney', 'wilcoxon', 'kruskal-wallis', 'pairwise-welch', 'anova', 'chi-square', 'fisher']),
   pairing: z.enum(['id', 'row-order']), comparisons: z.enum(['all', 'control', 'selected']), control: z.string().max(INPUT_LIMITS.textLength).nullable(),
   pairs: z.array(z.tuple([z.string().max(INPUT_LIMITS.textLength), z.string().max(INPUT_LIMITS.textLength)])).max(INPUT_LIMITS.plotComparisons).optional(),
   postHoc: z.enum(['none', 'tukey', 'dunn']).optional(), showGlobal: z.boolean().optional(), showBrackets: z.boolean().optional(),

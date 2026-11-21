@@ -1,7 +1,7 @@
 import { uiText } from "../i18n/runtime";
 import {
-  AlignCenterHorizontal, AlignHorizontalSpaceAround, ChartNoAxesCombined, ClipboardPaste, Copy, Crop, EyeOff, FlipHorizontal2,
-  FlipVertical2, Group, Lock, Minus, MoreHorizontal, PanelRight, Paintbrush, PenTool, Pin, PinOff, Plus, RefreshCw, Trash2, Ungroup, Unlock,
+  AlignCenterHorizontal, AlignHorizontalSpaceAround, ChartNoAxesCombined, ClipboardPaste, CircleDashed, Copy, Crop, EyeOff, FlipHorizontal2,
+  FlipVertical2, Group, Lock, Minus, MoreHorizontal, PanelRight, Paintbrush, PenTool, Pin, PinOff, Plus, RefreshCw, Trash2, Ungroup, Unlock, ZoomIn,
 } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import type { CommandSurface } from "../editor/commands";
@@ -37,6 +37,8 @@ function actionsFor(selection: SelectionSnapshot, editPlot: string): Action[] {
   else if (selection.kind === "plot") actions.push({ key: "plot", command: "command-edit-plot", label: null, text: editPlot, icon: <ChartNoAxesCombined /> });
   else if (selection.kind === "image") actions.push(
     { key: "crop", command: "command-reset-crop", label: "Reset crop", icon: <Crop /> },
+    { key: "round", command: "command-round-crop", label: "Circle crop", icon: <CircleDashed />, pressed: selection.round },
+    { key: "inset", command: "command-zoom-inset", label: "Add zoom inset", icon: <ZoomIn /> },
     { key: "replace", command: "command-replace-image", label: "Replace image", icon: <RefreshCw /> },
     { key: "flip-x", command: "command-flip", params: { axis: "x" }, label: "Flip horizontal", icon: <FlipHorizontal2 />, pressed: selection.flipX },
     { key: "flip-y", command: "command-flip", params: { axis: "y" }, label: "Flip vertical", icon: <FlipVertical2 />, pressed: selection.flipY });

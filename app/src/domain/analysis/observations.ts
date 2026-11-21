@@ -1,14 +1,14 @@
 import type { TypedTable } from '../data/dataset';
 import type { Cell } from '../data/cells';
 import { shortLabel } from '../data/report';
-import type { PlotSpec } from '../plots/spec';
+import type { PlotSpec, ValueTransform } from '../plots/spec';
 import { INPUT_LIMITS, InputError } from '../security/input';
 import { isPairedTest } from './comparisons';
 import { supportsSeriesColumns } from '../plots/mapping';
 
 export interface Observation { row: number; x: string | number; y: number; series: string | null; id: string | null; low: number | null; high: number | null; label: string | null; chromosome: string | null; position: number | null; p: number | null; measure: string | null }
 export interface ObservationGroup { key: string; level: string; series: string | null; label: string; observations: Observation[]; pairingRows?: { row: number; id: string | null }[] }
-export interface PreparedObservations { groups: ObservationGroup[]; exclusions: { reason: string; count: number; rows: number[] }[]; xType: 'number' | 'category' | 'date' | 'text'; combinedRows: number; gaps: { x: string | number; series: string | null; row: number }[] }
+export interface PreparedObservations { unknowns?: { row: number; y: number; series: string | null }[]; groups: ObservationGroup[]; exclusions: { reason: string; count: number; rows: number[] }[]; xType: 'number' | 'category' | 'date' | 'text'; combinedRows: number; gaps: { x: string | number; series: string | null; row: number }[] }
 
 export function prepareObservations(table: TypedTable, spec: PlotSpec): PreparedObservations {
   const seriesColumns = spec.layout === 'wide-series';
@@ -49,9 +49,16 @@ export function prepareObservations(table: TypedTable, spec: PlotSpec): Prepared
   // Validate optional roles even when the table is empty.
   for (const key of [spec.roles.series, spec.roles.id, spec.roles.label, spec.roles.chromosome]) if (key) index(key);
   for (const key of [spec.roles.low, spec.roles.high, spec.roles.position, spec.roles.p]) if (key) index(key, true);
+  const unknowns: NonNullable<PreparedObservations['unknowns']> = [];
   for (const row of table.rows) {
     const x = xIndex < 0 ? null : value(row.cells, xIndex);
-    if (xIndex >= 0 && (x === null || typeof x === 'string' && !x.trim())) { exclude('blank_group', row.row); continue; }
+    if (xIndex >= 0 && (x === null || typeof x === 'string' && !x.trim())) {
+      // With a fitted curve, a response without X is an unknown to read off the curve (a standard curve).
+      const response = spec.fit && (spec.type === 'scatter' || spec.type === 'line') && yIndices.length === 1 ? value(row.cells, yIndices[0]!) : null, series = optional(spec.roles.series, row.cells);
+      if (typeof response === 'number' && Number.isFinite(response)) { unknowns.push({ row: row.row, y: response, series: series === null ? null : String(series) }); continue; }
+      exclude('blank_group', row.row); continue;
+    }
+    if (spec.fit?.logX && (spec.type === 'scatter' || spec.type === 'line') && typeof x === 'number' && x <= 0) { exclude('log_x_nonpositive', row.row); continue; }
     const rowSeries = optional(spec.roles.series, row.cells);
     if (spec.roles.series && (rowSeries === null || !String(rowSeries).trim())) { exclude('missing_series', row.row); continue; }
     const indices = yIndices.length ? yIndices : [-1];
@@ -97,14 +104,61 @@ export function prepareObservations(table: TypedTable, spec: PlotSpec): Prepared
     const top = finite.length ? finite.reduce((a, b) => Math.max(a, b), -Infinity) : 1;
     for (const observation of observations) if (observation.p === 0 && spec.options.pMode === 'raw') observation.y = top;
   }
+  for (const transform of spec.transforms ?? []) applyTransform(groups, transform, exclusions);
   // Header groups follow the explicit column selection, even when a column starts with missing cells.
   const levels = xIndex >= 0 ? table.columns[xIndex]!.levels : yIndices.map(position => table.columns[position]!.name);
   if (levels) groups.sort((a, b) => { const ai = levels.indexOf(a.level), bi = levels.indexOf(b.level); return (ai < 0 ? levels.length : ai) - (bi < 0 ? levels.length : bi); });
+  if (spec.order && spec.order.sort !== 'original') orderGroups(groups, spec.order);
   if (seriesColumns) {
     const seriesOrder = yIndices.map(position => table.columns[position]!.name);
     const continuous = ['line', 'area', 'scatter'].includes(spec.type) && (xType === 'number' || xType === 'date');
     const groupOrder = [...new Set(groups.map(group => group.level))];
     groups.sort((a, b) => (continuous ? 0 : groupOrder.indexOf(a.level) - groupOrder.indexOf(b.level)) || seriesOrder.indexOf(a.series!) - seriesOrder.indexOf(b.series!));
   }
-  return { groups, exclusions, xType, combinedRows: 0, gaps };
+  return { groups, exclusions, xType, combinedRows: 0, gaps, ...(spec.fit ? { unknowns } : {}) };
+}
+
+const LOG = { log10: Math.log10, log2: Math.log2, ln: Math.log } as const;
+
+/** One value transform over every plotted observation; log of a value ≤ 0 excludes that row. */
+function applyTransform(groups: ObservationGroup[], transform: ValueTransform, exclusions: PreparedObservations['exclusions']) {
+  const all = () => groups.flatMap(group => group.observations);
+  if (transform.kind === 'log10' || transform.kind === 'log2' || transform.kind === 'ln') {
+    const log = LOG[transform.kind], removed: number[] = [];
+    for (const group of groups) group.observations = group.observations.filter(observation => {
+      if (observation.y > 0) { observation.y = log(observation.y); return true; }
+      removed.push(observation.row); return false;
+    });
+    if (removed.length) exclusions.push({ reason: 'log_nonpositive', count: removed.length, rows: removed.slice(0, 50) });
+  } else if (transform.kind === 'percent-control') {
+    // Per series when there is one: each series is scaled by its own control mean.
+    const control = new Map<string | null, number[]>();
+    for (const group of groups) if (group.level === transform.control) control.set(group.series, [...(control.get(group.series) ?? []), ...group.observations.map(o => o.y)]);
+    if (!control.size) throw new InputError('plot_transform', `Percent of control: no group is named "${transform.control}".`);
+    for (const group of groups) {
+      const values = control.get(group.series) ?? control.get(null) ?? [...control.values()][0]!, mean = values.reduce((a, b) => a + b, 0) / values.length;
+      if (!mean) throw new InputError('plot_transform', 'Percent of control: the control mean is zero.');
+      for (const observation of group.observations) observation.y = 100 * observation.y / mean;
+    }
+  } else {
+    const values = all().map(observation => observation.y);
+    if (!values.length) return;
+    const mean = values.reduce((a, b) => a + b, 0) / values.length;
+    const min = values.reduce((a, b) => Math.min(a, b), Infinity), max = values.reduce((a, b) => Math.max(a, b), -Infinity);
+    const sd = Math.sqrt(values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / Math.max(1, values.length - 1));
+    if (transform.kind === 'minmax' ? max === min : !sd) throw new InputError('plot_transform', 'All values are equal, so they cannot be rescaled.');
+    for (const observation of all()) observation.y = transform.kind === 'minmax' ? (observation.y - min) / (max - min) : (observation.y - mean) / sd;
+  }
+}
+
+function orderGroups(groups: ObservationGroup[], order: NonNullable<PlotSpec['order']>) {
+  const levels = [...new Set(groups.map(group => group.level))];
+  const median = (level: string) => {
+    const values = groups.filter(group => group.level === level).flatMap(group => group.observations.map(o => o.y)).sort((a, b) => a - b);
+    return values.length ? (values[(values.length - 1) >> 1]! + values[values.length >> 1]!) / 2 : -Infinity;
+  };
+  const ranked = order.sort === 'alphabetical' ? [...levels].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    : order.sort === 'median' ? [...levels].sort((a, b) => median(b) - median(a))
+    : [...(order.custom ?? []).filter(level => levels.includes(level)), ...levels.filter(level => !order.custom?.includes(level))];
+  groups.sort((a, b) => ranked.indexOf(a.level) - ranked.indexOf(b.level));
 }

@@ -4,7 +4,7 @@ import { defaultPlotSpec, type PlotSpec, type PlotType } from './spec';
 import { columnGroupKeys } from './recommend';
 
 export type DataArrangement = 'rows' | 'columns' | 'replicates' | 'series-columns';
-export const supportsColumnGroups = (type: PlotType) => !['grouped-bar', 'scatter', 'cleveland', 'manhattan', 'volcano', 'heatmap'].includes(type);
+export const supportsColumnGroups = (type: PlotType) => !['grouped-bar', 'scatter', 'cleveland', 'manhattan', 'volcano', 'heatmap', 'well-plate'].includes(type);
 export const supportsSeriesColumns = (type: PlotType) => ['line', 'area', 'scatter', 'grouped-bar'].includes(type);
 export function dataArrangement(spec: PlotSpec): DataArrangement {
   if (spec.layout === 'wide-series') return 'series-columns';

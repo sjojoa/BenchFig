@@ -11,9 +11,29 @@ import { analysisResultSchema, type AnalysisResult, type TestResult } from './sc
 import { INPUT_LIMITS, InputError } from '../security/input';
 import { isPairedTest, plannedComparisons, usesTukey } from '../analysis/comparisons';
 import { anovaModel, oneWayAnova, tukeyComparisons } from './anova';
+import { chiSquareTest, fisherExact } from './contingency';
+
+export const isCountTest = (test: string) => test === 'chi-square' || test === 'fisher';
+
+// Count tests read the plot as a table: one row per group (x), one column per series, each cell the
+// number of rows (aggregate: count) or the sum of the plotted counts.
+function countAnalysis(observations: PreparedObservations, spec: PlotSpec): AnalysisResult {
+  const config = spec.analysis!;
+  if ((spec.type !== 'grouped-bar' && spec.type !== 'stacked-bar') || !spec.roles.series)
+    throw new InputError('analysis_test', 'Chi-square and Fisher tests need a grouped or stacked bar chart with a series column (the outcome).');
+  const groups = observations.groups, levels = [...new Set(groups.map(group => group.level))], series = [...new Set(groups.map(group => group.series ?? ''))];
+  const cell = (level: string, outcome: string) => groups.filter(group => group.level === level && (group.series ?? '') === outcome)
+    .reduce((sum, group) => sum + (spec.aggregate === 'count' ? group.observations.length : group.observations.reduce((s, o) => s + o.y, 0)), 0);
+  const table = levels.map(level => series.map(outcome => cell(level, outcome)));
+  const global = config.test === 'fisher' ? fisherExact(table) : chiSquareTest(table);
+  return analysisResultSchema.parse({ engine: ENGINE_VERSION, fingerprint: analysisFingerprint(observations, config), alternative: 'two-sided',
+    groups: groups.map(group => ({ key: group.key, label: group.label, descriptive: descriptive(group.observations.map(o => o.y)) })),
+    global, familySize: 0, comparisons: [], exclusions: structuredClone(observations.exclusions).slice(0, 200) });
+}
 
 export function runAnalysis(observations: PreparedObservations, spec: PlotSpec): AnalysisResult | null {
   const config = spec.analysis;
+  if (config && isCountTest(config.test)) return countAnalysis(observations, spec);
   if (!config || spec.type === 'stacked-bar') return null;
   if (config.test === 'anova' && config.postHoc === 'dunn' || config.test === 'kruskal-wallis' && config.postHoc === 'tukey') throw new InputError('analysis_test', 'Choose a post-hoc method compatible with the overall test.');
   if (config.test === 'kruskal-wallis' && observations.groups.length === 2) throw new InputError('analysis_test', 'For two groups, select a two-group test explicitly.');

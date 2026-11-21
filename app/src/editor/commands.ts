@@ -154,6 +154,8 @@ export interface CommandEditor {
   setRepeatArrangement(arrangement: RepeatArrangement): Promise<boolean>;
   setInstanceTint(tint: { color: string; ref?: string } | null): Promise<boolean>;
   resetCrop(): void;
+  toggleRoundCrop(): void;
+  addZoomInset(): void;
   flip(axis: "x" | "y"): void;
   stepFontSize(delta: number): void;
   toggleLock(): void;
@@ -168,6 +170,7 @@ export interface CommandContext {
   saveProject(): unknown;
   exportSvg(): unknown;
   exportPng(): unknown;
+  copyPng(): unknown;
   exportPdf(): unknown;
   exportCredits(): unknown;
   undo(): unknown;
@@ -367,6 +370,14 @@ export const COMMANDS: readonly EditorCommand[] = [
   define({ id: "command-reset-crop", label: "Reset crop", group: "edit", scope: "editor", params: none, history: "step",
     enabled: state => unlocked(state) ?? (state.selection?.kind === "image" && state.selection.count === 1 ? null : COMMAND_REASONS.needsImage),
     run: context => context.editor()?.resetCrop() }),
+  define({ id: "command-round-crop", label: "Circle crop", description: "Show the selected image through a circle, or back through its rectangle",
+    group: "edit", scope: "editor", params: none, history: "step", palette: true, keywords: ["crop", "circle", "round", "image"],
+    enabled: state => unlocked(state) ?? (state.selection?.kind === "image" && state.selection.count === 1 ? null : COMMAND_REASONS.needsImage),
+    run: context => context.editor()?.toggleRoundCrop() }),
+  define({ id: "command-zoom-inset", label: "Add zoom inset", description: "Magnify part of the selected image beside it, with lines joining the two",
+    group: "create", scope: "editor", params: none, history: "step", palette: true, keywords: ["callout", "inset", "magnify", "zoom", "microscopy"],
+    enabled: state => state.selection?.kind === "image" && state.selection.count === 1 ? null : COMMAND_REASONS.needsImage,
+    run: context => context.editor()?.addZoomInset() }),
   define({ id: "command-flip", label: "Flip image", group: "edit", scope: "editor", history: "step",
     params: z.object({ axis: z.enum(["x", "y"]) }).strict(),
     enabled: state => unlocked(state) ?? (state.selection?.kind === "image" ? null : COMMAND_REASONS.needsImage),
@@ -560,6 +571,9 @@ export const COMMANDS: readonly EditorCommand[] = [
   define({ id: "command-export-png", label: "Export PNG", description: "Download a {{scale}}× raster figure",
     group: "export", scope: "editor", keywords: ["image", "raster", "download"], palette: true, params: none,
     history: "none", run: context => context.exportPng() }),
+  define({ id: "command-copy-png", label: "Copy as PNG", description: "Copy the figure to the clipboard as a {{scale}}× image",
+    group: "export", scope: "editor", keywords: ["clipboard", "image", "screenshot", "paste"], palette: true, params: none,
+    history: "none", run: context => context.copyPng() }),
   define({ id: "command-export-pdf", label: "Export PDF…", group: "export", scope: "editor", params: none,
     history: "none", run: context => context.exportPdf() }),
   define({ id: "command-export-credits", label: "Export figure with credits…", group: "export", scope: "editor",

@@ -44,7 +44,9 @@ function pageSize(size) {
 function addPlot(project, item, recipeDir) {
   if (!PLOT_TYPES.includes(item.plot)) fail(`Unknown plot type "${item.plot}". Use one of: ${PLOT_TYPES.join(', ')}.`);
   const file = resolve(recipeDir, item.csv), text = readFileSync(file, 'utf8'), preview = previewImport(text);
-  const dataset = { id: id('dataset'), name: item.dataset ?? basename(file), sourceId: preview.source.id,
+  // Plots of the same file share one data source and dataset.
+  const known = project.datasets.find(existing => existing.sourceId === preview.source.id);
+  const dataset = known ?? { id: id('dataset'), name: item.dataset ?? basename(file), sourceId: preview.source.id,
     origin: { name: basename(file), mediaType: file.endsWith('.tsv') ? 'text/tab-separated-values' : 'text/csv', encoding: 'utf-8', bytes: Buffer.byteLength(text), importedAt: new Date().toISOString() },
     read: preview.read, columns: preview.table.columns };
   const key = name => { const column = dataset.columns.find(column => column.name === name); if (!column) fail(`Column "${name}" not in ${basename(file)}. Columns: ${dataset.columns.map(c => c.name).join(', ')}.`); return column.key; };
@@ -55,7 +57,7 @@ function addPlot(project, item, recipeDir) {
   spec.options = { ...spec.options, ...item.options };
   if (item.analysis) spec.analysis = { pairing: 'id', comparisons: 'all', control: null, adjustment: 'holm', alpha: 0.05, useAdjusted: true, label: 'stars', hideNs: false, ...item.analysis };
   spec.appearance = { ...spec.appearance, title: item.title ?? '', xLabel: item.xLabel ?? item.roles?.x ?? '', yLabel: item.yLabel ?? item.roles?.y ?? '', ...item.appearance };
-  project.dataSources.push(preview.source); project.datasets.push(dataset);
+  if (!known) { project.dataSources.push(preview.source); project.datasets.push(dataset); }
   const width = item.width ?? 520, height = item.height ?? 380, scene = buildPlotScene(preview.source, dataset, plotSpecSchema.parse(spec), width, height);
   if (scene.error) fail(`Plot "${item.title || item.plot}": ${scene.error}`);
   // As the editor's Apply does: store the computed statistics with the plot.

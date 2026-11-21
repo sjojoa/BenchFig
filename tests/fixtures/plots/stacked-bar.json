@@ -217,8 +217,6 @@
       "angle": 0
     }
   ],
-  "notices": [
-    "Stacked bars do not support statistics."
-  ],
+  "notices": [],
   "error": null
 }

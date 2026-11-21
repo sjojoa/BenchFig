@@ -17,6 +17,6 @@ export function PlotInspectorSection({ selection, locale, onEdit, onUpdate }: { 
     <label><input type="checkbox" checked={plot.appearance.points.show} onChange={event => onUpdate({ ...plot, appearance: { ...plot.appearance, points: { ...plot.appearance.points, show: event.target.checked } } })} />{d(locale, 'showPoints')}</label>
     {selection.plotNotices?.length ? <div role="status"><strong>{d(locale, selection.plotNotices.some(notice => notice.startsWith('Statistics recomputed')) ? 'recomputed' : 'diagnostics')}</strong><ul>{selection.plotNotices.map((notice, index) => <li key={index}>{d(locale, notice)}</li>)}</ul></div> : null}
     {selection.plotError && <p role="alert">{d(locale, selection.plotError)}</p>}
-    <StatisticsTable result={selection.plotError ? null : plot.result} config={plot.analysis} name={plot.appearance.title} locale={locale} />
+    <StatisticsTable result={selection.plotError ? null : plot.result} config={plot.analysis} name={plot.appearance.title} locale={locale} transforms={plot.transforms} />
   </section>;
 }

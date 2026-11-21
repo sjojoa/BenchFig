@@ -184,7 +184,7 @@ function pathwayObjects(): ProjectObject[] {
 function timelineObjects(): ProjectObject[] {
   const objects: ProjectObject[] = [
     text("Figure title", "Treatment timeline", 800, 90, 40),
-    line("Study timeline", 190, 450, 1220, "#35545a"),
+    line("Study timeline", 800, 450, 1220, "#35545a"),
   ];
   const events = [
     ["Baseline", "Day 0"],
@@ -223,6 +223,56 @@ function graphicalAbstractObjects(): ProjectObject[] {
   return objects;
 }
 
+// A protocol: numbered steps left to right, each with a caption, joined by arrows; `extra` adds a drawing.
+function protocolObjects(title: string, steps: readonly (readonly [string, string])[], extra: () => ProjectObject[] = () => []): () => ProjectObject[] {
+  return () => {
+    const objects: ProjectObject[] = [text("Figure title", title, 900, 95, 40)];
+    const pitch = 1500 / steps.length, start = 150 + pitch / 2;
+    steps.forEach(([label, caption], index) => {
+      const x = start + index * pitch;
+      objects.push({ ...rect(`${label} step`, x, 400, pitch - 70, 170, "#f7fafb"), cornerRadius: 14 } as ProjectObject);
+      objects.push(ellipse(`${label} number badge`, x - (pitch - 70) / 2 + 28, 330, 40, 40, "#0f766e"));
+      objects.push({ ...text(`${label} number`, String(index + 1), x - (pitch - 70) / 2 + 28, 330, 19, 40), fill: "#ffffff" } as ProjectObject);
+      objects.push(text(`${label} label`, label, x, 395, 23, pitch - 90));
+      objects.push(text(`${label} caption`, caption, x, 590, 17, pitch - 80));
+      if (index < steps.length - 1) objects.push(arrow(`Step ${index + 1} connector`, x + pitch / 2, 400, 50));
+    });
+    return [...objects, ...extra()];
+  };
+}
+
+function wellPlate(x: number, y: number): ProjectObject {
+  const well = ellipse("Well", -99, -63, 14, 14, "#ffffff");
+  return { ...common("96-well plate", x, y, 236, 158), kind: "group", fill: null, stroke: null, strokeWidth: 0, children: [
+    rect("Plate", 0, 0, 236, 158, "#f4f7f8"),
+    { ...common("Wells", 0, 0, 212, 140), kind: "repeat", fill: null, stroke: null, strokeWidth: 0, source: well, arrangement: { kind: "grid", rows: 8, columns: 12, spacingX: 18, spacingY: 18 } },
+  ] } as ProjectObject;
+}
+
+function gel(x: number, y: number): ProjectObject {
+  const lanes = [0, 1, 2, 3, 4, 5].map(lane => ({ ...rect(`Lane ${lane + 1} band`, -125 + lane * 50, -10 + (lane % 3) * 18, 34, 9, "#263238"), stroke: null, strokeWidth: 0 } as ProjectObject));
+  return { ...common("Gel", x, y, 320, 200), kind: "group", fill: null, stroke: null, strokeWidth: 0, children: [
+    rect("Gel body", 0, 0, 320, 200, "#e8eef0"),
+    ...[0, 1, 2, 3, 4, 5].map(lane => ({ ...rect(`Well ${lane + 1}`, -125 + lane * 50, -85, 34, 10, "#b0bec5"), stroke: null, strokeWidth: 0 } as ProjectObject)),
+    ...lanes,
+  ] } as ProjectObject;
+}
+
+function studyTimelineObjects(): ProjectObject[] {
+  const objects: ProjectObject[] = [text("Figure title", "In vivo study timeline", 900, 90, 40), line("Study timeline", 900, 450, 1460, "#35545a")];
+  const events = [["Acclimation", "Day −7"], ["Randomize", "Day 0"], ["Dosing", "Days 1–14"], ["Sampling", "Day 7"], ["Endpoint", "Day 28"]] as const;
+  events.forEach(([label, time], index) => {
+    const x = 240 + index * 330;
+    objects.push(ellipse(`${label} marker`, x, 450, 44, 44, index === 2 ? "#d55e00" : "#0f766e"));
+    objects.push(text(`${label} label`, label, x, 350, 23));
+    objects.push(text(`${label} time`, time, x, 520, 18));
+    objects.push(text(`${label} note`, "Add detail", x, 590, 17));
+  });
+  objects.push({ ...rect("Dosing window", 900, 450, 300, 18, "#fae8c8"), stroke: null, strokeWidth: 0, opacity: 0.8 } as ProjectObject);
+  objects.push(text("Group note", "Groups: vehicle · low dose · high dose (n = 10 each)", 900, 690, 20, 700));
+  return objects;
+}
+
 // Reusable template parts. Each template that uses one receives its own definition (fresh IDs), at the
 // size and with the label the template drew before.
 const RECEPTOR = { width: 190, height: 120 }, BADGE = { width: 44, height: 44 };
@@ -249,6 +299,15 @@ const templateObjects: Record<FigureTemplateId, () => ProjectObject[]> = {
   "pathway-mechanism": pathwayObjects,
   "treatment-timeline": timelineObjects,
   "graphical-abstract": graphicalAbstractObjects,
+  "elisa-protocol": protocolObjects("ELISA protocol", [["Coat", "Capture antibody, overnight at 4 °C"], ["Block", "1% BSA, 1 h"], ["Samples", "Standards and samples, 2 h"],
+    ["Detect", "Detection antibody and HRP, 1 h"], ["Read", "TMB substrate, read at 450 nm"]], () => [wellPlate(900, 780)]),
+  "western-blot": protocolObjects("Western blot", [["Lyse", "RIPA buffer with protease inhibitors"], ["Separate", "SDS-PAGE"], ["Transfer", "To PVDF membrane"],
+    ["Probe", "Primary and secondary antibodies"], ["Image", "Chemiluminescence"]], () => [gel(900, 760)]),
+  "qpcr-protocol": protocolObjects("qPCR workflow", [["Extract", "Total RNA"], ["Reverse transcribe", "cDNA synthesis"], ["Amplify", "SYBR or probe, 40 cycles"],
+    ["Analyze", "ΔΔCt against a reference gene"]]),
+  "crispr-knockout": protocolObjects("CRISPR knockout", [["Design", "Guide RNA against the target exon"], ["Deliver", "Cas9 RNP by electroporation"], ["Edit", "Double-strand break, indels"],
+    ["Select", "Single-cell clones"], ["Validate", "Sequencing and western blot"]]),
+  "in-vivo-timeline": studyTimelineObjects,
 };
 
 export function createTemplateProject(

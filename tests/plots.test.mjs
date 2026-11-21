@@ -175,3 +175,67 @@ test('Kruskal-Wallis with two groups requires an explicit two-group test', () =>
   const fixture = dataFixture(), spec = fixtureSpec(fixture.dataset, 'box'); spec.analysis = {test:'kruskal-wallis',pairing:'id',comparisons:'all',control:null,adjustment:'holm',alpha:.05,useAdjusted:true,label:'stars',hideNs:false};
   const scene = buildPlotScene(fixture.source, fixture.dataset, spec, 520, 380); assert.match(scene.error, /two-group test/); assert.equal(scene.result, null);
 });
+
+test('value transforms apply in order, exclude log of values ≤ 0, and are saved with the plot', () => {
+  const data = dataFixture('Group,Value\nCtrl,10\nCtrl,30\nDrug,40\nDrug,0\nDrug,-5');
+  const spec = fixtureSpec(data.dataset, 'bar'); spec.roles = { x: 'c0', y: 'c1' };
+  const values = s => Object.fromEntries(prepareObservations(data.table, s).groups.map(g => [g.level, g.observations.map(o => +o.y.toFixed(6))]));
+  assert.deepEqual(values({ ...spec, transforms: [{ kind: 'percent-control', control: 'Ctrl' }] }), { Ctrl: [50, 150], Drug: [200, 0, -25] });
+  const logged = prepareObservations(data.table, { ...spec, transforms: [{ kind: 'log10' }] });
+  assert.deepEqual(logged.groups.map(g => g.observations.length), [2, 1]);
+  assert.equal(logged.exclusions.find(e => e.reason === 'log_nonpositive').count, 2);
+  assert.deepEqual(values({ ...spec, transforms: [{ kind: 'minmax' }] }).Ctrl, [15 / 45, 35 / 45].map(v => +v.toFixed(6)));
+  const z = values({ ...spec, transforms: [{ kind: 'zscore' }] }), all = [...z.Ctrl, ...z.Drug];
+  assert.ok(Math.abs(all.reduce((a, b) => a + b, 0)) < 1e-5, 'z-scores have mean 0');
+  assert.throws(() => prepareObservations(data.table, { ...spec, transforms: [{ kind: 'percent-control', control: 'Nope' }] }), /no group is named "Nope"/);
+  assert.equal(plotSpecSchema.parse({ ...spec, transforms: [{ kind: 'log2' }, { kind: 'zscore' }] }).transforms.length, 2);
+});
+
+test('group order: alphabetical, by median, or custom', () => {
+  const data = dataFixture('Group,Value\nb,5\nc,1\na,3');
+  const spec = fixtureSpec(data.dataset, 'bar'); spec.roles = { x: 'c0', y: 'c1' };
+  const order = o => prepareObservations(data.table, { ...spec, order: o }).groups.map(g => g.level);
+  assert.deepEqual(order(undefined), ['b', 'c', 'a']);
+  assert.deepEqual(order({ sort: 'alphabetical' }), ['a', 'b', 'c']);
+  assert.deepEqual(order({ sort: 'median' }), ['b', 'a', 'c']);
+  assert.deepEqual(order({ sort: 'custom', custom: ['c', 'a'] }), ['c', 'a', 'b'], 'groups missing from a custom order follow it');
+});
+
+test('100% stacked bars fill each bar to 100, and count tests run on stacked bars', () => {
+  const data = dataFixture('Arm,Outcome,n\nDrug,Yes,12\nDrug,No,5\nPlacebo,Yes,7\nPlacebo,No,9');
+  const spec = fixtureSpec(data.dataset, 'stacked-bar'); spec.roles = { x: 'c0', series: 'c1', y: 'c2' }; spec.aggregate = 'sum'; spec.error = 'none';
+  spec.options = { proportion: true }; spec.analysis = { ...analysisConfig('chi-square'), showGlobal: true };
+  const scene = buildPlotScene(data.source, data.dataset, spec, 520, 380);
+  assert.equal(scene.error, null);
+  assert.ok(scene.primitives.some(p => p.kind === 'text' && p.text.startsWith('Chi-square: χ²(1)')), 'the chi-square result is printed on the plot');
+  const bars = scene.primitives.filter(p => p.kind === 'rect' && p.fill !== '#FFFFFF');
+  const drug = bars.slice(0, 2).reduce((sum, bar) => sum + bar.height, 0), placebo = bars.slice(2, 4).reduce((sum, bar) => sum + bar.height, 0);
+  assert.ok(Math.abs(drug - placebo) < 0.5, 'both bars reach 100%');
+});
+
+test('well-plate heatmap places wells by ID and reports IDs off the plate', () => {
+  const data = dataFixture('Well,Signal\nA1,1\nB02,2\nH12,3\nZ9,4');
+  const spec = defaultPlotSpec(data.dataset, 'well-plate'); spec.roles = { x: 'c0', y: 'c1' }; spec.aggregate = 'mean';
+  const scene = buildPlotScene(data.source, data.dataset, spec, 520, 380);
+  const wells = scene.primitives.filter(p => p.kind === 'circle');
+  assert.equal(wells.length, 96);
+  assert.equal(wells.filter(w => w.fill !== '#ECEFF1').length, 3);
+  assert.ok(scene.notices.some(n => n.includes('1 rows have a well ID outside a 96-well plate')));
+  assert.equal(buildPlotScene(data.source, data.dataset, { ...spec, options: { plate: '384', diverging: false } }, 520, 380).primitives.filter(p => p.kind === 'circle').length, 384);
+});
+
+test('a 4PL standard curve is drawn on a log X axis and reads unknowns back', () => {
+  const rows = [[0.001, 3], [0.01, 6], [0.1, 16], [1, 50], [10, 85], [100, 96], [1000, 98], ['', 50], ['', 120]];
+  const data = dataFixture('Conc,OD\n' + rows.map(row => row.join(',')).join('\n'));
+  const spec = defaultPlotSpec(data.dataset, 'scatter'); spec.roles = { x: 'c0', y: 'c1' }; spec.fit = { model: '4pl', logX: true };
+  const scene = buildPlotScene(data.source, data.dataset, spec, 520, 380);
+  assert.equal(scene.error, null);
+  assert.equal(scene.fits.length, 1);
+  assert.ok(scene.primitives.some(p => p.kind === 'path' && p.fill === 'none'), 'the curve is drawn');
+  assert.ok(scene.primitives.some(p => p.kind === 'text' && p.text.startsWith('EC50 = ')));
+  assert.ok(['0.001', '1', '1000'].every(tick => scene.primitives.some(p => p.kind === 'text' && p.text === tick)), 'decade ticks on the log X axis');
+  assert.equal(scene.unknowns.length, 2);
+  assert.ok(Math.abs(scene.unknowns[0].x - 1) < 0.3, 'a mid response reads back near EC50');
+  assert.equal(scene.unknowns[1].x, null, 'a response above the curve has no concentration');
+  assert.equal(plotSpecSchema.parse(spec).fit.model, '4pl');
+});

@@ -8,6 +8,7 @@ import type { AnalysisResult } from '../stats/schema';
 import type { PlotSpec } from './spec';
 import { linearScale, niceTicks, dateTicks } from './scales';
 import { kde } from './kde';
+import { fitCurve, type FitModel, type FitParameter } from '../stats/fit';
 import { bracketLayout } from './brackets';
 import { INPUT_LIMITS, InputError } from '../security/input';
 
@@ -17,7 +18,8 @@ export type Primitive =
   | { kind: 'circle'; x: number; y: number; radius: number; fill: string; opacity?: number }
   | { kind: 'path'; d: string; fill: string; stroke?: string; opacity?: number }
   | { kind: 'text'; x: number; y: number; text: string; size: number; fill: string; anchor?: 'start' | 'middle' | 'end'; angle?: number };
-export interface PlotScene { width: number; height: number; primitives: Primitive[]; result: AnalysisResult | null; error: string | null; notices: string[]; budget: { elements: number; commands: number; text: number; bytes: number }; observations: PreparedObservations | null }
+export interface SceneFit { series: string; model: FitModel; parameters: FitParameter[]; r2: number; n: number; reason: string | null }
+export interface PlotScene { fits?: SceneFit[]; unknowns?: { row: number; series: string | null; y: number; x: number | null }[]; width: number; height: number; primitives: Primitive[]; result: AnalysisResult | null; error: string | null; notices: string[]; budget: { elements: number; commands: number; text: number; bytes: number }; observations: PreparedObservations | null }
 export type MeasureText = (text: string, size: number, family: string) => number;
 export function assertPlotBudget(budget: PlotScene['budget']): void {
   if (budget.elements > INPUT_LIMITS.plotElements || budget.commands > INPUT_LIMITS.plotPathCommands || budget.text > INPUT_LIMITS.plotText || budget.bytes > INPUT_LIMITS.plotBytes)
@@ -89,7 +91,7 @@ export function buildPlotScene(source: DataSource | undefined, dataset: Dataset 
   }
 }
 function renderPlotScene(source: DataSource | undefined, dataset: Dataset | undefined, spec: PlotSpec, width: number, height: number, measureText: MeasureText): PlotScene {
-  const primitives: Primitive[] = [], notices: string[] = [], font = spec.appearance.fontSize;
+  const primitives: Primitive[] = [], notices: string[] = [], fits: SceneFit[] = [], unknowns: NonNullable<PlotScene["unknowns"]> = [], font = spec.appearance.fontSize;
   const text = (x: number, y: number, value: string, size = font, anchor: 'start' | 'middle' | 'end' = 'start', angle = 0) => primitives.push({ kind: 'text', x: rounded(x), y: rounded(y), text: value, size, fill: '#263238', anchor, angle });
   const line = (x1: number, y1: number, x2: number, y2: number, stroke = '#263238') => primitives.push({ kind: 'line', x1: rounded(x1), y1: rounded(y1), x2: rounded(x2), y2: rounded(y2), stroke });
   const rect = (x: number, y: number, w: number, h: number, fill: string, stroke?: string) => primitives.push({ kind: 'rect', x: rounded(x), y: rounded(y), width: rounded(Math.max(0.001, w)), height: rounded(Math.max(0.001, h)), fill, stroke });
@@ -150,10 +152,16 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
   if (spec.type === 'manhattan' && spec.options.genomeLines) maximum = Math.max(maximum, -Math.log10(5e-8));
   if (spec.type === 'volcano') { minimum = Math.min(0, minimum); maximum = Math.max(maximum, -Math.log10(spec.options.pThreshold)); }
   if (['bar', 'grouped-bar', 'dot-column', 'stacked-bar', 'area'].includes(spec.type) || ['dot-bar', 'grouped-dot-bar'].includes(spec.type) && minimum >= 0) { minimum = Math.min(0, minimum); maximum = Math.max(0, maximum); }
+  let stackTotals: Map<string, number> | null = null;
   if (spec.type === 'stacked-bar') {
     const totals = new Map<string, { positive: number; negative: number }>();
     groups.forEach(group => { const total = totals.get(group.level) ?? { positive: 0, negative: 0 }, value = aggregate(group.observations.map(observation => observation.y), spec); if (value >= 0) total.positive += value; else total.negative += value; totals.set(group.level, total); });
-    minimum = Math.min(0, ...[...totals.values()].map(total => total.negative)); maximum = Math.max(0, ...[...totals.values()].map(total => total.positive)); notices.push('Stacked bars do not support statistics.');
+    minimum = Math.min(0, ...[...totals.values()].map(total => total.negative)); maximum = Math.max(0, ...[...totals.values()].map(total => total.positive));
+    if (spec.options.proportion) {
+      if (minimum < 0) throw new InputError('plot_mapping', '100% stacked bars need values of zero or more.');
+      stackTotals = new Map([...totals].map(([level, total]) => [level, total.positive])); minimum = 0; maximum = 100;
+    }
+    if (spec.analysis && spec.analysis.test !== 'chi-square' && spec.analysis.test !== 'fisher') notices.push('Stacked bars do not support statistics.');
   }
   if (minimum === maximum) { const margin = Math.abs(minimum) * 0.1 || 1; minimum -= margin; maximum += margin; }
   const log = spec.appearance.yScale === 'log10';
@@ -188,13 +196,14 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
   const levels = brackets.reduce((max, bracket) => Math.max(max, bracket.level + 1), 0);
   if (brackets.length > 10) notices.push('More than 10 brackets are shown. Hide ns or choose comparisons against a control to simplify the plot.');
   const legendEntries: { label: string; display: string; x: number; row: number; index: number }[] = [];
-  if (spec.appearance.legend) {
+  if (spec.appearance.legend && spec.type !== 'well-plate') {
     const labels = spec.type === 'volcano' ? Object.keys(volcanoColors) : [...new Set(groups.map(group => group.series ?? group.level))]; let offset = left, row = 0;
     labels.forEach((label, index) => { const display = shortLabel(label, Math.max(8, Math.min(30, Math.floor((right - left - 25) / (font * .6))))), length = Math.min(right - left, measureText(display, font, spec.appearance.fontFamily) + 25); if (offset > left && offset + length > right) { row++; offset = left; } legendEntries.push({ label, display, x: offset, row, index }); offset += length; });
   }
   let legendHeight = legendEntries.length ? (legendEntries.at(-1)!.row + 1) * (font + 8) : 0;
   const globalLabel = spec.analysis?.showGlobal && result?.global?.p !== null && result?.global?.p !== undefined
-    ? `${result.global.test}: ${result.global.df2 !== undefined ? `F(${result.global.df}, ${result.global.df2})` : `H(${result.global.df})`} = ${format(result.global.statistic!)}, p = ${format(result.global.p)}` : '';
+    ? result.global.test === 'Fisher exact' ? `Fisher exact: p = ${format(result.global.p)}, OR = ${format(result.global.effect!)}`
+    : `${result.global.test}: ${result.global.df2 !== undefined ? `F(${result.global.df}, ${result.global.df2})` : result.global.test === 'Chi-square' ? `χ²(${result.global.df})` : `H(${result.global.df})`} = ${format(result.global.statistic!)}, p = ${format(result.global.p)}` : '';
   const headingBottom = 14 + (spec.appearance.title ? font * 2 : 0) + (globalLabel ? font * 2 : 0), axisBottom = height - 32 - (spec.appearance.xLabel ? font + 8 : 0);
   // A legend that would leave no room for the data is left out, with a notice, rather than refusing the plot.
   if (legendHeight && axisBottom - legendHeight - headingBottom < 25 && axisBottom - headingBottom >= 25) { legendEntries.length = 0; legendHeight = 0; notices.push('legendHidden'); }
@@ -233,6 +242,28 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
     });
     columns.forEach((_, index) => { if (columnShown.has(index)) text(left + cw * (index + 0.5), bottom + font + 4, columnLabels[index]!, font, 'middle'); });
     text(left, height - 8, `${format(min)} → ${format(max)} · Missing cells are blank`, font);
+  } else if (spec.type === 'well-plate') {
+    // One circle per well, coloured like the heatmap; X is the well ID (A1, B07, …).
+    const [rows, columns] = spec.options.plate === '384' ? [16, 24] : [8, 12];
+    const pitch = Math.min((right - left) / (columns + 0.5), (bottom - top) / (rows + 0.5)), x0 = left + pitch * 0.75, y0 = top + pitch * 0.75;
+    const wells = new Map<string, number>(); let unplaced = 0;
+    for (const group of groups) {
+      const match = /^\s*([A-Pa-p])\s*0*(\d{1,2})\s*$/.exec(group.level), row = match ? match[1]!.toUpperCase().charCodeAt(0) - 65 : -1, column = match ? Number(match[2]) - 1 : -1;
+      if (row < 0 || row >= rows || column < 0 || column >= columns) { unplaced += group.observations.length; continue; }
+      if (group.observations.length > 1) { prepared.combinedRows += group.observations.length - 1; if (spec.aggregate === 'none') throw new InputError('plot_mapping', 'Repeated wells require an explicit aggregate.'); }
+      wells.set(row + ',' + column, aggregate(group.observations.map(item => item.y), spec));
+    }
+    const plotted = [...wells.values()], min = Math.min(...plotted), max = Math.max(...plotted);
+    for (let row = 0; row < rows; row++) {
+      text(x0 - pitch * 0.75, y0 + row * pitch + font / 3, String.fromCharCode(65 + row), font, 'middle');
+      for (let column = 0; column < columns; column++) {
+        const value = wells.get(row + ',' + column), ratio = value === undefined ? 0 : spec.options.diverging ? (value / Math.max(Math.abs(min), Math.abs(max), 1) + 1) / 2 : (value - min) / (max - min || 1);
+        primitives.push({ kind: 'circle', x: rounded(x0 + column * pitch), y: rounded(y0 + row * pitch), radius: rounded(pitch * 0.42), fill: value === undefined ? '#ECEFF1' : heatColor(ratio, spec.options.diverging) }); marks++;
+      }
+    }
+    for (let column = 0; column < columns; column++) if (columns === 12 || column % 2 === 0) text(x0 + column * pitch, y0 - pitch * 0.6, String(column + 1), font, 'middle');
+    text(left, height - 8, plotted.length ? `${format(min)} → ${format(max)} · Empty wells are grey` : 'No well IDs like A1 or H12 were found', font);
+    if (unplaced) notices.push(`${unplaced} rows have a well ID outside a ${spec.options.plate}-well plate.`);
   } else {
     let lastTickY = Infinity;
     ticks.forEach(tick => {
@@ -245,8 +276,10 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
     if (['line', 'area', 'scatter', 'manhattan', 'volcano'].includes(spec.type)) {
       const series = new Map<string, Observation[]>(); all.forEach(observation => { const key = spec.type === 'manhattan' ? observation.chromosome! : observation.series ?? 'Data'; const list = series.get(key) ?? []; list.push(observation); series.set(key, list); });
       const categories = lineCategories;
-      let xValues = all.map(observation => Number(observation.x));
       const numeric = prepared.xType === 'number' || prepared.xType === 'date' || spec.type === 'manhattan';
+      const logX = !!spec.fit?.logX && numeric && (spec.type === 'scatter' || spec.type === 'line');
+      const xOf = (observation: Observation) => logX ? Math.log10(Number(observation.x)) : Number(observation.x);
+      let xValues = all.map(xOf);
       const chromosomeOffsets = new Map<string, number>();
       if (spec.type === 'manhattan') {
         const chromosomeValue = (key: string) => { const clean = key.replace(/^chr/i, '').toUpperCase(); return clean === 'X' ? 23 : clean === 'Y' ? 24 : ['MT', 'M'].includes(clean) ? 25 : /^\d+$/.test(clean) ? Number(clean) : 1000; };
@@ -258,7 +291,7 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
       if (spec.type === 'volcano') xValues.push(-spec.options.fcThreshold, spec.options.fcThreshold);
       const xmin = numeric ? xValues.reduce((a, b) => Math.min(a, b), Infinity) : 0, xmax = numeric ? xValues.reduce((a, b) => Math.max(a, b), -Infinity) : Math.max(1, categories.length - 1), sx = linearScale(xmin, xmax === xmin ? xmin + 1 : xmax, left, right);
       const categoryIndex = new Map(categories.map((category, index) => [category, index]));
-      const x = (observation: Observation) => sx(spec.type === 'manhattan' ? chromosomeOffsets.get(observation.chromosome!)! + observation.position! : numeric ? Number(observation.x) : (categoryIndex.get(String(observation.x)) ?? 0));
+      const x = (observation: Observation) => sx(spec.type === 'manhattan' ? chromosomeOffsets.get(observation.chromosome!)! + observation.position! : numeric ? xOf(observation) : (categoryIndex.get(String(observation.x)) ?? 0));
       if (categoricalLine) bracketX = index => x(groups[index]!.observations[0]!);
       let seriesIndex = 0;
       for (const [name, observations] of series) {
@@ -288,11 +321,25 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
           if (spec.error !== 'none') for (const list of grouped.values()) { const [lo, hi] = errorInterval(list.map(item => item.y), spec), cx = x(list[0]!); line(cx, y(lo), cx, y(hi), fill); line(cx - 3, y(lo), cx + 3, y(lo), fill); line(cx - 3, y(hi), cx + 3, y(hi), fill); }
           if (spec.appearance.points.show) points(ordered, observation => ({ x: x(observation), y: y(observation.y) }), fill);
         }
+        if (spec.fit && numeric && (spec.type === 'scatter' || spec.type === 'line')) {
+          const fit = fitCurve(spec.fit.model, observations.map(observation => Number(observation.x)), observations.map(observation => observation.y));
+          if (!('predict' in fit)) { notices.push(`${name}: ${fit.reason}`); continue; }
+          const steps = 160, d = Array.from({ length: steps + 1 }, (_, i) => {
+            const u = xmin + (xmax - xmin) * i / steps, fitted = fit.predict(logX ? 10 ** u : u);
+            return `${i ? 'L' : 'M'} ${point(sx(u), Math.min(bottom, Math.max(top, y(fitted))))}`;
+          }).join(' ');
+          path(d, 'none', fill);
+          fits.push({ series: name, model: fit.model, parameters: fit.parameters, r2: fit.r2, n: fit.n, reason: fit.reason });
+          for (const unknown of prepared.unknowns ?? []) if ((unknown.series ?? 'Data') === name) unknowns.push({ ...unknown, x: fit.inverse(unknown.y) });
+          const ec50 = fit.parameters.find(parameter => parameter.name === 'EC50');
+          text(left + 6, top + font * (fits.length + 0.2), `${series.size > 1 ? name + ': ' : ''}${ec50 ? `EC50 = ${format(ec50.value)}${ec50.ciLow !== null ? ` (${format(ec50.ciLow)}–${format(ec50.ciHigh!)})` : ''}, ` : ''}R² = ${format(fit.r2)}`, font * 0.9, 'start');
+        }
       }
       if (spec.type === 'manhattan') {
         for (const [chromosome, observations] of series) text(x(observations[0]!) + (x(observations.at(-1)!) - x(observations[0]!)) / 2, bottom + font + 4, shortLabel(chromosome, 8), font, 'middle');
         if (spec.options.genomeLines) for (const threshold of [-Math.log10(5e-8), 5]) { line(left, y(threshold), right, y(threshold), '#A74732'); text(right, y(threshold) - 3, format(threshold), font, 'end'); }
-      } else if (numeric) (prepared.xType === 'date' ? dateTicks(xmin, xmax) : niceTicks(xmin, xmax)).forEach(tick => text(sx(tick), bottom + font + 4, prepared.xType === 'date' ? new Date(tick).toISOString().slice(0, 10) : format(tick), font, 'middle'));
+      } else if (logX) for (let decade = Math.ceil(xmin - 1e-9); decade <= Math.floor(xmax + 1e-9); decade++) text(sx(decade), bottom + font + 4, format(10 ** decade), font, 'middle');
+      else if (numeric) (prepared.xType === 'date' ? dateTicks(xmin, xmax) : niceTicks(xmin, xmax)).forEach(tick => text(sx(tick), bottom + font + 4, prepared.xType === 'date' ? new Date(tick).toISOString().slice(0, 10) : format(tick), font, 'middle'));
       else {
         const categoryLabels = categories.map(category => shortLabel(category, 15)), shown = spacedLabels(categories.map((_, index) => sx(index)), index => labelWidth(categoryLabels[index]!));
         categoryLabels.forEach((label, index) => { if (shown.has(index)) text(sx(index), bottom + font + 4, label, font, 'middle'); });
@@ -307,8 +354,10 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
         const data = group.observations.map(value => value.y), stats = descriptive(data), fill = color(group.key, groupedColumns ? columnSeries.indexOf(group.series) : index), center = aggregate(data, spec), x = gx(index), half = Math.min(28, band * 0.3), [low, high] = intervals[index]!;
         const errorBar = () => { if (spec.error !== 'none') { line(x, y(low), x, y(high)); line(x - 5, y(low), x + 5, y(low)); line(x - 5, y(high), x + 5, y(high)); } };
         if (spec.type === 'stacked-bar') {
-          const accumulated = stacked.get(group.level) ?? { positive: 0, negative: 0 }, before = center >= 0 ? accumulated.positive : accumulated.negative, after = before + center;
-          if (center >= 0) accumulated.positive = after; else accumulated.negative = after; stacked.set(group.level, accumulated);
+          // 100% stacked: each segment is its share of the bar's total.
+          const share = stackTotals ? center * 100 / (stackTotals.get(group.level) || 1) : center;
+          const accumulated = stacked.get(group.level) ?? { positive: 0, negative: 0 }, before = share >= 0 ? accumulated.positive : accumulated.negative, after = before + share;
+          if (share >= 0) accumulated.positive = after; else accumulated.negative = after; stacked.set(group.level, accumulated);
           const sx = left + (right - left) / levels.length * (levels.indexOf(group.level) + 0.5), sw = (right - left) / levels.length * 0.65;
           rect(sx - sw / 2, Math.min(y(before), y(after)), sw, Math.abs(y(before) - y(after)), fill); marks++;
         } else if (['bar', 'grouped-bar', 'dot-column'].includes(spec.type)) { rect(x - half, Math.min(y(0), y(center)), half * 2, Math.abs(y(0) - y(center)), fill); errorBar(); marks++; }
@@ -349,5 +398,5 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
     }
   }
   if (prepared.combinedRows) notices.push(`${prepared.combinedRows} duplicate observations combined using ${spec.aggregate}.`);
-  return finish({ width, height, primitives, result, error: null, notices: [...new Set(notices)], observations: prepared }, spec.appearance.fontFamily);
+  return finish({ width, height, primitives, result, error: null, notices: [...new Set(notices)], observations: prepared, ...(spec.fit ? { fits, unknowns } : {}) }, spec.appearance.fontFamily);
 }

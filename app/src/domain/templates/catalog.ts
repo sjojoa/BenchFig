@@ -5,7 +5,12 @@ export type FigureTemplateId =
   | "microscopy-grid"
   | "pathway-mechanism"
   | "treatment-timeline"
-  | "graphical-abstract";
+  | "graphical-abstract"
+  | "elisa-protocol"
+  | "western-blot"
+  | "qpcr-protocol"
+  | "crispr-knockout"
+  | "in-vivo-timeline";
 
 export interface FigureTemplate {
   id: FigureTemplateId;
@@ -71,5 +76,10 @@ export const FIGURE_TEMPLATES: FigureTemplate[] = [
     height: 1000,
     preview: "abstract",
   },
+  { id: "elisa-protocol", title: "ELISA protocol", description: "Coat, block, sample, detect and read a 96-well plate", width: 1800, height: 900, preview: "workflow" },
+  { id: "western-blot", title: "Western blot", description: "Lysis to imaging, with an editable gel and lanes", width: 1800, height: 900, preview: "workflow" },
+  { id: "qpcr-protocol", title: "qPCR workflow", description: "RNA extraction, cDNA, amplification and ΔΔCt analysis", width: 1800, height: 900, preview: "workflow" },
+  { id: "crispr-knockout", title: "CRISPR knockout", description: "Guide design, delivery, editing, selection and validation", width: 1800, height: 900, preview: "workflow" },
+  { id: "in-vivo-timeline", title: "In vivo study timeline", description: "Acclimation, randomization, dosing, sampling and endpoint", width: 1800, height: 900, preview: "timeline" },
 ];
 

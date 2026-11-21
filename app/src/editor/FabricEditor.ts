@@ -5,6 +5,7 @@ import {
   ActiveSelection,
   Canvas,
   Ellipse,
+  Circle,
   FabricObject,
   FabricImage,
   FabricText,
@@ -19,8 +20,9 @@ import {
   util,
   type TPointerEvent,
 } from "fabric";
-import { checkReparent, replaceObject } from "../domain/project/tree";
+import { checkReparent, objectPath, replaceObject } from "../domain/project/tree";
 import { brushAlongPath, type PathBrushKind } from "../domain/scientific/elements";
+import { makeZoomInset } from "../domain/project/inset";
 import { repeatPlacements, tintTree } from "../domain/project/semantic";
 import { editPathRepeat, expandInPlace, insertInstance, instanceCount, makeComponent, makeRepeat, redefineComponent, setInstanceTint, updateRepeat } from "../domain/project/components";
 import { figureFromObjects, fragmentOf, insertFigure, mergeFragment } from "../domain/project/transfer";
@@ -75,6 +77,7 @@ type ManagedObject = FabricObject & {
   obfPlotNotices?: string[];
   obfPlotError?: string | null;
   obfMediaId?: string;
+  obfRound?: boolean;
   obfConnectorStart?: ConnectorAttachment | null;
   obfConnectorEnd?: ConnectorAttachment | null;
   obfConnectorRouting?: ConnectorRouting;
@@ -127,6 +130,7 @@ export interface SelectionSnapshot {
   imageWidth?: number;
   imageHeight?: number;
   flipX?: boolean;
+  round?: boolean;
   flipY?: boolean;
   connectorStart?: ConnectorAttachment | null;
   connectorEnd?: ConnectorAttachment | null;
@@ -390,7 +394,8 @@ function serializeBase(object: ManagedObject, inWorld = false): ProjectObject {
   if (kind === "image") {
     const image = object as FabricImage & ManagedObject;
     return { ...base, kind, mediaId: image.obfMediaId ?? "unknown", cropX: image.cropX, cropY: image.cropY,
-      cropWidth: Math.max(1, Math.round(image.width)), cropHeight: Math.max(1, Math.round(image.height)), flipX: image.flipX, flipY: image.flipY };
+      cropWidth: Math.max(1, Math.round(image.width)), cropHeight: Math.max(1, Math.round(image.height)), flipX: image.flipX, flipY: image.flipY,
+      ...(image.obfRound ? { round: true } : {}) };
   }
   if (kind === "connector" && object instanceof Path && (object as ManagedObject).obfConnectorPoints) {
     const connector = object as ManagedObject & Path;
@@ -836,6 +841,10 @@ async function objectFromProject(
     object = new FabricImage(element, { cropX: value.cropX, cropY: value.cropY,
       width: value.cropWidth, height: value.cropHeight, flipX: value.flipX, flipY: value.flipY });
     (object as ManagedObject).obfMediaId = value.mediaId;
+    if (value.round) {
+      (object as ManagedObject).obfRound = true;
+      object.clipPath = new Circle({ radius: 0.5, originX: "center", originY: "center", scaleX: value.cropWidth, scaleY: value.cropHeight });
+    }
   }
   else if (value.kind === "svg") {
     const asset = assets.find((candidate) => candidate.id === value.assetId);
@@ -2299,6 +2308,7 @@ export class FabricEditor {
       imageWidth: base.obfMediaId ? this.#project.media.find(image => image.id === base.obfMediaId)?.width : undefined,
       imageHeight: base.obfMediaId ? this.#project.media.find(image => image.id === base.obfMediaId)?.height : undefined,
       flipX: base instanceof FabricImage ? base.flipX : undefined,
+      round: base instanceof FabricImage ? !!(base as ManagedObject).obfRound : undefined,
       flipY: base instanceof FabricImage ? base.flipY : undefined,
       connectorStart: base.obfKind === "connector" ? base.obfConnectorStart ?? null : undefined,
       connectorEnd: base.obfKind === "connector" ? base.obfConnectorEnd ?? null : undefined,
@@ -2763,6 +2773,8 @@ export class FabricEditor {
       const displayedHeight = image.getScaledHeight();
       image.set({ cropX, cropY, width: cropWidth, height: cropHeight,
         scaleX: displayedWidth / cropWidth, scaleY: displayedHeight / cropHeight });
+      // A circle crop follows the new crop size.
+      image.clipPath?.set({ scaleX: cropWidth, scaleY: cropHeight });
       image.setCoords();
     }
     for (const object of objects) if (!lines?.replaced.has(object)) this.#applyStyle(object, values);
@@ -3068,7 +3080,7 @@ export class FabricEditor {
       }
       applyCommon(object, value);
       object.set({ skewX: 0, skewY: 0, flipX: value.kind === "image" && value.flipX, flipY: value.kind === "image" && value.flipY });
-      if (value.kind === "image" && drawn instanceof FabricImage) drawn.set({ cropX: value.cropX, cropY: value.cropY });
+      if (value.kind === "image" && drawn instanceof FabricImage) { drawn.set({ cropX: value.cropX, cropY: value.cropY }); drawn.clipPath?.set({ scaleX: drawn.width, scaleY: drawn.height }); }
       if (drawn instanceof Rect || drawn instanceof Ellipse) drawn.objectCaching = !drawsDirectly(value.kind, extrasOf(value));
       if (value.kind === "svg" && !restorePaints(object, value)) unrestored.push(object);
       if (strokeEligible(object)) object.strokeUniform = identityScale(object);
@@ -3429,6 +3441,27 @@ export class FabricEditor {
     const image = this.canvas.getActiveObject() as ManagedObject | undefined;
     const source = this.#project.media.find(candidate => candidate.id === image?.obfMediaId);
     if (image instanceof FabricImage && source) this.updateSelection({ cropX: 0, cropY: 0, cropWidth: source.width, cropHeight: source.height });
+  }
+
+  /** Shows the selected image through a circle, or back through its rectangle. */
+  toggleRoundCrop(): Promise<boolean> {
+    const image = this.canvas.getActiveObject() as (FabricImage & ManagedObject) | undefined;
+    if (!(image instanceof FabricImage) || !image?.obfId || effectivelyLocked(image)) return Promise.resolve(false);
+    const id = image.obfId!;
+    return this.changeDocument(project => {
+      const current = objectPath(project.objects, id)?.at(-1);
+      if (current?.kind !== "image") return null;
+      const { round, ...rest } = current;
+      return { project: { ...project, objects: replaceObject(project.objects, id, round ? rest : { ...rest, round: true }) }, label: "Crop image", select: [id] };
+    });
+  }
+
+  /** A zoom inset of the selected image: a frame on its middle, a magnified copy beside it, and lines joining them. */
+  addZoomInset(): Promise<boolean> {
+    const image = this.canvas.getActiveObject() as (FabricImage & ManagedObject) | undefined;
+    if (!(image instanceof FabricImage) || !image?.obfId) return Promise.resolve(false);
+    const id = image.obfId!;
+    return this.changeDocument(project => { const change = makeZoomInset(project, id); return { project: change.project, label: "Add object", select: change.ids }; });
   }
 
   flip(axis: "x" | "y") {

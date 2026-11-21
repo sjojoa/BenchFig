@@ -922,6 +922,15 @@ export function App() {
     }
     showNotice(`PNG exported at ${exportScale}×`);
   });
+  // The same image as Export PNG, onto the clipboard for pasting into slides or chat.
+  const copyPng = () => runExport(async () => {
+    const editor = editorRef.current;
+    if (!editor) return;
+    await settledProject();
+    const blob = await (await fetch(editor.getPng(exportScale))).blob();
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+    showNotice(`PNG copied at ${exportScale}×`);
+  });
   const exportPdf = () => runExport(async () => {
     const editor = editorRef.current;
     if (!editor) return;
@@ -1316,6 +1325,7 @@ export function App() {
     saveProject: exportProject,
     exportSvg,
     exportPng,
+    copyPng,
     exportPdf,
     exportCredits,
     undo,

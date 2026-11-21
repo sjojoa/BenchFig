@@ -66,6 +66,8 @@ const imageFields = {
   cropHeight: z.number().int().positive().max(INPUT_LIMITS.pngSide),
   flipX: z.boolean(),
   flipY: z.boolean(),
+  // Shown through a circle (an ellipse for a non-square crop) instead of the rectangle.
+  round: z.boolean().optional(),
 };
 const mediaSchema = z.object({
   id: z.string().regex(/^image-[a-f0-9]{64}$/),

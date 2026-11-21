@@ -107,3 +107,21 @@ test('SVG export permits only validated project-owned raster data', () => {
   assert.throws(() => buildSvgExport(svg.replace(image.data, 'AA=='), project), /not present/);
   assert.throws(() => sanitizeSvg(svg), /unsupported|image/i);
 });
+
+test('a zoom inset adds a region frame, a magnified crop beside the image and joining lines; circle crop round-trips', async () => {
+  const { makeZoomInset } = await import('../app/src/domain/project/inset.ts');
+  const project = createProject();
+  project.media = [{ ...image, width: 1, height: 1 }];
+  project.objects = [{ ...base('image-a', 'image'), x: 200, y: 200, width: 1, height: 1, scaleX: 300, scaleY: 300, mediaId: image.id,
+    cropX: 0, cropY: 0, cropWidth: 1, cropHeight: 1, flipX: false, flipY: false, round: true }];
+  const { project: next, ids } = makeZoomInset(project, 'image-a');
+  const parsed = parseProject(next);
+  assert.equal(parsed.objects.length, 6);
+  assert.equal(ids.length, 5);
+  const zoom = parsed.objects.find(object => object.name === 'image (zoom)');
+  assert.ok(zoom.x > 350 && zoom.y === 200, 'the inset sits to the right of the image');
+  assert.equal(zoom.width * zoom.scaleX, 300, 'the inset is as large as the image');
+  assert.equal(parsed.objects[0].round, true, 'circle crop is saved');
+  assert.throws(() => makeZoomInset(project, 'missing'), /Select one image/);
+  assert.throws(() => makeZoomInset({ ...project, objects: [{ ...project.objects[0], angle: 30 }] }, 'image-a'), /Straighten/);
+});
