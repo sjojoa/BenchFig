@@ -1014,5 +1014,22 @@
   "A folder needs a name.": "A folder needs a name.",
   "At most 100 folders can be created.": "At most 100 folders can be created.",
   "Too many figures are filed in folders.": "Too many figures are filed in folders.",
-  "This folder no longer exists.": "This folder no longer exists."
+  "This folder no longer exists.": "This folder no longer exists.",
+  "Draw membrane": "Draw membrane",
+  "Draw a lipid bilayer along a freehand stroke": "Draw a lipid bilayer along a freehand stroke",
+  "Membrane brush": "Membrane brush",
+  "Simple membrane brush": "Simple membrane brush",
+  "Drag on the page to draw a membrane. End where you started for a closed ring.": "Drag on the page to draw a membrane. End where you started for a closed ring.",
+  "Closed path": "Closed path",
+  "Extend membrane": "Extend membrane",
+  "Draw from either end of the selected membrane to lengthen it": "Draw from either end of the selected membrane to lengthen it",
+  "Erase lipids": "Erase lipids",
+  "Drag over copies in the selected membrane to remove them": "Drag over copies in the selected membrane to remove them",
+  "Search {{count}} drawings": "Search {{count}} drawings",
+  "Thumbnail size": "Thumbnail size",
+  "Small thumbnails": "Small thumbnails",
+  "Medium thumbnails": "Medium thumbnails",
+  "Large thumbnails": "Large thumbnails",
+  "Resize panel": "Resize panel",
+  "Drag to resize. Double-click to reset.": "Drag to resize. Double-click to reset."
 }

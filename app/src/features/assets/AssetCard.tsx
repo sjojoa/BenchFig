@@ -12,7 +12,7 @@ interface AssetCardProps {
 export function AssetCard({ asset, locale, favorite, pending, loadPreview, onFavorite, onInsert, onDetails }: AssetCardProps) {
   const placement = getAssetClassification(asset.id)?.primaryPlacement;
   const title = assetTitle(asset, locale);
-  return <article className="asset-card" data-asset-id={asset.id} draggable aria-busy={pending}
+  return <article className="asset-card" data-asset-id={asset.id} title={title} draggable aria-busy={pending}
     onDragStart={event => {
       event.dataTransfer.clearData(); event.dataTransfer.effectAllowed = "copy";
       event.dataTransfer.setData("application/x-openbiofigure-asset", asset.id);

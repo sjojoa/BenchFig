@@ -182,11 +182,18 @@ export function PropertyInspector({
           const set = (change: Partial<typeof arrangement>) => commands.run("command-set-repeat", { ...arrangement, ...change } as Record<string, unknown>);
           return (
             <div className="repeat-fields input-grid">
-              {arrangement.kind === "grid" ? <>
+              {arrangement.kind === "path" ? <>
+                <NumberField label={uiText("Spacing")} value={arrangement.spacing} min={1} historyLabel="Change repeat" onChange={spacing => set({ spacing })} />
+                <label className="repeat-closed"><input type="checkbox" checked={arrangement.closed} onChange={event => set({ closed: event.target.checked })} />{uiText("Closed path")}</label>
+                <button type="button" className="button" disabled={arrangement.closed} title={uiText("Draw from either end of the selected membrane to lengthen it")}
+                  onClick={() => commands.run("command-extend-path")}>{uiText("Extend membrane")}</button>
+                <button type="button" className="button" title={uiText("Drag over copies in the selected membrane to remove them")}
+                  onClick={() => commands.run("command-erase-path")}>{uiText("Erase lipids")}</button>
+              </> : arrangement.kind === "grid" ? <>
                 <NumberField label={uiText("Rows")} value={arrangement.rows} length={false} integer min={1} max={32} historyLabel="Change repeat" onChange={rows => set({ rows })} />
                 <NumberField label={uiText("Columns")} value={arrangement.columns} length={false} integer min={1} max={32} historyLabel="Change repeat" onChange={columns => set({ columns })} />
               </> : <NumberField label={uiText("Copies")} value={arrangement.count} length={false} integer min={1} max={200} historyLabel="Change repeat" onChange={count => set({ count })} />}
-              {arrangement.kind === "radial" ? <>
+              {arrangement.kind === "path" ? null : arrangement.kind === "radial" ? <>
                 <NumberField label={uiText("Radius")} value={arrangement.radius} min={0} historyLabel="Change repeat" onChange={radius => set({ radius })} />
                 <NumberField label={uiText("Start angle")} value={arrangement.startAngle} length={false} historyLabel="Change repeat" onChange={startAngle => set({ startAngle })} />
                 <NumberField label={uiText("End angle")} value={arrangement.endAngle} length={false} historyLabel="Change repeat" onChange={endAngle => set({ endAngle })} />

@@ -219,8 +219,8 @@ await scenario('an inserted figure, a cross-figure paste and a Library part arri
   await folderPick(page).selectOption('library');
   assert.deepEqual(await listedTitles(page), ['a']);
   await page.getByRole('tab', { name: 'Assets', exact: true }).click();
-  const library = page.locator('details.library-figures');
-  await library.locator('summary').getByText('Your Library (1)', { exact: true }).click();
+  await page.getByRole('button', { name: 'Your Library (1)', exact: true }).click();
+  const library = page.locator('.library-figure-grid');
   await library.locator('img').waitFor();
   await library.getByRole('button', { name: 'Insert a', exact: true }).click();
   await settled(page);

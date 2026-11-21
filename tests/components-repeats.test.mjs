@@ -269,3 +269,74 @@ test('a tint that recolours artwork in its component records the modification on
   assert.equal(tinted.assets[0].attribution.modificationNotes.match(/Visual style adjusted/g).length, 1, 'noted once');
   assert.deepEqual(getUsedAssets(parseProject(tinted)).map(item => item.id), ['icon'], 'credited once');
 });
+
+test('a membrane brush stroke becomes a path repeat that follows it, saves and refuses over 200 copies', async () => {
+  const { membraneAlongPath } = await import('../app/src/domain/scientific/elements.ts');
+  // An L-shaped stroke: copies run along x, then turn 90° down the second leg.
+  const open = membraneAlongPath([[100, 100], [200, 100], [200, 200]], false, 1);
+  // The default is two-tailed lipids, packed closer.
+  const twoTailed = membraneAlongPath([[100, 100], [200, 100], [200, 200]], false);
+  assert.equal(twoTailed.source.children.filter(part => part.name.includes('tail')).length, 8);
+  assert.equal(repeatPlacements(twoTailed.arrangement).length, 12);
+  const placements = repeatPlacements(open.arrangement);
+  assert.equal(placements.length, 8);
+  assert.deepEqual(placements.map(p => Math.round(p.angle)), [0, 0, 0, 0, 90, 90, 90, 90]);
+  assert.deepEqual(placements.slice(0, 2).map(p => [Math.round(p.dx), Math.round(p.dy)]), [[0, 0], [26, 0]]);
+  // A ring: evenly spaced all the way round, centred on the circle.
+  const ring = membraneAlongPath(Array.from({ length: 48 }, (_, i) => [400 + 120 * Math.cos(i / 48 * 2 * Math.PI), 300 + 120 * Math.sin(i / 48 * 2 * Math.PI)]), true);
+  assert.equal(Math.round(ring.x), 400); assert.equal(Math.round(ring.y), 300);
+  const project = parseProject({ ...createProject('custom', { width: 800, height: 600 }), objects: [open, ring] });
+  assert.equal(project.objects[1].arrangement.kind, 'path');
+  assert.equal(expandToGroup(project.objects[1], []).children.length, repeatPlacements(ring.arrangement).length);
+  // A long stroke widens the spacing to stay within the limit; a hand-edited file over it is refused.
+  assert.ok(repeatPlacements(membraneAlongPath([[0, 0], [9000, 0]], false).arrangement).length <= 200);
+  assert.throws(() => repeatPlacements({ ...open.arrangement, points: [[0, 0], [9000, 0]] }), InputError);
+  assert.equal(membraneAlongPath([[0, 0], [10, 0]], false), null, 'a tap is not a membrane');
+});
+
+test('a drawn membrane can be extended from either end and have lipids erased at the ends or in the middle', async () => {
+  const { membraneAlongPath } = await import('../app/src/domain/scientific/elements.ts');
+  const { editPathRepeat } = await import('../app/src/domain/project/components.ts');
+  const repeatOf = project => project.objects[0];
+  // Page positions of every copy, so edits can be checked to keep untouched lipids where they were.
+  const pagePositions = repeat => repeatPlacements(repeat.arrangement).map(p => [Math.round(repeat.x + repeat.source.x + p.dx), Math.round(repeat.y + repeat.source.y + p.dy)].join(','));
+  const toLocal = (repeat, points) => points.map(([x, y]) => [x - repeat.x, y - repeat.y]);
+  const start = membraneAlongPath([[100, 200], [300, 200]], false, 1); // copies at x = 100, 126, ... 282 (8)
+  let project = parseProject({ ...createProject('custom', { width: 800, height: 600 }), objects: [start] });
+  const before = pagePositions(repeatOf(project));
+  assert.equal(before.length, 8);
+
+  // Extend from the right end, then from the left end: existing lipids stay put (right) or shift along (left).
+  project = editPathRepeat(project, start.id, 'extend', toLocal(repeatOf(project), [[305, 200], [400, 200]])).project;
+  assert.deepEqual(pagePositions(repeatOf(project)).slice(0, 8), before);
+  assert.equal(pagePositions(repeatOf(project)).length, 12);
+  project = editPathRepeat(project, start.id, 'extend', toLocal(repeatOf(project), [[95, 200], [20, 200]])).project;
+  assert.equal(pagePositions(repeatOf(project))[0], '20,200');
+
+  // Erase two lipids in the middle: a gap, and every other lipid keeps its place.
+  const whole = pagePositions(repeatOf(project));
+  project = parseProject(editPathRepeat(project, start.id, 'erase', toLocal(repeatOf(project), [[176, 200], [204, 200]])).project);
+  const gapped = pagePositions(repeatOf(project));
+  assert.equal(gapped.length, whole.length - 2);
+  assert.ok(gapped.every(position => whole.includes(position)));
+
+  // Erase from the left end: the membrane gets shorter instead of leaving a gap, and the gap survives the trim.
+  project = parseProject(editPathRepeat(project, start.id, 'erase', toLocal(repeatOf(project), [[15, 200], [50, 200]])).project);
+  const trimmed = pagePositions(repeatOf(project));
+  assert.equal(trimmed.length, gapped.length - 2);
+  assert.ok(trimmed.every(position => gapped.includes(position)));
+  assert.equal(repeatOf(project).arrangement.gaps.length, 2);
+
+  // Erasing everything removes the membrane.
+  const gone = editPathRepeat(project, start.id, 'erase', toLocal(repeatOf(project), [[0, 200], [420, 200]]));
+  assert.equal(gone.removed, true); assert.equal(gone.project.objects.length, 0);
+
+  // A ring that loses its first lipid restarts at the next one; the rest stay in place.
+  const ring = membraneAlongPath(Array.from({ length: 48 }, (_, i) => [400 + 120 * Math.cos(i / 48 * 2 * Math.PI), 300 + 120 * Math.sin(i / 48 * 2 * Math.PI)]), true, 1);
+  let ringProject = parseProject({ ...createProject('custom', { width: 800, height: 600 }), objects: [ring] });
+  const around = pagePositions(repeatOf(ringProject));
+  ringProject = parseProject(editPathRepeat(ringProject, ring.id, 'erase', toLocal(repeatOf(ringProject), [[520, 300], [519, 305]])).project);
+  const after = pagePositions(repeatOf(ringProject));
+  assert.equal(after.length, around.length - 1);
+  assert.ok(after.every(position => around.some(other => { const [a, b] = position.split(',').map(Number), [c, d] = other.split(',').map(Number); return Math.hypot(a - c, b - d) <= 1.5; })));
+});

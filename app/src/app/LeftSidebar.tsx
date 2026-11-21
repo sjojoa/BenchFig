@@ -1,5 +1,5 @@
 import { FolderClock, Palette, Shapes, Table2 } from "lucide-react";
-import type { KeyboardEvent, ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { t, type Locale } from "../i18n/messages";
 import { uiText } from "../i18n/runtime";
 
@@ -9,6 +9,30 @@ const tabs: readonly LeftTab[] = ["assets", "figures", "data", "styles"];
 const tabLabel = (locale: Locale, tab: LeftTab) => tab === "styles" ? uiText("Styles") : t(locale, tab);
 export const leftTabId = (tab: LeftTab) => `left-tab-${tab}`;
 const leftPanelId = (tab: LeftTab) => `left-panel-${tab}`;
+
+// The sidebar's width: dragged on its right edge (or arrow keys there), remembered in this browser.
+const WIDTH_KEY = "benchfig.leftPanelWidth", MIN_WIDTH = 240, MAX_WIDTH = 640;
+const clampWidth = (px: number) => Math.round(Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, px)));
+const applyWidth = (px: number) => document.documentElement.style.setProperty("--panel-left-width", px + "px");
+
+function useSidebarWidth() {
+  const [width, setWidth] = useState<number | null>(null);
+  useEffect(() => {
+    let saved = NaN;
+    try { saved = Number(window.localStorage.getItem(WIDTH_KEY)); } catch { /* storage blocked: keep the default */ }
+    if (saved >= MIN_WIDTH && saved <= MAX_WIDTH) { applyWidth(saved); setWidth(saved); }
+  }, []);
+  const set = (px: number, persist: boolean) => {
+    const next = clampWidth(px);
+    applyWidth(next); setWidth(next);
+    if (persist) try { window.localStorage.setItem(WIDTH_KEY, String(next)); } catch { /* a per-browser convenience only */ }
+  };
+  const reset = () => {
+    document.documentElement.style.removeProperty("--panel-left-width"); setWidth(null);
+    try { window.localStorage.removeItem(WIDTH_KEY); } catch { /* a per-browser convenience only */ }
+  };
+  return { width, set, reset };
+}
 
 interface LeftSidebarProps {
   locale: Locale;
@@ -33,6 +57,27 @@ export function LeftSidebar({
   data,
   styles,
 }: LeftSidebarProps) {
+  const asideRef = useRef<HTMLElement>(null), drag = useRef<{ x: number; width: number } | null>(null);
+  const sidebar = useSidebarWidth();
+  const currentWidth = () => sidebar.width ?? asideRef.current?.getBoundingClientRect().width ?? 288;
+  const onResizeDown = (event: PointerEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    drag.current = { x: event.clientX, width: currentWidth() };
+  };
+  const onResizeMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (drag.current) sidebar.set(drag.current.width + event.clientX - drag.current.x, false);
+  };
+  const onResizeUp = (event: PointerEvent<HTMLDivElement>) => {
+    if (!drag.current) return;
+    sidebar.set(drag.current.width + event.clientX - drag.current.x, true);
+    drag.current = null;
+  };
+  const onResizeKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault(); event.stopPropagation();
+    sidebar.set(currentWidth() + (event.key === "ArrowRight" ? 24 : -24), true);
+  };
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     // The editor's window-level arrow keys nudge the canvas selection.
@@ -45,7 +90,12 @@ export function LeftSidebar({
   };
 
   return (
-    <aside className="left-sidebar" aria-label={t(locale, "library")}>
+    <aside ref={asideRef} className="left-sidebar" aria-label={t(locale, "library")}>
+      <div className="left-sidebar-resize" role="separator" aria-orientation="vertical" tabIndex={0}
+        aria-label={uiText("Resize panel")} title={uiText("Drag to resize. Double-click to reset.")}
+        aria-valuemin={MIN_WIDTH} aria-valuemax={MAX_WIDTH} aria-valuenow={Math.round(sidebar.width ?? 288)}
+        onPointerDown={onResizeDown} onPointerMove={onResizeMove} onPointerUp={onResizeUp} onPointerCancel={onResizeUp}
+        onKeyDown={onResizeKey} onDoubleClick={sidebar.reset} />
       <div
         className="inspector-tabs left-tabs"
         role="tablist"

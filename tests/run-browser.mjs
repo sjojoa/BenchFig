@@ -233,7 +233,6 @@ try{
     await page.getByRole('button',{name:'Edit A rect',exact:true}).click();
     await page.getByRole('tab',{name:'Style',exact:true}).click();
     await page.getByLabel('Rotation',{exact:true}).fill('35');await saved();assert.equal((await projectFile()).objects[0].angle,35);
-    await page.locator('details').filter({has:page.getByTestId('create-chart')}).locator('summary').click();
     await page.getByTestId('create-chart').click();
     await page.getByRole('dialog').getByRole('button',{name:'Type values',exact:true}).click();
     await page.getByRole('dialog').getByLabel('Dataset name',{exact:true}).fill('Local experiment');
@@ -255,8 +254,6 @@ try{
     await page.locator('input[type=file][accept*=".obf"]').setInputFiles({name:'dna-empty.obf.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture))});
     await page.getByText('Project opened',{exact:true}).waitFor();await saved();
     await page.getByRole('tab',{name:'Assets',exact:true}).click();
-    const details=page.locator('details').filter({has:page.getByTestId('add-scientific-dna')});
-    if(await details.getAttribute('open')===null)await details.locator('summary').click();
     await page.getByTestId('add-scientific-dna').click();await saved();
     const file=await projectFile();
     assert.equal(file.objects[0].name,'DNA double helix');

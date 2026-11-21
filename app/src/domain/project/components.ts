@@ -2,6 +2,7 @@ import { product } from "../../product";
 import { InputError } from "../security/input";
 import { COMPONENT_LIMIT, type ComponentDefinition, type OpenBioFigureProject, type ProjectObject, type RepeatArrangement } from "./schema";
 import { expandToGroup, repeatPlacements, tintedAssets } from "./semantic";
+import { eraseFromPath, extendPath } from "./pathRepeat";
 
 // Component and repeat lifecycle as project transformations: each returns a new project (validated by
 // the caller as one undo step) and how many objects it changed.
@@ -159,7 +160,7 @@ export function expandInPlace(source: OpenBioFigureProject, id: string): Structu
 // The approximate box of a repeat's copies in its own coordinates (each copy's own box, unrotated extent).
 function copiesBox(sourceObject: ProjectObject, arrangement: RepeatArrangement) {
   const halfW = sourceObject.width * Math.abs(sourceObject.scaleX) / 2, halfH = sourceObject.height * Math.abs(sourceObject.scaleY) / 2;
-  const reach = arrangement.kind === "radial" ? Math.hypot(halfW, halfH) : 0;
+  const reach = arrangement.kind === "radial" || arrangement.kind === "path" ? Math.hypot(halfW, halfH) : 0;
   let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
   for (const placement of repeatPlacements(arrangement)) {
     const x = sourceObject.x + placement.dx, y = sourceObject.y + placement.dy, w = reach || halfW, h = reach || halfH;
@@ -195,6 +196,37 @@ export function makeRepeat(source: OpenBioFigureProject, objectId: string, arran
   remapAttachments(project.objects, objectId, repeat.id);
   pruneRegions(project);
   return { project, affected: 1, id: repeat.id };
+}
+
+/** A repeat of `source` along page `points` (2 or more), the first copy at the first point. */
+export function repeatAlongPath(source: ProjectObject, name: string, points: [number, number][], closed: boolean, spacing: number): Extract<ProjectObject, { kind: "repeat" }> {
+  const [x, y] = points[0]!;
+  const repeat: Extract<ProjectObject, { kind: "repeat" }> = { id: freshId(), name, kind: "repeat", x, y, width: 1, height: 1, scaleX: 1, scaleY: 1,
+    angle: 0, opacity: 1, visible: true, locked: false, fill: null, stroke: null, strokeWidth: 0, source: { ...source, x: 0, y: 0 },
+    arrangement: { kind: "path", points: points.map(([px, py]) => [px - x, py - y]), spacing, closed } };
+  recenter(repeat);
+  return repeat;
+}
+
+/** Extends a path repeat with a stroke, or erases the copies a stroke crosses (removing the repeat when none remain).
+ * The stroke is in the repeat's own coordinates, as its source is. */
+export function editPathRepeat(source: OpenBioFigureProject, id: string, mode: "extend" | "erase", stroke: [number, number][]): StructureChange & { removed: boolean } {
+  const project = structuredClone(source);
+  let result: (StructureChange & { removed: boolean }) | null = null;
+  eachObject(project.objects, (object, siblings, index) => {
+    if (object.id !== id || object.kind !== "repeat" || object.arrangement.kind !== "path") return;
+    const local = stroke.map(([x, y]) => [x - object.source.x, y - object.source.y] as [number, number]);
+    const edited = mode === "extend" ? extendPath(object.source, object.arrangement, local) : eraseFromPath(object.source, object.arrangement, local);
+    if (edited === null && mode === "erase") { siblings.splice(index, 1); result = { project, affected: 1, id, removed: true }; return; }
+    if (!edited) return;
+    object.source = edited.source;
+    object.arrangement = edited.arrangement;
+    recenter(object);
+    result = { project, affected: 1, id, removed: false };
+  });
+  if (!result) throw missing();
+  if ((result as StructureChange & { removed: boolean }).removed) pruneRegions(project);
+  return result;
 }
 
 /** Changes a repeat's arrangement or source; the first copy keeps its place on the page. */

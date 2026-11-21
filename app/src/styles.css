@@ -750,6 +750,9 @@ kbd {
   flex-direction: column;
   gap: 10px;
   padding: 14px 12px 12px;
+  /* On short windows the sections below the drawing list would be cut off: let the whole panel scroll. */
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .panel-loading h2 {

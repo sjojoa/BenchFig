@@ -1,6 +1,7 @@
 import { plotTransform, type LinearTransform } from "../plots/transform";
 import { InputError, INPUT_LIMITS } from "../security/input";
 import type { ComponentDefinition, ProjectObject, RepeatArrangement } from "./schema";
+import { pathCopies, pathSlots } from "./pathRepeat";
 
 // Semantic traversal of a figure: groups, component instances (which draw their definition) and
 // repeats (which draw their source once per copy). Validation, budgets, plot preparation, credits and
@@ -16,12 +17,19 @@ export function repeatCount(arrangement: RepeatArrangement): number {
       throw new InputError("repeat_limit", `A grid repeat has at most ${REPEAT_LIMITS.gridCells} copies; ${arrangement.rows} × ${arrangement.columns} makes ${cells}.`);
     return cells;
   }
+  if (arrangement.kind === "path") {
+    const slots = pathSlots(arrangement);
+    if (slots > REPEAT_LIMITS.count)
+      throw new InputError("repeat_limit", `A path repeat has at most ${REPEAT_LIMITS.count} copies; this spacing makes ${slots}. Increase the spacing.`);
+    return pathCopies(arrangement).length;
+  }
   return arrangement.count;
 }
 
 /** Where each copy goes relative to the source: the first copy is the source itself and never moves. */
 export function repeatPlacements(arrangement: RepeatArrangement): { dx: number; dy: number; angle: number }[] {
   const count = repeatCount(arrangement);
+  if (arrangement.kind === "path") return pathCopies(arrangement).map(({ dx, dy, angle }) => ({ dx, dy, angle }));
   if (arrangement.kind === "linear")
     return Array.from({ length: count }, (_, index) => ({ dx: index * arrangement.spacingX, dy: index * arrangement.spacingY, angle: 0 }));
   if (arrangement.kind === "grid")

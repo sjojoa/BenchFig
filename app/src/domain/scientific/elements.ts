@@ -1,4 +1,6 @@
 import type { ComponentDefinition, ProjectObject, ProjectStyles } from "../project/schema";
+import { repeatAlongPath } from "../project/components";
+import { REPEAT_LIMITS } from "../project/semantic";
 
 export type ScientificElementKind =
   "cell" | "membrane" | "dna" | "panel" | "scale-bar" | "activation" | "inhibition" | "dashed-interaction" | "well-plate";
@@ -126,13 +128,47 @@ function cell(x: number, y: number): ProjectObject {
 }
 
 // One lipid pair, repeated: editing the pair in place updates every copy.
+const lipidPair = (x: number, y: number) => group("Lipid pair", x, y, 16, 90, [
+  ellipse("Outer head", 0, -34, 13, 13), ellipse("Inner head", 0, 34, 13, 13),
+  line("Outer tail", 0, -16, 30, 90), line("Inner tail", 0, 16, 30, -90),
+]);
+
+// A straight line from (x1, y1) to (x2, y2).
+const segment = (name: string, x1: number, y1: number, x2: number, y2: number, stroke: string, width: number) =>
+  line(name, (x1 + x2) / 2, (y1 + y2) / 2, Math.hypot(x2 - x1, y2 - y1), Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI, stroke, width);
+
+// A phospholipid in each leaflet: a shaded head and two tails bowed apart, with a gap at the midplane.
+function twoTailLipidPair(x: number, y: number) {
+  const leaflet = (side: "Outer" | "Inner", sign: number) => {
+    const head: ProjectObject = { ...ellipse(`${side} head`, 0, sign * 46, 17, 17, "#B9503F"), stroke: "#8E3426", strokeWidth: 1 };
+    const shine: ProjectObject = { ...ellipse(`${side} head shine`, -1.5, sign * 46 - 1.5, 10, 10, "#D98468"), stroke: null, strokeWidth: 0 };
+    // Each tail: from under the head, out, and back in towards the middle of the bilayer.
+    const tails = [-1, 1].flatMap(dir => [
+      segment(`${side} tail ${dir < 0 ? 1 : 2}a`, dir * 2.5, sign * 38, dir * 5.5, sign * 21, "#B5577F", 1.4),
+      segment(`${side} tail ${dir < 0 ? 1 : 2}b`, dir * 5.5, sign * 21, dir * 2.5, sign * 5, "#B5577F", 1.4),
+    ]);
+    return [...tails, head, shine];
+  };
+  return group("Lipid pair", x, y, 18, 110, [...leaflet("Outer", -1), ...leaflet("Inner", 1)]);
+}
+
 function membrane(x: number, y: number): ProjectObject {
-  const pair = group("Lipid pair", -117, 0, 16, 90, [
-    ellipse("Outer head", 0, -34, 13, 13), ellipse("Inner head", 0, 34, 13, 13),
-    line("Outer tail", 0, -16, 30, 90), line("Inner tail", 0, 16, 30, -90),
-  ]);
+  const pair = lipidPair(-117, 0);
   return { ...common("Phospholipid bilayer", x, y, 260, 90), kind: "repeat", fill: null, stroke: null, strokeWidth: 0,
     source: pair, arrangement: { kind: "linear", count: 10, spacingX: 26, spacingY: 0 } };
+}
+
+/** A bilayer drawn along page `points` (a brush stroke): two-tailed lipids every 18 px (one-tailed every 26 px),
+ * wider apart if the path would need over 200 copies. */
+export function membraneAlongPath(points: [number, number][], closed: boolean, tails: 1 | 2 = 2): ProjectObject | null {
+  const minimum = tails === 2 ? 18 : 26;
+  const length = points.slice(1).reduce((sum, [x, y], index) => sum + Math.hypot(x - points[index]![0], y - points[index]![1]), 0)
+    + (closed ? Math.hypot(points[0]![0] - points.at(-1)![0], points[0]![1] - points.at(-1)![1]) : 0);
+  if (points.length < 2 || length < minimum) return null;
+  const spacing = Math.max(minimum, length / (REPEAT_LIMITS.count - 1));
+  const [x0, y0] = points[0]!, next = points.find(([x, y]) => Math.hypot(x - x0, y - y0) > 0)!;
+  const pair = { ...(tails === 2 ? twoTailLipidPair : lipidPair)(0, 0), angle: Math.atan2(next[1] - y0, next[0] - x0) * 180 / Math.PI };
+  return repeatAlongPath(pair, "Phospholipid bilayer", points, closed, spacing);
 }
 
 // A 96-well plate: one well repeated 8 × 12 inside a plate outline.

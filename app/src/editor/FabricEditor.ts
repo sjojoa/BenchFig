@@ -12,6 +12,7 @@ import {
   IText,
   Line,
   Path,
+  PencilBrush,
   Rect,
   LayoutStrategy,
   Point,
@@ -19,8 +20,9 @@ import {
   type TPointerEvent,
 } from "fabric";
 import { checkReparent, replaceObject } from "../domain/project/tree";
+import { membraneAlongPath } from "../domain/scientific/elements";
 import { repeatPlacements, tintTree } from "../domain/project/semantic";
-import { expandInPlace, insertInstance, instanceCount, makeComponent, makeRepeat, redefineComponent, setInstanceTint, updateRepeat } from "../domain/project/components";
+import { editPathRepeat, expandInPlace, insertInstance, instanceCount, makeComponent, makeRepeat, redefineComponent, setInstanceTint, updateRepeat } from "../domain/project/components";
 import { figureFromObjects, fragmentOf, insertFigure, mergeFragment } from "../domain/project/transfer";
 import { drawingGroup, loadDrawingParts } from "./svgDrawing";
 import { createNativeShape, updateNativeShape } from "./nativeShape";
@@ -1019,6 +1021,7 @@ export class FabricEditor {
   // Capture phase: runs before Fabric's own key handling on the text-editing textarea.
   #onKeyDown = (event: KeyboardEvent) => {
     if (event.key !== "Escape") return;
+    if (this.canvas.isDrawingMode) { this.canvas.isDrawingMode = false; event.preventDefault(); return; }
     const session = this.#text;
     if (session && event.target === session.target.hiddenTextarea) { session.cancel = true; return; }
     if (this.cancelGesture()) event.preventDefault();
@@ -2007,6 +2010,56 @@ export class FabricEditor {
     );
     if (generation !== this.#documentGeneration) return;
     this.addAndSelect(object);
+  }
+
+  // One freehand stroke on the page, in page coordinates, handed to `done`; Escape cancels it.
+  #freehand(color: string, width: number, done: (points: [number, number][]) => void) {
+    const editor = this;
+    class StrokeBrush extends PencilBrush {
+      override _finalizeAndAddPath() {
+        const points = this.decimatePoints(this._points, 3).map(point => [point.x, point.y] as [number, number]);
+        this._resetShadow();
+        editor.canvas.clearContext(editor.canvas.contextTop);
+        editor.canvas.isDrawingMode = false;
+        editor.canvas.requestRenderAll();
+        done(points);
+      }
+    }
+    const brush = new StrokeBrush(this.canvas);
+    brush.width = width;
+    brush.color = color;
+    this.canvas.freeDrawingBrush = brush;
+    this.canvas.isDrawingMode = true;
+    this.canvas.requestRenderAll();
+  }
+
+  /** One freehand stroke on the page becomes a lipid bilayer along it; Escape cancels. */
+  drawMembrane(tails: 1 | 2 = 2) {
+    if (!this.#begin()) return;
+    this.canvas.discardActiveObject();
+    this.#freehand("#0F3D4C", 2, points => {
+      // A stroke that ends near where it began closes into a ring (a cell outline).
+      const [start, end] = [points[0], points.at(-1)];
+      const closed = !!start && !!end && points.length > 8 && Math.hypot(end[0] - start[0], end[1] - start[1]) < 24;
+      const membrane = membraneAlongPath(closed ? points.slice(0, -1) : points, closed, tails);
+      if (membrane) this.addProjectObject(membrane).catch(error => this.#onError(error));
+    });
+  }
+
+  /** The selected path repeat (a drawn membrane) grows along a stroke from either end, or loses the copies a stroke crosses. */
+  editPathRepeat(mode: "extend" | "erase") {
+    const active = this.canvas.getActiveObject() as ManagedObject | undefined;
+    if (!active?.obfId || active.obfKind !== "repeat" || active.obfRepeat?.arrangement.kind !== "path" || effectivelyLocked(active) || !this.#begin()) return;
+    const id = active.obfId, toLocal = util.invertTransform(active.calcTransformMatrix());
+    const scale = Math.abs(active.getObjectScaling().x) || 1, spacing = active.obfRepeat.arrangement.spacing;
+    this.#freehand(mode === "erase" ? "rgba(213, 94, 0, 0.45)" : "#0F3D4C", mode === "erase" ? Math.max(6, spacing * scale) : 2, points => {
+      if (points.length < 2) return;
+      const local = points.map(([x, y]) => { const point = new Point(x, y).transform(toLocal); return [point.x, point.y] as [number, number]; });
+      this.changeDocument(project => {
+        const change = editPathRepeat(project, id, mode, local);
+        return { project: change.project, label: mode === "erase" ? "Erase lipids" : "Extend membrane", select: change.removed ? [] : [id] };
+      }).catch(error => this.#onError(error));
+    });
   }
 
   async addProjectObject(value: ProjectObject) {
@@ -3523,7 +3576,7 @@ export class FabricEditor {
   }
 
   /** The selected top-level object becomes the source of a repeat. */
-  makeRepeatFromSelection(kind: RepeatArrangement["kind"]): Promise<boolean> {
+  makeRepeatFromSelection(kind: "linear" | "grid" | "radial"): Promise<boolean> {
     const active = this.#selectedTop();
     if (!active || active.obfKind === "repeat") return Promise.resolve(false);
     const step = Math.max(active.getScaledWidth(), active.getScaledHeight()) + 12;

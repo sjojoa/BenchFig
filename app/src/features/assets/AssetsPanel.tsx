@@ -1,4 +1,4 @@
-import { BarChart3, ChevronDown, ChevronLeft, ChevronRight, CircleDotDashed, Clock3, Dna, Library, PanelTop, Ruler, Search, Star, Upload, Waves, X } from "lucide-react";
+import { BarChart3, Brush, ChevronLeft, ChevronRight, CircleDotDashed, Clock3, Dna, FolderHeart, Library, PanelTop, Ruler, Search, SlidersHorizontal, Star, Upload, Waves, X } from "lucide-react";
 import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { seedCatalog } from "../../assets/catalog";
 import { getAssetClassification, libraryClassification } from "../../assets/classification";
@@ -19,7 +19,10 @@ import { AssetDetails } from "./AssetDetails";
 import { ScienceNavigationIcon } from "./ScienceNavigationIcon";
 import "./assets.css";
 
-type AssetScope = "all" | "favorites" | "recent";
+type AssetScope = "all" | "favorites" | "recent" | "library";
+type TileSize = "s" | "m" | "l";
+const TILE_SIZE_KEY = "benchfig.assetTileSize";
+const readTileSize = (): TileSize => { try { const value = window.localStorage.getItem(TILE_SIZE_KEY); return value === "m" || value === "l" ? value : "s"; } catch { return "s"; } };
 const catalogById = new Map(seedCatalog.map(asset => [asset.id, asset]));
 const sciences = availableSciences(libraryClassification);
 const providers = [...new Set(seedCatalog.map(asset => asset.source.provider))].sort();
@@ -30,6 +33,7 @@ interface AssetsPanelProps {
   locale: Locale; filters: AssetFilters; setFilters: (filters: AssetFilters) => void;
   onAdd: (asset: AssetMetadata) => void | Promise<void>;
   onInsertScientific: (kind: ScientificElementKind) => void | Promise<void>;
+  onDrawMembrane?: (tails: 1 | 2) => void;
   onCreateChart: () => void; onFile: (event: ChangeEvent<HTMLInputElement>) => void;
   onRequestFile?: () => void; onRevealSearch?: () => void;
   /** The figures filed in the Library folder, with their thumbnails when stored. */
@@ -38,7 +42,7 @@ interface AssetsPanelProps {
   onInsertFigure?: (id: string) => void;
 }
 
-export function AssetsPanel({ active, locale, filters, setFilters, onAdd, onInsertScientific, onCreateChart, onFile, onRequestFile, onRevealSearch,
+export function AssetsPanel({ active, locale, filters, setFilters, onAdd, onInsertScientific, onDrawMembrane, onCreateChart, onFile, onRequestFile, onRevealSearch,
   libraryFigures = [], canInsertFigure = false, onInsertFigure }: AssetsPanelProps) {
   const names = useAssetNames();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -49,6 +53,9 @@ export function AssetsPanel({ active, locale, filters, setFilters, onAdd, onInse
   const [pendingAssets, setPendingAssets] = useState(new Set<string>());
   const [error, setError] = useState("");
   const [scope, setScope] = useState<AssetScope>("all");
+  const [showFilters, setShowFilters] = useState(false);
+  const [tileSize, setTileSize] = useState<TileSize>(readTileSize);
+  const chooseTileSize = (size: TileSize) => { setTileSize(size); try { window.localStorage.setItem(TILE_SIZE_KEY, size); } catch { /* a per-browser convenience only */ } };
   const [showAllDrawings, setShowAllDrawings] = useState(false);
   const expandedCounts = useRef(new Map<string, number>());
   const [detailsAsset, setDetailsAsset] = useState<AssetMetadata | null>(null);
@@ -61,7 +68,7 @@ export function AssetsPanel({ active, locale, filters, setFilters, onAdd, onInse
     filters.subcategoryId !== deferredSearchFilters.subcategoryId ? filters : deferredSearchFilters;
   const resultsKey = JSON.stringify([scope, showAllDrawings, deferredFilters]);
   const resultsPending = deferredFilters !== filters;
-  const scopedAssets = useMemo(() => scope === "all" ? seedCatalog :
+  const scopedAssets = useMemo(() => scope === "all" ? seedCatalog : scope === "library" ? [] :
     (scope === "favorites" ? libraryState.favorites : libraryState.recent).flatMap(id => {
       const asset = catalogById.get(id); return asset ? [asset] : [];
     }), [scope, libraryState]);
@@ -151,44 +158,74 @@ export function AssetsPanel({ active, locale, filters, setFilters, onAdd, onInse
   const activeFilters = (["provider","license","kind","style","attribution","shareAlike"] as const).filter(key => filters[key] && filters[key] !== "all");
   const variantAssets = detailsAsset ? seedCatalog.filter(asset => getAssetClassification(asset.id)?.conceptId === getAssetClassification(detailsAsset.id)?.conceptId) : [];
 
-  return <div className="left-panel science-assets-panel" onKeyDown={event => { if (event.key.startsWith("Arrow")) event.stopPropagation(); }}>
-    <div className="panel-heading"><h2>{t(locale,"assets")}</h2><span className="count-badge">{seedCatalog.length}</span></div>
-    <div className="search-control"><Search aria-hidden="true" /><input ref={searchInputRef} data-asset-search="" aria-label={t(locale,"searchAssets")}
-      placeholder={t(locale,"searchAllSciences")} value={filters.query} maxLength={1000} onChange={event => updateFilter({query:event.currentTarget.value})} />
-      {filters.query && <IconButton label={t(locale,"clearSearch")} onClick={() => updateFilter({query:""})}><X /></IconButton>}
+  const tool = (key: string, label: string, Icon: typeof Brush, onClick: () => void, testId: string, hint = label) =>
+    <button type="button" key={key} className="asset-tool" onClick={onClick} data-testid={testId} aria-label={label} title={hint}><Icon aria-hidden="true" /></button>;
+  return <div className="left-panel science-assets-panel" data-tile-size={tileSize} onKeyDown={event => { if (event.key.startsWith("Arrow")) event.stopPropagation(); }}>
+    <h2 className="visually-hidden">{t(locale,"assets")}</h2>
+    <div className="asset-toolbar">
+      <div className="search-control"><Search aria-hidden="true" /><input ref={searchInputRef} data-asset-search="" aria-label={t(locale,"searchAssets")}
+        placeholder={translateText("Search {{count}} drawings", locale, { count: seedCatalog.length })} value={filters.query} maxLength={1000} onChange={event => updateFilter({query:event.currentTarget.value})} />
+        {filters.query && <IconButton label={t(locale,"clearSearch")} onClick={() => updateFilter({query:""})}><X /></IconButton>}
+      </div>
+      <button type="button" className={"asset-tool" + (showFilters || activeFilters.length ? " active" : "")} aria-expanded={showFilters} aria-controls="asset-filter-grid"
+        aria-label={t(locale,"filters") + (activeFilters.length ? " (" + activeFilters.length + ")" : "")} title={t(locale,"filters")} onClick={() => setShowFilters(value => !value)}>
+        <SlidersHorizontal aria-hidden="true" />{activeFilters.length > 0 && <span className="asset-tool-badge">{activeFilters.length}</span>}</button>
+      <button type="button" className="asset-tool" aria-label={t(locale,"importLocalSvg")} title={t(locale,"importLocalSvg")}
+        onClick={onRequestFile ?? (() => fileInputRef.current?.click())}><Upload aria-hidden="true" /></button>
     </div>
-    {Boolean(filters.query.trim()) && <div className="search-scope" aria-label={t(locale,"queryScope")}>
-      <button type="button" aria-pressed={filters.queryScope !== "current" || scope !== "all"} onClick={() => updateFilter({queryScope:"all"})}>{t(locale,"allSciences")}</button>
-      {science && scope === "all" && <button type="button" aria-pressed={filters.queryScope === "current"} onClick={() => updateFilter({queryScope:"current"})}>{t(locale,subcategory ? "thisCategory" : "thisScience")}</button>}
+    {Boolean(filters.query.trim()) && science && scope === "all" && <div className="search-scope" aria-label={t(locale,"queryScope")}>
+      <button type="button" aria-pressed={filters.queryScope !== "current"} onClick={() => updateFilter({queryScope:"all"})}>{t(locale,"allSciences")}</button>
+      <button type="button" aria-pressed={filters.queryScope === "current"} onClick={() => updateFilter({queryScope:"current"})}>{t(locale,subcategory ? "thisCategory" : "thisScience")}</button>
     </div>}
-    <div className="asset-scopes" aria-label={t(locale,"assetViews")}>
-      {([["all",Library,"allSciences"],["favorites",Star,"favorites"],["recent",Clock3,"recentAssets"]] as const).map(([value,Icon,key]) =>
-        <button type="button" key={value} className={scope===value ? "active" : undefined} aria-pressed={scope===value} onClick={() => setScope(value)}><Icon aria-hidden="true" /><span>{t(locale,key)}</span></button>)}
-    </div>
-    {scope === "all" && <nav className="library-breadcrumb" aria-label={t(locale,"libraryBreadcrumb")}>
-      {(science || showAllDrawings) && <button type="button" aria-label={t(locale,"back")} onClick={() => {
-        if (subcategory) moveLocation(scienceId,"",false,"category-"+subcategoryId);
-        else moveLocation("","",false,"science-"+scienceId);
-      }}><ChevronLeft /></button>}
-      <button type="button" onClick={() => moveLocation("","",false,"science-"+scienceId)}>{t(locale,"allSciences")}</button>
-      {science && <><span>/</span><button type="button" onClick={() => moveLocation(scienceId,"",false,"category-"+subcategoryId)}>{scienceLabel(scienceId, locale)}</button></>}
-      {subcategory && <><span>/</span><span aria-current="page">{subcategoryLabel(scienceId, subcategoryId, locale)}</span></>}
-    </nav>}
-    <details className="filters"><summary><span>{t(locale,"filters")}{activeFilters.length ? " ("+activeFilters.length+")" : ""}</span><ChevronDown aria-hidden="true" /></summary>
-      <div className="filter-grid">
+    {showFilters && <div className="filter-grid" id="asset-filter-grid">
         <FormField label={t(locale,"source")}><select value={filters.provider} onChange={event => updateFilter({provider:event.currentTarget.value})}><option value="">{t(locale,"all")}</option>{providers.map(value=><option key={value}>{value}</option>)}</select></FormField>
         <FormField label={t(locale,"license")}><select value={filters.license} onChange={event => updateFilter({license:event.currentTarget.value})}><option value="">{t(locale,"all")}</option>{licenses.map(value=><option key={value}>{value}</option>)}</select></FormField>
         <FormField label={t(locale,"attribution")}><select value={filters.attribution} onChange={event => updateFilter({attribution:event.currentTarget.value as AssetFilters["attribution"]})}><option value="all">{t(locale,"all")}</option><option value="required">{t(locale,"attributionRequired")}</option><option value="not-required">{t(locale,"noRequiredAttribution")}</option></select></FormField>
         <FormField label={t(locale,"shareAlike")}><select value={filters.shareAlike ?? "all"} onChange={event => updateFilter({shareAlike:event.currentTarget.value as AssetFilters["shareAlike"]})}>{(["all","included","excluded"] as const).map(value=><option key={value} value={value}>{t(locale,value)}</option>)}</select></FormField>
         <FormField label={t(locale,"kind")}><select value={filters.kind ?? ""} onChange={event => updateFilter({kind:event.currentTarget.value as AssetFilters["kind"]})}><option value="">{t(locale,"all")}</option>{drawingKinds.map(value=><option key={value} value={value}>{t(locale,value)}</option>)}</select></FormField>
         <FormField label={t(locale,"style")}><select value={filters.style ?? ""} onChange={event => updateFilter({style:event.currentTarget.value as AssetFilters["style"]})}><option value="">{t(locale,"all")}</option>{drawingStyles.map(value=><option key={value} value={value}>{t(locale,value)}</option>)}</select></FormField>
+    </div>}
+    <div className="asset-scope-row">
+      <div className="asset-scopes" aria-label={t(locale,"assetViews")}>
+        {([["all",Library,"allSciences"],["favorites",Star,"favorites"],["recent",Clock3,"recentAssets"],...(onInsertFigure ? [["library",FolderHeart,"Your Library"]] as const : [])] as const).map(([value,Icon,key]) => {
+          const label = value === "library" ? translateText(key, locale) + (libraryFigures.length ? ` (${libraryFigures.length})` : "") : t(locale, key as "allSciences");
+          return <button type="button" key={value} className={scope===value ? "active" : undefined} aria-pressed={scope===value} aria-label={label} title={label} onClick={() => setScope(value)}><Icon aria-hidden="true" /><span>{value === "all" ? t(locale,"all") : value === "library" ? translateText("Library", locale) : label}</span></button>;
+        })}
       </div>
-    </details>
+    </div>
+    <div className="asset-tool-row" aria-label={t(locale,"scientificDrawing")} role="toolbar">
+      {([["cell",CircleDotDashed,"cellTool"],["membrane",Waves,"membraneTool"]] as const).map(([kind,Icon,key]) => tool(kind, t(locale,key), Icon, () => void onInsertScientific(kind), "add-scientific-"+kind))}
+      {onDrawMembrane && ([[2, "Membrane brush"], [1, "Simple membrane brush"]] as const).map(([tails, label]) =>
+        tool("brush-" + tails, translateText(label, locale), tails === 2 ? Brush : Waves, () => onDrawMembrane(tails), "draw-membrane-" + tails,
+          translateText(label, locale) + " — " + translateText("Drag on the page to draw a membrane. End where you started for a closed ring.", locale)))}
+      {([["dna",Dna,"dnaTool"],["panel",PanelTop,"panelTool"],["scale-bar",Ruler,"scaleBarTool"]] as const).map(([kind,Icon,key]) => tool(kind, t(locale,key), Icon, () => void onInsertScientific(kind), "add-scientific-"+kind))}
+      {tool("chart", dataText(locale,"createPlot"), BarChart3, onCreateChart, "create-chart")}
+    </div>
+    {scope === "all" && (science || showAllDrawings) && <nav className="library-breadcrumb" aria-label={t(locale,"libraryBreadcrumb")}>
+      <button type="button" aria-label={t(locale,"back")} onClick={() => {
+        if (subcategory) moveLocation(scienceId,"",false,"category-"+subcategoryId);
+        else moveLocation("","",false,"science-"+scienceId);
+      }}><ChevronLeft /></button>
+      <button type="button" onClick={() => moveLocation("","",false,"science-"+scienceId)}>{t(locale,"allSciences")}</button>
+      {science && <><span>/</span><button type="button" onClick={() => moveLocation(scienceId,"",false,"category-"+subcategoryId)}>{scienceLabel(scienceId, locale)}</button></>}
+      {subcategory && <><span>/</span><span aria-current="page">{subcategoryLabel(scienceId, subcategoryId, locale)}</span></>}
+    </nav>}
     {activeFilters.length > 0 && <div className="active-library-filters">{activeFilters.map(key => <button type="button" key={key} onClick={() => updateFilter({[key]:key==="attribution" || key==="shareAlike" ? "all" : ""})}>{t(locale,key === "provider" ? "source" : key)}: {filters[key]} ×</button>)}<button type="button" onClick={clearFilters}>{t(locale,"clearFilters")}</button></div>}
     {error && <p role="alert" className="asset-error">{error}</p>}
     <div ref={resultsRef} className="asset-results" tabIndex={-1} aria-busy={deferredFilters !== filters}
       onScroll={event => { if (!resultsPending) scrollPositions.current.set(viewKey, event.currentTarget.scrollTop); }}>
-      <div className="asset-result-summary" aria-live="polite"><span>{translateText('conceptCount',locale,{count:new Set(results.map(asset=>getAssetClassification(asset.id)?.conceptId ?? asset.id)).size})} · {translateText('drawingCount',locale,{count:results.length})}</span></div>
+      {scope === "library" ? (libraryFigures.length ? <ul className="library-figure-grid">{libraryFigures.map(figure => <li key={figure.id}>
+        <button type="button" disabled={!canInsertFigure} aria-label={translateText("Insert {{title}}", locale, { title: figure.title })}
+          title={translateText("Insert {{title}}", locale, { title: figure.title })} onClick={() => onInsertFigure?.(figure.id)}>
+          {figure.thumbnail ? <img src={figure.thumbnail} alt="" /> : <span className="figure-thumbnail" aria-hidden="true" />}
+          <span>{figure.title}</span>
+        </button></li>)}</ul>
+        : <p className="library-figures-note">{translateText("Select objects and choose Save selection to Library to keep them here.", locale)}</p>) : <>
+      <div className="asset-result-summary"><span aria-live="polite">{translateText('conceptCount',locale,{count:new Set(results.map(asset=>getAssetClassification(asset.id)?.conceptId ?? asset.id)).size})} · {translateText('drawingCount',locale,{count:results.length})}</span>
+        <div className="tile-size" role="radiogroup" aria-label={translateText("Thumbnail size", locale)}>
+        {(["s","m","l"] as const).map(size => <button type="button" key={size} role="radio" aria-checked={tileSize === size}
+          aria-label={translateText(size === "s" ? "Small thumbnails" : size === "m" ? "Medium thumbnails" : "Large thumbnails", locale)} onClick={() => chooseTileSize(size)}>{size.toUpperCase()}</button>)}
+      </div></div>
       {!gallery ? <div className="science-navigation">
         {!science && <button type="button" className="science-row" data-navigation-id="all-drawings" onClick={() => setShowAllDrawings(true)}><Library className="science-navigation-icon" aria-hidden="true" /><span>{t(locale,"allDrawings")}</span><ChevronRight aria-hidden="true" /></button>}
         {science ? science.subcategories.filter(category => classificationCounts(libraryClassification,science.id,category.id).drawings > 0)
@@ -204,23 +241,9 @@ export function AssetsPanel({ active, locale, filters, setFilters, onAdd, onInse
         <button type="button" onClick={clearFilters}>{t(locale,"clearFilters")}</button>
         {science && scope === "all" && <button type="button" onClick={() => { moveLocation("","",true); updateFilter({scienceId:"",subcategoryId:"",queryScope:"all"}); }}>{t(locale,"clearLocation")}</button>}
       </div>}
+      </>}
+      <p className="asset-pack-note">{t(locale,"libraryLicenseNote")}</p>
     </div>
-    {onInsertFigure && <details className="science-tools library-figures"><summary><span>{translateText("Your Library", locale)}{libraryFigures.length ? ` (${libraryFigures.length})` : ""}</span><ChevronDown /></summary>
-      {libraryFigures.length ? <ul className="library-figure-grid">{libraryFigures.map(figure => <li key={figure.id}>
-        <button type="button" disabled={!canInsertFigure} aria-label={translateText("Insert {{title}}", locale, { title: figure.title })}
-          title={translateText("Insert {{title}}", locale, { title: figure.title })} onClick={() => onInsertFigure(figure.id)}>
-          {figure.thumbnail ? <img src={figure.thumbnail} alt="" /> : <span className="figure-thumbnail" aria-hidden="true" />}
-          <span>{figure.title}</span>
-        </button></li>)}</ul>
-        : <p className="library-figures-note">{translateText("Select objects and choose Save selection to Library to keep them here.", locale)}</p>}
-    </details>}
-    <details className="science-tools"><summary><span>{t(locale,"scientificDrawing")}</span><ChevronDown /></summary><div className="science-tool-grid">
-      {([["cell",CircleDotDashed,"cellTool"],["membrane",Waves,"membraneTool"],["dna",Dna,"dnaTool"],["panel",PanelTop,"panelTool"],["scale-bar",Ruler,"scaleBarTool"]] as const).map(([kind,Icon,key]) =>
-        <button type="button" key={kind} onClick={() => void onInsertScientific(kind)} data-testid={"add-scientific-"+kind}><Icon aria-hidden="true" /><span>{t(locale,key)}</span></button>)}
-      <button type="button" onClick={onCreateChart} data-testid="create-chart"><BarChart3 /><span>{dataText(locale,"createPlot")}</span></button>
-    </div></details>
-    <p className="asset-pack-note">{t(locale,"libraryLicenseNote")}</p>
-    <button type="button" className="import-button" onClick={onRequestFile ?? (() => fileInputRef.current?.click())}><Upload aria-hidden="true" />{t(locale,"importLocalSvg")}</button>
     <input ref={fileInputRef} className="visually-hidden" type="file" accept="image/svg+xml,.svg" onChange={onFile} />
     {detailsAsset && <AssetDetails asset={detailsAsset} variants={variantAssets} locale={locale} returnFocus={detailsReturnFocus.current} pending={pendingAssets.has(detailsAsset.id)} onSelect={setDetailsAsset} onInsert={() => void insertAsset(detailsAsset)} onClose={() => setDetailsAsset(null)} />}
   </div>;

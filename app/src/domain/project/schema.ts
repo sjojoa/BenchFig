@@ -186,6 +186,11 @@ export const repeatArrangementSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("grid"), rows: z.number().int().min(1).max(32), columns: z.number().int().min(1).max(32), spacingX: coordinate, spacingY: coordinate }).strict(),
   z.object({ kind: z.literal("radial"), count: z.number().int().min(1).max(200), radius: z.number().finite().min(0).max(INPUT_LIMITS.coordinate),
     startAngle: z.number().finite().min(-360_000).max(360_000), endAngle: z.number().finite().min(-360_000).max(360_000) }).strict(),
+  // Copies every `spacing` px along a drawn path (points relative to the first copy), turned to follow it.
+  z.object({ kind: z.literal("path"), points: z.array(z.tuple([coordinate, coordinate])).min(2).max(2000),
+    spacing: z.number().finite().min(1).max(INPUT_LIMITS.coordinate), closed: z.boolean(),
+    // Distances along the path of copies removed from the middle (left as gaps).
+    gaps: z.array(z.number().finite().min(0).max(1e7)).max(400).optional() }).strict(),
 ]);
 export type RepeatArrangement = z.infer<typeof repeatArrangementSchema>;
 const tintSchema = z.object({ color: paint, ref: styleId.optional() }).strict();
