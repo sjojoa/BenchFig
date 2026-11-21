@@ -340,3 +340,17 @@ test('a drawn membrane can be extended from either end and have lipids erased at
   assert.equal(after.length, around.length - 1);
   assert.ok(after.every(position => around.some(other => { const [a, b] = position.split(',').map(Number), [c, d] = other.split(',').map(Number); return Math.hypot(a - c, b - d) <= 1.5; })));
 });
+
+test('every path brush draws a valid repeat along a curve and as a ring', async () => {
+  const { PATH_BRUSHES, PATH_BRUSH_KINDS, brushAlongPath } = await import('../app/src/domain/scientific/elements.ts');
+  const curve = Array.from({ length: 40 }, (_, i) => [100 + i * 10, 300 + 60 * Math.sin(i / 8)]);
+  const ring = Array.from({ length: 48 }, (_, i) => [400 + 150 * Math.cos(i / 48 * 2 * Math.PI), 300 + 150 * Math.sin(i / 48 * 2 * Math.PI)]);
+  for (const kind of PATH_BRUSH_KINDS) {
+    const open = brushAlongPath(kind, curve, false), closed = brushAlongPath(kind, ring, true);
+    const project = parseProject({ ...createProject('custom', { width: 800, height: 600 }), objects: [open, closed] });
+    assert.equal(project.objects[0].name, PATH_BRUSHES[kind].name, kind);
+    assert.equal(project.objects[0].arrangement.spacing, PATH_BRUSHES[kind].spacing, kind + ' keeps its own spacing on a short stroke');
+    assert.ok(repeatPlacements(project.objects[1].arrangement).length >= 2, kind + ' ring has copies');
+    assert.equal(brushAlongPath(kind, [[0, 0], [PATH_BRUSHES[kind].spacing - 1, 0]], false), null, kind + ': a stroke shorter than one copy draws nothing');
+  }
+});

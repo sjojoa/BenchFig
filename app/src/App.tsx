@@ -1694,7 +1694,7 @@ export function App() {
                 setFilters={setFilters}
                 onAdd={addAsset}
                 onInsertScientific={(kind) => { dispatch("command-add-scientific", { kind }); }}
-                onDrawMembrane={(tails) => { dispatch("command-draw-membrane", { tails }); }}
+                onDrawBrush={(brush) => { dispatch("command-draw-brush", { brush }); }}
                 onCreateChart={() => openPlot()}
                 onFile={(event) => void handleSvgFile(event)}
                 onRequestFile={

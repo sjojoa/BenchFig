@@ -20,7 +20,7 @@ import {
   type TPointerEvent,
 } from "fabric";
 import { checkReparent, replaceObject } from "../domain/project/tree";
-import { membraneAlongPath } from "../domain/scientific/elements";
+import { brushAlongPath, type PathBrushKind } from "../domain/scientific/elements";
 import { repeatPlacements, tintTree } from "../domain/project/semantic";
 import { editPathRepeat, expandInPlace, insertInstance, instanceCount, makeComponent, makeRepeat, redefineComponent, setInstanceTint, updateRepeat } from "../domain/project/components";
 import { figureFromObjects, fragmentOf, insertFigure, mergeFragment } from "../domain/project/transfer";
@@ -2033,16 +2033,16 @@ export class FabricEditor {
     this.canvas.requestRenderAll();
   }
 
-  /** One freehand stroke on the page becomes a lipid bilayer along it; Escape cancels. */
-  drawMembrane(tails: 1 | 2 = 2) {
+  /** One freehand stroke on the page becomes the brush's drawing repeated along it; Escape cancels. */
+  drawBrush(kind: PathBrushKind = "membrane") {
     if (!this.#begin()) return;
     this.canvas.discardActiveObject();
     this.#freehand("#0F3D4C", 2, points => {
       // A stroke that ends near where it began closes into a ring (a cell outline).
       const [start, end] = [points[0], points.at(-1)];
       const closed = !!start && !!end && points.length > 8 && Math.hypot(end[0] - start[0], end[1] - start[1]) < 24;
-      const membrane = membraneAlongPath(closed ? points.slice(0, -1) : points, closed, tails);
-      if (membrane) this.addProjectObject(membrane).catch(error => this.#onError(error));
+      const drawing = brushAlongPath(kind, closed ? points.slice(0, -1) : points, closed);
+      if (drawing) this.addProjectObject(drawing).catch(error => this.#onError(error));
     });
   }
 
@@ -2057,7 +2057,7 @@ export class FabricEditor {
       const local = points.map(([x, y]) => { const point = new Point(x, y).transform(toLocal); return [point.x, point.y] as [number, number]; });
       this.changeDocument(project => {
         const change = editPathRepeat(project, id, mode, local);
-        return { project: change.project, label: mode === "erase" ? "Erase lipids" : "Extend membrane", select: change.removed ? [] : [id] };
+        return { project: change.project, label: mode === "erase" ? "Erase parts" : "Extend", select: change.removed ? [] : [id] };
       }).catch(error => this.#onError(error));
     });
   }

@@ -158,18 +158,70 @@ function membrane(x: number, y: number): ProjectObject {
     source: pair, arrangement: { kind: "linear", count: 10, spacingX: 26, spacingY: 0 } };
 }
 
-/** A bilayer drawn along page `points` (a brush stroke): two-tailed lipids every 18 px (one-tailed every 26 px),
- * wider apart if the path would need over 200 copies. */
-export function membraneAlongPath(points: [number, number][], closed: boolean, tails: 1 | 2 = 2): ProjectObject | null {
-  const minimum = tails === 2 ? 18 : 26;
+// Path brushes: one small drawing repeated along a freehand stroke, turned to follow it.
+// Each is drawn along x (the stroke's direction) and `spacing` px long, so neighbours join.
+const filled = (object: ProjectObject, fill: string, stroke: string | null, strokeWidth = 1): ProjectObject =>
+  ({ ...object, fill, stroke, strokeWidth: stroke ? strokeWidth : 0 });
+
+function dnaTurn() {
+  // One helical turn: two backbones crossing twice, with base-pair rungs between them.
+  const period = 48, amplitude = 13, steps = 12, parts: ProjectObject[] = [];
+  const y = (x: number, sign: number) => sign * amplitude * Math.sin(2 * Math.PI * (x + period / 2) / period);
+  for (const x of [-18, -6, 6, 18]) parts.push(segment("Base pair", x, y(x, 1), x, y(x, -1), "#9AA5AB", 1.6));
+  for (const [sign, color] of [[1, "#0072B2"], [-1, "#D55E00"]] as const)
+    for (let i = 0; i < steps; i++) {
+      const x1 = -period / 2 + i * period / steps, x2 = x1 + period / steps;
+      parts.push(segment(sign > 0 ? "Strand 1" : "Strand 2", x1, y(x1, sign), x2, y(x2, sign), color, 2.4));
+    }
+  return group("DNA turn", 0, 0, period, amplitude * 2, parts);
+}
+
+const actinPair = () => group("Actin subunits", 0, 0, 13, 15, [
+  filled(ellipse("Actin", -2.5, -3.6, 8.5, 8.5), "#9CCC65", "#558B2F"),
+  filled(ellipse("Actin", 2.5, 3.6, 8.5, 8.5), "#9CCC65", "#558B2F"),
+]);
+
+function tubulinColumns() {
+  // Two columns of a microtubule's side view: alpha and beta tubulin alternate along its length.
+  const parts: ProjectObject[] = [];
+  for (const [x, fill] of [[-3.75, "#4DB6AC"], [3.75, "#B2DFDB"]] as const)
+    for (const y of [-10.5, -3.5, 3.5, 10.5]) parts.push(filled(ellipse("Tubulin", x, y, 7.2, 6.6), fill, "#00796B", 0.8));
+  return group("Tubulin dimers", 0, 0, 15, 28, parts);
+}
+
+const epithelialCell = () => group("Epithelial cell", 0, 0, 30, 46, [
+  { ...filled(rect("Cell", 0, 0, 30, 46), "#FBE3E0", "#C98B86", 1.2), cornerRadius: 4 } as ProjectObject,
+  filled(ellipse("Nucleus", 0, 6, 12, 14), "#9C6FB6", "#6E4A85", 0.8),
+]);
+
+export const PATH_BRUSHES = {
+  membrane: { name: "Phospholipid bilayer", spacing: 18, source: () => twoTailLipidPair(0, 0) },
+  "membrane-simple": { name: "Phospholipid bilayer", spacing: 26, source: () => lipidPair(0, 0) },
+  dna: { name: "DNA strand", spacing: 48, source: dnaTurn },
+  actin: { name: "Actin filament", spacing: 10, source: actinPair },
+  microtubule: { name: "Microtubule", spacing: 15, source: tubulinColumns },
+  epithelium: { name: "Cell layer", spacing: 30, source: epithelialCell },
+  beads: { name: "Beaded line", spacing: 14, source: () => filled(ellipse("Bead", 0, 0, 10, 10), "#78909C", "#455A64") },
+  dashes: { name: "Dashed line", spacing: 16, source: () => line("Dash", 0, 0, 10, 0, "#455A64", 2) },
+} as const satisfies Record<string, { name: string; spacing: number; source: () => ProjectObject }>;
+export type PathBrushKind = keyof typeof PATH_BRUSHES;
+export const PATH_BRUSH_KINDS = Object.keys(PATH_BRUSHES) as PathBrushKind[];
+
+/** A brush drawing repeated along page `points` (a stroke), spaced wider if the path would need over 200 copies. */
+export function brushAlongPath(kind: PathBrushKind, points: [number, number][], closed: boolean): ProjectObject | null {
+  const brush = PATH_BRUSHES[kind];
   const length = points.slice(1).reduce((sum, [x, y], index) => sum + Math.hypot(x - points[index]![0], y - points[index]![1]), 0)
     + (closed ? Math.hypot(points[0]![0] - points.at(-1)![0], points[0]![1] - points.at(-1)![1]) : 0);
-  if (points.length < 2 || length < minimum) return null;
-  const spacing = Math.max(minimum, length / (REPEAT_LIMITS.count - 1));
+  if (points.length < 2 || length < brush.spacing) return null;
+  const spacing = Math.max(brush.spacing, length / (REPEAT_LIMITS.count - 1));
   const [x0, y0] = points[0]!, next = points.find(([x, y]) => Math.hypot(x - x0, y - y0) > 0)!;
-  const pair = { ...(tails === 2 ? twoTailLipidPair : lipidPair)(0, 0), angle: Math.atan2(next[1] - y0, next[0] - x0) * 180 / Math.PI };
-  return repeatAlongPath(pair, "Phospholipid bilayer", points, closed, spacing);
+  const source = { ...brush.source(), angle: Math.atan2(next[1] - y0, next[0] - x0) * 180 / Math.PI };
+  return repeatAlongPath(source, brush.name, points, closed, spacing);
 }
+
+/** A bilayer along a stroke: two-tailed lipids (or one-tailed, `tails` 1). */
+export const membraneAlongPath = (points: [number, number][], closed: boolean, tails: 1 | 2 = 2) =>
+  brushAlongPath(tails === 2 ? "membrane" : "membrane-simple", points, closed);
 
 // A 96-well plate: one well repeated 8 × 12 inside a plate outline.
 function wellPlate(x: number, y: number): ProjectObject {

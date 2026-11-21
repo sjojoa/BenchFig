@@ -3,7 +3,7 @@ import type { UiKey } from "../i18n/runtime";
 import type { FabricEditor, SelectionSnapshot } from "./FabricEditor";
 import { SHAPE_IDS } from "../domain/shapes/registry";
 import type { ShapeId } from "../domain/shapes/registry";
-import type { ScientificElementKind } from "../domain/scientific/elements";
+import { PATH_BRUSH_KINDS, type PathBrushKind, type ScientificElementKind } from "../domain/scientific/elements";
 import type { ContextBarMode, ProofView } from "../domain/preferences/preferences";
 import { lineEndsSchema, repeatArrangementSchema, strokeStyleSchema, type RepeatArrangement } from "../domain/project/schema";
 
@@ -126,7 +126,7 @@ export interface CommandEditor {
   addLine(kind?: "line" | "connector"): void;
   addShape(shapeId: ShapeId): Promise<void>;
   addScientificElement(kind: ScientificElementKind): Promise<void>;
-  drawMembrane(tails: 1 | 2): void;
+  drawBrush(kind: PathBrushKind): void;
   editPathRepeat(mode: "extend" | "erase"): void;
   copy(): void;
   paste(): Promise<void>;
@@ -473,15 +473,15 @@ export const COMMANDS: readonly EditorCommand[] = [
   define({ id: "command-add-scientific", label: "Add scientific element", group: "create", scope: "editor", history: "step",
     params: z.object({ kind: z.enum(scientificKinds) }).strict(),
     run: (context, { kind }) => context.editor()?.addScientificElement(kind) }),
-  define({ id: "command-draw-membrane", label: "Draw membrane", description: "Draw a lipid bilayer along a freehand stroke",
-    group: "create", scope: "editor", keywords: ["brush", "bilayer", "lipid", "freehand", "scientific"], palette: true,
-    params: z.object({ tails: z.union([z.literal(1), z.literal(2)]).default(2) }).strict(),
-    history: "none", run: (context, { tails }) => context.editor()?.drawMembrane(tails) }),
-  define({ id: "command-extend-path", label: "Extend membrane", description: "Draw from either end of the selected membrane to lengthen it",
+  define({ id: "command-draw-brush", label: "Draw with brush", description: "Draw a membrane, DNA, filament or cell layer along a freehand stroke",
+    group: "create", scope: "editor", keywords: ["brush", "bilayer", "lipid", "membrane", "dna", "actin", "microtubule", "epithelium", "freehand", "scientific"], palette: true,
+    params: z.object({ brush: z.enum(PATH_BRUSH_KINDS as [PathBrushKind, ...PathBrushKind[]]).default("membrane") }).strict(),
+    history: "none", run: (context, { brush }) => context.editor()?.drawBrush(brush) }),
+  define({ id: "command-extend-path", label: "Extend", description: "Draw from either end of the selected brush drawing to lengthen it",
     group: "arrange", scope: "editor", keywords: ["brush", "lengthen", "membrane"], palette: true, params: none, history: "none",
     enabled: state => state.selection?.kind === "repeat" && state.selection.count === 1 ? unlocked(state) : COMMAND_REASONS.needsRepeat,
     run: context => context.editor()?.editPathRepeat("extend") }),
-  define({ id: "command-erase-path", label: "Erase lipids", description: "Drag over copies in the selected membrane to remove them",
+  define({ id: "command-erase-path", label: "Erase parts", description: "Drag over the selected brush drawing to remove parts of it",
     group: "arrange", scope: "editor", keywords: ["brush", "shorten", "gap", "membrane", "delete"], palette: true, params: none, history: "none",
     enabled: state => state.selection?.kind === "repeat" && state.selection.count === 1 ? unlocked(state) : COMMAND_REASONS.needsRepeat,
     run: context => context.editor()?.editPathRepeat("erase") }),

@@ -1031,5 +1031,19 @@
   "Medium thumbnails": "Medium thumbnails",
   "Large thumbnails": "Large thumbnails",
   "Resize panel": "Resize panel",
-  "Drag to resize. Double-click to reset.": "Drag to resize. Double-click to reset."
+  "Drag to resize. Double-click to reset.": "Drag to resize. Double-click to reset.",
+  "Draw with brush": "Draw with brush",
+  "Draw a membrane, DNA, filament or cell layer along a freehand stroke": "Draw a membrane, DNA, filament or cell layer along a freehand stroke",
+  "Extend": "Extend",
+  "Draw from either end of the selected brush drawing to lengthen it": "Draw from either end of the selected brush drawing to lengthen it",
+  "Erase parts": "Erase parts",
+  "Drag over the selected brush drawing to remove parts of it": "Drag over the selected brush drawing to remove parts of it",
+  "Brushes": "Brushes",
+  "Drag on the page to draw. End where you started for a closed ring.": "Drag on the page to draw. End where you started for a closed ring.",
+  "DNA brush": "DNA brush",
+  "Actin filament brush": "Actin filament brush",
+  "Microtubule brush": "Microtubule brush",
+  "Cell layer brush": "Cell layer brush",
+  "Beaded line brush": "Beaded line brush",
+  "Dashed line brush": "Dashed line brush"
 }

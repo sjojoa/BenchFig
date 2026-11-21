@@ -1,4 +1,4 @@
-import { BarChart3, Brush, ChevronLeft, ChevronRight, CircleDotDashed, Clock3, Dna, FolderHeart, Library, PanelTop, Ruler, Search, SlidersHorizontal, Star, Upload, Waves, X } from "lucide-react";
+import { BarChart3, type LucideIcon, ChevronLeft, ChevronRight, CircleDotDashed, Clock3, Dna, FolderHeart, Library, PanelTop, Ruler, Search, SlidersHorizontal, Star, Upload, Waves, X } from "lucide-react";
 import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { seedCatalog } from "../../assets/catalog";
 import { getAssetClassification, libraryClassification } from "../../assets/classification";
@@ -8,7 +8,8 @@ import { IconButton } from "../../components/ui/IconButton";
 import { assetLibraryChangeEvent, loadAssetLibraryState, saveAssetLibraryState, toggleFavorite } from "../../domain/assets/libraryState";
 import { searchAssets, type AssetFilters } from "../../domain/assets/search";
 import type { AssetMetadata } from "../../domain/assets/schema";
-import type { ScientificElementKind } from "../../domain/scientific/elements";
+import { PATH_BRUSH_KINDS, type PathBrushKind, type ScientificElementKind } from "../../domain/scientific/elements";
+import { BrushIcon, BRUSH_LABELS } from "./BrushIcon";
 import { t, dataText, type Locale } from "../../i18n/messages";
 import { scienceLabel, subcategoryLabel } from '../../i18n/taxonomy';
 import { translateText } from '../../i18n/runtime';
@@ -33,7 +34,7 @@ interface AssetsPanelProps {
   locale: Locale; filters: AssetFilters; setFilters: (filters: AssetFilters) => void;
   onAdd: (asset: AssetMetadata) => void | Promise<void>;
   onInsertScientific: (kind: ScientificElementKind) => void | Promise<void>;
-  onDrawMembrane?: (tails: 1 | 2) => void;
+  onDrawBrush?: (brush: PathBrushKind) => void;
   onCreateChart: () => void; onFile: (event: ChangeEvent<HTMLInputElement>) => void;
   onRequestFile?: () => void; onRevealSearch?: () => void;
   /** The figures filed in the Library folder, with their thumbnails when stored. */
@@ -42,7 +43,7 @@ interface AssetsPanelProps {
   onInsertFigure?: (id: string) => void;
 }
 
-export function AssetsPanel({ active, locale, filters, setFilters, onAdd, onInsertScientific, onDrawMembrane, onCreateChart, onFile, onRequestFile, onRevealSearch,
+export function AssetsPanel({ active, locale, filters, setFilters, onAdd, onInsertScientific, onDrawBrush, onCreateChart, onFile, onRequestFile, onRevealSearch,
   libraryFigures = [], canInsertFigure = false, onInsertFigure }: AssetsPanelProps) {
   const names = useAssetNames();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -158,7 +159,7 @@ export function AssetsPanel({ active, locale, filters, setFilters, onAdd, onInse
   const activeFilters = (["provider","license","kind","style","attribution","shareAlike"] as const).filter(key => filters[key] && filters[key] !== "all");
   const variantAssets = detailsAsset ? seedCatalog.filter(asset => getAssetClassification(asset.id)?.conceptId === getAssetClassification(detailsAsset.id)?.conceptId) : [];
 
-  const tool = (key: string, label: string, Icon: typeof Brush, onClick: () => void, testId: string, hint = label) =>
+  const tool = (key: string, label: string, Icon: LucideIcon, onClick: () => void, testId: string, hint = label) =>
     <button type="button" key={key} className="asset-tool" onClick={onClick} data-testid={testId} aria-label={label} title={hint}><Icon aria-hidden="true" /></button>;
   return <div className="left-panel science-assets-panel" data-tile-size={tileSize} onKeyDown={event => { if (event.key.startsWith("Arrow")) event.stopPropagation(); }}>
     <h2 className="visually-hidden">{t(locale,"assets")}</h2>
@@ -195,12 +196,14 @@ export function AssetsPanel({ active, locale, filters, setFilters, onAdd, onInse
     </div>
     <div className="asset-tool-row" aria-label={t(locale,"scientificDrawing")} role="toolbar">
       {([["cell",CircleDotDashed,"cellTool"],["membrane",Waves,"membraneTool"]] as const).map(([kind,Icon,key]) => tool(kind, t(locale,key), Icon, () => void onInsertScientific(kind), "add-scientific-"+kind))}
-      {onDrawMembrane && ([[2, "Membrane brush"], [1, "Simple membrane brush"]] as const).map(([tails, label]) =>
-        tool("brush-" + tails, translateText(label, locale), tails === 2 ? Brush : Waves, () => onDrawMembrane(tails), "draw-membrane-" + tails,
-          translateText(label, locale) + " — " + translateText("Drag on the page to draw a membrane. End where you started for a closed ring.", locale)))}
       {([["dna",Dna,"dnaTool"],["panel",PanelTop,"panelTool"],["scale-bar",Ruler,"scaleBarTool"]] as const).map(([kind,Icon,key]) => tool(kind, t(locale,key), Icon, () => void onInsertScientific(kind), "add-scientific-"+kind))}
       {tool("chart", dataText(locale,"createPlot"), BarChart3, onCreateChart, "create-chart")}
     </div>
+    {onDrawBrush && <div className="asset-tool-row asset-brush-row" role="toolbar" aria-label={translateText("Brushes", locale)}>
+      {PATH_BRUSH_KINDS.map(kind => <button type="button" key={kind} className="asset-tool" data-testid={"draw-brush-" + kind}
+        aria-label={translateText(BRUSH_LABELS[kind], locale)} title={translateText(BRUSH_LABELS[kind], locale) + " — " + translateText("Drag on the page to draw. End where you started for a closed ring.", locale)}
+        onClick={() => onDrawBrush(kind)}><BrushIcon kind={kind} /></button>)}
+    </div>}
     {scope === "all" && (science || showAllDrawings) && <nav className="library-breadcrumb" aria-label={t(locale,"libraryBreadcrumb")}>
       <button type="button" aria-label={t(locale,"back")} onClick={() => {
         if (subcategory) moveLocation(scienceId,"",false,"category-"+subcategoryId);

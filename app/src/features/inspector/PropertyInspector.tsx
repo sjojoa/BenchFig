@@ -185,10 +185,10 @@ export function PropertyInspector({
               {arrangement.kind === "path" ? <>
                 <NumberField label={uiText("Spacing")} value={arrangement.spacing} min={1} historyLabel="Change repeat" onChange={spacing => set({ spacing })} />
                 <label className="repeat-closed"><input type="checkbox" checked={arrangement.closed} onChange={event => set({ closed: event.target.checked })} />{uiText("Closed path")}</label>
-                <button type="button" className="button" disabled={arrangement.closed} title={uiText("Draw from either end of the selected membrane to lengthen it")}
-                  onClick={() => commands.run("command-extend-path")}>{uiText("Extend membrane")}</button>
-                <button type="button" className="button" title={uiText("Drag over copies in the selected membrane to remove them")}
-                  onClick={() => commands.run("command-erase-path")}>{uiText("Erase lipids")}</button>
+                <button type="button" className="button" disabled={arrangement.closed} title={uiText("Draw from either end of the selected brush drawing to lengthen it")}
+                  onClick={() => commands.run("command-extend-path")}>{uiText("Extend")}</button>
+                <button type="button" className="button" title={uiText("Drag over the selected brush drawing to remove parts of it")}
+                  onClick={() => commands.run("command-erase-path")}>{uiText("Erase parts")}</button>
               </> : arrangement.kind === "grid" ? <>
                 <NumberField label={uiText("Rows")} value={arrangement.rows} length={false} integer min={1} max={32} historyLabel="Change repeat" onChange={rows => set({ rows })} />
                 <NumberField label={uiText("Columns")} value={arrangement.columns} length={false} integer min={1} max={32} historyLabel="Change repeat" onChange={columns => set({ columns })} />
