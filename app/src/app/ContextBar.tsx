@@ -1,6 +1,6 @@
 import { uiText } from "../i18n/runtime";
 import {
-  AlignCenterHorizontal, AlignHorizontalSpaceAround, ChartNoAxesCombined, ClipboardPaste, CircleDashed, Copy, Crop, EyeOff, FlipHorizontal2,
+  Atom, AlignCenterHorizontal, AlignHorizontalSpaceAround, ChartNoAxesCombined, ClipboardPaste, CircleDashed, Copy, Crop, EyeOff, FlipHorizontal2,
   FlipVertical2, Group, Lock, Minus, MoreHorizontal, PanelRight, Paintbrush, PenTool, Pin, PinOff, Plus, RefreshCw, Trash2, Ungroup, Unlock, ZoomIn,
 } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type KeyboardEvent, type ReactNode, type RefObject } from "react";
@@ -33,7 +33,8 @@ function actionsFor(selection: SelectionSnapshot, editPlot: string): Action[] {
   if (selection.count > 1) {
     actions.push({ key: "group", command: "command-group", label: "Group selection", icon: <Group /> },
       { key: "space", command: "command-distribute", params: { axis: "horizontal", mode: "edges" }, label: "Space evenly", icon: <AlignHorizontalSpaceAround /> });
-  } else if (selection.kind === "svg") actions.push({ key: "artwork", command: "command-edit-artwork", label: "Edit artwork", icon: <PenTool /> });
+  } else if (selection.kind === "svg" && selection.structure) actions.push({ key: "structure", command: "command-structure", label: "Edit structure", icon: <Atom /> });
+  else if (selection.kind === "svg") actions.push({ key: "artwork", command: "command-edit-artwork", label: "Edit artwork", icon: <PenTool /> });
   else if (selection.kind === "plot") actions.push({ key: "plot", command: "command-edit-plot", label: null, text: editPlot, icon: <ChartNoAxesCombined /> });
   else if (selection.kind === "image") actions.push(
     { key: "crop", command: "command-reset-crop", label: "Reset crop", icon: <Crop /> },

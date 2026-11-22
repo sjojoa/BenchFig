@@ -1,6 +1,7 @@
 import { translateText, uiText } from "../../i18n/runtime";
 import { GelControls } from "./GelControls";
 import {
+  Atom,
   AlignCenterHorizontal,
   AlignCenterVertical,
   AlignEndHorizontal,
@@ -162,7 +163,12 @@ export function PropertyInspector({
             onChange={(event) => onUpdate({ name: event.currentTarget.value })}
           />
         </FormField>
-        {selection.kind === "svg" && selection.count === 1 && <>
+        {selection.kind === "svg" && selection.count === 1 && selection.structure && <>
+          <button type="button" className="button primary edit-artwork-entry" disabled={selection.locked} onClick={() => commands.run("command-structure")}>
+            <Atom size={16} />{uiText("Edit structure")}</button>
+          <p className="artwork-hint">{uiText("Turn it, change its style or colour its parts. It scales only as a whole, so its parts keep their true sizes.")}</p>
+        </>}
+        {selection.kind === "svg" && selection.count === 1 && !selection.structure && <>
           <button type="button" className="button primary edit-artwork-entry" disabled={selection.locked} onClick={() => commands.run("command-edit-artwork")}>
             <PenTool size={16} />{uiText("Edit artwork")}</button>
           <p className="artwork-hint">{uiText("Edit individual parts, colors and geometry. You can also double-click the artwork.")}</p>

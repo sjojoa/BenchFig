@@ -156,9 +156,28 @@ const textObjectSchema = common5.extend({ kind: z.literal("text"), ...textFields
 const lineObjectSchema = common5.extend({ kind: z.literal("line"), points: linePointsSchema, ...lineExtras });
 const connectorObjectSchema = common5.extend({ kind: z.literal("connector"), ...connectorFields, ...lineExtras });
 const hexColor = z.string().regex(/^#[0-9a-f]{6}$/);
+// A protein or nucleic-acid structure drawn from a PDB entry or a local file: kept so it can be redrawn
+// in a new view, style or colouring. The drawing itself only scales as a whole.
+export const structureSpecSchema = z.object({
+  kind: z.literal("structure"),
+  source: z.discriminatedUnion("kind", [
+    z.object({ kind: z.literal("pdb"), id: z.string().regex(/^[0-9][A-Za-z0-9]{3}$/) }).strict(),
+    z.object({ kind: z.literal("file"), name: z.string().min(1).max(256) }).strict(),
+  ]),
+  style: z.enum(["cartoon", "spheres", "sticks"]),
+  color: z.enum(["chain", "rainbow", "secondary", "element", "single"]),
+  colors: z.record(z.string().max(40), hexColor).refine(map => Object.keys(map).length <= 128, "Too many structure colours."),
+  highlights: z.string().max(4000),
+  hidden: z.array(z.string().min(1).max(8)).max(500),
+  ligands: z.boolean(),
+  outline: z.boolean(),
+  rotation: z.array(z.number().finite().min(-1.0001).max(1.0001)).length(9),
+}).strict();
+export type StructureSpec = z.infer<typeof structureSpecSchema>;
 const svgObjectSchema = common5.extend({ kind: z.literal("svg"), assetId: z.string().min(1).max(128),
   // Recoloured colour families: each original colour of the drawing to the colour it is painted.
-  colorMap: z.record(hexColor, hexColor).refine(map => Object.keys(map).length <= 256, "Too many recoloured colours.").optional() });
+  colorMap: z.record(hexColor, hexColor).refine(map => Object.keys(map).length <= 256, "Too many recoloured colours.").optional(),
+  structure: structureSpecSchema.optional() });
 const shapeObjectSchema = common5.extend({ kind: z.literal("shape"), ...shapeFields });
 const imageObjectSchema = common5.extend({ kind: z.literal("image"), ...imageFields });
 const plotObjectSchema = common5.extend({ kind: z.literal('plot'), plot: plotSpecSchema });

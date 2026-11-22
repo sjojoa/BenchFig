@@ -34,7 +34,7 @@ import {
 import { KeyboardShortcutsDialog } from "./components/dialogs/KeyboardShortcutsDialog";
 import { SvgMetadataDialog } from "./components/dialogs/SvgMetadataDialog";
 import { sanitizeImportedSvg, sanitizeSvg } from "./domain/assets/sanitize";
-import { prepareImageFile } from "./domain/media/images";
+import { prepareImageFile, toStorableImage } from "./domain/media/images";
 import { preparePdfPrint, openPdfPrintDialog } from "./domain/export/printPdf";
 import { buildCreditsPackage } from "./domain/export/creditsPackage";
 import { getLicensePolicy } from "./domain/licensing/licensePolicies";
@@ -68,7 +68,8 @@ import { allPlots } from "./domain/project/semantic";
 import { browserLockEnvironment, WriterLock, type WriterState } from "./domain/storage/writerLock";
 import { ExportDialog } from "./components/dialogs/ExportDialog";
 import { StylesPanel } from "./features/styles/StylesPanel";
-import type { ExportSettings } from "./domain/project/schema";
+import type { ExportSettings, StructureSpec } from "./domain/project/schema";
+import { StructureDialog } from "./features/structure/StructureDialog";
 import { assetContentIdentity, ProjectHistory } from "./domain/project/history";
 import { readPortableProject } from "./domain/project/portable";
 import { assertFileSize, InputError, INPUT_LIMITS } from "./domain/security/input";
@@ -206,6 +207,7 @@ export function App() {
   const [pendingSvg, setPendingSvg] = useState<PendingSvg | null>(null);
   const [shortcutsDialog, setShortcutsDialog] = useState(false);
   const [dataDialog, setDataDialog] = useState<{ documentId: string; dataset?: Dataset; readOnly?: boolean; file?: File } | null>(null);
+  const [structureDialog, setStructureDialog] = useState<{ documentId: string; id?: string; spec?: StructureSpec } | null>(null);
   const [plotDialog, setPlotDialog] = useState<{ documentId: string; target?: Extract<ProjectObject, { kind: 'plot' }>; datasetId?: string } | null>(null);
   const [artworkTarget, setArtworkTarget] = useState<ArtworkTarget | null>(null);
   const [commandPalette, setCommandPalette] = useState(false);
@@ -422,7 +424,7 @@ export function App() {
     if (!editor) return;
     const documentId = editor.getProject().metadata.id;
     try {
-      const image = await prepareImageFile(file);
+      const image = await prepareImageFile(await toStorableImage(file));
       // A preparation that completes during a switch is dropped: while the next figure is staged, the
       // editor still reports this one, but an insertion started then would land in the next figure.
       if (switchActive.current || editorRef.current !== editor || editor.getProject().metadata.id !== documentId) return;
@@ -1218,7 +1220,7 @@ export function App() {
   // other keys only when their command runs. The artwork, data and plot editors own the keyboard.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (editorProcessingRef.current || artworkTarget || dataDialog || plotDialog) return;
+      if (editorProcessingRef.current || artworkTarget || dataDialog || plotDialog || structureDialog) return;
       const target = event.target as HTMLElement;
       const typing = target.matches("input, textarea, select") || target.isContentEditable;
       const match = findShortcut(event, typing);
@@ -1232,9 +1234,11 @@ export function App() {
     };
     // The paste event decides between a local image and the editor's internal object clipboard.
     const onPaste = (event: ClipboardEvent) => {
-      if (editorProcessingRef.current || artworkTarget || dataDialog || plotDialog || switchActive.current || figureToDelete || (event.target instanceof HTMLElement &&
+      if (editorProcessingRef.current || artworkTarget || dataDialog || plotDialog || structureDialog || switchActive.current || figureToDelete || (event.target instanceof HTMLElement &&
         (event.target.matches("input, textarea, select") || event.target.isContentEditable))) return;
-      const image = [...(event.clipboardData?.files ?? [])].find(file => file.type === "image/png" || file.type === "image/jpeg");
+      // Any image the browser can read: other apps and web pages copy PNG, TIFF, WebP or GIF; it is re-encoded if needed.
+      const files = [...(event.clipboardData?.files ?? []), ...[...(event.clipboardData?.items ?? [])].flatMap(item => item.kind === "file" ? [item.getAsFile()].filter((file): file is File => !!file) : [])];
+      const image = files.find(file => file.type === "image/png") ?? files.find(file => file.type.startsWith("image/") && file.type !== "image/svg+xml");
       if (image) { event.preventDefault(); void importImageFile(image); }
       else if (dispatchRef.current("command-paste").ok) event.preventDefault();
     };
@@ -1246,7 +1250,7 @@ export function App() {
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("paste", onPaste);
     };
-  }, [artworkTarget, importImageFile, figureToDelete, dataDialog, plotDialog]);
+  }, [artworkTarget, importImageFile, figureToDelete, dataDialog, plotDialog, structureDialog]);
 
   // Navigation is ignored while a switch owns the document, also when one starts during its save.
   const goHome = () => {
@@ -1282,6 +1286,14 @@ export function App() {
     if (!editor || switchActive.current) return;
     editor.finishTextEditing();
     setPlotDialog({ documentId: editor.getProject().metadata.id, datasetId });
+  };
+  // The selected structure drawing is redrawn; with none selected, a new structure is inserted.
+  const openStructure = () => {
+    const editor = editorRef.current;
+    if (!editor || switchActive.current) return;
+    editor.finishTextEditing();
+    const selection = editor.getSelection();
+    setStructureDialog({ documentId: editor.getProject().metadata.id, ...(selection?.count === 1 && selection.structure && !selection.locked ? { id: selection.id ?? undefined, spec: selection.structure } : {}) });
   };
   const openSelectedPlot = () => {
     const editor = editorRef.current;
@@ -1353,6 +1365,7 @@ export function App() {
     editPlot: openSelectedPlot,
     insertImage: () => { replacingImage.current = false; imageInputRef.current?.click(); },
     editArtwork: () => openArtworkEditor(),
+    openStructure,
     replaceImage: () => { replacingImage.current = true; imageInputRef.current?.click(); },
     openInspector: () => {
       setTab("properties");
@@ -1437,7 +1450,7 @@ export function App() {
       isolated: (editor?.getIsolation().length ?? 0) > 0 });
   };
 
-  const blockingDialog = Boolean(newDialog || pendingSvg || figureToDelete || artworkTarget || dataDialog || plotDialog || exportDialog);
+  const blockingDialog = Boolean(newDialog || pendingSvg || figureToDelete || artworkTarget || dataDialog || plotDialog || structureDialog || exportDialog);
   const commandState = commandStateFrom({ view, switching, editorReady, processing: editorProcessing, blockingDialog },
     { selection, canUndo: historyRef.current.canUndo || (editorRef.current?.hasUnsavedDraft() ?? false), canRedo: historyRef.current.canRedo,
       hasStyle: editorRef.current?.hasStyle() ?? false, keyObject: Boolean(selection?.keyObjectId),
@@ -1512,7 +1525,7 @@ export function App() {
       accept=".json,.obf.json,application/json"
       onChange={(event) => void openProject(event)}
     /><input ref={imageInputRef} className="visually-hidden" type="file"
-      accept="image/png,image/jpeg,.png,.jpg,.jpeg" onChange={event => {
+      accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/bmp,image/tiff,.png,.jpg,.jpeg,.webp,.gif,.avif,.bmp,.tif,.tiff" onChange={event => {
         const file = event.currentTarget.files?.[0];
         event.currentTarget.value = "";
         const replace = replacingImage.current;
@@ -1687,7 +1700,7 @@ export function App() {
         insertPlotLabel={d(locale, 'createPlot')}
       />
 
-      <div className="editor-grid" onDoubleClick={event => { if (event.target instanceof HTMLCanvasElement) { if (selection?.kind === 'plot') openSelectedPlot(); else openArtworkEditor(); } }}>
+      <div className="editor-grid" onDoubleClick={event => { if (event.target instanceof HTMLCanvasElement) { if (selection?.kind === 'plot') openSelectedPlot(); else if (selection?.structure) openStructure(); else openArtworkEditor(); } }}>
         <LeftSidebar
           locale={locale}
           tab={leftTab}
@@ -1709,6 +1722,7 @@ export function App() {
                 setFilters={setFilters}
                 onAdd={addAsset}
                 onInsertScientific={(kind) => { dispatch("command-add-scientific", { kind }); }}
+                onOpenStructure={() => { dispatch("command-structure"); }}
                 onDrawBrush={(brush) => { dispatch("command-draw-brush", { brush }); }}
                 onCreateChart={() => openPlot()}
                 onFile={(event) => void handleSvgFile(event)}
@@ -1851,6 +1865,12 @@ export function App() {
     }} />}
     {dataDialog && <ImportDataDialog locale={locale} existing={dataDialog.dataset} source={project.dataSources.find(source => source.id === dataDialog.dataset?.sourceId)} readOnly={dataDialog.readOnly} initialFile={dataDialog.file} onClose={() => setDataDialog(null)} onApply={async (source, dataset) => {
       await applyDataset(source, dataset, dataDialog.documentId);
+    }} />}
+    {structureDialog && <StructureDialog target={structureDialog.spec} onClose={() => setStructureDialog(null)} onApply={async (asset, spec) => {
+      const editor = editorRef.current;
+      if (!editor || switchActive.current || editor.getProject().metadata.id !== structureDialog.documentId) throw new InputError('structure_stale', d(locale, 'error'));
+      const done = structureDialog.id ? await editor.updateStructure(structureDialog.id, asset, spec) : await editor.addAsset(asset, undefined, spec);
+      if (done) { setStructureDialog(null); setTab('properties'); }
     }} />}
     {plotDialog && <PlotWorkflow project={project} locale={locale} target={plotDialog.target} datasetId={plotDialog.datasetId} onClose={() => setPlotDialog(null)} onApply={async (plot: PlotSpec, data) => {
       const editor = editorRef.current;

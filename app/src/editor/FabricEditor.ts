@@ -51,6 +51,7 @@ import {
   type ComponentDefinition,
   type RepeatArrangement,
   type GelSpec,
+  type StructureSpec,
   type ExportSettings,
   type Guide as RulerGuide,
   type OpenBioFigureProject,
@@ -79,6 +80,8 @@ type ManagedObject = FabricObject & {
   obfColorMap?: Record<string, string>;
   /** A group drawn from settings (a gel): the settings it is redrawn from. */
   obfGenerator?: GelSpec;
+  /** A drawing of a molecular structure: the settings it was drawn with. It scales only as a whole. */
+  obfStructure?: StructureSpec;
   obfShapeId?: ShapeId;
   obfAdjustment?: number;
   obfLabel?: string;
@@ -165,6 +168,8 @@ export interface SelectionSnapshot {
   editingPoints?: boolean;
   /** A gel's settings, when the group is drawn from them. */
   generator?: GelSpec;
+  /** A molecular structure's drawing settings, when the drawing is one. */
+  structure?: StructureSpec;
   /** A drawing's colour families, each with the colour its main shade is painted now. */
   colorFamilies?: { id: string; label: string; base: string; current: string }[];
   locked: boolean;
@@ -399,7 +404,8 @@ function serializeBase(object: ManagedObject, inWorld = false): ProjectObject {
     };
   }
   if (kind === "svg")
-    return { ...base, kind, assetId: object.obfAssetId ?? "unknown", ...(object.obfColorMap && Object.keys(object.obfColorMap).length ? { colorMap: { ...object.obfColorMap } } : {}) };
+    return { ...base, kind, assetId: object.obfAssetId ?? "unknown", ...(object.obfColorMap && Object.keys(object.obfColorMap).length ? { colorMap: { ...object.obfColorMap } } : {}),
+      ...(object.obfStructure ? { structure: structuredClone(object.obfStructure) } : {}) };
   if (kind === "shape")
     return { ...base, kind, shapeId: object.obfShapeId ?? "rectangle", adjustment: object.obfAdjustment ?? 0.4, label: object.obfLabel ?? "" };
   if (kind === 'plot') {
@@ -789,6 +795,12 @@ function drawingColorUses(drawing: FabricObject): ColorUse[] {
 }
 
 // A drawing of parsed parts, each part's parsed paints recorded.
+// A structure drawing scales only as a whole: no edge handles, which would stretch it along one axis.
+function markStructure(object: ManagedObject, spec: StructureSpec) {
+  object.obfStructure = structuredClone(spec);
+  object.setControlsVisibility({ ml: false, mr: false, mt: false, mb: false });
+}
+
 function newDrawing(parts: FabricObject[]): Group {
   const record = (object: FabricObject) => {
     if (object instanceof Group) object.getObjects().forEach(record);
@@ -902,6 +914,7 @@ async function objectFromProject(
     object = newDrawing(await loadDrawingParts(sanitizeSvg(asset.svg).svg));
     (object as ManagedObject).obfAssetId = value.assetId;
     if (value.colorMap) { (object as ManagedObject).obfColorMap = { ...value.colorMap }; applyColorMap(object, value.colorMap); }
+    if (value.structure) markStructure(object as ManagedObject, value.structure);
     if (value.fill !== null) applySvgPaint(object, {fill: value.fill});
     if (value.stroke !== null) applySvgPaint(object, {stroke: value.stroke});
   } else if (value.kind === "group") {
@@ -1444,6 +1457,8 @@ export class FabricEditor {
 
   // A press inside the text being edited also starts a (locked) transform, so the text session is left
   // to Fabric, which ends it when another object is selected.
+  #heldScaling: { target: FabricObject; lockX: boolean; lockY: boolean } | null = null;
+
   #beginGesture(transform: Transform) {
     this.#closeGroup();
     this.#selectionAtBegin = null;
@@ -1451,6 +1466,13 @@ export class FabricEditor {
     const { left, top, scaleX, scaleY, skewX, skewY, angle, flipX, flipY } = transform.original;
     const label = gestureLabel(transform.action);
     this.#targets = null;
+    // A molecular structure keeps its proportions: corners scale it as a whole, whatever the preference.
+    if (label === "Resize" && allManagedObjects(target instanceof ActiveSelection ? target.getObjects() : [target]).some(object => object.obfStructure)) {
+      this.#heldScaling = { target, lockX: target.lockScalingX, lockY: target.lockScalingY };
+      this.canvas.uniformScaling = true;
+      this.canvas.uniScaleKey = null;
+      if (transform.action === "scaleX" || transform.action === "scaleY") target.set({ lockScalingX: true, lockScalingY: true });
+    }
     this.#gesture = {
       transform, label, started: false,
       original: { left, top, scaleX, scaleY, skewX, skewY, angle, flipX, flipY, originX: target.originX, originY: target.originY },
@@ -1551,6 +1573,13 @@ export class FabricEditor {
 
   #endGestureFeedback() {
     this.#targets = null;
+    if (this.#heldScaling) {
+      const { target, lockX, lockY } = this.#heldScaling;
+      target.set({ lockScalingX: lockX, lockScalingY: lockY });
+      this.canvas.uniformScaling = this.#options.constrainProportions;
+      this.canvas.uniScaleKey = "shiftKey";
+      this.#heldScaling = null;
+    }
     const had = this.#guides.length > 0 || this.#readout !== null;
     this.#guides = [];
     this.#readout = null;
@@ -2155,6 +2184,32 @@ export class FabricEditor {
     });
   }
 
+  /** Redraws a structure drawing with new artwork and settings: same centre, turn and ångström scale. */
+  async updateStructure(id: string, asset: ProjectAsset, spec: StructureSpec): Promise<boolean> {
+    const parts = await loadDrawingParts(sanitizeSvg(asset.svg).svg);
+    if (!parts.length) throw new InputError("empty_asset", "This structure has no visible shapes.");
+    const drawing = newDrawing(parts);
+    return this.changeDocument(project => {
+      const next = structuredClone(project);
+      let previous: string | null = null;
+      const visit = (objects: ProjectObject[]) => objects.forEach(object => {
+        if (object.id === id && object.kind === "svg" && object.structure) {
+          previous = object.assetId;
+          Object.assign(object, { assetId: asset.id, width: drawing.width, height: drawing.height, structure: structuredClone(spec), fill: null, stroke: null });
+          delete object.colorMap;
+        }
+        if (object.kind === "group") visit(object.children);
+      });
+      visit(next.objects);
+      if (previous === null) return null;
+      next.assets.push(asset);
+      // The old drawing goes when nothing else draws it, so the credits list only what the figure shows.
+      const used = JSON.stringify([next.objects, next.components]);
+      next.assets = next.assets.filter(item => item.id !== previous || used.includes(`"assetId":"${previous}"`));
+      return { project: next, label: "Edit structure", select: [id] };
+    });
+  }
+
   // ---- Colour families of a drawing ----
 
   #drawingFamilies(drawing: ManagedObject) {
@@ -2356,7 +2411,7 @@ export class FabricEditor {
     this.addAndSelect(object);
   }
 
-  async addAsset(asset: ProjectAsset, point?: { x: number; y: number }) {
+  async addAsset(asset: ProjectAsset, point?: { x: number; y: number }, structure?: StructureSpec) {
     if (!this.#begin()) return false;
     const generation = this.#documentGeneration;
     const probe: ProjectObject = {
@@ -2385,6 +2440,7 @@ export class FabricEditor {
     const target = point ?? this.center();
     const managed = tag(object, "svg", asset.title);
     managed.obfAssetId = asset.id;
+    if (structure) markStructure(managed, structure);
     managed.set({
       left: target.x,
       top: target.y,
@@ -2593,7 +2649,8 @@ export class FabricEditor {
       instances: base.obfComponentId ? instanceCount(this.#project, base.obfComponentId) : undefined,
       tint: base.obfComponentId ? (base.obfTint ? { ...base.obfTint } : null) : undefined,
       repeat: base.obfRepeat ? structuredClone(base.obfRepeat.arrangement) : undefined,
-      colorFamilies: base.obfKind === "svg" ? this.#drawingFamilies(base) : undefined,
+      colorFamilies: base.obfKind === "svg" && !base.obfStructure ? this.#drawingFamilies(base) : undefined,
+      structure: base.obfStructure ? structuredClone(base.obfStructure) : undefined,
       generator: base.obfGenerator ? structuredClone(base.obfGenerator) : undefined,
       editingPoints: base.obfId !== undefined && this.#pointEdit?.id === base.obfId ? true : undefined,
       strokeStyle: extras.strokeStyle ? structuredClone(extras.strokeStyle) : null,
@@ -2611,7 +2668,7 @@ export class FabricEditor {
 
   getArtworkTarget(): ArtworkTarget | null {
     const active = this.canvas.getActiveObject() as ManagedObject | undefined;
-    if (!active || active.obfKind !== "svg" || effectivelyLocked(active) || !effectivelyVisible(active)) return null;
+    if (!active || active.obfKind !== "svg" || active.obfStructure || effectivelyLocked(active) || !effectivelyVisible(active)) return null;
     const object = serializeObject(active);
     if (object.kind !== "svg") return null;
     const asset = this.#project.assets.find(item => item.id === object.assetId);
@@ -3069,7 +3126,7 @@ export class FabricEditor {
         this.#prepareResize(active instanceof ActiveSelection ? active.getObjects() : [active]);
         // A line with ends is rebuilt from its points when the resize ends.
         const line = isLineAssembly(active) && this.#pendingLines.has(active) ? active : null;
-        const linked = this.#options.constrainProportions;
+        const linked = this.#options.constrainProportions || allManagedObjects(objects).some(object => object.obfStructure);
         const box = this.#boxOf(active);
         let factorX = values.width ? values.width / box.width : 1;
         let factorY = values.height ? values.height / box.height : 1;

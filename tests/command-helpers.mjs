@@ -85,7 +85,9 @@ export class ModelEditor {
   async makeComponentFromSelection() {
     const [object] = this.chosen();
     if (this.chosen().length !== 1) return false;
-    this.project.components = [...(this.project.components ?? []), { id: 'model-component-' + this.next, name: object.name, naturalSize: { width: object.width, height: object.height }, object: { ...object, x: 0, y: 0 } }];
+    this.project.components = [...(this.project.components ?? []), { id: 'model-component-' + this.next, name: object.name, naturalSize: { width: object.width, height: object.height }, object: { ...structuredClone(object), x: 0, y: 0 } }];
+    // The instance keeps only the common fields, as the real editor's instance does (a line's points go with its definition).
+    for (const key of Object.keys(object)) if (!['id', 'name', 'x', 'y', 'width', 'height', 'scaleX', 'scaleY', 'angle', 'opacity', 'visible', 'locked', 'fill', 'stroke', 'strokeWidth'].includes(key)) delete object[key];
     Object.assign(object, { kind: 'component', componentId: this.project.components.at(-1).id, tint: null });
     return true;
   }

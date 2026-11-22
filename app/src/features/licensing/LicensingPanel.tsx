@@ -19,9 +19,9 @@ function creditLine(asset: ProjectAsset, locale: Locale) {
   const policy = getLicensePolicy(asset.license.id);
   if (!policy)
     return t(locale, "licenseUnknown");
-  return policy.attributionRequired
-    ? `${t(locale, "creditLabel")}: ${asset.attribution.text}`
-    : t(locale, "noCreditRequired");
+  if (policy.attributionRequired) return `${t(locale, "creditLabel")}: ${asset.attribution.text}`;
+  // Public-domain structure data still asks for the entry's paper to be cited.
+  return asset.category === "Structures" ? `${t(locale, "citeLabel")}: ${asset.attribution.text}` : t(locale, "noCreditRequired");
 }
 
 export function LicensingPanel({ project, onDownload, locale }: LicensingPanelProps) {

@@ -198,6 +198,8 @@ export interface CommandContext {
   editPlot(): unknown;
   insertImage(): unknown;
   editArtwork(): unknown;
+  /** Opens the structure dialog: to edit the selected structure drawing, or to insert a new one. */
+  openStructure(): unknown;
   replaceImage(): unknown;
   openInspector(): unknown;
   /** The nudge distance preference, in document pixels. */
@@ -501,6 +503,9 @@ export const COMMANDS: readonly EditorCommand[] = [
   define({ id: "command-add-scientific", label: "Add scientific element", group: "create", scope: "editor", history: "step",
     params: z.object({ kind: z.enum(scientificKinds) }).strict(),
     run: (context, { kind }) => context.editor()?.addScientificElement(kind) }),
+  define({ id: "command-structure", label: "Protein structure", description: "Draw a protein or DNA structure from the PDB or a local file",
+    group: "create", scope: "editor", keywords: ["pdb", "protein", "structure", "rcsb", "molecule", "cartoon", "ribbon", "cif", "scientific"], palette: true,
+    params: none, history: "none", run: context => context.openStructure() }),
   define({ id: "command-draw-brush", label: "Draw with brush", description: "Draw a membrane, DNA, filament or cell layer along a freehand stroke",
     group: "create", scope: "editor", keywords: ["brush", "bilayer", "lipid", "membrane", "dna", "actin", "microtubule", "epithelium", "freehand", "scientific"], palette: true,
     params: z.object({ brush: z.enum(PATH_BRUSH_KINDS as [PathBrushKind, ...PathBrushKind[]]).default("membrane") }).strict(),
@@ -632,7 +637,7 @@ export function findCommand(id: string): EditorCommand | undefined {
  */
 // Commands without their own undo step that still change the figure, through a dialog or a file.
 const READ_ONLY_REFUSED = new Set(["command-insert-image", "command-create-chart", "command-import-data", "command-edit-plot",
-  "command-replace-image", "command-edit-artwork", "command-set-title", "command-enter-group"]);
+  "command-replace-image", "command-edit-artwork", "command-structure", "command-set-title", "command-enter-group"]);
 
 export function commandReason(command: EditorCommand, state: CommandState, params?: unknown): UiKey | null {
   if (command.scope === "editor" && state.view !== "editor") return COMMAND_REASONS.noFigure;

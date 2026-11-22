@@ -1,4 +1,4 @@
-import { BarChart3, type LucideIcon, ChevronLeft, ChevronRight, CircleDotDashed, Clock3, Dna, FolderHeart, Library, PanelTop, Rows3, Ruler, Search, SlidersHorizontal, Star, Upload, Waves, X } from "lucide-react";
+import { Atom, BarChart3, type LucideIcon, ChevronLeft, ChevronRight, CircleDotDashed, Clock3, Dna, FolderHeart, Library, PanelTop, Rows3, Ruler, Search, SlidersHorizontal, Star, Upload, Waves, X } from "lucide-react";
 import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { seedCatalog } from "../../assets/catalog";
 import { getAssetClassification, libraryClassification } from "../../assets/classification";
@@ -35,6 +35,7 @@ interface AssetsPanelProps {
   onAdd: (asset: AssetMetadata) => void | Promise<void>;
   onInsertScientific: (kind: ScientificElementKind) => void | Promise<void>;
   onDrawBrush?: (brush: PathBrushKind) => void;
+  onOpenStructure?: () => void;
   onCreateChart: () => void; onFile: (event: ChangeEvent<HTMLInputElement>) => void;
   onRequestFile?: () => void; onRevealSearch?: () => void;
   /** The figures filed in the Library folder, with their thumbnails when stored. */
@@ -43,7 +44,7 @@ interface AssetsPanelProps {
   onInsertFigure?: (id: string) => void;
 }
 
-export function AssetsPanel({ active, locale, filters, setFilters, onAdd, onInsertScientific, onDrawBrush, onCreateChart, onFile, onRequestFile, onRevealSearch,
+export function AssetsPanel({ active, locale, filters, setFilters, onAdd, onInsertScientific, onDrawBrush, onOpenStructure, onCreateChart, onFile, onRequestFile, onRevealSearch,
   libraryFigures = [], canInsertFigure = false, onInsertFigure }: AssetsPanelProps) {
   const names = useAssetNames();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -196,6 +197,7 @@ export function AssetsPanel({ active, locale, filters, setFilters, onAdd, onInse
     </div>
     <div className="asset-tool-row" aria-label={t(locale,"scientificDrawing")} role="toolbar">
       {([["cell",CircleDotDashed,"cellTool"],["membrane",Waves,"membraneTool"]] as const).map(([kind,Icon,key]) => tool(kind, t(locale,key), Icon, () => void onInsertScientific(kind), "add-scientific-"+kind))}
+      {onOpenStructure && tool("structure", t(locale,"structureTool"), Atom, onOpenStructure, "open-structure")}
       {([["dna",Dna,"dnaTool"],["gel",Rows3,"gelTool"],["panel",PanelTop,"panelTool"],["scale-bar",Ruler,"scaleBarTool"]] as const).map(([kind,Icon,key]) => tool(kind, t(locale,key), Icon, () => void onInsertScientific(kind), "add-scientific-"+kind))}
       {tool("chart", dataText(locale,"createPlot"), BarChart3, onCreateChart, "create-chart")}
     </div>

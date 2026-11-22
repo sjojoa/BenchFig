@@ -82,3 +82,32 @@ export async function prepareImageFile(file: File): Promise<ProjectImage> {
     ...dimensions, data: btoa(binary),
   };
 }
+
+/**
+ * An image the figure can store: PNG or JPEG within the byte budget. Other formats the browser can read
+ * (WebP, GIF, TIFF, AVIF, BMP: what other apps and web pages often copy) and images over the budget are
+ * re-encoded, as PNG (JPEG for a JPEG), scaled down only as far as needed to fit.
+ */
+export async function toStorableImage(file: Blob, fallbackName = "Pasted image"): Promise<File> {
+  const name = (file instanceof File && file.name) || fallbackName;
+  const stored = file.type === "image/png" || file.type === "image/jpeg";
+  if (stored && file.size <= INPUT_LIMITS.imageBytes) return file instanceof File ? file : new File([file], `${name}.png`, { type: file.type });
+  let bitmap: ImageBitmap;
+  try { bitmap = await createImageBitmap(file); }
+  catch { throw new InputError("invalid_image", "This image could not be read. Paste or import a PNG or JPEG."); }
+  try {
+    const type = file.type === "image/jpeg" ? "image/jpeg" : "image/png";
+    let scale = Math.min(1, Math.sqrt(INPUT_LIMITS.imagePixels / (bitmap.width * bitmap.height)));
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, type, 0.92));
+      if (!blob) break;
+      if (blob.size <= INPUT_LIMITS.imageBytes) return new File([blob], `${name.replace(/\.[^.]+$/, "")}.${type === "image/png" ? "png" : "jpg"}`, { type });
+      scale *= Math.sqrt(INPUT_LIMITS.imageBytes / blob.size) * 0.95;
+    }
+  } finally { bitmap.close(); }
+  throw new InputError("image_too_large", "This image is too large to add, even scaled down.");
+}
