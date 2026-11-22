@@ -1,9 +1,11 @@
 import type { ComponentDefinition, ProjectObject, ProjectStyles } from "../project/schema";
 import { repeatAlongPath } from "../project/components";
+import { drawnPath, strokePoints } from "../project/pathRepeat";
+import { defaultGelSpec, gelObject } from "./gel";
 import { REPEAT_LIMITS } from "../project/semantic";
 
 export type ScientificElementKind =
-  "cell" | "membrane" | "dna" | "panel" | "scale-bar" | "activation" | "inhibition" | "dashed-interaction" | "well-plate";
+  "cell" | "membrane" | "dna" | "panel" | "scale-bar" | "activation" | "inhibition" | "dashed-interaction" | "well-plate" | "gel";
 type LineStyle = ProjectStyles["lines"][number];
 
 const newId = () => globalThis.crypto.randomUUID();
@@ -214,9 +216,12 @@ export function brushAlongPath(kind: PathBrushKind, points: [number, number][], 
     + (closed ? Math.hypot(points[0]![0] - points.at(-1)![0], points[0]![1] - points.at(-1)![1]) : 0);
   if (points.length < 2 || length < brush.spacing) return null;
   const spacing = Math.max(brush.spacing, length / (REPEAT_LIMITS.count - 1));
-  const [x0, y0] = points[0]!, next = points.find(([x, y]) => Math.hypot(x - x0, y - y0) > 0)!;
-  const source = { ...brush.source(), angle: Math.atan2(next[1] - y0, next[0] - x0) * 180 / Math.PI };
-  return repeatAlongPath(source, brush.name, points, closed, spacing);
+  // A few bend points on a smooth curve, so the path can be reshaped point by point afterwards.
+  const bends = strokePoints(points, closed);
+  const [x0, y0] = bends[0]!, drawn = drawnPath({ kind: "path", points: bends.map(([x, y]) => [x - x0, y - y0]), spacing, closed, smooth: true });
+  const next = drawn.find(([x, y]) => Math.hypot(x, y) > 1e-6) ?? [1, 0];
+  const source = { ...brush.source(), angle: Math.atan2(next[1], next[0]) * 180 / Math.PI };
+  return repeatAlongPath(source, brush.name, bends, closed, spacing, true);
 }
 
 /** A bilayer along a stroke: two-tailed lipids (or one-tailed, `tails` 1). */
@@ -315,6 +320,7 @@ export function createScientificElement(
   if (kind === "cell") return cell(x, y);
   if (kind === "membrane") return membrane(x, y);
   if (kind === "well-plate") return wellPlate(x, y);
+  if (kind === "gel") return gelObject(defaultGelSpec(), x, y);
   if (kind === "dna") return dna(x, y);
   if (kind === "panel") return figurePanel(x, y);
   return scaleBar(x, y);

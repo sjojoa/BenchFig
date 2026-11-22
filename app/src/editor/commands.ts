@@ -5,7 +5,7 @@ import { SHAPE_IDS } from "../domain/shapes/registry";
 import type { ShapeId } from "../domain/shapes/registry";
 import { PATH_BRUSH_KINDS, type PathBrushKind, type ScientificElementKind } from "../domain/scientific/elements";
 import type { ContextBarMode, ProofView } from "../domain/preferences/preferences";
-import { lineEndsSchema, repeatArrangementSchema, strokeStyleSchema, type RepeatArrangement } from "../domain/project/schema";
+import { gelSpecSchema, lineEndsSchema, repeatArrangementSchema, strokeStyleSchema, type GelSpec, type RepeatArrangement } from "../domain/project/schema";
 
 /**
  * A user-visible string: a common.json key, `data:` followed by a data-namespace key, or a key with a
@@ -47,6 +47,7 @@ export const COMMAND_REASONS = {
   needsOne: "Select exactly one object.",
   notRepeat: "Expand the repeat first.",
   needsInstance: "Select a component instance first.",
+  needsDrawing: "Select one drawing first.",
   needsRepeat: "Select a repeat first.",
 } as const satisfies Record<string, UiKey>;
 
@@ -128,6 +129,8 @@ export interface CommandEditor {
   addScientificElement(kind: ScientificElementKind): Promise<void>;
   drawBrush(kind: PathBrushKind): void;
   editPathRepeat(mode: "extend" | "erase"): void;
+  editPathPoints(): void;
+  setPathSmooth(smooth: boolean): Promise<boolean>;
   copy(): void;
   paste(): Promise<void>;
   duplicate(): Promise<void>;
@@ -153,6 +156,8 @@ export interface CommandEditor {
   makeRepeatFromSelection(kind: "linear" | "grid" | "radial"): Promise<boolean>;
   setRepeatArrangement(arrangement: RepeatArrangement): Promise<boolean>;
   setInstanceTint(tint: { color: string; ref?: string } | null): Promise<boolean>;
+  setColorFamily(family: string, color: string | null): Promise<boolean>;
+  setGenerator(spec: GelSpec): Promise<boolean>;
   resetCrop(): void;
   toggleRoundCrop(): void;
   addZoomInset(): void;
@@ -283,7 +288,7 @@ export const selectionValues = z.object({
   cornerRadius: z.number().finite().min(0).max(10_000).optional(),
 }).strict();
 const direction = z.object({ direction: z.enum(["left", "right", "up", "down"]) }).strict();
-const scientificKinds = ["cell", "membrane", "dna", "panel", "scale-bar", "activation", "inhibition", "dashed-interaction", "well-plate"] as const satisfies readonly ScientificElementKind[];
+const scientificKinds = ["cell", "membrane", "dna", "panel", "scale-bar", "activation", "inhibition", "dashed-interaction", "well-plate", "gel"] as const satisfies readonly ScientificElementKind[];
 
 const selected = (state: CommandState): UiKey | null => state.selection ? null : COMMAND_REASONS.noSelection;
 const unlocked = (state: CommandState): UiKey | null =>
@@ -420,6 +425,14 @@ export const COMMANDS: readonly EditorCommand[] = [
     params: z.object({ tint: z.object({ color: z.string().min(1).max(128), ref: z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/).optional() }).strict().nullable() }).strict(),
     enabled: state => state.selection?.kind === "component" && state.selection.count === 1 ? unlocked(state) : COMMAND_REASONS.needsInstance,
     run: (context, { tint }) => context.editor()?.setInstanceTint(tint) }),
+  define({ id: "command-set-color-family", label: "Recolour part", group: "arrange", scope: "editor", history: "step",
+    params: z.object({ family: z.string().regex(/^#[0-9a-f]{6}$/), color: z.string().regex(/^#[0-9a-fA-F]{6}$/).nullable() }).strict(),
+    enabled: state => state.selection?.kind === "svg" && state.selection.count === 1 ? unlocked(state) : COMMAND_REASONS.needsDrawing,
+    run: (context, { family, color }) => context.editor()?.setColorFamily(family, color) }),
+  define({ id: "command-set-gel", label: "Change gel", group: "arrange", scope: "editor", history: "step",
+    params: z.object({ spec: gelSpecSchema }).strict(),
+    enabled: state => state.selection?.count === 1 ? unlocked(state) : COMMAND_REASONS.needsDrawing,
+    run: (context, { spec }) => context.editor()?.setGenerator(spec) }),
   define({ id: "command-insert-component", label: "Insert component", group: "create", scope: "editor", history: "step",
     params: z.object({ id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/) }).strict(), run: (context, { id }) => context.editor()?.insertComponent(id) }),
   define({ id: "command-make-repeat", label: "Make repeat", description: "Repeat the selected object in a row, a grid or a circle",
@@ -496,6 +509,14 @@ export const COMMANDS: readonly EditorCommand[] = [
     group: "arrange", scope: "editor", keywords: ["brush", "shorten", "gap", "membrane", "delete"], palette: true, params: none, history: "none",
     enabled: state => state.selection?.kind === "repeat" && state.selection.count === 1 ? unlocked(state) : COMMAND_REASONS.needsRepeat,
     run: context => context.editor()?.editPathRepeat("erase") }),
+  define({ id: "command-edit-path-points", label: "Edit points", description: "Drag a bend point to reshape the selected brush drawing; click its curve to add a point; Delete removes the selected point",
+    group: "arrange", scope: "editor", keywords: ["brush", "bend", "node", "membrane", "reshape", "curve"], palette: true, params: none, history: "none",
+    enabled: state => state.selection?.kind === "repeat" && state.selection.count === 1 ? unlocked(state) : COMMAND_REASONS.needsRepeat,
+    run: context => context.editor()?.editPathPoints() }),
+  define({ id: "command-path-smooth", label: "Smooth curve", description: "Bend the drawing through its points instead of joining them with straight lines",
+    group: "arrange", scope: "editor", keywords: ["brush", "curve", "membrane", "corner"], params: z.object({ smooth: z.boolean() }).strict(), history: "none",
+    enabled: state => state.selection?.kind === "repeat" && state.selection.count === 1 ? unlocked(state) : COMMAND_REASONS.needsRepeat,
+    run: (context, { smooth }) => context.editor()?.setPathSmooth(smooth) }),
   define({ id: "command-insert-image", label: "Insert image", group: "create", scope: "editor", params: none,
     history: "none", run: context => context.insertImage() }),
   define({ id: "command-create-chart", label: "data:createPlot", description: "data:dataNote", group: "create",

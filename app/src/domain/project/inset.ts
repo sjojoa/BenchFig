@@ -35,6 +35,7 @@ export function makeZoomInset(source: OpenBioFigureProject, imageId: string): { 
   const magnified: ImageObject = { ...structuredClone(image), id: newId(), name: `${image.name} (zoom)`, x: inset.x, y: inset.y,
     width: crop.width, height: crop.height, scaleX: insetWidth / crop.width, scaleY: insetHeight / crop.height,
     cropX: crop.x, cropY: crop.y, cropWidth: crop.width, cropHeight: crop.height };
+  delete magnified.round; // the inset is rectangular, matching its frame
   const added = [
     frame("Zoom region", region),
     join("Zoom line (top)", region.x + region.width / 2, region.y - region.height / 2, inset.x - insetWidth / 2, inset.y - insetHeight / 2),

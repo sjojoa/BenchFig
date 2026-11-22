@@ -6,6 +6,7 @@ import {
   Canvas,
   Ellipse,
   Circle,
+  Color,
   FabricObject,
   FabricImage,
   FabricText,
@@ -24,7 +25,10 @@ import { checkReparent, objectPath, replaceObject } from "../domain/project/tree
 import { brushAlongPath, type PathBrushKind } from "../domain/scientific/elements";
 import { makeZoomInset } from "../domain/project/inset";
 import { repeatPlacements, tintTree } from "../domain/project/semantic";
-import { editPathRepeat, expandInPlace, insertInstance, instanceCount, makeComponent, makeRepeat, redefineComponent, setInstanceTint, updateRepeat } from "../domain/project/components";
+import { drawnPath } from "../domain/project/pathRepeat";
+import { colorFamilies, recolorFamily, type ColorUse } from "../domain/styles/colorFamilies";
+import { gelParts } from "../domain/scientific/gel";
+import { editPathPoints, editPathRepeat, expandInPlace, type PathPointEdit, insertInstance, instanceCount, makeComponent, makeRepeat, redefineComponent, setInstanceTint, updateRepeat } from "../domain/project/components";
 import { figureFromObjects, fragmentOf, insertFigure, mergeFragment } from "../domain/project/transfer";
 import { drawingGroup, loadDrawingParts } from "./svgDrawing";
 import { createNativeShape, updateNativeShape } from "./nativeShape";
@@ -46,6 +50,7 @@ import {
   parseProject,
   type ComponentDefinition,
   type RepeatArrangement,
+  type GelSpec,
   type ExportSettings,
   type Guide as RulerGuide,
   type OpenBioFigureProject,
@@ -70,6 +75,10 @@ type ManagedObject = FabricObject & {
   obfKind?: ObjectKind;
   obfName?: string;
   obfAssetId?: string;
+  /** A drawing's recoloured colours: each original colour (#rrggbb) to the colour it is painted. */
+  obfColorMap?: Record<string, string>;
+  /** A group drawn from settings (a gel): the settings it is redrawn from. */
+  obfGenerator?: GelSpec;
   obfShapeId?: ShapeId;
   obfAdjustment?: number;
   obfLabel?: string;
@@ -152,6 +161,12 @@ export interface SelectionSnapshot {
   tint?: { color: string; ref?: string } | null;
   /** A repeat's arrangement. */
   repeat?: RepeatArrangement;
+  /** The selected path repeat shows its bend points for editing. */
+  editingPoints?: boolean;
+  /** A gel's settings, when the group is drawn from them. */
+  generator?: GelSpec;
+  /** A drawing's colour families, each with the colour its main shade is painted now. */
+  colorFamilies?: { id: string; label: string; base: string; current: string }[];
   locked: boolean;
   visible: boolean;
   /** Fields whose values differ across a multiple selection; the shown value is the first object's. */
@@ -384,7 +399,7 @@ function serializeBase(object: ManagedObject, inWorld = false): ProjectObject {
     };
   }
   if (kind === "svg")
-    return { ...base, kind, assetId: object.obfAssetId ?? "unknown" };
+    return { ...base, kind, assetId: object.obfAssetId ?? "unknown", ...(object.obfColorMap && Object.keys(object.obfColorMap).length ? { colorMap: { ...object.obfColorMap } } : {}) };
   if (kind === "shape")
     return { ...base, kind, shapeId: object.obfShapeId ?? "rectangle", adjustment: object.obfAdjustment ?? 0.4, label: object.obfLabel ?? "" };
   if (kind === 'plot') {
@@ -416,6 +431,7 @@ function serializeBase(object: ManagedObject, inWorld = false): ProjectObject {
       children: group
         .getObjects()
         .map((child) => serializeObject(child as ManagedObject)),
+      ...(group.obfGenerator ? { generator: structuredClone(group.obfGenerator) } : {}),
     };
   }
   // An instance or repeat always carries what it draws; one without it cannot be written back.
@@ -739,6 +755,39 @@ function applySvgPaint(object: FabricObject, values: {fill?: string | null; stro
 // The paints each part of a drawing was parsed with, which a recolour paints over (see newDrawing).
 const parsedPaints = new WeakMap<FabricObject, Pick<FabricObject, "fill" | "stroke">>();
 
+// A paint as #rrggbb, or null for none, gradients and patterns.
+function paintHex(paint: unknown): string | null {
+  if (typeof paint !== "string" || paint === "none" || paint === "transparent") return null;
+  try { const color = new Color(paint); return color.getAlpha() === 0 ? null : "#" + color.toHex().toLowerCase(); } catch { return null; }
+}
+
+// Paints each part of a drawing whose parsed colour has a replacement in `map`.
+function applyColorMap(drawing: FabricObject, map: Record<string, string> | undefined) {
+  if (!map) return;
+  const visit = (object: FabricObject) => {
+    if (object instanceof Group) return object.getObjects().forEach(visit);
+    const parsed = parsedPaints.get(object) ?? { fill: object.fill, stroke: object.stroke };
+    const fill = paintHex(parsed.fill), stroke = paintHex(parsed.stroke);
+    if (fill && map[fill]) object.set("fill", map[fill]);
+    if (stroke && map[stroke]) object.set("stroke", map[stroke]);
+  };
+  visit(drawing);
+}
+
+// The colours a drawing was parsed with, weighted by how much of it they paint.
+function drawingColorUses(drawing: FabricObject): ColorUse[] {
+  const uses: ColorUse[] = [];
+  const visit = (object: FabricObject) => {
+    if (object instanceof Group) return object.getObjects().forEach(visit);
+    const parsed = parsedPaints.get(object) ?? { fill: object.fill, stroke: object.stroke };
+    const area = Math.max(1, object.width * object.height), fill = paintHex(parsed.fill), stroke = paintHex(parsed.stroke);
+    if (fill) uses.push({ hex: fill, weight: area });
+    if (stroke) uses.push({ hex: stroke, weight: Math.sqrt(area) * Math.max(0.5, object.strokeWidth ?? 1) });
+  };
+  visit(drawing);
+  return uses;
+}
+
 // A drawing of parsed parts, each part's parsed paints recorded.
 function newDrawing(parts: FabricObject[]): Group {
   const record = (object: FabricObject) => {
@@ -759,6 +808,7 @@ function restorePaints(drawing: FabricObject, value: Extract<ProjectObject, { ki
     return Boolean(paint);
   };
   if (!reset(drawing)) return false;
+  applyColorMap(drawing, value.colorMap);
   if (value.fill !== null) applySvgPaint(drawing, { fill: value.fill });
   if (value.stroke !== null) applySvgPaint(drawing, { stroke: value.stroke });
   return true;
@@ -851,6 +901,7 @@ async function objectFromProject(
     if (!asset) throw new Error(`Missing project asset ${value.assetId}.`);
     object = newDrawing(await loadDrawingParts(sanitizeSvg(asset.svg).svg));
     (object as ManagedObject).obfAssetId = value.assetId;
+    if (value.colorMap) { (object as ManagedObject).obfColorMap = { ...value.colorMap }; applyColorMap(object, value.colorMap); }
     if (value.fill !== null) applySvgPaint(object, {fill: value.fill});
     if (value.stroke !== null) applySvgPaint(object, {stroke: value.stroke});
   } else if (value.kind === "group") {
@@ -860,6 +911,7 @@ async function objectFromProject(
       ),
     );
     object = new Group(children, { originX: "center", originY: "center" });
+    if (value.generator) (object as ManagedObject).obfGenerator = structuredClone(value.generator);
     // Stored children already use the group's local coordinates. Fabric's
     // initial fit layout recenters them; restore those coordinates explicitly.
     children.forEach((child, index) => {
@@ -1027,8 +1079,19 @@ export class FabricEditor {
   #modification: Promise<void> | null = null;
   #updating = false;
   #keyTarget: Document;
+  /** Point editing of a path repeat (a drawn membrane): its id, the current bend point and a drag in progress. */
+  #pointEdit: { id: string; index: number | null; drag: { index: number; from: Point; at: Point } | null } | null = null;
+  #pointEditApplying = false;
   // Capture phase: runs before Fabric's own key handling on the text-editing textarea.
   #onKeyDown = (event: KeyboardEvent) => {
+    if (this.#pointEdit && !(event.target instanceof HTMLElement && event.target.closest("input, textarea, select, [contenteditable=true]"))) {
+      if (event.key === "Escape") { this.stopPointEditing(); event.preventDefault(); event.stopPropagation(); return; }
+      if ((event.key === "Delete" || event.key === "Backspace") && this.#pointEdit.index !== null) {
+        event.preventDefault(); event.stopPropagation();
+        this.#applyPointEdit({ remove: this.#pointEdit.index }, "Delete point");
+        return;
+      }
+    }
     if (event.key !== "Escape") return;
     if (this.canvas.isDrawingMode) { this.canvas.isDrawingMode = false; event.preventDefault(); return; }
     const session = this.#text;
@@ -1135,6 +1198,7 @@ export class FabricEditor {
     this.canvas.on("after:render", () => { if (!this.#capturing) this.#drawOverlay(); });
     const selectionChanged = () => {
       this.#pressChangedSelection = true;
+      if (this.#pointEdit && !this.#pointEditApplying && (this.canvas.getActiveObject() as ManagedObject | undefined)?.obfId !== this.#pointEdit.id) this.stopPointEditing();
       const active = new Set(this.canvas.getActiveObjects().map(object => (object as ManagedObject).obfId));
       if (this.#keyId && (!active.has(this.#keyId) || active.size < 2)) this.#keyId = null;
       // A new selection ends an open undo group; the editor's own reselections inside an edit do not.
@@ -1149,6 +1213,8 @@ export class FabricEditor {
     this.canvas.on("text:editing:exited", ({ target }) => this.#closeTextSession(target));
     this.#keyTarget = element.ownerDocument;
     this.#keyTarget.addEventListener("keydown", this.#onKeyDown, true);
+    // Point editing takes the pointer before Fabric does (capture on the wrapper), so Fabric neither moves nor reselects.
+    for (const type of ["pointerdown", "mousedown"] as const) this.canvas.wrapperEl.addEventListener(type, this.#onPointPress, true);
     this.ready = this.load(project);
   }
 
@@ -1181,6 +1247,7 @@ export class FabricEditor {
     this.finishTextEditing();
     this.#closeGroup();
     this.#keyTarget.removeEventListener("keydown", this.#onKeyDown, true);
+    for (const type of ["pointerdown", "mousedown"] as const) this.canvas.wrapperEl.removeEventListener(type, this.#onPointPress, true);
     this.#documentGeneration++;
     this.#preparation?.abort();
     void this.canvas.dispose();
@@ -1588,6 +1655,7 @@ export class FabricEditor {
   #drawOverlay() {
     const key = this.#keyId ? this.canvas.getActiveObjects().find(object => (object as ManagedObject).obfId === this.#keyId) : undefined;
     const open = this.#isolatedGroup();
+    if (this.#pointEdit) this.#drawPointEditor();
     if (!this.#guides.length && !key && !open && !(this.#readout && this.#options.measurementLabels)) return;
     const context = this.canvas.contextTop;
     const zoom = Math.max(0.05, this.#options.zoom);
@@ -2071,6 +2139,213 @@ export class FabricEditor {
     });
   }
 
+  /** Redraws the selected gel from new settings; it keeps its place, turn and scale. */
+  setGenerator(spec: GelSpec) {
+    const active = this.#selectedTop();
+    if (!active?.obfId || !active.obfGenerator) return Promise.resolve(false);
+    const id = active.obfId;
+    return this.changeDocument(project => {
+      const next = structuredClone(project);
+      const index = next.objects.findIndex(object => object.id === id);
+      const object = next.objects[index];
+      if (!object || object.kind !== "group") return null;
+      const { width, height, children } = gelParts(spec);
+      next.objects[index] = { ...object, width, height, children, generator: structuredClone(spec) };
+      return { project: next, label: "Change gel", select: [id] };
+    });
+  }
+
+  // ---- Colour families of a drawing ----
+
+  #drawingFamilies(drawing: ManagedObject) {
+    return colorFamilies(drawingColorUses(drawing)).map(family => ({ id: family.id, label: family.label, base: family.base,
+      current: drawing.obfColorMap?.[family.base] ?? family.base }));
+  }
+
+  /** Recolours one colour family of the selected drawing, keeping its shades; null puts the family's own colours back. */
+  setColorFamily(familyId: string, color: string | null) {
+    const active = this.#selectedTop() ?? (this.canvas.getActiveObject() as ManagedObject | undefined);
+    if (!active?.obfId || active.obfKind !== "svg" || effectivelyLocked(active)) return Promise.resolve(false);
+    const family = colorFamilies(drawingColorUses(active)).find(item => item.id === familyId);
+    if (!family) return Promise.resolve(false);
+    const id = active.obfId, assetId = active.obfAssetId;
+    const map = { ...active.obfColorMap };
+    if (color === null) for (const member of family.members) delete map[member.hex];
+    else Object.assign(map, recolorFamily(family, color));
+    return this.changeDocument(project => {
+      const next = structuredClone(project);
+      let found = false;
+      const visit = (objects: ProjectObject[]) => objects.forEach(object => {
+        if (object.id === id && object.kind === "svg") {
+          found = true;
+          if (Object.keys(map).length) object.colorMap = map; else delete object.colorMap;
+          // The colour families replace a whole-drawing colour.
+          object.fill = null;
+        }
+        if (object.kind === "group") visit(object.children);
+      });
+      visit(next.objects);
+      if (!found) return null;
+      const asset = next.assets.find(candidate => candidate.id === assetId);
+      if (asset && color !== null) {
+        const note = `Visual style adjusted in ${product.displayName}.`, prior = asset.attribution.modificationNotes ?? "";
+        asset.attribution.modified = true;
+        asset.attribution.modificationNotes = prior.includes(note) ? prior : [prior, note].filter(Boolean).join(" ");
+      }
+      return { project: next, label: "Recolour part", select: [id] };
+    });
+  }
+
+  // ---- Point editing of a path repeat ----
+
+  /** Shows the selected path repeat's bend points: drag one to bend, click the curve to add one, Delete removes the current one. */
+  editPathPoints() {
+    const active = this.#selectedTop();
+    if (!active?.obfId || active.obfKind !== "repeat" || active.obfRepeat?.arrangement.kind !== "path") return;
+    if (this.#pointEdit?.id === active.obfId) return this.stopPointEditing();
+    this.#pointEdit = { id: active.obfId, index: null, drag: null };
+    this.#pointEditLook();
+    this.canvas.requestRenderAll();
+    this.emit();
+  }
+
+  stopPointEditing() {
+    if (!this.#pointEdit) return;
+    const object = this.#find(this.#pointEdit.id);
+    this.#pointEdit = null;
+    if (object) object.set({ hasControls: true, lockMovementX: false, lockMovementY: false });
+    this.canvas.requestRenderAll();
+    this.emit();
+  }
+
+  /** Turns the selected path repeat's smooth curve on or off (a long freehand path is reduced to bend points first). */
+  setPathSmooth(smooth: boolean) {
+    const active = this.#selectedTop();
+    if (!active?.obfId || active.obfRepeat?.arrangement.kind !== "path") return Promise.resolve(false);
+    const id = active.obfId;
+    return this.changeDocument(project => ({ project: editPathPoints(project, id, { smooth }).project, label: "Smooth curve", select: [id] }));
+  }
+
+  // While editing, the object keeps its selection box but not its resize handles, and cannot be dragged.
+  #pointEditLook() {
+    const object = this.#pointEdit && this.#find(this.#pointEdit.id);
+    if (object) object.set({ hasControls: false, lockMovementX: true, lockMovementY: true });
+  }
+
+  // The bend points on the page, and the matrices between the repeat's own coordinates and the page.
+  #pointGeometry() {
+    const edit = this.#pointEdit, object = edit && this.#find(edit.id);
+    const repeat = object?.obfRepeat;
+    if (!edit || !object || repeat?.arrangement.kind !== "path") return null;
+    const matrix = object.calcTransformMatrix(), { source, arrangement } = repeat;
+    const toPage = ([x, y]: [number, number]) => new Point(source.x + x, source.y + y).transform(matrix);
+    return { object, matrix, arrangement, points: arrangement.points.map(toPage), curve: drawnPath(arrangement).map(toPage) };
+  }
+
+  #drawPointEditor() {
+    const geometry = this.#pointGeometry(), edit = this.#pointEdit;
+    if (!geometry || !edit) return;
+    const context = this.canvas.contextTop, zoom = Math.max(0.05, this.#options.zoom), size = 7 / zoom;
+    const points = geometry.points.map((point, index) => edit.drag?.index === index ? edit.drag.at : point);
+    context.save();
+    context.setTransform(...(this.canvas.viewportTransform as [number, number, number, number, number, number]));
+    context.lineWidth = 1 / zoom;
+    context.strokeStyle = "#2B87CC";
+    // The control outline joins the points; the curve the copies follow is drawn over it.
+    context.setLineDash([4 / zoom, 3 / zoom]);
+    context.beginPath();
+    points.forEach((point, index) => index ? context.lineTo(point.x, point.y) : context.moveTo(point.x, point.y));
+    if (geometry.arrangement.closed) context.closePath();
+    context.stroke();
+    context.setLineDash([]);
+    if (!edit.drag) {
+      context.lineWidth = 2 / zoom;
+      context.strokeStyle = "rgba(43, 135, 204, 0.55)";
+      context.beginPath();
+      geometry.curve.forEach((point, index) => index ? context.lineTo(point.x, point.y) : context.moveTo(point.x, point.y));
+      context.stroke();
+    }
+    context.lineWidth = 1.5 / zoom;
+    points.forEach((point, index) => {
+      context.fillStyle = index === edit.index ? "#2B87CC" : "#FFFFFF";
+      context.strokeStyle = "#2B87CC";
+      context.fillRect(point.x - size / 2, point.y - size / 2, size, size);
+      context.strokeRect(point.x - size / 2, point.y - size / 2, size, size);
+    });
+    context.restore();
+    this.#overlay = true;
+  }
+
+  #onPointPress = (event: PointerEvent | MouseEvent) => {
+    const edit = this.#pointEdit;
+    if (!edit || event.button !== 0) return;
+    // pointerdown is handled; the mousedown that follows is only kept from Fabric.
+    const handled = event.type === "mousedown";
+    const geometry = this.#pointGeometry();
+    if (!geometry) { this.stopPointEditing(); return; }
+    const at = this.canvas.getScenePoint(event), zoom = Math.max(0.05, this.#options.zoom), reach = 9 / zoom;
+    const hit = geometry.points.findIndex(point => Math.hypot(point.x - at.x, point.y - at.y) <= reach);
+    const nearCurve = geometry.curve.some((point, index) => {
+      const next = geometry.curve[index + 1];
+      if (!next) return false;
+      const dx = next.x - point.x, dy = next.y - point.y, size = dx * dx + dy * dy;
+      const t = size ? Math.min(1, Math.max(0, ((at.x - point.x) * dx + (at.y - point.y) * dy) / size)) : 0;
+      return Math.hypot(at.x - point.x - t * dx, at.y - point.y - t * dy) <= reach;
+    });
+    geometry.object.setCoords();
+    if (hit < 0 && !nearCurve && !geometry.object.containsPoint(at)) {
+      // A press elsewhere ends point editing and does what it would have done.
+      if (!handled) this.stopPointEditing();
+      return;
+    }
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (handled) return;
+    const local = (point: Point) => { const p = point.transform(util.invertTransform(geometry.matrix)); return [p.x, p.y] as [number, number]; };
+    if (hit < 0) {
+      if (nearCurve) this.#applyPointEdit({ insert: local(at) }, "Add point");
+      return;
+    }
+    edit.index = hit;
+    edit.drag = { index: hit, from: at, at: geometry.points[hit]! };
+    const start = geometry.points[hit]!;
+    const move = (moveEvent: PointerEvent) => {
+      if (!this.#pointEdit?.drag) return;
+      const now = this.canvas.getScenePoint(moveEvent);
+      this.#pointEdit.drag.at = new Point(start.x + now.x - at.x, start.y + now.y - at.y);
+      this.canvas.requestRenderAll();
+    };
+    const up = () => {
+      this.#keyTarget.removeEventListener("pointermove", move, true);
+      this.#keyTarget.removeEventListener("pointerup", up, true);
+      const drag = this.#pointEdit?.drag;
+      if (!this.#pointEdit || !drag) return;
+      this.#pointEdit.drag = null;
+      if (Math.hypot(drag.at.x - start.x, drag.at.y - start.y) < 0.5) { this.canvas.requestRenderAll(); return; }
+      this.#applyPointEdit({ move: drag.index, to: local(drag.at) }, "Move point");
+    };
+    this.#keyTarget.addEventListener("pointermove", move, true);
+    this.#keyTarget.addEventListener("pointerup", up, true);
+    this.canvas.requestRenderAll();
+  };
+
+  #applyPointEdit(edit: PathPointEdit, label: HistoryLabel) {
+    const current = this.#pointEdit;
+    if (!current) return;
+    const id = current.id;
+    let index: number | null = null;
+    this.#pointEditApplying = true;
+    this.changeDocument(project => {
+      const change = editPathPoints(project, id, edit);
+      index = change.index;
+      return { project: change.project, label, select: [id] };
+    }).then(() => {
+      if (this.#pointEdit?.id === id) { this.#pointEdit.index = index; this.#pointEditLook(); }
+      this.canvas.requestRenderAll();
+      this.emit();
+    }).catch(error => this.#onError(error)).finally(() => { this.#pointEditApplying = false; });
+  }
+
   async addProjectObject(value: ProjectObject) {
     if (!this.#begin()) return;
     const generation = this.#documentGeneration;
@@ -2318,6 +2593,9 @@ export class FabricEditor {
       instances: base.obfComponentId ? instanceCount(this.#project, base.obfComponentId) : undefined,
       tint: base.obfComponentId ? (base.obfTint ? { ...base.obfTint } : null) : undefined,
       repeat: base.obfRepeat ? structuredClone(base.obfRepeat.arrangement) : undefined,
+      colorFamilies: base.obfKind === "svg" ? this.#drawingFamilies(base) : undefined,
+      generator: base.obfGenerator ? structuredClone(base.obfGenerator) : undefined,
+      editingPoints: base.obfId !== undefined && this.#pointEdit?.id === base.obfId ? true : undefined,
       strokeStyle: extras.strokeStyle ? structuredClone(extras.strokeStyle) : null,
       ends: extras.ends ? structuredClone(extras.ends) : null,
       cornerRadius: extras.cornerRadius ?? 0,
@@ -2769,10 +3047,9 @@ export class FabricEditor {
       if (![cropX, cropY, cropWidth, cropHeight].every(Number.isInteger) ||
         cropX < 0 || cropY < 0 || cropWidth < 1 || cropHeight < 1 ||
         cropX + cropWidth > source.width || cropY + cropHeight > source.height) return;
-      const displayedWidth = image.getScaledWidth();
-      const displayedHeight = image.getScaledHeight();
-      image.set({ cropX, cropY, width: cropWidth, height: cropHeight,
-        scaleX: displayedWidth / cropWidth, scaleY: displayedHeight / cropHeight });
+      // Keep the shown width and the pixel aspect, so a new crop is never stretched to the old box.
+      const scaleX = image.getScaledWidth() / cropWidth, scaleY = scaleX * image.scaleY / image.scaleX;
+      image.set({ cropX, cropY, width: cropWidth, height: cropHeight, scaleX, scaleY });
       // A circle crop follows the new crop size.
       image.clipPath?.set({ scaleX: cropWidth, scaleY: cropHeight });
       image.setCoords();

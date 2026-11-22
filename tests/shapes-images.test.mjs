@@ -122,6 +122,7 @@ test('a zoom inset adds a region frame, a magnified crop beside the image and jo
   assert.ok(zoom.x > 350 && zoom.y === 200, 'the inset sits to the right of the image');
   assert.equal(zoom.width * zoom.scaleX, 300, 'the inset is as large as the image');
   assert.equal(parsed.objects[0].round, true, 'circle crop is saved');
+  assert.equal(zoom.round, undefined, 'the inset stays rectangular');
   assert.throws(() => makeZoomInset(project, 'missing'), /Select one image/);
   assert.throws(() => makeZoomInset({ ...project, objects: [{ ...project.objects[0], angle: 30 }] }, 'image-a'), /Straighten/);
 });

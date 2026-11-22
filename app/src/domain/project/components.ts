@@ -2,7 +2,7 @@ import { product } from "../../product";
 import { InputError } from "../security/input";
 import { COMPONENT_LIMIT, type ComponentDefinition, type OpenBioFigureProject, type ProjectObject, type RepeatArrangement } from "./schema";
 import { expandToGroup, repeatPlacements, tintedAssets } from "./semantic";
-import { eraseFromPath, extendPath } from "./pathRepeat";
+import { eraseFromPath, extendPath, insertIndex, reshapePath, strokePoints } from "./pathRepeat";
 
 // Component and repeat lifecycle as project transformations: each returns a new project (validated by
 // the caller as one undo step) and how many objects it changed.
@@ -199,11 +199,11 @@ export function makeRepeat(source: OpenBioFigureProject, objectId: string, arran
 }
 
 /** A repeat of `source` along page `points` (2 or more), the first copy at the first point. */
-export function repeatAlongPath(source: ProjectObject, name: string, points: [number, number][], closed: boolean, spacing: number): Extract<ProjectObject, { kind: "repeat" }> {
+export function repeatAlongPath(source: ProjectObject, name: string, points: [number, number][], closed: boolean, spacing: number, smooth = false): Extract<ProjectObject, { kind: "repeat" }> {
   const [x, y] = points[0]!;
   const repeat: Extract<ProjectObject, { kind: "repeat" }> = { id: freshId(), name, kind: "repeat", x, y, width: 1, height: 1, scaleX: 1, scaleY: 1,
     angle: 0, opacity: 1, visible: true, locked: false, fill: null, stroke: null, strokeWidth: 0, source: { ...source, x: 0, y: 0 },
-    arrangement: { kind: "path", points: points.map(([px, py]) => [px - x, py - y]), spacing, closed } };
+    arrangement: { kind: "path", points: points.map(([px, py]) => [px - x, py - y]), spacing, closed, ...(smooth ? { smooth } : {}) } };
   recenter(repeat);
   return repeat;
 }
@@ -226,6 +226,38 @@ export function editPathRepeat(source: OpenBioFigureProject, id: string, mode: "
   });
   if (!result) throw missing();
   if ((result as StructureChange & { removed: boolean }).removed) pruneRegions(project);
+  return result;
+}
+
+export type PathPointEdit = { move: number; to: [number, number] } | { insert: [number, number] } | { remove: number } | { smooth: boolean };
+
+/** Reshapes a path repeat point by point: move, add or remove a bend point, or switch the smooth curve.
+ * Points are in the repeat's own coordinates, as its source is. Returns the edited point's index. */
+export function editPathPoints(source: OpenBioFigureProject, id: string, edit: PathPointEdit): StructureChange & { index: number } {
+  const project = structuredClone(source);
+  let result: (StructureChange & { index: number }) | null = null;
+  eachObject(project.objects, object => {
+    if (object.id !== id || object.kind !== "repeat" || object.arrangement.kind !== "path") return;
+    const a = object.arrangement, local = ([x, y]: [number, number]) => [x - object.source.x, y - object.source.y] as [number, number];
+    let points = a.points.map(point => [...point] as [number, number]), index = 0;
+    const changes = "smooth" in edit ? { smooth: edit.smooth } : {};
+    if ("smooth" in edit) {
+      // Switching a long freehand path to smooth first reduces it to its bend points.
+      if (edit.smooth && points.length > 12) points = strokePoints(points, a.closed);
+    } else if ("move" in edit) { index = edit.move; if (!points[index]) throw missing(); points[index] = local(edit.to); }
+    else if ("insert" in edit) { const at = local(edit.insert); index = insertIndex(a, at).index; points.splice(index, 0, at); }
+    else {
+      if (points.length <= (a.closed ? 3 : 2)) throw new InputError("path_points", "A path needs at least two points (three when closed).");
+      index = Math.max(0, edit.remove - 1); points.splice(edit.remove, 1);
+    }
+    const edited = reshapePath(object.source, a, points, changes);
+    if (!edited) throw new InputError("path_points", "That would leave the path with no length.");
+    object.source = edited.source;
+    object.arrangement = edited.arrangement;
+    recenter(object);
+    result = { project, affected: 1, id, index };
+  });
+  if (!result) throw missing();
   return result;
 }
 

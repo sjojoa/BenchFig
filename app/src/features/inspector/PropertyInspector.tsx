@@ -1,4 +1,5 @@
 import { translateText, uiText } from "../../i18n/runtime";
+import { GelControls } from "./GelControls";
 import {
   AlignCenterHorizontal,
   AlignCenterVertical,
@@ -165,7 +166,21 @@ export function PropertyInspector({
           <button type="button" className="button primary edit-artwork-entry" disabled={selection.locked} onClick={() => commands.run("command-edit-artwork")}>
             <PenTool size={16} />{uiText("Edit artwork")}</button>
           <p className="artwork-hint">{uiText("Edit individual parts, colors and geometry. You can also double-click the artwork.")}</p>
+          {!!selection.colorFamilies?.length && <fieldset className="color-families">
+            <legend>{uiText("Part colours")}</legend>
+            {selection.colorFamilies.map(family => <label key={family.id} className="color-family">
+              {/* The native change event fires once, when the picker closes; React's onChange would fire on every drag step. */}
+              <input type="color" key={family.current} defaultValue={family.current} disabled={selection.locked} aria-label={`${uiText("Part colours")}: ${family.label}`}
+                ref={element => { if (element) element.onchange = () => { if (element.value !== family.current) commands.run("command-set-color-family", { family: family.id, color: element.value }); }; }} />
+              <span>{family.label}</span><code>{family.current}</code>
+            </label>)}
+            <p className="artwork-hint">{uiText("Each colour family keeps its lighter and darker shades.")}</p>
+            {selection.colorFamilies.some(family => family.current !== family.base) && <button type="button" className="button" disabled={selection.locked}
+              onClick={() => selection.colorFamilies!.forEach(family => family.current !== family.base && commands.run("command-set-color-family", { family: family.id, color: null }))}>{uiText("Reset colours")}</button>}
+          </fieldset>}
         </>}
+        {selection.count === 1 && selection.generator && <GelControls spec={selection.generator} disabled={selection.locked}
+          onChange={spec => commands.run("command-set-gel", { spec })} />}
         {selection.kind === "image" && selection.count === 1 && <button
           type="button" className="button primary edit-artwork-entry" onClick={() => commands.run("command-replace-image")}>{uiText("Replace image")}</button>}
         {selection.kind === "component" && selection.count === 1 && (
@@ -185,6 +200,11 @@ export function PropertyInspector({
               {arrangement.kind === "path" ? <>
                 <NumberField label={uiText("Spacing")} value={arrangement.spacing} min={1} historyLabel="Change repeat" onChange={spacing => set({ spacing })} />
                 <label className="repeat-closed"><input type="checkbox" checked={arrangement.closed} onChange={event => set({ closed: event.target.checked })} />{uiText("Closed path")}</label>
+                <label className="repeat-closed" title={uiText("Bend the drawing through its points instead of joining them with straight lines")}><input type="checkbox" checked={!!arrangement.smooth}
+                  onChange={event => commands.run("command-path-smooth", { smooth: event.target.checked })} />{uiText("Smooth curve")}</label>
+                <button type="button" className={selection.editingPoints ? "button primary" : "button"} aria-pressed={!!selection.editingPoints}
+                  title={uiText("Drag a bend point to reshape the selected brush drawing; click its curve to add a point; Delete removes the selected point")}
+                  onClick={() => commands.run("command-edit-path-points")}>{uiText(selection.editingPoints ? "Done editing points" : "Edit points")}</button>
                 <button type="button" className="button" disabled={arrangement.closed} title={uiText("Draw from either end of the selected brush drawing to lengthen it")}
                   onClick={() => commands.run("command-extend-path")}>{uiText("Extend")}</button>
                 <button type="button" className="button" title={uiText("Drag over the selected brush drawing to remove parts of it")}

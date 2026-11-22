@@ -220,7 +220,7 @@ test('well-plate heatmap places wells by ID and reports IDs off the plate', () =
   const wells = scene.primitives.filter(p => p.kind === 'circle');
   assert.equal(wells.length, 96);
   assert.equal(wells.filter(w => w.fill !== '#ECEFF1').length, 3);
-  assert.ok(scene.notices.some(n => n.includes('1 rows have a well ID outside a 96-well plate')));
+  assert.ok(scene.notices.some(n => n.includes('1 row has a well ID outside a 96-well plate')));
   assert.equal(buildPlotScene(data.source, data.dataset, { ...spec, options: { plate: '384', diverging: false } }, 520, 380).primitives.filter(p => p.kind === 'circle').length, 384);
 });
 

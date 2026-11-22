@@ -155,7 +155,10 @@ const ellipseObjectSchema = common5.extend({ kind: z.literal("ellipse") });
 const textObjectSchema = common5.extend({ kind: z.literal("text"), ...textFields, textStyleRef: styleId.optional() });
 const lineObjectSchema = common5.extend({ kind: z.literal("line"), points: linePointsSchema, ...lineExtras });
 const connectorObjectSchema = common5.extend({ kind: z.literal("connector"), ...connectorFields, ...lineExtras });
-const svgObjectSchema = common5.extend({ kind: z.literal("svg"), assetId: z.string().min(1).max(128) });
+const hexColor = z.string().regex(/^#[0-9a-f]{6}$/);
+const svgObjectSchema = common5.extend({ kind: z.literal("svg"), assetId: z.string().min(1).max(128),
+  // Recoloured colour families: each original colour of the drawing to the colour it is painted.
+  colorMap: z.record(hexColor, hexColor).refine(map => Object.keys(map).length <= 256, "Too many recoloured colours.").optional() });
 const shapeObjectSchema = common5.extend({ kind: z.literal("shape"), ...shapeFields });
 const imageObjectSchema = common5.extend({ kind: z.literal("image"), ...imageFields });
 const plotObjectSchema = common5.extend({ kind: z.literal('plot'), plot: plotSpecSchema });
@@ -192,21 +195,28 @@ export const repeatArrangementSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("path"), points: z.array(z.tuple([coordinate, coordinate])).min(2).max(2000),
     spacing: z.number().finite().min(1).max(INPUT_LIMITS.coordinate), closed: z.boolean(),
     // Distances along the path of copies removed from the middle (left as gaps).
-    gaps: z.array(z.number().finite().min(0).max(1e7)).max(400).optional() }).strict(),
+    gaps: z.array(z.number().finite().min(0).max(1e7)).max(400).optional(),
+    // A smooth curve through the points (bend points) instead of straight segments between them.
+    smooth: z.boolean().optional() }).strict(),
 ]);
 export type RepeatArrangement = z.infer<typeof repeatArrangementSchema>;
 const tintSchema = z.object({ color: paint, ref: styleId.optional() }).strict();
 
+// A group drawn from settings, redrawn when they change: an agarose gel (lanes of bands typed as sizes).
+export const gelSpecSchema = z.object({ kind: z.literal("gel"), ladder: z.enum(["1kb", "100bp", "none"]), look: z.enum(["stained", "inverted"]),
+  sizeLabels: z.boolean(), lanes: z.array(z.object({ label: z.string().max(24), bands: z.string().max(400) }).strict()).max(24) }).strict();
+export type GelSpec = z.infer<typeof gelSpecSchema>;
+
 export type ProjectObject =
   | LeafObject
-  | (z.infer<typeof common5> & { kind: "group"; children: ProjectObject[] })
+  | (z.infer<typeof common5> & { kind: "group"; children: ProjectObject[]; generator?: GelSpec })
   | (z.infer<typeof common5> & { kind: "component"; componentId: string; tint: z.infer<typeof tintSchema> | null })
   | (z.infer<typeof common5> & { kind: "repeat"; source: ProjectObject; arrangement: RepeatArrangement });
 
 export const projectObjectSchema: z.ZodType<ProjectObject> = z.lazy(() =>
   z.union([
     ...leafSchemas,
-    common5.extend({ kind: z.literal("group"), children: z.array(projectObjectSchema).max(INPUT_LIMITS.objects) }),
+    common5.extend({ kind: z.literal("group"), children: z.array(projectObjectSchema).max(INPUT_LIMITS.objects), generator: gelSpecSchema.optional() }),
     // An instance draws its definition; its own children are never stored.
     common5.extend({ kind: z.literal("component"), componentId: styleId, tint: tintSchema.nullable() }),
     // A repeat draws its source (in the repeat's own coordinates) once per copy.

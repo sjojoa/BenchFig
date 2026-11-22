@@ -7,7 +7,42 @@ export type PathArrangement = Extract<RepeatArrangement, { kind: "path" }>;
 type Pt = [number, number];
 interface Segment { start: Pt; end: Pt; length: number; from: number }
 
-const vertices = (a: PathArrangement): Pt[] => a.closed ? [...a.points, a.points[0]!] : a.points;
+// A smooth path is a Catmull–Rom curve through its points (it passes through every one), sampled finely.
+function curve(points: Pt[], closed: boolean): Pt[] {
+  const n = points.length, at = (i: number) => points[closed ? (i + n) % n : Math.min(Math.max(i, 0), n - 1)]!;
+  const out: Pt[] = [points[0]!];
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    const steps = Math.max(4, Math.min(48, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 4)));
+    for (let k = 1; k <= steps; k++) {
+      const t = k / steps, t2 = t * t, t3 = t2 * t;
+      const f = (a: number, b: number, c: number, d: number) => 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (3 * b - a - 3 * c + d) * t3);
+      out.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
+    }
+  }
+  return out;
+}
+const vertices = (a: PathArrangement): Pt[] => a.smooth && a.points.length > 2 ? curve(a.points, a.closed) : a.closed ? [...a.points, a.points[0]!] : a.points;
+
+/** Fewer points for the same shape (Ramer–Douglas–Peucker): a freehand stroke becomes a few bend points. */
+export function simplifyPoints(points: Pt[], tolerance = 3): Pt[] {
+  if (points.length < 3) return points;
+  const [a, b] = [points[0]!, points.at(-1)!], dx = b[0] - a[0], dy = b[1] - a[1], size = Math.hypot(dx, dy);
+  let far = 0, index = 0;
+  points.forEach(([x, y], i) => {
+    const d = size ? Math.abs(dy * x - dx * y + b[0] * a[1] - b[1] * a[0]) / size : Math.hypot(x - a[0], y - a[1]);
+    if (d > far) { far = d; index = i; }
+  });
+  if (far <= tolerance) return [a, b];
+  return [...simplifyPoints(points.slice(0, index + 1), tolerance).slice(0, -1), ...simplifyPoints(points.slice(index), tolerance)];
+}
+
+/** Bend points for a stroke drawn on a smooth path. A closed stroke keeps at least four, so it stays round. */
+export function strokePoints(points: Pt[], closed: boolean): Pt[] {
+  let tolerance = 4, result = simplifyPoints(points, tolerance);
+  while (closed && result.length < 5 && tolerance > 0.5) result = simplifyPoints(points, tolerance /= 2);
+  return closed && result.length > 3 && Math.hypot(result[0]![0] - result.at(-1)![0], result[0]![1] - result.at(-1)![1]) < 1e-6 ? result.slice(0, -1) : result;
+}
 const turn = (degrees: number) => ((degrees + 540) % 360) - 180;
 
 function polyline(points: Pt[]) {
@@ -58,10 +93,10 @@ export function pathCopies(a: PathArrangement) {
 }
 
 // Moves the start of the path to `points[0]`, given in the current points' coordinates: the source follows, turned by the change in heading.
-function rebase(source: ProjectObject, a: PathArrangement, points: Pt[], gaps: number[]) {
+function rebase(source: ProjectObject, a: PathArrangement, points: Pt[], gaps: number[], changes: Partial<PathArrangement> = {}) {
   const oldHeading = pointAt(polyline(vertices(a)), 0).heading;
   const [x, y] = points[0]!;
-  const next: PathArrangement = { ...a, points: points.map(([px, py]) => [px - x, py - y] as Pt) };
+  const next: PathArrangement = { ...a, ...changes, points: points.map(([px, py]) => [px - x, py - y] as Pt) };
   if (gaps.length) next.gaps = gaps; else delete next.gaps;
   const heading = pointAt(polyline(vertices(next)), 0).heading;
   return { source: { ...source, x: source.x + x, y: source.y + y, angle: turn(source.angle + heading - oldHeading) }, arrangement: next };
@@ -72,7 +107,8 @@ export function extendPath(source: ProjectObject, a: PathArrangement, stroke: Pt
   if (a.closed || stroke.length < 2) return null;
   const start = a.points[0]!, end = a.points.at(-1)!, s = stroke[0]!;
   const atEnd = Math.hypot(s[0] - end[0], s[1] - end[1]) <= Math.hypot(s[0] - start[0], s[1] - start[1]);
-  const points = atEnd ? [...a.points, ...stroke] : [...[...stroke].reverse(), ...a.points];
+  const added = a.smooth ? strokePoints(stroke, false) : stroke;
+  const points = atEnd ? [...a.points, ...added.slice(1)] : [...[...added].reverse().slice(0, -1), ...a.points];
   // Prepending moves every existing copy further along the path; gaps move with them.
   const shift = atEnd ? 0 : polyline(points).length - polyline(a.points).length;
   return rebase(source, a, points, (a.gaps ?? []).map(gap => gap + shift));
@@ -104,3 +140,27 @@ export function eraseFromPath(source: ProjectObject, a: PathArrangement, stroke:
   const from = kept[0]!.distance, to = kept.at(-1)!.distance;
   return rebase(source, a, slice(a.points, from, to), removed.map(gap => gap - from).filter(gap => gap > 0 && gap < to - from));
 }
+
+/** The path with new points (in the current points' coordinates); gaps keep their share of the length. */
+export function reshapePath(source: ProjectObject, a: PathArrangement, points: Pt[], changes: Partial<PathArrangement> = {}) {
+  if (points.length < 2) return null;
+  const before = pathLength(a), after = pathLength({ ...a, ...changes, points });
+  if (!(after > 0)) return null;
+  return rebase(source, a, points, (a.gaps ?? []).map(gap => gap * after / before).filter(gap => gap > 0 && gap < after), changes);
+}
+
+/** Where a new point goes: after the point that starts the nearest segment of the control outline. */
+export function insertIndex(a: PathArrangement, [x, y]: Pt) {
+  const ring = a.closed ? [...a.points, a.points[0]!] : a.points;
+  let best = 0, distance = Infinity;
+  for (let i = 1; i < ring.length; i++) {
+    const [p, q] = [ring[i - 1]!, ring[i]!], dx = q[0] - p[0], dy = q[1] - p[1], size = dx * dx + dy * dy;
+    const t = size ? Math.min(1, Math.max(0, ((x - p[0]) * dx + (y - p[1]) * dy) / size)) : 0;
+    const d = Math.hypot(x - p[0] - t * dx, y - p[1] - t * dy);
+    if (d < distance) { distance = d; best = i; }
+  }
+  return { index: best, distance };
+}
+
+/** The curve as drawn, in the points' coordinates, for the point editor's outline. */
+export const drawnPath = (a: PathArrangement) => vertices(a);

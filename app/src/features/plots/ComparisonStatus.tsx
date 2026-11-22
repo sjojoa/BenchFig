@@ -3,6 +3,7 @@ import type { PlotSpec } from '../../domain/plots/spec';
 import type { PlotScene } from '../../domain/plots/scene';
 import { hasPostHoc, isPairedTest, usesTukey } from '../../domain/analysis/comparisons';
 import { canPairRows } from '../../domain/stats/guidance';
+import { isCountTest } from '../../domain/stats/engine';
 import { dataText as d, type Locale } from '../../i18n/messages';
 
 /** Calculation readiness lives next to the preview, not behind a display toggle. */
@@ -12,6 +13,8 @@ export function ComparisonStatus({ spec, scene, dataset, locale, update }: {
 }) {
   const config = spec.analysis;
   if (!config) return null;
+  // Count tests give one overall p-value; there are no pairs to choose.
+  if (isCountTest(config.test)) return <section className="plot-comparison-status" data-state="ready" aria-label={d(locale, 'comparisonStatus')}><strong role="status">{d(locale, 'overallOnly')}</strong></section>;
   const paired = isPairedTest(config.test), missingMatching = paired && (config.pairing === 'id' ? !spec.roles.id : !canPairRows(spec));
   const result = scene?.result, comparisons = result?.comparisons ?? [], computable = comparisons.filter(comparison => comparison.selectedP !== null);
   const noPostHoc = hasPostHoc(config) && config.postHoc === 'none';

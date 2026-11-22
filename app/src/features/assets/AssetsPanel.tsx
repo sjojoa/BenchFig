@@ -1,4 +1,4 @@
-import { BarChart3, type LucideIcon, ChevronLeft, ChevronRight, CircleDotDashed, Clock3, Dna, FolderHeart, Library, PanelTop, Ruler, Search, SlidersHorizontal, Star, Upload, Waves, X } from "lucide-react";
+import { BarChart3, type LucideIcon, ChevronLeft, ChevronRight, CircleDotDashed, Clock3, Dna, FolderHeart, Library, PanelTop, Rows3, Ruler, Search, SlidersHorizontal, Star, Upload, Waves, X } from "lucide-react";
 import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { seedCatalog } from "../../assets/catalog";
 import { getAssetClassification, libraryClassification } from "../../assets/classification";
@@ -196,7 +196,7 @@ export function AssetsPanel({ active, locale, filters, setFilters, onAdd, onInse
     </div>
     <div className="asset-tool-row" aria-label={t(locale,"scientificDrawing")} role="toolbar">
       {([["cell",CircleDotDashed,"cellTool"],["membrane",Waves,"membraneTool"]] as const).map(([kind,Icon,key]) => tool(kind, t(locale,key), Icon, () => void onInsertScientific(kind), "add-scientific-"+kind))}
-      {([["dna",Dna,"dnaTool"],["panel",PanelTop,"panelTool"],["scale-bar",Ruler,"scaleBarTool"]] as const).map(([kind,Icon,key]) => tool(kind, t(locale,key), Icon, () => void onInsertScientific(kind), "add-scientific-"+kind))}
+      {([["dna",Dna,"dnaTool"],["gel",Rows3,"gelTool"],["panel",PanelTop,"panelTool"],["scale-bar",Ruler,"scaleBarTool"]] as const).map(([kind,Icon,key]) => tool(kind, t(locale,key), Icon, () => void onInsertScientific(kind), "add-scientific-"+kind))}
       {tool("chart", dataText(locale,"createPlot"), BarChart3, onCreateChart, "create-chart")}
     </div>
     {onDrawBrush && <div className="asset-tool-row asset-brush-row" role="toolbar" aria-label={translateText("Brushes", locale)}>

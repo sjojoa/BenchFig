@@ -927,8 +927,13 @@ export function App() {
     const editor = editorRef.current;
     if (!editor) return;
     await settledProject();
-    const blob = await (await fetch(editor.getPng(exportScale))).blob();
-    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+    // fetch() on a data: URL is blocked by the CSP (connect-src 'self'), so decode it directly.
+    const blob = new Blob([(await dataUrlToBytes(editor.getPng(exportScale))) as Uint8Array<ArrayBuffer>], { type: "image/png" });
+    try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); }
+    catch (error) {
+      if (error instanceof DOMException && error.name === "NotAllowedError") { showNotice("The browser blocked clipboard access. Use Export PNG instead."); return; }
+      throw error;
+    }
     showNotice(`PNG copied at ${exportScale}×`);
   });
   const exportPdf = () => runExport(async () => {

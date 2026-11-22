@@ -3455,3 +3455,14 @@ kbd {
   border-bottom: 1px solid var(--color-line, #b8c2cc); font-size: 0.8rem; }
 .isolation-breadcrumb li + li::before { content: "›"; margin-right: 4px; color: var(--color-ink-muted, #5b6675); }
 .isolation-breadcrumb button { padding: 0; border: 0; background: none; color: var(--color-guide-text, inherit); text-decoration: underline; cursor: pointer; }
+
+/* A drawing's colour families: one swatch per family. */
+.inspector-section .color-families { display: grid; gap: 6px; border: 1px solid var(--color-border, #d8dee4); border-radius: 6px; padding: 8px 10px; margin: 8px 0 0; }
+.color-families legend { font-weight: 600; font-size: 12px; padding: 0 4px; }
+.inspector-section .color-family { display: grid; margin: 0; grid-template-columns: 28px 1fr auto; align-items: center; gap: 8px; font-size: 13px; }
+.color-family input[type="color"] { width: 28px; height: 22px; padding: 0; border: 1px solid var(--color-border, #d8dee4); border-radius: 4px; background: none; }
+.color-family code { font-size: 11px; color: var(--color-muted, #5b6675); }
+.inspector-section .gel-controls { display: grid; gap: 8px; border: 1px solid var(--color-border, #d8dee4); border-radius: 6px; padding: 8px 10px; margin: 8px 0 0; }
+.gel-controls legend { font-weight: 600; font-size: 12px; padding: 0 4px; }
+.inspector-section .gel-controls textarea { width: 100%; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; }
+.inspector-section .gel-check { display: flex; align-items: center; gap: 6px; }

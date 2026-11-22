@@ -1,8 +1,9 @@
 import { DatasetCache, type TypedTable } from '../data/dataset';
 import type { DataSource, Dataset } from '../data/schema';
-import { shortLabel } from '../data/report';
+// Plot text is display-only: plain truncation (report.shortLabel's hash suffix is for unique report keys).
+const shortLabel = (value: string, maximum = 64) => value.length <= maximum ? value : value.slice(0, Math.max(1, maximum - 1)) + '…';
 import { prepareObservations, type Observation, type PreparedObservations } from '../analysis/observations';
-import { runAnalysis } from '../stats/engine';
+import { isCountTest, runAnalysis } from '../stats/engine';
 import { descriptive } from '../stats/descriptive';
 import type { AnalysisResult } from '../stats/schema';
 import type { PlotSpec } from './spec';
@@ -191,7 +192,7 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
   if (result && spec.analysis?.showBrackets !== false) {
     if (result.comparisons.some(comparison => comparison.selectedP === null)) notices.push('bracketsNotComputable');
     if (result.comparisons.length && result.comparisons.every(comparison => comparison.selectedP !== null && !comparison.significant) && spec.analysis?.hideNs) notices.push('bracketsHiddenNs');
-    if (!result.comparisons.length) notices.push('bracketsNoComparisons');
+    if (!result.comparisons.length && !isCountTest(spec.analysis?.test ?? '')) notices.push('bracketsNoComparisons');
   }
   const levels = brackets.reduce((max, bracket) => Math.max(max, bracket.level + 1), 0);
   if (brackets.length > 10) notices.push('More than 10 brackets are shown. Hide ns or choose comparisons against a control to simplify the plot.');
@@ -263,7 +264,7 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
     }
     for (let column = 0; column < columns; column++) if (columns === 12 || column % 2 === 0) text(x0 + column * pitch, y0 - pitch * 0.6, String(column + 1), font, 'middle');
     text(left, height - 8, plotted.length ? `${format(min)} → ${format(max)} · Empty wells are grey` : 'No well IDs like A1 or H12 were found', font);
-    if (unplaced) notices.push(`${unplaced} rows have a well ID outside a ${spec.options.plate}-well plate.`);
+    if (unplaced) notices.push(`${unplaced} ${unplaced === 1 ? 'row has' : 'rows have'} a well ID outside a ${spec.options.plate}-well plate.`);
   } else {
     let lastTickY = Infinity;
     ticks.forEach(tick => {
@@ -351,7 +352,7 @@ function renderPlotScene(source: DataSource | undefined, dataset: Dataset | unde
       const groupLabels = groups.map(group => shortLabel(group.label, Math.max(8, Math.floor(band / (font * 0.6)))));
       const groupShown = spacedLabels(groups.map((_, index) => gx(index)), index => labelWidth(groupLabels[index]!));
       groups.forEach((group, index) => {
-        const data = group.observations.map(value => value.y), stats = descriptive(data), fill = color(group.key, groupedColumns ? columnSeries.indexOf(group.series) : index), center = aggregate(data, spec), x = gx(index), half = Math.min(28, band * 0.3), [low, high] = intervals[index]!;
+        const data = group.observations.map(value => value.y), stats = descriptive(data), fill = color(group.key, groupedColumns || spec.type === 'stacked-bar' ? columnSeries.indexOf(group.series) : index), center = aggregate(data, spec), x = gx(index), half = Math.min(28, band * 0.3), [low, high] = intervals[index]!;
         const errorBar = () => { if (spec.error !== 'none') { line(x, y(low), x, y(high)); line(x - 5, y(low), x + 5, y(low)); line(x - 5, y(high), x + 5, y(high)); } };
         if (spec.type === 'stacked-bar') {
           // 100% stacked: each segment is its share of the bar's total.

@@ -280,8 +280,16 @@ test('a membrane brush stroke becomes a path repeat that follows it, saves and r
   assert.equal(repeatPlacements(twoTailed.arrangement).length, 12);
   const placements = repeatPlacements(open.arrangement);
   assert.equal(placements.length, 8);
-  assert.deepEqual(placements.map(p => Math.round(p.angle)), [0, 0, 0, 0, 90, 90, 90, 90]);
-  assert.deepEqual(placements.slice(0, 2).map(p => [Math.round(p.dx), Math.round(p.dy)]), [[0, 0], [26, 0]]);
+  // A drawn stroke is a smooth curve through its bend points: the turn is gradual.
+  const angles = placements.map(p => Math.round(p.angle));
+  assert.equal(open.arrangement.smooth, true);
+  assert.equal(angles[0], 0); assert.ok(angles.at(-1) >= 80, `ends heading down: ${angles}`);
+  // The curve passes through the corner point, so it swings slightly before the turn; never far.
+  assert.ok(angles.every(angle => angle > -15 && angle < 105), `stays near the stroke: ${angles}`);
+  // With the curve off, the corner is sharp again.
+  const sharp = repeatPlacements({ ...open.arrangement, smooth: false }).map(p => Math.round(p.angle));
+  assert.deepEqual(sharp, [0, 0, 0, 0, 90, 90, 90, 90]);
+  assert.deepEqual(placements.slice(0, 2).map(p => Math.round(Math.hypot(p.dx, p.dy))), [0, 26], 'copies are spaced along the path');
   // A ring: evenly spaced all the way round, centred on the circle.
   const ring = membraneAlongPath(Array.from({ length: 48 }, (_, i) => [400 + 120 * Math.cos(i / 48 * 2 * Math.PI), 300 + 120 * Math.sin(i / 48 * 2 * Math.PI)]), true);
   assert.equal(Math.round(ring.x), 400); assert.equal(Math.round(ring.y), 300);
@@ -353,4 +361,35 @@ test('every path brush draws a valid repeat along a curve and as a ring', async 
     assert.ok(repeatPlacements(project.objects[1].arrangement).length >= 2, kind + ' ring has copies');
     assert.equal(brushAlongPath(kind, [[0, 0], [PATH_BRUSHES[kind].spacing - 1, 0]], false), null, kind + ': a stroke shorter than one copy draws nothing');
   }
+});
+
+test('a drawn membrane keeps a few bend points that can be moved, added and removed; the start stays put', async () => {
+  const { membraneAlongPath } = await import('../app/src/domain/scientific/elements.ts');
+  const { editPathPoints } = await import('../app/src/domain/project/components.ts');
+  const { simplifyPoints } = await import('../app/src/domain/project/pathRepeat.ts');
+  // A shaky freehand arc of 60 samples becomes a handful of bend points.
+  const stroke = Array.from({ length: 60 }, (_, i) => [100 + i * 5, 300 - 80 * Math.sin(i / 59 * Math.PI) + (i % 2) * 0.8]);
+  const membrane = membraneAlongPath(stroke, false);
+  assert.ok(membrane.arrangement.points.length >= 3 && membrane.arrangement.points.length <= 12, `${membrane.arrangement.points.length} bend points`);
+  assert.equal(simplifyPoints([[0, 0], [5, 0.5], [10, 0]], 1).length, 2);
+  let project = parseProject({ ...createProject('custom', { width: 800, height: 600 }), objects: [membrane] });
+  const pageStart = repeat => [Math.round(repeat.x + repeat.source.x), Math.round(repeat.y + repeat.source.y)].join(',');
+  const local = (repeat, index) => { const [px, py] = repeat.arrangement.points[index]; return [repeat.source.x + px, repeat.source.y + py]; };
+  const start = pageStart(project.objects[0]), count = project.objects[0].arrangement.points.length;
+  // Moving the last point bends the end; the first lipid does not move.
+  const [lx, ly] = local(project.objects[0], count - 1);
+  project = parseProject(editPathPoints(project, membrane.id, { move: count - 1, to: [lx, ly + 60] }).project);
+  assert.equal(pageStart(project.objects[0]), start);
+  // Adding a point on the curve, then removing it, gives the same number of points.
+  const [mx, my] = local(project.objects[0], 1);
+  const inserted = editPathPoints(project, membrane.id, { insert: [mx + 2, my] });
+  assert.equal(inserted.project.objects[0].arrangement.points.length, count + 1);
+  const removed = editPathPoints(parseProject(inserted.project), membrane.id, { remove: inserted.index });
+  assert.equal(removed.project.objects[0].arrangement.points.length, count);
+  // The smooth curve can be turned off for straight segments and corners.
+  assert.equal(editPathPoints(project, membrane.id, { smooth: false }).project.objects[0].arrangement.smooth, false);
+  // A path never drops below two points.
+  let two = project;
+  while (two.objects[0].arrangement.points.length > 2) two = editPathPoints(two, membrane.id, { remove: 1 }).project;
+  assert.throws(() => editPathPoints(two, membrane.id, { remove: 1 }), /at least two points/);
 });
