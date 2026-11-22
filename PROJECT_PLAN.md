@@ -2,11 +2,13 @@
 
 Work through the issues top to bottom, one GitHub issue or PR each.
 
-**Status 2026-11-19:**
-- Done: #1–#9. CI is green on main.
-- Partly done: #10. The launcher and README are done; the v0.1.0 tag is not.
-  - The plan says to tag with a clean audit, and one build-only advisory is open (picomatch, GHSA-fc5q-39xc-vjpf).
+**Status 2026-11-22:**
+- Done: plan items #1–#9, and every GitHub issue so far ([#7](https://github.com/sjojoa/BenchFig/issues/7)–[#15](https://github.com/sjojoa/BenchFig/issues/15), see Milestone 6). No issues are open. CI is green on main (`6af3a99`).
+- Partly done: plan item #10. The launcher and README are done; the v0.1.0 tag is not.
+  - The audit blocker is gone: `npm audit` now finds 0 vulnerabilities at the root and in `app/`, so the tag can be made.
   - Still to do: someone in the lab makes a figure from the README alone.
+- Waiting for review: 5 Dependabot PRs (#1–#5), all major-version bumps (lucide-react 1.x, TypeScript 7, react-i18next 18, Vite 8). Each needs its own test pass before merging.
+- Plan item numbers (#1–#10 below) are this plan's own; GitHub issue numbers are written as links.
 - Node is at `~/.local/node-v24.22.3-darwin-arm64/bin`. Put it on PATH or use nvm with `.nvmrc`. Security findings are in [SECURITY_REVIEW.md](SECURITY_REVIEW.md).
 
 ## Decision
@@ -112,13 +114,30 @@ The other repos are reference material. We copy ideas or code from them only whe
   - Tag v0.1.0 with audit clean.
   - *Done when:* a new lab member can start the app, make a figure and export it from the README alone.
 
+## Milestone 6: Features after the first plan
+
+Filed as GitHub issues after the plan above was written, and all done:
+
+- [x] Membrane brush with point editing, and a redesigned Assets panel (`e6bea93`).
+- [x] More path brushes: DNA, actin, microtubule, cell layer, beaded and dashed lines ([#8](https://github.com/sjojoa/BenchFig/issues/8)).
+- [x] Statistics: chi-square and Fisher's exact tests ([#9](https://github.com/sjojoa/BenchFig/issues/9)).
+- [x] Data transforms inside plots: log, percent of control, z-score ([#10](https://github.com/sjojoa/BenchFig/issues/10)).
+- [x] Plot options: 100% stacked bars, group order, well-plate heatmap ([#11](https://github.com/sjojoa/BenchFig/issues/11)).
+- [x] Curve fitting: dose-response (4PL), EC50/IC50, standard curves ([#12](https://github.com/sjojoa/BenchFig/issues/12)).
+- [x] Protocol and timeline templates ([#13](https://github.com/sjojoa/BenchFig/issues/13)).
+- [x] Canvas extras: copy as PNG, callouts and zoom insets, image crop ([#14](https://github.com/sjojoa/BenchFig/issues/14)).
+- [x] Ideas ported from JustFig: editable membrane points on a smooth curve, part colours for library drawings, and an agarose gel drawn from band sizes (`0d0fdde`).
+- [x] Cmd/Ctrl+A selects every object on the canvas ([#15](https://github.com/sjojoa/BenchFig/issues/15)).
+- [x] Protein structures from the PDB or a local file, drawn as vector shapes in ChimeraX's style, with part colours and residue highlights; they scale only as a whole ([#7](https://github.com/sjojoa/BenchFig/issues/7)). Cmd+V also pastes WebP, GIF, AVIF, BMP and TIFF images and oversized screenshots (`6af3a99`).
+  - **Known limits:** no soft shadows or ambient occlusion. Files without helix and strand records draw as loops only. DNA and RNA are drawn as a backbone tube. Very large assemblies need some chains hidden. Figures with a structure always show "Review licensing", because the app's own drawings count as unreviewed, like an imported SVG.
+
 ---
 
 ## Not doing until someone asks
 - **Other new plot types** (raincloud, survival, forest, UpSet…): port each one natively like #7 when a figure needs it.
 - **pubfig Python renderer:** a second runtime, a local endpoint and an SVG `<use>` workaround, with output that isn't linked to the data. For one-offs, run pubfig in a notebook and import the SVG.
-- **Image tools from polish-sci-figures** (calibrated scale bars, duplicate-image check, insets): DrawPlotia already has a scale-bar tool. Port the others on request.
+- **Image tools from polish-sci-figures** (calibrated scale bars, duplicate-image check): DrawPlotia already has a scale-bar tool, and zoom insets came with [#14](https://github.com/sjojoa/BenchFig/issues/14). Port the others on request.
 - **Lab SVG library feature:** use DrawPlotia's existing SVG import and "Your Library" first.
-- **BioRender-style starter templates:** make them as ordinary `.obf.json` files once real figures exist, so no code is needed.
+- **More BioRender-style starter templates:** protocol and timeline templates came with [#13](https://github.com/sjojoa/BenchFig/issues/13). Make others as ordinary `.obf.json` files once real figures exist, so no code is needed.
 - **CI check for Chinese text, pip-audit, adapting the polish-sci-figures skills:** only if we later port code or add Python.
 - **Never:** Figma bridge, auto-updaters, the OpenAI panel, Electron, CDN scripts, Origin automation.
