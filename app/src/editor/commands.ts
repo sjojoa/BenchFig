@@ -135,6 +135,7 @@ export interface CommandEditor {
   paste(): Promise<void>;
   duplicate(): Promise<void>;
   deleteSelection(): void;
+  selectAll(): void;
   group(): void;
   ungroup(): void;
   arrange(action: ArrangeAction): void;
@@ -352,6 +353,9 @@ export const COMMANDS: readonly EditorCommand[] = [
   define({ id: "command-duplicate", label: "Duplicate selection", group: "edit", scope: "editor", palette: true,
     keywords: ["copy", "clone"], params: none, history: "step", shortcuts: [{ key: "d", mod: true }], enabled: selected,
     run: context => context.editor()?.duplicate() }),
+  define({ id: "command-select-all", label: "Select all", group: "edit", scope: "editor", palette: true,
+    keywords: ["everything"], params: none, history: "none", shortcuts: [{ key: "a", mod: true }],
+    run: context => context.editor()?.selectAll() }),
   define({ id: "command-delete", label: "Delete selection", group: "edit", scope: "editor", palette: true,
     keywords: ["remove"], params: none, history: "step", shortcuts: [{ key: "Delete" }, { key: "Backspace" }], enabled: unlocked,
     run: context => context.editor()?.deleteSelection() }),

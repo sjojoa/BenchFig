@@ -175,6 +175,8 @@ test('structured shortcuts resolve to exactly one command, with Ctrl or ⌘', ()
   assert.equal(resolve(key('y', { ctrlKey: true })), 'command-redo');
   assert.equal(resolve(key('G', { ctrlKey: true, shiftKey: true })), 'command-ungroup');
   assert.equal(resolve(key('x', { ctrlKey: true })), 'command-cut');
+  assert.equal(resolve(key('a', { metaKey: true })), 'command-select-all');
+  assert.equal(resolve(key('a', { metaKey: true }), true), null); // a text field keeps its own select-all
   assert.equal(resolve(key('?', { shiftKey: true })), 'command-shortcuts');
   assert.equal(resolve(key('0')), 'command-fit');
   assert.equal(resolve(key('0', { ctrlKey: true })), null);

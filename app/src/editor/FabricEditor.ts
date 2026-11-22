@@ -3450,6 +3450,19 @@ export class FabricEditor {
     this.commit("Change background");
   }
 
+  // Every visible, unlocked object at the current level: the page, or the open group's members.
+  selectAll() {
+    this.finishTextEditing();
+    const level = this.#isolation.at(-1);
+    const objects = (level ? level.group.getObjects() : this.canvas.getObjects())
+      .filter(object => (object as ManagedObject).obfId && object.visible && object.evented && !effectivelyLocked(object));
+    this.canvas.discardActiveObject();
+    if (objects.length === 1) this.canvas.setActiveObject(objects[0]!);
+    else if (objects.length > 1) this.canvas.setActiveObject(new ActiveSelection(objects, { canvas: this.canvas }));
+    this.canvas.requestRenderAll();
+    this.emit();
+  }
+
   deleteSelection() {
     if (!this.#begin()) return;
     const objects = this.canvas.getActiveObjects();
