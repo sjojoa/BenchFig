@@ -200,6 +200,8 @@ export interface CommandContext {
   editArtwork(): unknown;
   /** Opens the structure dialog: to edit the selected structure drawing, or to insert a new one. */
   openStructure(): unknown;
+  /** Splits the selected repeat into separate objects, asking first unless the user turned that off. */
+  splitRepeat(): unknown;
   replaceImage(): unknown;
   openInspector(): unknown;
   /** The nudge distance preference, in document pixels. */
@@ -450,10 +452,10 @@ export const COMMANDS: readonly EditorCommand[] = [
   define({ id: "command-set-repeat", label: "Change repeat", group: "arrange", scope: "editor", history: "step", params: repeatArrangementSchema,
     enabled: state => state.selection?.kind === "repeat" && state.selection.count === 1 ? unlocked(state) : COMMAND_REASONS.needsRepeat,
     run: (context, arrangement) => context.editor()?.setRepeatArrangement(arrangement) }),
-  define({ id: "command-expand-repeat", label: "Expand repeat", description: "Turn the copies into independent objects",
-    group: "arrange", scope: "editor", palette: true, keywords: ["array", "copies"], params: none, history: "step",
+  define({ id: "command-expand-repeat", label: "Split into separate objects", description: "Turn the copies into independent objects",
+    group: "arrange", scope: "editor", palette: true, keywords: ["array", "copies", "expand", "explode"], params: none, history: "step",
     enabled: state => state.selection?.kind === "repeat" && state.selection.count === 1 ? unlocked(state) : COMMAND_REASONS.needsRepeat,
-    run: context => context.editor()?.expandSelection() }),
+    run: context => context.splitRepeat() }),
   define({ id: "command-ungroup", label: "Ungroup selection", group: "arrange", scope: "editor", palette: true, params: none,
     history: "step", shortcuts: [{ key: "g", mod: true, shift: true }],
     enabled: state => state.selection?.kind === "group" ? null : COMMAND_REASONS.needsGroup,

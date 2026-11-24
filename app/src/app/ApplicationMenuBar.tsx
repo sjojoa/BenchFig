@@ -155,7 +155,7 @@ export function ApplicationMenuBar({
           <MenuAction commands={commands} command="command-make-repeat" params={{ kind: "linear" }}>{uiText("Repeat in a row")}</MenuAction>
           <MenuAction commands={commands} command="command-make-repeat" params={{ kind: "grid" }}>{uiText("Repeat in a grid")}</MenuAction>
           <MenuAction commands={commands} command="command-make-repeat" params={{ kind: "radial" }}>{uiText("Repeat in a circle")}</MenuAction>
-          <MenuAction commands={commands} command="command-expand-repeat">{uiText("Expand repeat")}</MenuAction>
+          <MenuAction commands={commands} command="command-expand-repeat">{uiText("Split into separate objects")}</MenuAction>
           <MenuAction commands={commands} command="command-select-all">{uiText("Select all")}</MenuAction>
           <MenuAction commands={commands} command="command-duplicate">{uiText("Duplicate")}</MenuAction>
           <MenuAction commands={commands} command="command-delete">{uiText("Delete")}</MenuAction>

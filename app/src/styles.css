@@ -3489,3 +3489,10 @@ kbd {
 .structure-controls .color-family { display: grid; margin: 0; grid-template-columns: 28px 1fr auto; align-items: center; gap: 8px; font-size: 13px; }
 .structure-controls .gel-check, .structure-chains .gel-check { display: flex; align-items: center; gap: 6px; font-size: 13px; }
 @media (max-width: 720px) { .structure-body { grid-template-columns: 1fr; } .structure-preview canvas { height: 280px; } }
+
+.confirm-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}

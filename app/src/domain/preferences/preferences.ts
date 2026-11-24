@@ -36,6 +36,8 @@ export interface AppPreferences {
   scaleStrokes: boolean;
   proofView: ProofView;
   contextBar: ContextBarMode;
+  /** Ask before splitting a repeat or brush drawing into separate objects. */
+  confirmSplitRepeat: boolean;
 }
 
 export const DEFAULT_PREFERENCES: AppPreferences = {
@@ -59,6 +61,7 @@ export const DEFAULT_PREFERENCES: AppPreferences = {
   scaleStrokes: false,
   proofView: "none",
   contextBar: "auto",
+  confirmSplitRepeat: true,
 };
 
 const flag = (value: unknown, fallback: boolean) => typeof value === "boolean" ? value : fallback;
@@ -135,6 +138,7 @@ export function normalizePreferences(value: unknown): AppPreferences {
     scaleStrokes: flag(value.scaleStrokes, DEFAULT_PREFERENCES.scaleStrokes),
     proofView: member(value.proofView, PROOF_VIEWS, DEFAULT_PREFERENCES.proofView),
     contextBar: member(value.contextBar, ["auto", "pinned", "hidden"] as const, DEFAULT_PREFERENCES.contextBar),
+    confirmSplitRepeat: flag(value.confirmSplitRepeat, DEFAULT_PREFERENCES.confirmSplitRepeat),
   };
 }
 

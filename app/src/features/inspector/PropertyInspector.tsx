@@ -228,7 +228,7 @@ export function PropertyInspector({
                 <NumberField label={uiText("Spacing Y")} value={arrangement.spacingY} historyLabel="Change repeat" onChange={spacingY => set({ spacingY })} />
               </>}
               <button type="button" className="button" onClick={() => commands.run("command-enter-group")}>{uiText("Edit source")}</button>
-              <button type="button" className="button" onClick={() => commands.run("command-expand-repeat")}>{uiText("Expand repeat")}</button>
+              <button type="button" className="button" onClick={() => commands.run("command-expand-repeat")}>{uiText("Split into separate objects")}</button>
             </div>
           );
         })()}

@@ -300,6 +300,7 @@ export function SettingsScreen({
                 ["spacingGuides", "Spacing guides", "Offer equal gaps between neighbouring objects."],
                 ["measurementLabels", "Measurement labels", "Show distances and sizes next to guides while dragging."],
                 ["scaleStrokes", "Scale strokes with objects", "Off keeps line weights constant when rectangles, ellipses and lines are resized."],
+                ["confirmSplitRepeat", "Ask before splitting", "Warn before a repeat or brush drawing is split into separate objects."],
               ] as const).map(([key, title, detail]) => (
                 <div className="settings-row" key={key}>
                   <span>

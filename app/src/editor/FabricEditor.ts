@@ -3873,7 +3873,7 @@ export class FabricEditor {
   expandSelection(): Promise<boolean> {
     const active = this.canvas.getActiveObject() as ManagedObject | undefined;
     if (!active || (active.obfKind !== "component" && active.obfKind !== "repeat") || !active.obfId || effectivelyLocked(active)) return Promise.resolve(false);
-    const id = active.obfId, label: HistoryLabel = active.obfKind === "component" ? "Detach instance" : "Expand repeat";
+    const id = active.obfId, label: HistoryLabel = active.obfKind === "component" ? "Detach instance" : "Split into separate objects";
     return this.changeDocument(project => { const change = expandInPlace(project, id); return { project: change.project, label, select: [change.id] }; });
   }
 

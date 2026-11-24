@@ -152,7 +152,8 @@ await scenario('a repeat keeps its first copy in place when its count changes, r
   await page.getByLabel('Copies', { exact: true }).fill('201'); await page.keyboard.press('Enter'); await page.waitForTimeout(400);
   saved = await project(page);
   assert.equal(saved.objects[0].arrangement.count, 12, 'the refused count left the repeat as it was');
-  await palette(page, 'Expand repeat'); await settled(page);
+  await palette(page, 'Split into separate objects');
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Split', exact: true }).click(); await settled(page);
   saved = await project(page);
   assert.equal(saved.objects[0].kind, 'group');
   assert.equal(saved.objects[0].children.length, 12);

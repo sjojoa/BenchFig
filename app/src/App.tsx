@@ -124,6 +124,7 @@ import { UndoGroupContext, type UndoGroupControls } from "./features/inspector/u
 import type { UiKey } from "./i18n/runtime";
 import { ArtworkEditor } from "./features/artwork/ArtworkEditor";
 import { DEFAULT_ASSET_FILTERS } from "./features/assets/filters";
+import { SplitRepeatDialog } from "./features/inspector/SplitRepeatDialog";
 import { DeleteFigureDialog } from "./features/figures/DeleteFigureDialog";
 import { FiguresPanel } from "./features/figures/FiguresPanel";
 import { t, type Locale } from "./i18n/messages";
@@ -180,6 +181,7 @@ export function App() {
   const [figures, setFigures] = useState<FigureSummary[] | null>(null);
   const [figuresFailed, setFiguresFailed] = useState(false);
   const [figureToDelete, setFigureToDelete] = useState<FigureSummary | null>(null);
+  const [confirmingSplit, setConfirmingSplit] = useState(false);
   const [folders, setFolders] = useState<FolderState>(emptyFolders);
   const foldersRef = useRef(folders);
   foldersRef.current = folders;
@@ -1220,7 +1222,7 @@ export function App() {
   // other keys only when their command runs. The artwork, data and plot editors own the keyboard.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (editorProcessingRef.current || artworkTarget || dataDialog || plotDialog || structureDialog) return;
+      if (editorProcessingRef.current || artworkTarget || dataDialog || plotDialog || structureDialog || confirmingSplit) return;
       const target = event.target as HTMLElement;
       const typing = target.matches("input, textarea, select") || target.isContentEditable;
       const match = findShortcut(event, typing);
@@ -1234,7 +1236,7 @@ export function App() {
     };
     // The paste event decides between a local image and the editor's internal object clipboard.
     const onPaste = (event: ClipboardEvent) => {
-      if (editorProcessingRef.current || artworkTarget || dataDialog || plotDialog || structureDialog || switchActive.current || figureToDelete || (event.target instanceof HTMLElement &&
+      if (editorProcessingRef.current || artworkTarget || dataDialog || plotDialog || structureDialog || confirmingSplit || switchActive.current || figureToDelete || (event.target instanceof HTMLElement &&
         (event.target.matches("input, textarea, select") || event.target.isContentEditable))) return;
       // Any image the browser can read: other apps and web pages copy PNG, TIFF, WebP or GIF; it is re-encoded if needed.
       const files = [...(event.clipboardData?.files ?? []), ...[...(event.clipboardData?.items ?? [])].flatMap(item => item.kind === "file" ? [item.getAsFile()].filter((file): file is File => !!file) : [])];
@@ -1250,7 +1252,7 @@ export function App() {
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("paste", onPaste);
     };
-  }, [artworkTarget, importImageFile, figureToDelete, dataDialog, plotDialog, structureDialog]);
+  }, [artworkTarget, importImageFile, figureToDelete, dataDialog, plotDialog, structureDialog, confirmingSplit]);
 
   // Navigation is ignored while a switch owns the document, also when one starts during its save.
   const goHome = () => {
@@ -1366,6 +1368,7 @@ export function App() {
     insertImage: () => { replacingImage.current = false; imageInputRef.current?.click(); },
     editArtwork: () => openArtworkEditor(),
     openStructure,
+    splitRepeat: () => preferencesRef.current.confirmSplitRepeat ? setConfirmingSplit(true) : editorRef.current?.expandSelection(),
     replaceImage: () => { replacingImage.current = true; imageInputRef.current?.click(); },
     openInspector: () => {
       setTab("properties");
@@ -1450,7 +1453,7 @@ export function App() {
       isolated: (editor?.getIsolation().length ?? 0) > 0 });
   };
 
-  const blockingDialog = Boolean(newDialog || pendingSvg || figureToDelete || artworkTarget || dataDialog || plotDialog || structureDialog || exportDialog);
+  const blockingDialog = Boolean(newDialog || pendingSvg || figureToDelete || artworkTarget || dataDialog || plotDialog || structureDialog || confirmingSplit || exportDialog);
   const commandState = commandStateFrom({ view, switching, editorReady, processing: editorProcessing, blockingDialog },
     { selection, canUndo: historyRef.current.canUndo || (editorRef.current?.hasUnsavedDraft() ?? false), canRedo: historyRef.current.canRedo,
       hasStyle: editorRef.current?.hasStyle() ?? false, keyObject: Boolean(selection?.keyObjectId),
@@ -1865,6 +1868,11 @@ export function App() {
     }} />}
     {dataDialog && <ImportDataDialog locale={locale} existing={dataDialog.dataset} source={project.dataSources.find(source => source.id === dataDialog.dataset?.sourceId)} readOnly={dataDialog.readOnly} initialFile={dataDialog.file} onClose={() => setDataDialog(null)} onApply={async (source, dataset) => {
       await applyDataset(source, dataset, dataDialog.documentId);
+    }} />}
+    {confirmingSplit && <SplitRepeatDialog onCancel={() => setConfirmingSplit(false)} onConfirm={dontAskAgain => {
+      setConfirmingSplit(false);
+      if (dontAskAgain) setPreferences(current => ({ ...current, confirmSplitRepeat: false }));
+      void editorRef.current?.expandSelection();
     }} />}
     {structureDialog && <StructureDialog target={structureDialog.spec} onClose={() => setStructureDialog(null)} onApply={async (asset, spec) => {
       const editor = editorRef.current;
