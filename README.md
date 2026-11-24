@@ -9,16 +9,22 @@ of [DrawPlotia](https://github.com/GPTchatly/DrawPlotia) (Apache-2.0); see
 ## Quick start (macOS)
 
 1. Install Node.js 24 or newer once (from nodejs.org, Homebrew or nvm).
-2. Double-click **start.command** in this folder. It finds a suitable Node,
-   starts BenchFig and opens http://127.0.0.1:4173 in your browser.
-3. Keep the Terminal window open while you work; close it (or press Ctrl+C) to stop.
+2. Double-click **BenchFig.app** in this folder. It finds a suitable Node,
+   starts BenchFig and opens it in its own window (Chrome, Edge or Brave in app
+   mode; otherwise your default browser). Drag it to the Dock if you like.
+3. Close the window when you are done. The small server keeps running in the
+   background until you log out; `pkill -f serve-local.mjs` stops it sooner.
 
-The first time, macOS may refuse to open the file: right-click
-**start.command** → Open → Open. From a terminal, `npm start` does the same.
+The first time, macOS may refuse to open it: right-click **BenchFig.app** →
+Open → Open. If something goes wrong, double-click **start.command** instead:
+it does the same in a Terminal window, shows any errors, and stops when you
+close that window or press Ctrl+C. From a terminal, `npm start` runs the server.
 
 ## Keep your work safe
 
-- Figures are saved **only in this browser**, at this exact address. Another
+- Figures are saved **only in this browser**, at this exact address. The app
+  window uses Chrome's normal storage, so figures made in a Chrome tab show up
+  there too, but figures made in Safari do not. Another
   browser, a private window or clearing site data will not show them.
 - Use **File → Save project file** to download an `.obf.json` backup of anything
   important, and keep it with your data. Reopen it with **File → Open project…**.
