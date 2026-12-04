@@ -8,7 +8,7 @@
   "devDependencies": {
     "dompurify": "file:vendor/dompurify",
     "jsdom": "https://registry.npmjs.org/jsdom/-/jsdom-26.1.0.tgz",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "zod": "4.6.7"
   },
   "scripts": {
