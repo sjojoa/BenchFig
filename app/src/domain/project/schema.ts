@@ -164,7 +164,7 @@ export const structureSpecSchema = z.object({
     z.object({ kind: z.literal("pdb"), id: z.string().regex(/^[0-9][A-Za-z0-9]{3}$/) }).strict(),
     z.object({ kind: z.literal("file"), name: z.string().min(1).max(256) }).strict(),
   ]),
-  style: z.enum(["cartoon", "spheres", "sticks"]),
+  style: z.enum(["surface", "cartoon", "spheres", "sticks"]),
   color: z.enum(["chain", "rainbow", "secondary", "element", "single"]),
   colors: z.record(z.string().max(40), hexColor).refine(map => Object.keys(map).length <= 128, "Too many structure colours."),
   highlights: z.string().max(4000),
@@ -172,6 +172,15 @@ export const structureSpecSchema = z.object({
   ligands: z.boolean(),
   outline: z.boolean(),
   rotation: z.array(z.number().finite().min(-1.0001).max(1.0001)).length(9),
+  /** ChimeraX atom specs: only what Show selects is drawn (all when blank), less what Hide selects. */
+  show: z.string().max(4000).optional(),
+  hide: z.string().max(4000).optional(),
+  /** Placed in its membrane, as the OPM database orients it, with lipids drawn around it. */
+  membrane: z.boolean().optional(),
+  /** Keep lipids that would be drawn over the protein (by default they are left out, so the protein is in front). */
+  lipidsOverProtein: z.boolean().optional(),
+  /** Inserted at the same ångström scale as the figure's other to-scale structures. */
+  toScale: z.boolean().optional(),
 }).strict();
 export type StructureSpec = z.infer<typeof structureSpecSchema>;
 const svgObjectSchema = common5.extend({ kind: z.literal("svg"), assetId: z.string().min(1).max(128),

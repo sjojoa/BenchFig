@@ -6,7 +6,9 @@ import { InputError } from "../security/input";
 export interface Atom { x: number; y: number; z: number; element: string; name: string; resName: string; chain: string; resSeq: number; hetero: boolean }
 export interface ResidueRange { chain: string; from: number; to: number }
 export interface Citation { title: string; journal: string; year: string; doi: string; authors: string[] }
-export interface Structure { id: string; title: string; atoms: Atom[]; helices: ResidueRange[]; sheets: ResidueRange[]; citation: Citation | null }
+/** Where an OPM file places the membrane: its marker ("DUM") atoms on the two boundary planes at z = ±half, in ångströms. */
+export interface Membrane { half: number; points: [number, number, number][] }
+export interface Structure { id: string; title: string; atoms: Atom[]; helices: ResidueRange[]; sheets: ResidueRange[]; citation: Citation | null; membrane?: Membrane }
 
 export const STRUCTURE_LIMITS = { bytes: 80 * 1_048_576, atoms: 400_000 } as const;
 const WATER = new Set(["HOH", "WAT", "DOD", "H2O"]);
@@ -24,15 +26,18 @@ function keep(atoms: Atom[], atom: Atom, alt: string) {
   atoms.push(atom);
 }
 
-/** Reads PDB-format text (ATOM/HETATM, HELIX, SHEET, TITLE, JRNL). */
+/** Reads PDB-format text (ATOM/HETATM, HELIX, SHEET, TITLE, JRNL), and an OPM file's membrane markers. */
 export function parsePdb(text: string): Structure {
-  const atoms: Atom[] = [], helices: ResidueRange[] = [], sheets: ResidueRange[] = [];
-  let id = "", title = "";
+  const atoms: Atom[] = [], helices: ResidueRange[] = [], sheets: ResidueRange[] = [], points: Membrane["points"] = [];
+  let id = "", title = "", half = NaN;
   const jrnl: Record<string, string> = {};
   for (const line of text.split(/\r?\n/)) {
     const record = line.slice(0, 6).trim();
     if (record === "ENDMDL") break;
-    if (record === "ATOM" || record === "HETATM") {
+    if (record === "HETATM" && line.slice(17, 20).trim() === "DUM") {
+      const point: [number, number, number] = [parseFloat(line.slice(30, 38)), parseFloat(line.slice(38, 46)), parseFloat(line.slice(46, 54))];
+      if (point.every(Number.isFinite) && points.length < 20_000) points.push(point);
+    } else if (record === "ATOM" || record === "HETATM") {
       const name = line.slice(12, 16).trim();
       keep(atoms, { name, resName: line.slice(17, 20).trim(), chain: line.slice(21, 22).trim() || "A", resSeq: parseInt(line.slice(22, 26), 10),
         x: parseFloat(line.slice(30, 38)), y: parseFloat(line.slice(38, 46)), z: parseFloat(line.slice(46, 54)),
@@ -40,6 +45,7 @@ export function parsePdb(text: string): Structure {
     } else if (record === "HELIX") helices.push({ chain: line.slice(19, 20).trim() || "A", from: parseInt(line.slice(21, 25), 10), to: parseInt(line.slice(33, 37), 10) });
     else if (record === "SHEET") sheets.push({ chain: line.slice(21, 22).trim() || "A", from: parseInt(line.slice(22, 26), 10), to: parseInt(line.slice(33, 37), 10) });
     else if (record === "HEADER") id = line.slice(62, 66).trim();
+    else if (record === "REMARK" && /1\/2 of bilayer thickness:/.test(line)) half = parseFloat(line.split(":")[1] ?? "");
     else if (record === "TITLE") title += (title ? " " : "") + line.slice(10, 80).trim();
     else if (record === "JRNL") {
       const key = line.slice(12, 16).trim();
@@ -49,7 +55,8 @@ export function parsePdb(text: string): Structure {
   const ref = jrnl.REF ?? "";
   const citation = jrnl.TITL ? { title: jrnl.TITL, journal: ref.replace(/\s+V\..*$/, "").trim(), year: ref.match(/\b(19|20)\d{2}\b/)?.[0] ?? "",
     doi: (jrnl.DOI ?? "").trim(), authors: (jrnl.AUTH ?? "").split(",").map(name => name.trim()).filter(Boolean) } : null;
-  return finish({ id, title: title.replace(/\s+/g, " "), atoms, helices: helices.filter(valid), sheets: sheets.filter(valid), citation });
+  const membrane = half > 0 && half < 60 && points.length ? { half, points } : undefined;
+  return finish({ id, title: title.replace(/\s+/g, " "), atoms, helices: helices.filter(valid), sheets: sheets.filter(valid), citation, ...(membrane ? { membrane } : {}) });
 }
 
 const valid = (range: ResidueRange) => Number.isFinite(range.from) && Number.isFinite(range.to);

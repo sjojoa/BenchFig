@@ -23,6 +23,7 @@ import {
 } from "fabric";
 import { checkReparent, objectPath, replaceObject } from "../domain/project/tree";
 import { brushAlongPath, type PathBrushKind } from "../domain/scientific/elements";
+import { structureScale } from "../domain/scientific/structureAsset";
 import { makeZoomInset } from "../domain/project/inset";
 import { repeatPlacements, tintTree } from "../domain/project/semantic";
 import { drawnPath } from "../domain/project/pathRepeat";
@@ -2196,6 +2197,9 @@ export class FabricEditor {
         if (object.id === id && object.kind === "svg" && object.structure) {
           previous = object.assetId;
           Object.assign(object, { assetId: asset.id, width: drawing.width, height: drawing.height, structure: structuredClone(spec), fill: null, stroke: null });
+          // Turned to scale, it takes the other to-scale structures' scale (keeping its flip).
+          const shared = spec.toScale ? structureScale(project.objects, id) : null;
+          if (shared) Object.assign(object, { scaleX: Math.sign(object.scaleX || 1) * shared, scaleY: Math.sign(object.scaleY || 1) * shared });
           delete object.colorMap;
         }
         if (object.kind === "group") visit(object.children);
@@ -2436,7 +2440,8 @@ export class FabricEditor {
     if (!parts.length) throw new InputError("empty_asset", "This SVG has no supported visible geometry.");
     const object = newDrawing(parts);
     const max = 220;
-    const scale = Math.min(max / Math.max(object.width, object.height), 1);
+    // A to-scale structure takes the scale of the figure's other to-scale structures; the first one fits.
+    const scale = (structure?.toScale ? structureScale(this.#project.objects) : null) ?? Math.min(max / Math.max(object.width, object.height), 1);
     const target = point ?? this.center();
     const managed = tag(object, "svg", asset.title);
     managed.obfAssetId = asset.id;

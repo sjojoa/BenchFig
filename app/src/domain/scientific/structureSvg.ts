@@ -1,7 +1,8 @@
 import type { StructureSpec } from "../project/schema";
 import { InputError } from "../security/input";
 import { normalizeHex, oklchToHex } from "../styles/colorFamilies";
-import type { Atom, Structure } from "./structure";
+import { parseAtomSpec, type Matcher, type SpecResidue } from "./atomSpec";
+import type { Atom, Membrane, Structure } from "./structure";
 
 // A structure drawn as plain vector shapes, back to front (painter's order), in an orthographic view:
 // cartoon (ribbons for helices and strands, a tube for loops), spheres or ball-and-stick. Depth reads as
@@ -19,6 +20,8 @@ export const DEFAULT_COLORS: Record<string, string> = {
 const ELEMENT_COLORS: Record<string, string> = { N: "#3050f8", O: "#ff0d0d", S: "#ffff30", P: "#ff8000", Se: "#ffa100", Fe: "#e06633", Zn: "#7d80b0", Mg: "#8aff00", Cl: "#1ff01f", F: "#90e050", Br: "#a62929", Cu: "#c88033", Mn: "#9c7ac7", Ca: "#3dff00", Na: "#ab5cf2", K: "#8f40d4" };
 const RADIUS: Record<string, number> = { C: 1.7, N: 1.55, O: 1.52, S: 1.8, P: 1.8, H: 1.1 };
 const COVALENT: Record<string, number> = { C: 0.76, N: 0.71, O: 0.66, S: 1.05, P: 1.07 };
+// The membrane brush's lipid colours, so a protein's membrane matches one drawn with the brush.
+const LIPID_HEAD = "#b9503f", LIPID_TAIL = "#b5577f";
 /** Shapes one drawing may hold: a little under the imported-SVG budgets (elements, path commands). */
 const BUDGET = { elements: 9_000, commands: 95_000, perPath: 20_000 };
 
@@ -80,13 +83,26 @@ export function structureParts(structure: Structure, spec: StructureSpec): { key
 const defaultColor = (structure: Structure, key: string) => key.startsWith("chain:")
   ? CHAIN_PALETTE[chainsOf(structure).indexOf(key.slice(6)) % CHAIN_PALETTE.length]! : DEFAULT_COLORS[key] ?? "#9aa0a6";
 
-/** Highlight lines: "A:20-40 #e4572e", "A:57 #000000" or "20-40 #e4572e" (every chain). */
-export function parseHighlights(text: string): { chain: string | null; from: number; to: number; color: string }[] {
+/** A residue as atom specs see it (see atomSpec.ts). */
+const specResidues = new WeakMap<Residue, SpecResidue>();
+function asSpec(residue: Residue): SpecResidue {
+  let value = specResidues.get(residue);
+  if (!value) specResidues.set(residue, value = { chain: residue.chain, seq: residue.seq, name: residue.name, polymer: Boolean(residue.trace), nucleic: isNucleic(residue), ss: residue.ss });
+  return value;
+}
+
+/**
+ * Highlight lines: a ChimeraX atom spec and a colour, "/A:20-40 #e4572e", ":HEM #ff8000" or "ligand & ~:HOH #000".
+ * The older "A:20-40 #e4572e" and "20-40 #e4572e" (every chain) still read. Lines that do not read are left out.
+ */
+export function parseHighlights(text: string): { spec: string; match: Matcher; color: string }[] {
   return text.split("\n").map(line => line.trim()).filter(Boolean).slice(0, 64).flatMap(line => {
-    const match = /^(?:([A-Za-z0-9]{1,4}):)?\s*(-?\d+)(?:\s*-\s*(-?\d+))?\s+(#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?)$/.exec(line);
-    if (!match) return [];
-    const from = Number(match[2]), to = match[3] === undefined ? from : Number(match[3]);
-    return [{ chain: match[1] ?? null, from: Math.min(from, to), to: Math.max(from, to), color: normalizeHex(match[4])! }];
+    const found = /^(.+?)\s+(#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?)$/.exec(line);
+    if (!found) return [];
+    let spec = found[1]!.trim();
+    const old = /^(?:([A-Za-z0-9]{1,4})\s*:)?\s*(-?\d+(?:\s*-\s*-?\d+)?)$/.exec(spec);
+    if (old) spec = `${old[1] ? `/${old[1]}` : ""}:${old[2]!.replace(/\s+/g, "")}`;
+    try { const match = parseAtomSpec(spec); return match ? [{ spec, match, color: normalizeHex(found[2])! }] : []; } catch { return []; }
   });
 }
 
@@ -94,7 +110,7 @@ function colorer(structure: Structure, spec: StructureSpec) {
   const colors = Object.fromEntries(structureParts(structure, { ...spec, ligands: true }).map(part => [part.key, part.color]));
   const highlights = parseHighlights(spec.highlights);
   return (residue: Residue, atom: Atom | null): string => {
-    const lit = highlights.find(item => (item.chain === null || item.chain === residue.chain) && residue.seq >= item.from && residue.seq <= item.to);
+    const lit = highlights.find(item => item.match(asSpec(residue)));
     if (lit) return lit.color;
     const element = atom?.element ?? "C";
     if (spec.color === "element") return colors[`element:${element}`] ?? colors["element:other"]!;
@@ -172,39 +188,65 @@ interface Item { depth: number; slab: number; layer: number; fill: string | null
 
 /** Draws the structure as SVG with the spec's style, colours, visible chains and view. */
 export function renderStructure(structure: Structure, spec: StructureSpec): Rendered {
+  // A large cartoon or surface (with ligands or a membrane) may not fit the budgets: draw its ligands as plain sticks,
+  // then its ribbons with fewer, longer segments, or its surface from residues instead of atoms.
+  const tries = [[6, false], [6, true], [3, true], [1, true]] as const;
+  for (const [steps, plain] of tries) {
+    try { return draw(structure, spec, steps, plain); } catch (error) {
+      if (steps === 1 || (spec.style !== "cartoon" && spec.style !== "surface") || !(error instanceof InputError) || error.code !== "structure_too_large") throw error;
+    }
+  }
+  throw tooLarge();
+}
+
+function draw(structure: Structure, spec: StructureSpec, maxSteps: number, plainLigands: boolean): Rendered {
   const hidden = new Set(spec.hidden);
-  const residues = residuesOf(structure).filter(residue => !hidden.has(residue.chain) && (residue.trace || spec.ligands));
+  // ChimeraX atom specs choose what is drawn: all, or what Show selects, less what Hide selects.
+  const show = parseAtomSpec(spec.show ?? ""), hide = parseAtomSpec(spec.hide ?? "");
+  const residues = residuesOf(structure).filter(residue => !hidden.has(residue.chain) && (residue.trace || spec.ligands)
+    && (!show || show(asSpec(residue))) && !hide?.(asSpec(residue)));
   const atoms = residues.flatMap(residue => residue.atoms);
-  if (!atoms.length) throw new InputError("structure_empty", "Every chain is hidden. Show at least one chain.");
+  if (!atoms.length) throw new InputError("structure_empty", "Nothing is shown. Show at least one chain or residue.");
   const colorOf = colorer(structure, spec);
   const r = spec.rotation;
   const center = atoms.reduce<V>((sum, atom) => add(sum, pos(atom)), [0, 0, 0]).map(v => v / atoms.length) as V;
   const view = (p: V): V => { const d = sub(p, center); return [r[0]! * d[0] + r[1]! * d[1] + r[2]! * d[2], r[3]! * d[0] + r[4]! * d[1] + r[5]! * d[2], r[6]! * d[0] + r[7]! * d[1] + r[8]! * d[2]]; };
   const projected = new Map<Atom, V>(atoms.map(atom => [atom, view(pos(atom))]));
+  const polymer = residues.filter(residue => residue.trace), ligands = residues.filter(residue => !residue.trace);
+  const w = spec.outline ? (spec.style === "sticks" ? 0.08 : spec.style === "spheres" || spec.style === "surface" ? 0.22 : 0.18) : 0;
+  // A surface is drawn from atoms while they fit the budget, else from residues.
+  const surfaceFromResidues = spec.style === "surface" && (maxSteps < 6 || polymer.reduce((n, residue) => n + residue.atoms.length, 0) * (w ? 8 : 4) > BUDGET.commands);
+  // The membrane, in the same view as the protein, so it turns and moves with it.
+  const placed = spec.membrane && structure.membrane
+    ? membraneLipids(structure.membrane, atoms).map(lipid => ({ head: view(lipid.head), tails: lipid.tails.map(([a, b]) => [view(a), view(b)] as [V, V]) }))
+    : [];
+  // Unless asked to keep them, lipids that would cover the protein on the page are left out: the protein stays in front.
+  const grid = placed.length && !spec.lipidsOverProtein ? atomGrid([...projected.values()]) : null;
+  // How far from an atom's centre the protein is drawn: wider for a surface.
+  const reach = spec.style === "surface" ? (surfaceFromResidues ? 4.2 : 2.6) : 1.8;
+  const lipids = grid ? placed.filter(lipid => !coversProtein(lipid, grid, reach)) : placed;
   let zMin = Infinity, zMax = -Infinity;
-  for (const p of projected.values()) { zMin = Math.min(zMin, p[2]); zMax = Math.max(zMax, p[2]); }
+  for (const p of [...projected.values(), ...lipids.flatMap(lipid => [lipid.head, ...lipid.tails.flat()])]) { zMin = Math.min(zMin, p[2]); zMax = Math.max(zMax, p[2]); }
   // Depth cueing as ChimeraX's: nothing in the front half, then a linear fade toward the background.
   const fogOf = (z: number) => Math.round(Math.max(0, (zMax - z) / Math.max(zMax - zMin, 1e-6) - 0.5) * 2 * 8) / 8 * 0.55;
   const slabOf = (z: number) => Math.floor(z / 2);
   const sx = (p: V) => p[0] * SCALE, sy = (p: V) => -p[1] * SCALE;
   const items: Item[] = [];
-  // Thin silhouettes, as ChimeraX draws them.
-  const w = spec.outline ? (spec.style === "sticks" ? 0.08 : spec.style === "spheres" ? 0.22 : 0.18) : 0;
   let unit = 0;
 
   const circle = (p: V, radius: number) => { const x = sx(p), y = sy(p), rr = radius * SCALE; return `M${f(x - rr)} ${f(y)}a${f(rr)} ${f(rr)} 0 1 0 ${f(2 * rr)} 0a${f(rr)} ${f(rr)} 0 1 0 ${f(-2 * rr)} 0Z`; };
   const line = (a: V, b: V) => `M${f(sx(a))} ${f(sy(a))}L${f(sx(b))} ${f(sy(b))}`;
   const push: Push = item => items.push({ ...item, layer: item.layer ?? 0, slab: slabOf(item.depth), unit: item.unit ?? unit++ });
   // A lit sphere: a body in mid tone, a lighter disc toward the light and a small specular spot.
-  const ball = (p: V, radius: number, color: string, fog: number, outline: number) => {
+  const ball = (p: V, radius: number, color: string, fog: number, outline: number, at?: number) => {
     const [x, y] = [p[0], p[1]];
-    push({ depth: p[2], fill: shade(color, fog, 0.72), stroke: outline ? OUTLINE : null, width: outline * SCALE, d: circle(p, radius), commands: 4 });
-    push({ depth: p[2], layer: 1, fill: shade(color, fog, 0.88), stroke: null, width: 0, d: circle([x - radius * 0.14, y + radius * 0.17, p[2]], radius * 0.72), commands: 4 });
-    push({ depth: p[2], layer: 2, fill: shade(color, fog, 1, 0.3), stroke: null, width: 0, d: circle([x - radius * 0.32, y + radius * 0.4, p[2]], radius * 0.2), commands: 4 });
+    push({ depth: p[2], fill: shade(color, fog, 0.72), stroke: outline ? OUTLINE : null, width: outline * SCALE, d: circle(p, radius), commands: 4, unit: at });
+    push({ depth: p[2], layer: 1, fill: shade(color, fog, 0.88), stroke: null, width: 0, d: circle([x - radius * 0.14, y + radius * 0.17, p[2]], radius * 0.72), commands: 4, unit: at });
+    push({ depth: p[2], layer: 2, fill: shade(color, fog, 1, 0.3), stroke: null, width: 0, d: circle([x - radius * 0.32, y + radius * 0.4, p[2]], radius * 0.2), commands: 4, unit: at });
   };
 
   // Ball-and-stick for these residues' atoms: half-bonds coloured by their atom, then balls.
-  const sticks = (list: Residue[], radius: number, bond: number) => {
+  const sticks = (list: Residue[], radius: number, bond: number, plain = false) => {
     const cells = new Map<string, Atom[]>(), cell = (p: V) => p.map(v => Math.floor(v / 2.2)).join(",");
     const members = list.flatMap(residue => residue.atoms.map(atom => ({ atom, residue })));
     for (const { atom } of members) { const key = cell(pos(atom)); const found = cells.get(key) ?? []; found.push(atom); cells.set(key, found); }
@@ -217,16 +259,59 @@ export function renderStructure(structure: Structure, spec: StructureSpec): Rend
         if (d > limit || d < 0.4 || owner.get(other)!.chain !== residue.chain) continue;
         const a = projected.get(atom)!, middle = mul(add(a, projected.get(other)!), 0.5), z = (a[2] + middle[2]) / 2;
         const color = colorOf(residue, atom), fog = fogOf(z);
+        if (plain) { push({ depth: z, fill: null, stroke: shade(color, fog, 0.85), width: bond * SCALE, d: line(a, middle), commands: 2 }); continue; }
         if (w) push({ depth: z - 0.01, fill: null, stroke: OUTLINE, width: (bond + 2 * w) * SCALE, d: line(a, middle), commands: 2 });
         tube(push, a, middle, z, bond, color, fog);
       }
       const a = projected.get(atom)!;
-      ball([a[0], a[1], a[2] + 0.02], radius, colorOf(residue, atom), fogOf(a[2]), w * 0.6);
+      if (!plain) ball([a[0], a[1], a[2] + 0.02], radius, colorOf(residue, atom), fogOf(a[2]), w * 0.6);
     }
   };
 
-  const polymer = residues.filter(residue => residue.trace), ligands = residues.filter(residue => !residue.trace);
-  if (spec.style === "spheres") {
+  // Each lipid: two tails, then its head, sorted with the protein as one unit.
+  for (const lipid of lipids) {
+    const at = unit++;
+    for (const [a, b] of lipid.tails) {
+      const z = (a[2] + b[2]) / 2;
+      if (w) push({ depth: z - 0.01, fill: null, stroke: OUTLINE, width: (0.8 + 2 * w) * SCALE, d: line(a, b), commands: 2, unit: -at - 2 });
+      tube(push, a, b, z, 0.8, LIPID_TAIL, fogOf(z), at);
+    }
+    ball(lipid.head, 2.4, LIPID_HEAD, fogOf(lipid.head[2]), w * 0.6, at);
+  }
+
+  if (spec.style === "surface") {
+    // A molecular surface, as ChimeraX shows proteins by default: overlapping discs a little larger than the atoms
+    // (or residues), so crevices fill in, outlined only around the silhouette. Each disc is one flat colour lit by the
+    // way the surface faces there (away from its neighbours' middle), so neighbours blend into a smooth lit surface.
+    // Ligands stay ball-and-stick.
+    const centroid = (residue: Residue) => mul(residue.atoms.reduce<V>((s, atom) => add(s, projected.get(atom)!), [0, 0, 0]), 1 / residue.atoms.length);
+    const spheres = surfaceFromResidues
+      ? polymer.map(residue => ({ p: centroid(residue), radius: isNucleic(residue) ? 4 : 2.6 + Math.cbrt(residue.atoms.length) * 0.5, residue, atom: null as Atom | null }))
+      : polymer.flatMap(residue => residue.atoms.map(atom => ({ p: projected.get(atom)!, radius: (RADIUS[atom.element] ?? 1.8) + 0.6, residue, atom: atom as Atom | null })));
+    if (spheres.length * (w ? 8 : 4) > BUDGET.commands) throw tooLarge();
+    // Which way the surface faces at each disc: away from the middle of its neighbours within `near`, then averaged
+    // with its neighbours' (within half that) so the shading is smooth rather than speckled.
+    const near = surfaceFromResidues ? 14 : 10, cells = new Map<string, number[]>();
+    const cellOf = (p: V) => p.map(v => Math.floor(v / near)) as V;
+    spheres.forEach(({ p }, index) => { const k = cellOf(p).join(","), list = cells.get(k); if (list) list.push(index); else cells.set(k, [index]); });
+    const around = (p: V, within: number, visit: (index: number) => void) => {
+      const [cx, cy, cz] = cellOf(p);
+      for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) for (const index of cells.get(`${cx + i},${cy + j},${cz + k}`) ?? [])
+        if (Math.hypot(...sub(spheres[index]!.p, p)) < within) visit(index);
+    };
+    const raw = spheres.map(({ p }) => {
+      let sum: V = [0, 0, 0], n = 0;
+      around(p, near, index => { sum = add(sum, spheres[index]!.p); n++; });
+      return n > 1 ? norm(sub(p, mul(sum, 1 / n))) : [0, 0, 1] as V;
+    });
+    const facing = spheres.map(({ p }) => { let sum: V = [0, 0, 0]; around(p, near / 2, index => { sum = add(sum, raw[index]!); }); return norm(sum); });
+    if (w) for (const sphere of spheres) push({ depth: -Infinity, fill: OUTLINE, stroke: null, width: 0, d: circle(sphere.p, sphere.radius + w * 1.2), commands: 4, unit: -1 });
+    spheres.forEach(({ p, radius, residue, atom }, index) => {
+      const { light, gloss } = lighting(facing[index]!);
+      push({ depth: p[2], fill: shade(colorOf(residue, atom), fogOf(p[2]), 0.25 + 0.75 * light, gloss * 0.5), stroke: null, width: 0, d: circle(p, radius), commands: 4 });
+    });
+    if (ligands.length) sticks(ligands, 0.42, 0.36, plainLigands);
+  } else if (spec.style === "spheres") {
     // Atom detail up to the budget, else one sphere per residue (still to scale: about a residue's size).
     const coarse = atoms.length * (w ? 16 : 12) > BUDGET.commands;
     const spheres = coarse
@@ -240,10 +325,59 @@ export function renderStructure(structure: Structure, spec: StructureSpec): Rend
     if (atoms.length > 6_000) throw tooLarge();
     sticks(residues, 0.38, 0.32);
   } else {
-    cartoon(polymer, view, colorOf, fogOf, push, w, () => unit++);
-    if (ligands.length) sticks(ligands, 0.42, 0.36);
+    cartoon(polymer, view, colorOf, fogOf, push, w, () => unit++, lipids.length * 16, maxSteps);
+    if (ligands.length) sticks(ligands, 0.42, 0.36, plainLigands);
   }
   return compose(items, Boolean(w) && spec.style === "cartoon");
+}
+
+// One lipid per 8 Å of membrane, from OPM's marker atoms on the two boundary planes (z = ±half): its head
+// (phosphate) just outside the boundary and two tails to near the midplane. Lipids whose column the protein
+// fills are left out, so the protein sits in a hole in the membrane.
+const LIPID_SPACING = 8;
+export function membraneLipids(membrane: Membrane, atoms: Atom[]): { head: V; tails: [V, V][] }[] {
+  const columns = new Map<string, Atom[]>(), key = (x: number, y: number) => `${Math.floor(x / 5)},${Math.floor(y / 5)}`;
+  for (const atom of atoms) if (Math.abs(atom.z) < membrane.half + 8) {
+    const k = key(atom.x, atom.y), list = columns.get(k);
+    if (list) list.push(atom); else columns.set(k, [atom]);
+  }
+  const blocked = (x: number, y: number, z: number) => {
+    const [cx, cy] = [Math.floor(x / 5), Math.floor(y / 5)];
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const atom of columns.get(`${cx + i},${cy + j}`) ?? [])
+      if (Math.hypot(atom.x - x, atom.y - y) < 5 && atom.z * Math.sign(z) > -2 && Math.abs(atom.z) < Math.abs(z) + 7) return true;
+    return false;
+  };
+  // The marker nearest each point of an 8 Å grid laid from the markers' own corner (so it reaches their edge), per leaflet.
+  const best = new Map<string, { point: V; distance: number }>();
+  const [x0, y0] = membrane.points.reduce(([mx, my], [x, y]) => [Math.min(mx, x), Math.min(my, y)], [Infinity, Infinity]);
+  for (const [x, y, z] of membrane.points) {
+    const [i, j] = [Math.round((x - x0) / LIPID_SPACING), Math.round((y - y0) / LIPID_SPACING)];
+    const k = `${Math.sign(z)},${i},${j}`, distance = Math.hypot(x - x0 - i * LIPID_SPACING, y - y0 - j * LIPID_SPACING);
+    if (!(best.get(k)?.distance! <= distance)) best.set(k, { point: [x, y, z], distance });
+  }
+  // A grid point with no marker nearby (outside OPM's disc) gets no lipid, so lipids stay evenly spaced.
+  return [...best.values()].filter(entry => entry.distance <= LIPID_SPACING / 4).map(entry => entry.point).filter(([x, y, z]) => !blocked(x, y, z)).map(([x, y, z]) => {
+    const s = Math.sign(z) || 1;
+    return { head: [x, y, z + s * 3] as V, tails: [-1, 1].map(dx => [[x + dx * 0.9, y, z], [x + dx * 1.1, y, s * 1.5]] as [V, V]) };
+  });
+}
+
+// Whether a lipid (in view space) would be drawn over part of the protein: some point of it lies on the page within
+// reach of an atom that is behind it.
+function coversProtein(lipid: { head: V; tails: [V, V][] }, grid: Map<string, V[]>, atomReach: number): boolean {
+  const samples: [V, number][] = [[lipid.head, 2.4], ...lipid.tails.flatMap(([a, b]) => [0, 0.25, 0.5, 0.75, 1].map(t => [add(mul(a, 1 - t), mul(b, t)), 0.6] as [V, number]))];
+  return samples.some(([p, radius]) => {
+    const [cx, cy] = [Math.floor(p[0] / 3), Math.floor(p[1] / 3)], reach = radius + atomReach;
+    for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (const atom of grid.get(`${cx + i},${cy + j}`) ?? [])
+      if (atom[2] < p[2] && Math.hypot(atom[0] - p[0], atom[1] - p[1]) < reach) return true;
+    return false;
+  });
+}
+// Atoms (in view space) in 3 Å columns across the page.
+function atomGrid(atoms: V[]) {
+  const grid = new Map<string, V[]>();
+  for (const atom of atoms) { const k = `${Math.floor(atom[0] / 3)},${Math.floor(atom[1] / 3)}`, list = grid.get(k); if (list) list.push(atom); else grid.set(k, [atom]); }
+  return grid;
 }
 
 const tooLarge = () => new InputError("structure_too_large", "This structure has too many parts to draw as vector shapes. Hide some chains or use the cartoon style.");
@@ -266,14 +400,16 @@ function tube(push: Push, a: V, b: V, z: number, diameter: number, color: string
 // through the trace atoms. With an outline, each helix, strand or short stretch of loop is drawn as one
 // unit over its own dark, slightly wider copy, so outlines run around units, not across joints.
 function cartoon(polymer: Residue[], view: (p: V) => V, colorOf: (residue: Residue, atom: Atom | null) => string,
-  fogOf: (z: number) => number, push: Push, w: number, nextUnit: () => number) {
+  fogOf: (z: number) => number, push: Push, w: number, nextUnit: () => number, reserved = 0, maxSteps = 6) {
   const fragments: Residue[][] = [];
   for (const residue of polymer) {
     const last = fragments.at(-1)?.at(-1);
     const gap = !last || last.chain !== residue.chain || Math.hypot(...sub(pos(last.trace!), pos(residue.trace!))) > (isNucleic(residue) ? 8 : 4.6);
     if (gap) fragments.push([residue]); else fragments.at(-1)!.push(residue);
   }
-  const total = polymer.length, steps = Math.max(1, Math.min(6, Math.floor(BUDGET.commands / (total * (w ? 22 : 17)))));
+  // Fewer samples per residue for a large polymer, within both budgets (up to about 2.6 shapes per sample with an
+  // outline), leaving room for the shapes already reserved (the membrane's lipids).
+  const total = polymer.length, steps = Math.max(1, Math.min(maxSteps, Math.floor(BUDGET.commands / (total * (w ? 22 : 17))), Math.floor((BUDGET.elements - reserved) / (total * (w ? 2.6 : 2)))));
   if (total * steps * (w ? 20 : 15) > BUDGET.commands * 1.2) throw tooLarge();
   const S = SCALE;
   for (const fragment of fragments) {
